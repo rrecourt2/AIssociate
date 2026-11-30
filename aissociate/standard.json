@@ -1,6 +1,6 @@
 {
  "name": "Bankability Standard",
- "version": "4.4.0",
+ "version": "4.5.0",
  "description": "A standard for investment due diligence built on claims that can be disproved. It says what a deal folder holds and what must be known.",
  "licence": "Under discussion; MIT proposed",
  "renamed": {
@@ -3294,10 +3294,6 @@
      "assumption": "The second way out would still repay the loan if the first failed for its most likely reason",
      "disproved_by": "no",
      "due_by": "concept",
-     "after": [
-      "OBS_WAYOUT_001",
-      "OBS_WAYOUT_005"
-     ],
      "look_in": [
       "05.02.a",
       "03.01.a"

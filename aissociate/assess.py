@@ -75,12 +75,16 @@ def whom(answer, fact, std):
 
 
 def answers(memory, std):
-    """The facts that answer each check, by check and by whom or what the answer is for."""
+    """The facts that answer each check, by check and by whom or what the answer is for. Where the facts are of different
+    dates, the latest answers, also for a condition on that check: a balance at a later date does not contest an earlier one."""
     found = {}
     for fid, fact in memory["facts"].items():
         if fact["state"] != "outdated":
             for answer in fact.get("answers", []):
                 found.setdefault((answer["check"], whom(answer, fact, std)), []).append((fid, answer["value"]))
+    for key, given in found.items():
+        latest = max(str(memory["facts"][fid].get("as_of", "")) for fid, _ in given)
+        found[key] = [(fid, value) for fid, value in given if str(memory["facts"][fid].get("as_of", "")) == latest]
     return found
 
 
@@ -128,10 +132,7 @@ def months_since(date, today):
 
 
 def answered_row(row, check, given, memory, std, today):
-    """Fill in what an answer rests on: its value, the strength of the evidence, its age and what it means. Where the
-    facts are of different dates, the latest answers: a balance at a later date does not contest an earlier one."""
-    latest = max(str(memory["facts"][fid].get("as_of", "")) for fid, _ in given)
-    given = [(fid, value) for fid, value in given if str(memory["facts"][fid].get("as_of", "")) == latest]
+    """Fill in what an answer rests on: its value, the strength of the evidence, its age and what it means."""
     facts = [memory["facts"][fid] for fid, _ in given]
     values = [value for _, value in given]
     row.update(facts=[fid for fid, _ in given], value=values[0])

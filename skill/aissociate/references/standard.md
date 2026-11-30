@@ -36,7 +36,7 @@ An answer against a claim is believed whatever it rests on. A favourable answer 
 
 A check is asked about the opportunity, about whoever holds a role, about a subject of a kind, or about a link: see [recording](recording.md).
 
-- **The opportunity first.** The checks of the first pillar ask what is asked for, how the loan is repaid, who is in the deal and what kind of business it is. Answer them first: many other checks wait for them. The kind of credit (`OBS_SECTOR_001`) and the sector (`OBS_SECTOR_002`) decide which checks apply, and go by where the profit comes from. If one party is of another kind than the rest, record the answer for that party with `"for"`.
+- **The opportunity first.** The checks of the first pillar ask what is asked for, how the loan is repaid, who is in the deal and what kind of business it is. Answer them early: they decide which other checks apply. The kind of credit (`OBS_SECTOR_001`) and the sector (`OBS_SECTOR_002`) decide which checks apply, and go by where the profit comes from. If one party is of another kind than the rest, record the answer for that party with `"for"`.
 - **Structure.** Some answers call for a party, a link, an asset, a project or a contract. `status` lists these under "Structure still open". Add what is missing, or record a decision that `covers` the check and says why nothing is needed, without an owner or a date. Name in `about` the subject whose answer it is.
 - **Opening questions.** The checks on terms, covenants and conditions wait until terms are on paper (`OBS_TS_011`), and the checks on security until it is known what is offered (`OBS_SECPKG_001`). Leave such a question open while its answer is not known. "None" is an answer only once that is settled, as for a loan that is to be unsecured.
 - **An asset, a contract and a customer** are examined when repayment depends on them. A question asks that first (`OBS_ASSET_007`, `OBS_CONT_001`, `OBS_OFFTAKER_001`).
@@ -46,7 +46,7 @@ A check is asked about the opportunity, about whoever holds a role, about a subj
 A check is answered by a fact, in its `answers`. In `status`, a check that stands the same for several subjects has one line that names them all. Each open check ends with its ID and the answer it takes: `[OBS_ACC_001: yes/no]`, `[OBS_OFFTAKER_002: number, percent]`, `[OBS_LIFECYCLE_001: one of greenfield | expanding | established | distressed]`. "any of" in place of "one of" means that a list of options may be given. A check is in one of these states:
 
 - `open`: it can be answered now.
-- `waiting`: an earlier check comes first, or nobody holds the role yet, or it is a mitigant and no test has gone against its claim.
+- `waiting`: it is not yet known to apply. An earlier answer decides that, or nobody holds the role yet, or it is a mitigant and no test has gone against its claim. Waiting is not a block: if you hold the answer, record it, and it counts.
 - `not relevant`: an earlier answer made it so.
 - `answered`: a fact answers it. `thin`: the evidence is weaker than is ideal at this stage. `old`: it is older than is ideal.
 - `contested`: two facts answer it differently, or the fact is disputed.

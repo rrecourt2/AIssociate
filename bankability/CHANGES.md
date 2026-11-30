@@ -1,5 +1,14 @@
 # Changes
 
+## Tool 0.11.0 and standard 4.5.0: closer to the methodology paper
+
+Small steps from the methodology paper, version 76, each tried on the Cedar Foods example. No check is added or dropped: 551 checks in 70 claims, as before.
+
+- **No check waits merely for another check.** `OBS_WAYOUT_006` no longer carries `after`, which was the only use of it in the list. The check is open from the start, and its note still says to name the most likely reason first. A check with a condition shows as waiting until the condition is known. That was never a block: an answer recorded to a waiting check counts, and a test now holds that. `after` still works in a layer of an institution or of a deal.
+- **A condition goes by the latest answer.** Where facts of different dates answer a check, the latest answers it. A condition on that check now goes by the latest too. Before, an earlier answer could keep a check open that the latest answer had made not relevant.
+
+**A deal that runs on 4.4.0.** `upgrade` lists `OBS_WAYOUT_006` as changed. Every answer stands.
+
 ## The repository in two parts
 
 The repository now shows two parts. `bankability/` holds Bankability: the ontology, the Bankability DDQ and its indexes. `aissociate/`, `skill/aissociate/` and `examples/` hold AIssociate, one implementation of it. Files moved and nothing else changed: the tool stays at 0.10.0 and the standard at 4.4.0, and `python3 bankability/build.py` builds `aissociate/standard.json` byte for byte as before. A deal folder is not touched.

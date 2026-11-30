@@ -57,7 +57,7 @@ Cedar's teaser puts revenue at about KES 4.1bn. The audited accounts say KES 4,0
 
 The list of checks is built on claims: statements that have to be true for the deal to be financed, such as "the margin has held". On a call, Cedar's CFO says the margin fell in 2025. An answer against a claim is believed, even on the company's own word, so that claim is marked challenged. The claim on currency was challenged already: the loan would be in euros, and all revenue is in shillings. The CFO also says that the largest customer pays within 45 days. That is in Cedar's favour and rests only on his word, so it is marked "own word", and no claim stands on it alone.
 
-At this point 241 checks are open and can be answered. Most of that is ordinary due diligence, not 241 alarms. The guide has the AI assistant mark the ten to twenty that the decision turns on, each with its reason, and those come first on the list.
+At this point 242 checks are open and can be answered. Most of that is ordinary due diligence, not 242 alarms. The guide has the AI assistant mark the ten to twenty that the decision turns on, each with its reason, and those come first on the list.
 
 If the AI assistant wrote "Profit was KES 512m" on Cedar's page with no fact behind it, the tool would flag the paragraph: no record cited there holds 512.
 

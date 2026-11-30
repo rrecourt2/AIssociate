@@ -4,7 +4,7 @@ Bankability says what to investigate on a deal, how what is learned is represent
 
 Its list of checks is the Bankability DDQ, an adjustable list of due diligence checks. The tool, the guide and the files here call it the standard. It says what a deal folder holds and what must be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
 
-Version 4.4.0 holds 70 indicators with 551 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
+Version 4.5.0 holds 70 indicators with 551 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
 
 - [FRAMEWORK.md](FRAMEWORK.md) explains how the standard is organised, and why. Read it first.
 - [CHANGES.md](CHANGES.md) lists what changed: after trials on three real companies, and from the first Bankability's standard.
@@ -57,7 +57,7 @@ An indicator is one claim: what the lender relies on, in a sentence that can tur
 | `claim` | What the lender relies on. |
 | `due_by` | The stage its checks are ideally answered by. A target, not a gate. |
 | `applies_to` | Who or what it is asked about: `deal`, a role such as `borrower` or `financed_project`, a kind of subject such as `facility`, or a kind of link such as `guarantees`. |
-| `applies_when` | Optional. It applies only when discovery has given one of these answers. Until then its checks wait. |
+| `applies_when` | Optional. It applies only when discovery has given one of these answers. Until that is known its checks show as waiting. An answer recorded meanwhile still counts. |
 | `matters_more_when`, `matters_less_when` | Optional. Answers that raise or lower its importance, each with the reason. |
 | `look_again_when` | Optional. A new source of a kind, or an answer, that should make someone look at the claim again. |
 | `checks` | The checks. |
@@ -81,8 +81,8 @@ A check has one of three jobs.
 | `mitigant` | `true` on a mitigant. |
 | `due_by` | Only if it differs from the indicator's. |
 | `applies_to` | Only if it differs from the indicator's. |
-| `when` | Asked only when one of these conditions holds. |
-| `after` | Asked once these checks have an answer. |
+| `when` | Asked only when one of these conditions holds. Until that is known the check shows as waiting. That is not a block: an answer recorded meanwhile still counts. |
+| `after` | Waits until these checks have an answer. The common list does not use it, because no check waits merely for another check. A layer of an institution or of a deal can. |
 | `calls_for` | Answers that mean a link or a subject must be in the structure. |
 | `look_in` | The data-room slots where the answer is usually found. |
 | `evidence` | Kinds of source by strength: `best`, `supporting`, and `stated` for what someone said. |
@@ -93,7 +93,7 @@ A check has one of three jobs.
 
 A condition names a check and what its answer must be: `{check: OBS_REV_001, is: true}`, `{check: OBS_REV_001, answered: true}`, or `{check: OBS_DEBT_008, against: true}` for an answer that goes against that check's own assumption. Several conditions mean any of them.
 
-A condition is looked up for the same party or link the check is asked about, and then for the deal. It never looks at another party.
+A condition is looked up for the same party or link the check is asked about, and then for the deal. It never looks at another party. Where facts of different dates answer the check it names, the latest counts.
 
 `calls_for` is a list: `{is: true, link: [guarantees, supports]}` means that a yes calls for a link of one of these kinds, and `{is: greenfield, kind: project}` for a subject of that kind. `end: to` or `end: from` says which end of the link the party asked about must be: an owner is called for with `{is: company, link: [owns], end: to}`.
 

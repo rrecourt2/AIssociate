@@ -348,6 +348,12 @@ class Deal(unittest.TestCase):
         memory["facts"]["F-900"] = dict(memory["facts"]["F-012"], as_of="2027-01-01", answers=[{"check": "OBS_COST_004", "value": False}])
         later = self.rows(memory)["OBS_COST_004", "P-001"]
         self.assertEqual((margin["value"], later["state"], later["value"]), (True, "answered", False))
+        memory["facts"]["F-901"] = dict(memory["facts"]["F-007"], as_of="2027-01-01", answers=[{"check": "OBS_FX_008", "value": False}])
+        self.assertEqual(self.rows(memory)["OBS_FX_009", "P-001"]["state"], "not relevant")  # a condition goes by the latest answer too
+        memory = self.memory()  # a check that waits is not blocked: an answer to it counts, in whatever order the facts come
+        self.assertEqual(rows["OBS_FX_INPUT_001", "P-001"]["state"], "waiting")
+        memory["facts"]["F-900"] = dict(memory["facts"]["F-013"], answers=[{"check": "OBS_FX_INPUT_001", "value": 30}])
+        self.assertEqual(self.rows(memory)["OBS_FX_INPUT_001", "P-001"]["against"], True)
         memory = self.memory()
         memory["facts"]["F-007"]["state"] = "outdated"  # without it no currency test goes against the claim
         self.assertEqual(self.rows(memory)["OBS_HEDGE_003", "P-001"]["state"], "waiting")
