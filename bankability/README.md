@@ -26,7 +26,8 @@ bankability/
 │   └── indicators/         one file per indicator, in a folder per pillar
 ├── indexes/                ways into the same claims and checks from somewhere else
 │   └── dataroom.yaml       folders, sub-folders and slots: an index of where a document belongs
-└── build.py                checks the standard and builds it
+├── development/            the wiki of the development: a page for every claim and concept, and the decisions
+└── build.py                checks the standard, builds it, and keeps the wiki in step with it
 ```
 
 ## The lists
@@ -104,6 +105,8 @@ python3 bankability/build.py
 
 This checks the standard and writes `aissociate/standard.json`, the one file the tool reads. It needs PyYAML. The tool does not.
 
+It also keeps [the development wiki](development/README.md) in step: it makes a page for an indicator that has none, writes on each such page what the standard holds, writes the contents page, and reports a page that names an indicator or a check the standard does not hold.
+
 It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
 
 ```bash
@@ -119,6 +122,14 @@ Edit the YAML and build. Give a new check or indicator a new ID. An ID is never 
 A deal folder holds a copy of the standard it started with. The tool's `upgrade` command puts the newer standard into it, names the recorded answers whose check is gone, and lists the checks that are new, gone or changed.
 
 An institution or a deal does not edit these files. It adjusts the standard in its own layer, which the tool applies on top: it can add checks, change a reference point, and switch a check off with a reason.
+
+## Limits
+
+The common list holds at most 1,200 checks in at most 100 claims. It holds 551 in 70 today. An institution's own checks and a deal's own checks do not count.
+
+It grows by conditional checks: at most 220 checks carry no condition, and 205 do today. A check is conditional when it has a `when` or its indicator has an `applies_when`. The limit of 220 is proposed, and not yet confirmed.
+
+`tests/test_standard.py` fails when the list passes a limit.
 
 ## Licence
 

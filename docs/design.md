@@ -24,6 +24,7 @@ It is built from scratch. It takes its standard and its lessons from the first B
 8. **The standard is adjustable.** Anything in it can be changed or switched off.
 9. **Leave to the host what the host does.** Copilot reads documents, writes Word files, sends mail and remembers the user's preferences. AIssociate does none of that.
 10. **A backbone, not a script.** The standard says where to look and keeps the record honest. It does not replace the analysis. A capable assistant follows the deal, not the list.
+11. **Save the AI assistant's context.** What an AI assistant has to read depends on what the deal needs now, not on how large the standard or the record has grown. It never reads the standard whole, checks open as the deal is discovered, and the guide is split into a short main file and references. Context is not saved by hiding what speaks against the deal, or by thinning the wiki. Two budgets are held in the tests: the words `status` prints on the example, and the words of `SKILL.md`.
 
 ## 3. The pieces
 

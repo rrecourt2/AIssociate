@@ -16,6 +16,7 @@ from aissociate import assess, files, pages, standard, store  # noqa: E402
 from aissociate.__main__ import fact_lines, main, plain  # noqa: E402
 
 EXAMPLE = os.path.join(ROOT, "examples", "cedar-foods")
+MAX_STATUS_WORDS = 1600  # what status prints on this example, which each conversation starts from. Proposed, for the owner to confirm
 
 
 def run(*args):
@@ -247,6 +248,7 @@ class Deal(unittest.TestCase):
         self.assertEqual(store.verify(memory), [])
 
     def test_the_views(self):
+        self.assertLessEqual(len(run("status", self.deal)[1].split()), MAX_STATUS_WORDS)  # the summary stays short
         _, said = run("status", self.deal, "--for", "L-001", "--all")
         self.assertIn("- L-001 EUR 12m senior loan: facility, the loan under review", said)
         self.assertIn("- R-002 the party not yet named (P-002) guarantees EUR 12m senior loan (proposed)", said)

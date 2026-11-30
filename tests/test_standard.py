@@ -6,6 +6,7 @@ import unittest
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "bankability"))
+MAX_CLAIMS, MAX_CHECKS, MAX_UNCONDITIONAL = 100, 1200, 220  # of the common list. The last is proposed, for the owner to confirm
 
 try:
     import build
@@ -21,6 +22,18 @@ class Standard(unittest.TestCase):
     def test_the_built_file_is_current(self):
         with open(build.JSON_PATH, encoding="utf-8") as f:
             self.assertEqual(json.load(f), build.load(), "run: python3 bankability/build.py")
+
+
+class Limits(unittest.TestCase):
+    def test_the_list_stays_within_its_limits(self):
+        """The list grows by conditional checks. A check is conditional when it has a `when` or its indicator has an
+        `applies_when`. An institution's own checks and a deal's own checks are not in this file, and do not count."""
+        with open(os.path.join(ROOT, "aissociate", "standard.json"), encoding="utf-8") as f:
+            indicators = json.load(f)["indicators"]
+        checks = [(ind, check) for ind in indicators for check in ind["checks"]]
+        self.assertLessEqual(len(indicators), MAX_CLAIMS)
+        self.assertLessEqual(len(checks), MAX_CHECKS)
+        self.assertLessEqual(sum("when" not in check and "applies_when" not in ind for ind, check in checks), MAX_UNCONDITIONAL)
 
 
 if __name__ == "__main__":
