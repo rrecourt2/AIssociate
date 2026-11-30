@@ -16,7 +16,7 @@ A claim, for each party or link it is made about:
 - is **challenged**: a test went against it. Each mitigant holds, fails or is not known.
 - is **contested**: two facts answer a test, or a question behind the claim, differently, or the fact that answers one is disputed.
 
-A claim is to **look at again** when a source or an answer that bears on it came in after its tests were answered. Read the new source against the tests of the claim. Where an answer changes, record it. Where none does, send the fact that answers one of its tests again, with its `answers` as they are and a sentence added to its `statement` that says what you read it against and when. The claim counts as looked at once one of its tests is answered by a fact whose answers were sent after the source came in. A question of the claim does not count.
+A claim is to **look at again** when a source or an answer that bears on it came in after its tests were answered, or when a source one of its tests rests on was contradicted: a fact from it gave way to a fact from another source that answers a check differently. The line names the facts to read again. Read the new source against the tests of the claim. Where an answer changes, record it. Where none does, send the fact that answers one of its tests again, with its `answers` as they are and a sentence added to its `statement` that says what you read it against and when. The claim counts as looked at once one of its tests is answered by a fact whose answers were sent after the source came in. A question of the claim does not count.
 
 In `status`, the line of a pillar counts each claim once, at its worst among the parties it is made about. `show <deal> claims` gives each party its own line.
 

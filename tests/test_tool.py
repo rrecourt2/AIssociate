@@ -396,6 +396,16 @@ class Deal(unittest.TestCase):
             every = [dict(row, state="answered", against=False, flags=flags, own_word=False, evidence="best")
                      for row in rows if row["for"] == "R-003"]
             self.assertEqual({c["indicator"]: c["stands"] for c in assess.claims(every, memory, std)}["CAS_OFFTAKER_CREDIT_001"], stands)
+        memory = self.memory()  # the accounts made the teaser's revenue more precise, with the same answer: that contradicts nothing
+
+        def again():
+            return {(c["indicator"], c["for"]): c for c in assess.claims(rows, memory, std)}["CAS_FX_001", "P-001"]["look_again"]
+
+        self.assertEqual(len(again()), 1)
+        memory["facts"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
+        self.assertIn("F-005 from S-001 was contradicted by F-008 from S-002. Read again what else rests on S-001: F-007", again())
+        memory["facts"]["F-007"]["rev"] = 9  # the claim is to look at again until its fact from the teaser is sent again
+        self.assertEqual(again(), [])
         wanted = {(call["check"], call["wanted"]) for call in assess.called_for(rows, memory, std)}
         self.assertEqual(wanted, {("OBS_INPUT_001", "a link of kind supplies_to"), ("OBS_DEBT_001", "a link of kind lends_to")})
         memory["subjects"]["J-001"]["kind"] = "asset"  # without a project, the spending plan calls for one

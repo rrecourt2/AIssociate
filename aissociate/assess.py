@@ -254,7 +254,7 @@ def tally(rows):
 def claims(rows, memory, std):
     """Where each claim stands, for each subject or link it is made about. Tests count. A question counts only when
     two facts answer it differently: the claim is then contested."""
-    found, given = {}, answers(memory, std)
+    found, given, rests = {}, answers(memory, std), {}
     by_key = {(row["check"], row["for"]): row for row in rows}
     for row in rows:
         check = std["checks"][row["check"]]
@@ -266,6 +266,7 @@ def claims(rows, memory, std):
             "signals": [], "contested": [], "mitigants": {}, "actions": [], "look_again": [], "seen": 0})
         answered = row["state"] == "answered"
         claim["seen"] = max([claim["seen"], *(memory["facts"][fid]["rev"] for fid in row.get("facts", []))])
+        rests.setdefault((row["indicator"], row["for"]), []).extend(row.get("facts", []))
         if row.get("action") and row["action"] not in claim["actions"]:
             claim["actions"].append(row["action"])
         claim["asked"] += test and not check.get("mitigant")  # every test of the claim, also one that waits for an answer
@@ -286,7 +287,18 @@ def claims(rows, memory, std):
             claim["own_word"] += bool(row.get("own_word"))
             listed = "evidence" not in check or row["evidence"] in TIERS[1:]  # what the check lists as supporting or best
             claim["to_strengthen"] += not row.get("own_word") and (bool(row["flags"]) or not listed)
-    for claim in found.values():
+    contradicted = {}  # a source one of whose facts gave way to a fact from another source that answers a check differently
+    for fid, old in memory["facts"].items():
+        new = memory["facts"].get(old.get("replaced_by") or "", {})
+        said = {(answer["check"], answer.get("for")): answer["value"] for answer in old.get("answers", [])}
+        if new.get("source", old["source"]) != old["source"] and any(
+                said.get((answer["check"], answer.get("for")), answer["value"]) != answer["value"] for answer in new.get("answers", [])):
+            contradicted[old["source"]] = (new["rev"], f"{fid} from {old['source']} was contradicted by {old['replaced_by']} from {new['source']}")
+    for key, claim in found.items():
+        for sid, (rev, what) in contradicted.items():  # what else rests on that source, and was not read again since
+            again = [fid for fid in dict.fromkeys(rests[key]) if memory["facts"][fid]["source"] == sid and memory["facts"][fid]["rev"] < rev]
+            if again:
+                claim["look_again"].append(f"{what}. Read again what else rests on {sid}: {', '.join(again)}")
         done = claim["tests"] == claim["asked"] and not (claim["own_word"] or claim["to_strengthen"])  # no work is left
         claim["stands"] = ("challenged" if claim["against"] else "contested" if claim["contested"]
                            else "not tested" if claim["tests"] <= claim["own_word"] else "stands" if done else "stands so far")

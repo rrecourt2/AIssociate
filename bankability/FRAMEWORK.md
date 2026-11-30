@@ -148,7 +148,7 @@ A check can end in a third way besides answered and open: **a gap with an agreed
 
 ## 10. Change
 
-- **A claim is looked at again** when something it rests on changes: a new document of a kind that bears on it, a new answer elsewhere, or simply age.
+- **A claim is looked at again** when something it rests on changes: a new document of a kind that bears on it, a new answer elsewhere, or simply age. And when a source it rests on is contradicted by another source: what else rests on that source is read again.
 - **A new party in a role starts untested.** Its predecessor's facts stay with the predecessor.
 - **Across several parties, a claim stands where its weakest party stands.** A mitigant at one party does not cover another.
 
