@@ -171,7 +171,7 @@ def status(args):
     lines = [f"{std['checks'][cid]['question']} ({'; '.join(names)}; {rest}) [{cid}: {standard.takes(std['checks'][cid])}]"
              for (cid, rest), names in lines.items()]
     limit = None if args.all else 15
-    group("Claims that are challenged, contested or to look at again", urgent, limit)
+    group("Claims that are challenged, contested, under a risk signal or to look at again", urgent, limit)
     group("Structure still open", todo["structure"], limit)
     group("What matters most", marked_lines(rows, memory, std), limit)
     group("Checks to answer or strengthen", lines, limit)
@@ -294,9 +294,10 @@ def show_claims(memory, std, rows):
             print(f"## {pillar['title']}\n")
         for claim in mine:
             states = sorted(claim["mitigants"].values())
-            answered = claim["tests"] + len(claim["against"]) + len(claim["contested"])
+            answered = claim["tests"] + len(claim["against"]) + len(claim["contested"]) + len(claim["signals"])
             parts = [claim["stands"], f"tests answered {answered} of {claim['asked']}",
                      claim["against"] and f"against {', '.join(claim['against'])}",
+                     claim["signals"] and f"risk signals {', '.join(claim['signals'])}",
                      claim["contested"] and f"facts disagree on {', '.join(claim['contested'])}",
                      claim["own_word"] and f"answers on someone's own word {claim['own_word']}",
                      claim["to_strengthen"] and f"answers on evidence to strengthen {claim['to_strengthen']}",

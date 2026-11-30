@@ -15,7 +15,7 @@ The lender relies on the party still servicing its debt after the currency it ea
 - **Claim:** A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing its debt.
 - **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 4 questions, 4 tests, 5 mitigants. With a condition of their own: 9 of 13.
+- **Checks:** 4 questions, 3 tests, 1 signal, 5 mitigants. With a condition of their own: 9 of 13.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ The lender relies on the party still servicing its debt after the currency it ea
 | OBS_FX_002 | question | number | OBS_FX_001 is yes | What share of the party's revenue is earned in a foreign currency, or at prices set in one? |
 | OBS_FX_007 | question | yes/no |  | Does the party pay any of its costs in a foreign currency, or at prices that follow one (imported inputs, ... |
 | OBS_FX_INPUT_001 | test | number | OBS_FX_007 is yes | What share of the party's input costs is imported, or priced at import parity so that it rises when the local ... |
-| OBS_FX_008 | test | yes/no |  | Is more than about a tenth of the party's debt, the proposed loan included, owed in a currency other than the ... |
+| OBS_FX_008 | signal | yes/no |  | Is more than about a tenth of the party's debt, the proposed loan included, owed in a currency other than the ... |
 | OBS_FX_009 | test | yes/no | OBS_FX_008 is yes | If the currency in which the party earns its cash flow fell against the currency of its debt by as much as in ... |
 | OBS_FX_CAPEX_001 | test | yes/no |  | Is any committed capital expenditure, or other large purchase commitment, priced in a currency other than ... |
 | OBS_FX_PASSTHROUGH_001 | mitigant | choice | OBS_FX_INPUT_001 or OBS_FX_008 goes against its assumption | When the local currency falls, can the party raise its selling prices within one quarter to recover the rise ... |

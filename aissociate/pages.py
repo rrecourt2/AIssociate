@@ -160,7 +160,7 @@ def check_lines(rows, memory, std):
     for row in rows:
         check = std["checks"][row["check"]]
         state = shown_state(row) + (f", decision {row['action']}" if "action" in row else "")
-        tested = ("Mitigant: " if check.get("mitigant") else "") + check.get("assumption", "")
+        tested = ("Mitigant: " if check.get("mitigant") else "Signal: " if "tested_by" in check else "") + check.get("assumption", "")
         if "against" in row:
             tested += " (**the answer goes against it**)" if row["against"] else " (**holds on this answer**)"
         rests = ", ".join(row.get("facts", [])) + (f" ({row['evidence']})" if "evidence" in row else "")
@@ -169,8 +169,18 @@ def check_lines(rows, memory, std):
     return lines
 
 
+def signals(claim, about, std, mark):
+    """One line for each risk signal of a claim that no test has settled yet: what the answer shows, and the test it calls for."""
+    def said(ids):
+        return "; ".join(f"{std['checks'][cid]['assumption']} {mark.format(cid)}" for cid in ids)
+
+    return [f"- **Risk signal:** {about}. The answer goes against: {said([cid])}. That shows an exposure, not that the claim fails. "
+            f"To test: {said(std['checks'][cid]['tested_by'])}." + f" Decision: {', '.join(claim['actions'])}." * bool(claim["actions"])
+            for cid in claim["signals"]]
+
+
 def claim_lines(found, memory, std):
-    """The claims that need attention, one per line, and a count of the others."""
+    """The claims that need attention, one per line, what goes against a claim first, and a count of the others."""
     lines, counts = [], {}
     for claim in found:
         ind = std["by_id"][claim["indicator"]]
@@ -188,10 +198,12 @@ def claim_lines(found, memory, std):
                 parts.append(f"Mitigants not known yet: {', '.join(unknown)}.")
             if claim["actions"]:
                 parts.append(f"Decision: {', '.join(claim['actions'])}.")
-            lines.append(" ".join(parts))
+            lines.append((0, " ".join(parts)))
         elif claim["stands"] == "contested":
-            lines.append(f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}.")
-        lines += [f"- **Look again:** {about}. {reason}." for reason in claim["look_again"]]
+            lines.append((1, f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}."))
+        lines += [(2, line) for line in signals(claim, about, std, "[{}]")]
+        lines += [(3, f"- **Look again:** {about}. {reason}.") for reason in claim["look_again"]]
+    lines = [line for _, line in sorted(lines, key=lambda ranked: ranked[0])]
     said = sum(claim["own_word"] for claim in found)
     if counts:
         lines.append("- **Claims:** " + ", ".join(f"{counts[name]} {name}" for name in VERDICTS if name in counts)
@@ -232,6 +244,7 @@ def challenges(found, std, name):
             lines.append(f"- **Challenged:** {about}. {'. '.join(parts)}.")
         elif claim["stands"] == "contested":
             lines.append(f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}.")
+        lines += signals(claim, about, std, "({})")
     return lines
 
 
@@ -355,7 +368,8 @@ def check_page(memory, std, rows, todo, where):
     def cells(row):
         check, waits = std["checks"][row["check"]], row.get("waits_for", [])
         if row["state"] in ("answered", "contested"):
-            note = f"{shown(row.get('value', ''))}{' (**against the claim**)' * bool(row.get('against'))} [{', '.join(row['facts'])}]"
+            mark = " (**a risk signal**)" if "tested_by" in check else " (**against the claim**)"
+            note = f"{shown(row.get('value', ''))}{mark * bool(row.get('against'))} [{', '.join(row['facts'])}]"
         elif row["state"] == "not relevant":
             note = "given the answer to " + codes([cond["check"] for cond in check.get("when", [])] or check.get("after", []))
         elif row["state"] != "waiting":  # open, parked or off: the decision or the reason, where there is one
@@ -365,7 +379,7 @@ def check_page(memory, std, rows, todo, where):
         elif row["for"] in memory["subjects"] and not memory["subjects"][row["for"]].get("name"):
             note = "until it is named"
         elif check.get("mitigant") or not waits:
-            note = f"only if {codes(waits) or 'a test'} goes against the claim"
+            note = f"only if {codes(waits) or 'a test'} goes against its assumption"
         else:
             note = f"until `{waits[0]}` is answered: {std['checks'][waits[0]]['question'][:80].rsplit(' ', 1)[0]} ..."
         found = [shown_state(row),
@@ -381,6 +395,8 @@ def check_page(memory, std, rows, todo, where):
         return ["| " + " | ".join([state, check, "; ".join(whom), *rest]) + " |" for (state, check, *rest), whom in merged.items()]
 
     counts, found, stage_of, due = tally(rows), claims(rows, memory, std), std["stage_ids"].index, by_stage(rows, std)
+    adverse = [row for row in rows if row.get("against")]
+    fired = sum("tested_by" in std["checks"][row["check"]] for row in adverse)
     head = ["| State | Check | For | Answer, or what it waits for | Ideally by |", "|---|---|---|---|---|"]
     lines = [f"# {memory['deal']['name']}: checks", "", "Every check of the standard as it stands for this opportunity, at the stage "
              f"{std['stage_titles'][memory['deal']['stage']]}. Open: it can be answered now. Waiting: an earlier answer or a name "
@@ -389,7 +405,7 @@ def check_page(memory, std, rows, todo, where):
              "favourable answer to a test rests only on what a party says of itself, or only on evidence the check counts as "
              "stated.", "",
              "**" + ", ".join(f"{counts[state]} {state}" for state in ORDER if state in counts) + ".** Answers that go against "
-             f"their claim: {sum(bool(row.get('against')) for row in rows)}."
+             f"their claim: {len(adverse) - fired}." + f" Risk signals, which show an exposure and call for a test: {fired}." * bool(fired)
              + f" Open, by the stage each is ideally answered by: {due}." * bool(due)]
     marked = {}  # what was marked for this deal: one row for a check, with its reason, and each subject with its state
     for row in sorted(rows, key=lambda row: ORDER.index(row["state"])):  # what is to answer first

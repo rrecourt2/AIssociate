@@ -257,7 +257,7 @@ The standard says what a deal folder holds and what must be known. It is data on
 - **The loan under review, the perimeter and the entity.** Roles and checks that belong to the loan arise only from links that point at it. The business and its money are examined once, on the perimeter whose cash repays the loan. Each company in it is examined as a legal entity. A person is asked only what fits a person. Checks on a project are asked of the project the loan finances.
 - **Nine pillars**: the deal; environment; business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact; links; the facility.
 - **Claims first.** People and assistants work from the 70 claims. The checks are the detail behind a claim.
-- **Falsification is the backbone.** An indicator is one claim: what the lender relies on, in a sentence that can turn out false. A check is a question, a test or a mitigant. A test states its own assumption and which answer goes against it. A mitigant is asked once a test has gone against the claim.
+- **Falsification is the backbone.** An indicator is one claim: what the lender relies on, in a sentence that can turn out false. A check is a question, a signal, a test or a mitigant. A signal shows an exposure and names the test that settles it: its answer does not go against the claim. A test states its own assumption and which answer goes against it. A mitigant is asked once a test has gone against the claim.
 - **The tool says where each claim stands**, for each party or link it is made about: not tested, stands so far (some tests answered, none against, and work left: a test open or waiting, or an answer on someone's own word or on evidence that is thin or old), stands (every test answered and nothing left to strengthen), challenged (with each mitigant holding, failing or not known) or contested (two facts disagree on a test, or on a question behind the claim). There are no scores and no weights.
 - **Checks apply by role and by link.** A role is the end of a link, so the checks follow the role when a party changes. A guarantor is asked whether it can pay and must pay, not how it runs a factory. A link that exists brings its own checks: a guarantee, an owner, a key customer, a key supplier, another lender.
 - **Discovery opens what applies and calls for structure.** The kind of credit and the sector decide which checks apply. Until they are answered, those checks wait. Some answers mean a party or a link must exist. The tool says so until it is added, or until a decision says why not.
@@ -304,7 +304,7 @@ The standard carries a version. A deal records which version it uses.
 
 The tool always outlines what to do and collect next. `status` lists every candidate:
 
-- claims that are challenged, contested or to look at again;
+- claims that are challenged, contested, under a risk signal or to look at again, what goes against a claim first;
 - structure that is still open: a role nobody holds yet, a link that is proposed and not confirmed, a party or link that an answer calls for and that is not there;
 - documents the data-room structure always expects, or that open checks look for, and that the folder lacks;
 - checks that are open, contested, or answered on evidence that is thin or old, each with the stage it is ideally answered by and how many checks wait on it. Within a stage they come in order of closeness to the loan: the deal, then the loan and the parties and project at its centre, then their links, then the rest;

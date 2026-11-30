@@ -58,7 +58,7 @@ def said(cond):
 
 def check_lines(check, std_names):
     title, slot_page = std_names
-    job = "Mitigant" if check.get("mitigant") else "Test" if "assumption" in check else "Question"
+    job = "Mitigant" if check.get("mitigant") else "Signal" if "tested_by" in check else "Test" if "assumption" in check else "Question"
     lines = [f"### {check['id']}", "", check["question"], "", f"- **Job:** {job}"]
     if "assumption" in check:
         by = f" A {check['disproved_by']} disproves it." if "disproved_by" in check else ""
@@ -71,6 +71,8 @@ def check_lines(check, std_names):
         lines.append("- **Options:** " + ", ".join(f"`{o}`" for o in check["options"]))
     if "after" in check:
         lines.append("- **Asked after:** " + ", ".join(check["after"]))
+    if "tested_by" in check:
+        lines.append("- **Tested by:** " + ", ".join(check["tested_by"]))
     if "when" in check:
         lines.append("- **Asked when:** " + " or ".join(f"{c['check']} {said(c)}" for c in check["when"]))
     for call in check.get("calls_for", []):
@@ -187,7 +189,7 @@ about: {about}
 
 
 def job(check):
-    return "mitigant" if check.get("mitigant") else "test" if "assumption" in check else "question"
+    return "mitigant" if check.get("mitigant") else "signal" if "tested_by" in check else "test" if "assumption" in check else "question"
 
 
 def asked(conds):

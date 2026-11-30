@@ -212,6 +212,11 @@ def problems(std):
                 need(cid, check.get("why"), "a reference point needs its reason in 'why'")
             need(cid, not check.get("mitigant") or ("assumption" in check and check.get("when")),
                  "a mitigant needs an assumption, and a 'when' that says which test it answers")
+            if "tested_by" in check:  # a risk signal: its adverse answer shows an exposure, and the tests it names settle it
+                named = [by_id.get(tid, {}) for tid in check["tested_by"]]
+                need(cid, "assumption" in check and not check.get("mitigant") and named and all(
+                    one.get("id") in own and "assumption" in one and not (one.get("mitigant") or "tested_by" in one) for one in named),
+                    "tested_by needs an assumption, and names tests of the same indicator that are neither mitigants nor signals")
             for call in check.get("calls_for", []):
                 need(cid, call.get("answered") is True or ("is" in call and fits(check, call["is"])),
                      "calls_for names an answer the check cannot have")

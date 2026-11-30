@@ -64,11 +64,14 @@ An indicator is one claim: what the lender relies on, in a sentence that can tur
 
 ## A check
 
-A check has one of three jobs.
+A check has one of four jobs.
 
 - A **question** opens the topic or describes it. It tests nothing.
+- A **signal** shows an exposure: a reason to look more closely. It is written like a test, and names in `tested_by` the tests that settle what it shows. An answer against its assumption calls for those tests. It does not go against the claim.
 - A **test** can disprove the claim. It has an `assumption`, and `disproved_by` or `flag_when`.
-- A **mitigant** is asked once a test has gone against the claim. It has `mitigant: true`.
+- A **mitigant** is asked once a signal or a test that it names has gone against its assumption. It has `mitigant: true`.
+
+A test is marked as a signal only where the list holds the test that settles it. Version 4.5.0 marks one, `OBS_FX_008`: debt in a currency the party does not earn calls for the test of a fall of that currency, `OBS_FX_009`. [The pages of the claims](development/index.md#claims) say which other tests read as signals.
 
 | Field | Meaning |
 |---|---|
@@ -78,6 +81,7 @@ A check has one of three jobs.
 | `disproved_by` | On a yes/no check: the answer that disproves the assumption, `yes` or `no`. |
 | `flag_when` | On a number or a choice: the reference point, such as `above 20`, `is merchant` or `is poor or end_of_life`. An answer that meets it goes against the assumption. |
 | `why` | Why the question is asked. With `flag_when`: why the reference point is where it is. |
+| `tested_by` | On a signal: the tests of the same indicator that settle what it shows. |
 | `mitigant` | `true` on a mitigant. |
 | `due_by` | Only if it differs from the indicator's. |
 | `applies_to` | Only if it differs from the indicator's. |
@@ -107,7 +111,7 @@ This checks the standard and writes `aissociate/standard.json`, the one file the
 
 It also keeps [the development wiki](development/README.md) in step: it makes a page for an indicator that has none, writes on each such page what the standard holds, writes the contents page, and reports a page that names an indicator or a check the standard does not hold.
 
-It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
+It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a signal names no test of its own indicator, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
 
 ```bash
 python3 bankability/build.py --site site

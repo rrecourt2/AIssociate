@@ -81,17 +81,18 @@ Because every claim says what the lender relies on, a claim that is disproved is
 
 There are 70 claims. People and assistants work from them. The checks are the detail behind a claim.
 
-A check has one of three jobs:
+A check has one of four jobs:
 
 - **A question** opens the topic or describes it. It tests nothing. "What is the total debt outstanding?"
+- **A signal** shows an exposure, and names the tests that settle it. Debt in a currency the party does not earn is a signal: it calls for the test of a fall of that currency, and does not by itself go against the claim.
 - **A test** can disprove the claim. It states its own assumption and which answer disproves it, or a reference point with a reason.
-- **A mitigant** is asked once a test has gone against the claim. It asks what limits the damage.
+- **A mitigant** is asked once a signal or a test has gone against its assumption. It asks what limits the damage.
 
 From the answers AIssociate's tool works out where each claim stands, for each party or link it is asked about:
 
 | The claim | Means |
 |---|---|
-| is **not tested** | No test is answered, or the answers rest only on someone's own word |
+| is **not tested** | No test is answered, or the answers rest only on someone's own word. A signal alone does not test it: the tool names the signal and the test it calls for |
 | **stands so far** | Some tests are answered and none goes against it. Work is left: a test is open or waits for an earlier answer, or an answer rests on someone's own word or on evidence that is thin or old for the stage. The tool says how many |
 | **stands** | Every test is answered and none goes against it, and no answer is left to strengthen. The tool says on what evidence |
 | is **challenged** | A test went against it. The tool says which, and whether a mitigant is known, holds or fails |

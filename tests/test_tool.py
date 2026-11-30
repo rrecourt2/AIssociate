@@ -374,11 +374,18 @@ class Deal(unittest.TestCase):
         memory, std = self.memory(), standard.effective(self.deal)
         rows = assess.assess(memory, std)
         found = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(rows, memory, std)}
-        currency = found["CAS_FX_001", "P-001"]
-        self.assertEqual((currency["stands"], currency["against"], currency["actions"]), ("challenged", ["OBS_FX_008"], ["D-002"]))
+        currency = found["CAS_FX_001", "P-001"]  # a loan in euros against revenue in shillings is a risk signal: an exposure,
+        self.assertEqual((currency["stands"], currency["against"], currency["signals"], currency["actions"]),  # and no test result
+                         ("not tested", [], ["OBS_FX_008"], ["D-002"]))
         self.assertEqual(currency["mitigants"]["OBS_HEDGE_003"], "not known")
+        for said_by, signals, stands in (("client", ["OBS_FX_008"], "not tested"), ("document", [], "stands so far")):
+            memory["facts"]["F-900"] = {"about": "P-001", "statement": "The cash flow carries the worst fall.", "source": "S-002",
+                                        "said_by": said_by, "state": "current", "rev": 9, "answers": [{"check": "OBS_FX_009", "value": True}]}
+            tested = {(c["indicator"], c["for"]): c for c in assess.claims(assess.assess(memory, std), memory, std)}["CAS_FX_001", "P-001"]
+            self.assertEqual((tested["signals"], tested["stands"]), (signals, stands))  # the test it names settles it, not someone's word
+        del memory["facts"]["F-900"]
         self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "not tested")  # it rests on the seller's word
-        self.assertEqual(assess.view(found.values(), std)["liquidity"][0], 1)  # one challenged claim in that pillar
+        self.assertEqual(assess.view(found.values(), std)["cash_flow"][0], 1)  # one challenged claim in that pillar: the margin fell
         memory["facts"]["F-014"].update(source="S-002", said_by="document")  # borne out by a document, with other tests open
         later = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(assess.assess(memory, std), memory, std)}
         self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "stands so far")
@@ -506,9 +513,11 @@ class Deal(unittest.TestCase):
         glance = files.read(self.deal, "Internal/wiki/opportunity/opportunity.md")
         self.assertIn("- P-001 [Cedar Foods Ltd](../parties/cedar-foods-ltd.md): party, borrower. Borrows EUR 12m senior loan "
                       "(R-001); sells to Bluegate Supermarkets (R-003).", glance)
-        self.assertIn("**Challenged:** Currency risk ([Cedar Foods Ltd](../parties/cedar-foods-ltd.md)). The answers go against: "
+        self.assertIn("**Risk signal:** Currency risk ([Cedar Foods Ltd](../parties/cedar-foods-ltd.md)). The answer goes against: "
                       "No more than a small part", glance)
-        self.assertIn("(OBS_FX_008). Mitigants: 5 not known. Decision: D-002.", glance)
+        self.assertIn("(OBS_FX_008). That shows an exposure, not that the claim fails. To test: The party can service its debt after "
+                      "a fall of its earning currency as deep as the worst of the last ten years (OBS_FX_009). Decision: D-002.", glance)
+        self.assertIn("**Challenged:** Profitability (", glance)  # the CFO said the margin fell: that goes against the claim itself
         self.assertTrue(contents.rstrip().endswith("what is answered, what is open and what it waits for."))  # the checks come last
         checks = files.read(self.deal, "Internal/wiki/checks.md")
         self.assertIn("| answered | Does the party earn any of its revenue in a foreign currency, or at prices that are set in one? "

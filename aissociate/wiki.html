@@ -262,7 +262,7 @@ function filters(rows) {  // on a page of checks: a mark on each state, and butt
   for (const tr of rows) {
     tr.dataset.group = Object.keys(GROUPS).find(name => GROUPS[name].includes(tr.cells[0].textContent.split(",")[0]));
     tr.cells[0].innerHTML = `<span class="state">${tr.cells[0].innerHTML}</span>`;
-    tr.classList.toggle("against", /\(against the claim\)/.test(tr.textContent));
+    tr.classList.toggle("against", /\((against the claim|a risk signal)\)/.test(tr.textContent));
     tr.dataset.count = tr.cells[2].textContent.split("; ").length;  // a row may stand for several subjects: one a line
     tr.cells[2].innerHTML = tr.cells[2].innerHTML.split("; ").join("<br>");
     const heads = [...tr.closest("table").querySelectorAll("th")].map(th => th.textContent);  // each cell carries the name of its

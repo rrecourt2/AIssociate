@@ -6,7 +6,7 @@
 
 The standard holds 70 claims in nine pillars. An indicator is one claim: what the lender relies on, in a sentence that can turn out false. Its checks try to disprove it. Start from the claims: `show <deal> claims` lists every claim that applies, and `show <deal> <indicator>` prints one with all its checks.
 
-A **question** opens the topic or describes it. A **test** has an assumption, and one answer goes against it. A **mitigant** is asked once a test has gone against the claim: what limits the damage.
+A **question** opens the topic or describes it. A **test** has an assumption, and one answer goes against it. A **signal** is written like a test, but an answer against its assumption shows an exposure and does not go against the claim: `status` lists it as a risk signal, with the test to answer next. A **mitigant** is asked once a signal or a test has gone against its assumption: what limits the damage.
 
 A claim, for each party or link it is made about:
 

@@ -255,6 +255,7 @@ def claims(rows, memory, std):
     """Where each claim stands, for each subject or link it is made about. Tests count. A question counts only when
     two facts answer it differently: the claim is then contested."""
     found, given = {}, answers(memory, std)
+    by_key = {(row["check"], row["for"]): row for row in rows}
     for row in rows:
         check = std["checks"][row["check"]]
         test = "assumption" in check
@@ -262,7 +263,7 @@ def claims(rows, memory, std):
             continue
         claim = found.setdefault((row["indicator"], row["for"]), {
             "indicator": row["indicator"], "for": row["for"], "asked": 0, "tests": 0, "own_word": 0, "to_strengthen": 0, "against": [],
-            "contested": [], "mitigants": {}, "actions": [], "look_again": [], "seen": 0})
+            "signals": [], "contested": [], "mitigants": {}, "actions": [], "look_again": [], "seen": 0})
         answered = row["state"] == "answered"
         claim["seen"] = max([claim["seen"], *(memory["facts"][fid]["rev"] for fid in row.get("facts", []))])
         if row.get("action") and row["action"] not in claim["actions"]:
@@ -273,6 +274,11 @@ def claims(rows, memory, std):
                 claim["mitigants"][row["check"]] = ("fails" if row["against"] else "holds") if answered else "not known"
         elif row["state"] == "contested":
             claim["contested"].append(row["check"])
+        elif answered and row["against"] and "tested_by" in check:  # a risk signal: it shows an exposure, and its tests settle it
+            settled = any(by_key.get((tid, row["for"]), {}).get("state") == "answered" and not by_key[tid, row["for"]].get("own_word")
+                          for tid in check["tested_by"])
+            claim["tests"] += settled  # once settled it is answered like any test, and holds the claim back no longer
+            claim["signals"] += [] if settled else [row["check"]]
         elif answered and row["against"]:
             claim["against"].append(row["check"])
         elif answered:

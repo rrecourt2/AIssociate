@@ -15106,6 +15106,9 @@
      "answer": "yes_no",
      "assumption": "No more than a small part of the party's debt is owed in a currency other than that of the cash flow that services it",
      "disproved_by": "yes",
+     "tested_by": [
+      "OBS_FX_009"
+     ],
      "due_by": "concept",
      "look_in": [
       "04.03.a",
