@@ -1,6 +1,8 @@
-# The Bankability DDQ
+# Bankability
 
-The Bankability DDQ is an adjustable list of due diligence checks. The tool, the guide and the files here call it the standard. It says what a deal folder holds and what must be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
+Bankability says what to investigate on a deal, how what is learned is represented, and how claims are tested. This folder holds it. AIssociate, in the rest of the repository, is one implementation of it.
+
+Its list of checks is the Bankability DDQ, an adjustable list of due diligence checks. The tool, the guide and the files here call it the standard. It says what a deal folder holds and what must be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
 
 Version 4.4.0 holds 70 indicators with 551 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
 
@@ -10,17 +12,20 @@ Version 4.4.0 holds 70 indicators with 551 checks in nine pillars, a data room o
 ## The files
 
 ```text
-standard/
+bankability/
 ├── FRAMEWORK.md            the thinking behind the standard
+├── CHANGES.md              what changed, in the standard and in the tool
 ├── standard.yaml           name and version
-├── lists/
-│   ├── stages.yaml         the stages of a deal, and the evidence that is ideal at each
-│   ├── pillars.yaml        the nine pillars, each in one layer
+├── ontology/               what a deal is made of
 │   ├── subject-kinds.yaml  party, person, facility, contract, asset, project, group
 │   ├── link-types.yaml     how subjects are linked, and the role a link gives
 │   └── source-kinds.yaml   kinds of document, call and note, each with its slot in the data room
-├── dataroom.yaml           folders, sub-folders and slots: an index of where a document belongs
-├── indicators/             one file per indicator, in a folder per pillar
+├── ddq/                    the checks
+│   ├── stages.yaml         the stages of a deal, and the evidence that is ideal at each
+│   ├── pillars.yaml        the nine pillars, each in one layer
+│   └── indicators/         one file per indicator, in a folder per pillar
+├── indexes/                ways into the same claims and checks from somewhere else
+│   └── dataroom.yaml       folders, sub-folders and slots: an index of where a document belongs
 └── build.py                checks the standard and builds it
 ```
 
@@ -94,7 +99,7 @@ A condition is looked up for the same party or link the check is asked about, an
 ## Build it
 
 ```bash
-python3 standard/build.py
+python3 bankability/build.py
 ```
 
 This checks the standard and writes `aissociate/standard.json`, the one file the tool reads. It needs PyYAML. The tool does not.
@@ -102,7 +107,7 @@ This checks the standard and writes `aissociate/standard.json`, the one file the
 It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
 
 ```bash
-python3 standard/build.py --site site
+python3 bankability/build.py --site site
 ```
 
 This also writes one Markdown page per indicator and per data-room folder, an index and the lists. A site generator can publish that folder as it is.

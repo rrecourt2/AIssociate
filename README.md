@@ -85,7 +85,7 @@ Cedar earns shillings and asks for a loan in euros. A test goes against the clai
 
 **It has the potential to add up across deals.** Every deal is held against the same claims, so the answers could be read across a portfolio. Take currency risk again: on which deals is the claim challenged, on which does a hedge cover it, and on which was it never tested? The same reading would show concentrations that no single deal reveals, such as how many deals rest on one buyer, one commodity price or one country's rules on moving money abroad. When a claim fails on one deal, say because a currency falls, it would show which other deals rest on the same claim in the same country. Over time the records could also support a Bayesian approach to risk: start from how often a claim has failed across past deals, and let each deal's own evidence move that estimate up or down. The tool does not do any of this yet. It works on one deal at a time. But every deal keeps its record in the same form, which is what makes it possible.
 
-Version 4.4.0 has 70 claims and 551 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`standard/`](standard/README.md) folder, and the tool's messages call it the standard.
+Version 4.4.0 has 70 claims and 551 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
 
 ## One record, many documents
 
@@ -101,7 +101,7 @@ The tool is not an AI and does not read the documents. It gives no rating and ta
 
 ## Where it stands
 
-This is version 0.10.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [standard/CHANGES.md](standard/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
+This is version 0.10.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
 
 ## For those who approve software
 
@@ -145,7 +145,7 @@ python3 -m aissociate check "Cedar Foods"
 |---|---|
 | [`skill/aissociate/`](skill/aissociate/SKILL.md) | The guide for the AI assistant |
 | `aissociate/` | The tool |
-| [`standard/`](standard/README.md) | The Bankability DDQ, with [FRAMEWORK.md](standard/FRAMEWORK.md) on how it is built |
+| [`bankability/`](bankability/README.md) | The Bankability DDQ, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how it is built |
 | `examples/` | The invented deal and institution |
 | `tests/` | The tests, with the rules for reviewers |
 | [`docs/`](docs/design.md) | The design, and the note for a security reviewer |

@@ -239,7 +239,7 @@ A preference goes by what it is about.
 
 ## 6. The standard
 
-The standard says what a deal folder holds and what must be known. It is data only. [standard/README.md](../standard/README.md) describes every field.
+The standard says what a deal folder holds and what must be known. It is data only. [bankability/README.md](../bankability/README.md) describes every field.
 
 | Structure | Holds | Size |
 |---|---|---|
@@ -249,7 +249,7 @@ The standard says what a deal folder holds and what must be known. It is data on
 
 ### 6.1 Claims and checks
 
-[standard/FRAMEWORK.md](../standard/FRAMEWORK.md) explains the framework. In short:
+[bankability/FRAMEWORK.md](../bankability/FRAMEWORK.md) explains the framework. In short:
 
 - **It starts from repayment.** The structure of the deal is discovered. The loan has two ways out, and each points at something in the structure: a party's cash flow, a guarantor's promise, an asset. The analysis follows that reliance, wherever it points. Nothing is tied to the word "borrower".
 - **Four layers, kept apart**, as a rating agency keeps them: the deal, each party on its own, the links between parties, and the facility. A weak layer is not averaged away by a strong one.

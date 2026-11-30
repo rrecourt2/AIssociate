@@ -1,7 +1,7 @@
 """Build the standard: check it, write the file the tool reads, write pages for a website.
 
-    python3 standard/build.py                 check, and write aissociate/standard.json
-    python3 standard/build.py --site DIR      also write one Markdown page per indicator and folder
+    python3 bankability/build.py              check, and write aissociate/standard.json
+    python3 bankability/build.py --site DIR   also write one Markdown page per indicator and folder
 
 Needs PyYAML. The tool itself does not: it reads the JSON file.
 """
@@ -27,10 +27,10 @@ def read(name):
 
 def load():
     std = read("standard.yaml")
-    for name in ("stages", "pillars", "subject-kinds", "link-types", "source-kinds"):
-        std.update(read(f"lists/{name}.yaml"))
-    std["dataroom"] = read("dataroom.yaml")
-    paths = sorted(glob.glob(os.path.join(HERE, "indicators", "*", "*.yaml")))
+    for name in ("ddq/stages", "ddq/pillars", "ontology/subject-kinds", "ontology/link-types", "ontology/source-kinds"):
+        std.update(read(f"{name}.yaml"))  # in this order: it is the order of the built file
+    std["dataroom"] = read("indexes/dataroom.yaml")
+    paths = sorted(glob.glob(os.path.join(HERE, "ddq", "indicators", "*", "*.yaml")))
     order = [pillar["id"] for pillar in std["pillars"]]
     std["indicators"] = sorted((read(os.path.relpath(p, HERE)) for p in paths), key=lambda ind: order.index(ind["pillar"]) if ind.get("pillar") in order else len(order))
     return std

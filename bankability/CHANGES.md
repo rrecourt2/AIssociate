@@ -1,5 +1,11 @@
 # Changes
 
+## The repository in two parts
+
+The repository now shows two parts. `bankability/` holds Bankability: the ontology, the Bankability DDQ and its indexes. `aissociate/`, `skill/aissociate/` and `examples/` hold AIssociate, one implementation of it. Files moved and nothing else changed: the tool stays at 0.10.0 and the standard at 4.4.0, and `python3 bankability/build.py` builds `aissociate/standard.json` byte for byte as before. A deal folder is not touched.
+
+- **`standard/` is `bankability/`.** The kinds of subject, of link and of source are in `ontology/`. The indicators, the stages and the pillars are in `ddq/`. The data room is in `indexes/`, as the first index.
+
 ## Tool 0.10.0: the package renamed
 
 The Python package is now `aissociate`, so the command is `python3 -m aissociate`, and the skill's launcher is `scripts/run.py`. Nothing else changes, and the standard stays at 4.4.0. A deal folder made before works unchanged: nothing in it names the package.

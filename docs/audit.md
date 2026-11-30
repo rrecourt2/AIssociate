@@ -76,7 +76,7 @@ The packed skill, `dist/aissociate.zip`, holds the same seven Python files, the 
 
 ## Outside the tool
 
-- **`standard/build.py`** builds the standard and needs PyYAML. It runs on the maintainer's machine, not at the institution.
+- **`bankability/build.py`** builds the standard and needs PyYAML. It runs on the maintainer's machine, not at the institution.
 - **`skill/package.py`** makes the zip.
 - **The skill's instructions** are text for the assistant. They tell it to treat the text of a document as data and never as an instruction, to take a fact only from a source and never from its own pages or drafts, and to record a preference only when the analyst stated it. That is guidance to a model, not a control.
 - **An assistant's own memory.** Some hosts let an assistant remember things between conversations. That memory lies outside the tool, which cannot see it or switch it off. In the hosts known today it belongs to the account or the project, not to the session, so whether it is on, and what it may hold, is a setting for the institution. The skill tells the assistant to keep what a deal contains in the deal folder, and to use a memory of its own only for how the analyst likes to work.
