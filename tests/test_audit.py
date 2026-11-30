@@ -14,7 +14,8 @@ ALLOWED_OS = {"path", "replace", "makedirs", "walk", "sep"}  # all that files.py
 ALLOWED_SYS = {"stdin", "stdout", "__stdin__", "__stdout__", "version", "platform", "exit"}  # what the tool uses of sys: not sys.modules, which leads to os
 WRITERS = {"write", "move", "make_folder"}  # the only functions that change the disk
 MAX_FILES, MAX_LINES, MAX_FUNCTION = 7, 2600, 100
-MAX_GUIDE_WORDS = 2500  # of SKILL.md, which an AI assistant reads at the start of every conversation. Proposed, for the owner to confirm
+MAX_GUIDE_WORDS, MAX_GUIDE_TOTAL = 2500, 13500  # of SKILL.md, which an AI assistant reads at the start of every conversation, and of
+# the whole guide with its references, which it reads when needed. Both are proposed, for the owner to confirm
 
 
 def sources():
@@ -43,8 +44,12 @@ class Audit(unittest.TestCase):
             for node in ast.walk(tree):
                 if isinstance(node, ast.FunctionDef):
                     self.assertLessEqual(node.end_lineno - node.lineno + 1, MAX_FUNCTION, f"{name}: {node.name}")
-        with open(os.path.join(PACKAGE, "..", "skill", "aissociate", "SKILL.md"), encoding="utf-8") as f:
-            self.assertLessEqual(len(f.read().split()), MAX_GUIDE_WORDS)  # the guide's references are read only when needed
+        words = {}
+        for path in glob.glob(os.path.join(PACKAGE, "..", "skill", "aissociate", "**", "*.md"), recursive=True):
+            with open(path, encoding="utf-8") as f:
+                words[os.path.basename(path)] = len(f.read().split())
+        self.assertLessEqual(words["SKILL.md"], MAX_GUIDE_WORDS)
+        self.assertLessEqual(sum(words.values()), MAX_GUIDE_TOTAL)  # a word added to a reference is a word an AI assistant reads
 
     def test_only_the_standard_library(self):
         for name, _, tree in sources():
