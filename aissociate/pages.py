@@ -124,9 +124,11 @@ def decoded(link):
 def name_of(rid, memory):
     if rid == DEAL:
         return "the opportunity"
-    if rid in memory["subjects"]:  # the short name, where it has one
+    if rid in memory["subjects"]:  # the short name, where it has one. Identity is not a name: two that share one show their IDs
         subject = memory["subjects"][rid]
-        return subject.get("short") or subject.get("name") or f"the {subject['kind']} not yet named ({rid})"
+        name = subject.get("short") or subject.get("name")
+        twice = sum(name == (other.get("short") or other.get("name")) for other in live(memory).values()) > 1
+        return (f"{name} ({rid})" if name and twice else name) or f"the {subject['kind']} not yet named ({rid})"
     if rid in memory["links"]:
         link = memory["links"][rid]
         return f"{name_of(link['from'], memory)} {link['type']} {name_of(link['to'], memory)}"

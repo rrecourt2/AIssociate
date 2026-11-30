@@ -171,6 +171,10 @@ class Deal(unittest.TestCase):
         memory["subjects"]["A-002"] = {"kind": "asset", "name": "Filling line 1"}
         memory["links"]["R-201"] = {"from": "A-002", "type": "part_of", "to": "A-001", "state": "confirmed"}
         self.assertEqual({target for check, target in self.rows(memory) if check == "OBS_ASSET_007"}, {"A-001"})  # not its part
+        memory["subjects"]["P-009"] = {"kind": "party", "name": "Cedar Foods Ltd"}  # another company of the same name is another
+        self.assertEqual((pages.name_of("P-001", memory), pages.name_of("P-003", memory)),  # subject, and each shows its ID
+                         ("Cedar Foods Ltd (P-001)", "Bluegate Supermarkets"))
+        del memory["subjects"]["P-009"]
         memory["subjects"]["N-001"]["state"] = "ended"  # a subject that has ended holds no role and is asked nothing
         self.assertNotIn("N-001", assess.roles(memory, std))
         self.assertNotIn("N-001", {target for _, target in self.rows(memory)})
