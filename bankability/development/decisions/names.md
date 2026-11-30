@@ -1,0 +1,30 @@
+---
+title: Names
+about: decision
+status: decided
+date: 2026-11-29
+---
+
+# Names
+
+## What it is
+
+The product is the AIssociate plugin. Bankability is the whole of the first part of the repository. The Bankability DDQ is its list of checks, and it is adjustable.
+
+## What we know
+
+**Decided by the owner.** Recorded on 29 November 2026.
+
+**The word "standard" stays for now** in the names of files (`standard.yaml`, `standard.json`) and in the tool's messages.
+
+**Why.** Changing those is a change to the tool, not a move of files.
+
+## Assumptions and open points
+
+- Whether "DDQ" should replace "standard" in the tool's messages is for the owner to decide.
+- Plain English that reads generic: "analyst", not "officer"; "AI assistant", not "assistant".
+- The stage title "Concept note" in the list, and the stage names "CIP" and "FP" in the guide and in the example institution, read as one institution's words. Whether they stay is for the owner to decide.
+
+## Sources
+
+- The handover of 29 November 2026, revised on 30 November against version 76 of the methodology paper. It is not in the repository.

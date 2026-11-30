@@ -1,6 +1,6 @@
-"""Build the standard: check it, write the file the tool reads, write pages for a website.
+"""Build the standard: check it, write the file the tool reads, keep the development wiki in step, write pages for a website.
 
-    python3 bankability/build.py              check, and write aissociate/standard.json
+    python3 bankability/build.py              check, write aissociate/standard.json and the tool's parts of the wiki
     python3 bankability/build.py --site DIR   also write one Markdown page per indicator and folder
 
 Needs PyYAML. The tool itself does not: it reads the JSON file.
@@ -8,6 +8,7 @@ Needs PyYAML. The tool itself does not: it reads the JSON file.
 import glob
 import json
 import os
+import re
 import sys
 
 import yaml
@@ -153,6 +154,121 @@ def write_site(std, out):
     page(os.path.join(out, "lists.md"), "Lists", lines)
 
 
+# ---------------------------------------------------------------- the development wiki
+
+WIKI = os.path.join(HERE, "development")
+SHELVES = {"claims": "Claims", "concepts": "Concepts", "decisions": "Decisions", "research": "Research", "": "Other pages"}
+BEGIN, END = "<!-- build:begin glance -->", "<!-- build:end -->"
+PART = re.compile(BEGIN + ".*?" + END, re.S)
+NAMED = re.compile(r"\b(?:CAS|OBS)_[A-Z0-9_]+\b")  # the ID of an indicator or of a check
+SKELETON = """---
+title: {title}
+about: {about}
+---
+
+# {title}
+
+## What it is
+
+
+## At a glance
+
+""" + BEGIN + "\n" + END + """
+
+## What we know
+
+
+## Assumptions and open points
+
+
+## Sources
+
+"""
+
+
+def job(check):
+    return "mitigant" if check.get("mitigant") else "test" if "assumption" in check else "question"
+
+
+def asked(conds):
+    """Conditions in words: any of them is enough. The checks that share a condition stand together."""
+    groups = {}
+    for cond in conds:
+        groups.setdefault(said(cond), []).append(cond["check"])
+    return "; or ".join(f"{' or '.join(ids)} {how}" for how, ids in groups.items())
+
+
+def glance(ind, std):
+    """What the list holds on one indicator: the part of its page that the build writes."""
+    title = {x["id"]: x["title"] for key in ("stages", "pillars") for x in std[key]}
+    jobs = [job(check) for check in ind["checks"]]
+    own = sum("when" in check for check in ind["checks"])
+    lines = [f"- **Claim:** {ind['claim']}", f"- **Pillar:** {title[ind['pillar']]}. **Asked of:** "
+             f"{', '.join(ind['applies_to'])}. **Ideally by:** {title[ind['due_by']]}."]
+    if "applies_when" in ind:
+        lines.append(f"- **Applies only when:** {asked(ind['applies_when'])}.")
+    lines += ["- **Checks:** " + ", ".join(f"{jobs.count(name)} {name}{'s' * (jobs.count(name) != 1)}" for name in dict.fromkeys(jobs))
+              + f". With a condition of their own: {own} of {len(jobs)}.", "", "| Check | Job | Answer | Asked when | Question |",
+              "|---|---|---|---|---|"]
+    for check in ind["checks"]:
+        words = check["question"] if len(check["question"]) <= 110 else check["question"][:110].rsplit(" ", 1)[0] + " ..."
+        lines.append(f"| {check['id']} | {job(check)} | {check['answer'].replace('_', '/')} | {asked(check.get('when', []))} | "
+                     f"{words.replace('|', '/')} |")
+    return lines
+
+
+def lead(text):
+    """The first sentence that a page says of itself, for the contents page."""
+    for block in re.split(r"\n\s*\n", PART.sub("", re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S))):
+        block = " ".join(block.split())
+        if block and not block.startswith(("#", "|", "- ", "<!--")):
+            return (re.match(r".+?[.!?](?=\s|$)", block) or re.match(".+", block)).group()
+    return "*not written yet*"
+
+
+def wiki(std):
+    """The development wiki as the build leaves it: a page for every indicator, each with what the list holds on it
+    between its markers, and the contents page. Returns the text of every page by its path from the wiki folder."""
+    texts = {}
+    for path in sorted(glob.glob(os.path.join(WIKI, "**", "*.md"), recursive=True)):
+        with open(path, encoding="utf-8") as f:
+            texts[os.path.relpath(path, WIKI).replace(os.sep, "/")] = f.read()
+    for ind in std["indicators"]:
+        path = f"claims/{ind['id']}.md"
+        text = texts.get(path) or SKELETON.format(title=ind["title"], about=ind["id"])
+        texts[path] = PART.sub(lambda _: "\n".join([BEGIN, *glance(ind, std), END]), text)
+    order = {f"claims/{ind['id']}.md": place for place, ind in enumerate(std["indicators"])}
+    pillar = {f"claims/{ind['id']}.md": next(p["title"] for p in std["pillars"] if p["id"] == ind["pillar"]) for ind in std["indicators"]}
+    lines = ["# Bankability: the development wiki", "", "What is understood about each claim of the Bankability DDQ and about "
+             "the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.", ""]
+    for shelf, heading in SHELVES.items():
+        mine = sorted((path for path in texts if os.path.dirname(path) == shelf and path not in ("index.md", "README.md")),
+                      key=lambda path: (order.get(path, 0), path))
+        lines += [f"## {heading}", ""] * bool(mine)
+        for place, path in enumerate(mine):
+            if pillar.get(path) != pillar.get(mine[place - 1] if place else None):  # the claims stand by pillar
+                lines += [f"### {pillar[path]}", ""] if not place else ["", f"### {pillar[path]}", ""]
+            named = re.search(r"^title:\s*(.+)$", texts[path], re.M)
+            lines.append(f"- [{named.group(1).strip() if named else path}]({path}): {lead(texts[path])}")
+        lines += [""] * bool(mine)
+    texts["index.md"] = "\n".join(lines)
+    return texts
+
+
+def wiki_problems(std, texts):
+    """What is wrong in the development wiki: a page that names an indicator or a check the list does not hold, a link
+    to a page that is not there, and a page of a claim without the markers of the part the build writes."""
+    known = {ind["id"] for ind in std["indicators"]} | {check["id"] for ind in std["indicators"] for check in ind["checks"]}
+    found = []
+    for path, text in texts.items():
+        found += [f"{path}: names {rid}, which the list does not hold" for rid in sorted(set(NAMED.findall(text)) - known)]
+        found += [f"{path}: links to {link}, which is not there" for link in re.findall(r"\]\((?![a-z]+:)([^)#\s]+\.md)", text)
+                  if os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/") not in texts]
+        if path.startswith("claims/") and not PART.search(text):
+            found.append(f"{path}: has lost the markers of the part the build writes")
+    return found
+
+
 def main():
     std = load()
     found = problems(std)
@@ -163,6 +279,12 @@ def main():
         f.write("\n")
     checks = sum(len(i["checks"]) for i in std["indicators"])
     print(f"{std['name']} {std['version']}: {len(std['indicators'])} indicators, {checks} checks")
+    texts = wiki(std)
+    for path, text in texts.items():
+        os.makedirs(os.path.dirname(os.path.join(WIKI, path)), exist_ok=True)
+        with open(os.path.join(WIKI, path), "w", encoding="utf-8") as f:
+            f.write(text)
+    print("\n".join(f"Wiki: {line}" for line in wiki_problems(std, texts)) or f"The development wiki: {len(texts)} pages, no problems found.")
     if "--site" in sys.argv:
         write_site(std, sys.argv[sys.argv.index("--site") + 1])
 
