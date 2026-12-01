@@ -3,6 +3,8 @@ title: Sector and market
 pillar: environment
 claim: For the life of the loan, the market the party sells into will take its output at a price that covers its costs and
   its debt service.
+type: robustness
+basis: modelled
 due_by: concept
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -62,6 +64,8 @@ checks:
     supporting: [company_record, management_accounts]
     stated: [management_presentation, call, analyst_note]
   ask: Who sets the price you sell at? When your costs last went up, could you raise your price, and how long did it take?
+  if_unknown: If it is not known who sets the price, it is not known whether a rise in the party's costs would eat into
+    the cash that services the loan.
   leads_to:
   - {indicator: CAS_RATE_PRICE_RISK_001, is: true, reason: A party that takes the market's price carries price risk on its
       stock and its forward sales}
@@ -79,18 +83,41 @@ checks:
     best: [audited_annual_report, market_study, consultant_report]
     supporting: [financial_model, management_accounts, annual_report, prospectus]
     stated: [business_plan, management_presentation, call, analyst_note]
+  if_unknown: Nobody knows whether the party could still pay at a price as low as the market has already reached once in
+    ten years.
   note: Use the party's accounts for that year where it was already trading. Otherwise set today's cash cost per unit against
     that price (for a processor or a trader, today's cash costs other than the main input against that gap). Where the price
     is fixed and the market adjusts through volume, use the lowest volume. A producer whose costs are among the highest
     in its market is the first to lose money when the price falls. The test does not wait for the terms of the loan. If
     the answer already goes against the assumption on the debt the party owes today, record it now and say that it is before
-    the new loan. Answer again when the terms are known.
+    the new loan. Answer again when the terms are known. Ten years and the lowest price are a guide, and an institution
+    can set its own case. Take the price from the same record as OBS_MARKET_002, and answer again when that answer changes.
+    Record the case, with the year, the price or the spread, the volumes and costs used, the spreadsheet or model with its
+    version, and the date.
+- id: OBS_MARKET_010
+  question: In the case of OBS_MARKET_004, how many times would the party's revenue less its cash operating costs cover
+    its debt service, the proposed loan included?
+  answer: number
+  unit: times
+  why: A yes or a no hides how close the result is. The cover in the same case shows the headroom, and below 1 how far the
+    cash flow falls short.
+  due_by: diligence
+  when:
+  - {check: OBS_MARKET_004, answered: true}
+  look_in: [03.01.a, 01.03.a, 03.02.b]
+  evidence:
+    best: [audited_annual_report, market_study, consultant_report]
+    supporting: [financial_model, management_accounts, annual_report, prospectus]
+    stated: [business_plan, management_presentation, call, analyst_note]
+  note: Take the figures of the case used for OBS_MARKET_004 and divide the revenue less the cash operating costs by the
+    debt service. Where that case is on the debt owed before the new loan, say so here too.
 - id: OBS_MARKET_005
   question: In the last five years, has a direct competitor of the party, of similar size or larger, become insolvent, defaulted
     on its debt or had its debt restructured?
   answer: yes_no
   assumption: Businesses of this kind and size in this market have serviced their debt through the last five years
   disproved_by: 'yes'
+  tested_by: [OBS_MARKET_011]
   why: A base rate. What brought down a business of the same kind in the same market is the first thing to rule out for
     this one.
   look_in: [01.03.a, 10.03.a]
@@ -99,13 +126,42 @@ checks:
     supporting: [public_source, press_article, internal_memo]
     stated: [management_presentation, call, analyst_note]
   ask: Has any of your competitors failed or had to restructure its debt in the last five years? What went wrong?
-  note: Record who failed and why. If the search finds nothing, record what was searched, where and when.
+  if_unknown: If it is not known whether businesses like the party have failed in this market, the claim lacks its first
+    measure of how such businesses fare in a downturn.
+  note: Record who failed and why. If the search finds nothing, record what was searched, where and when. A yes does not
+    by itself go against the claim. OBS_MARKET_011 asks whether the party shares what made the competitor fail.
+- id: OBS_MARKET_011
+  question: Does the party share what made that competitor fail, so that it could fail the same way during the life of the
+    loan?
+  answer: yes_no
+  assumption: The party does not share what made the competitor fail
+  disproved_by: 'yes'
+  why: A failure in the same market is a reason to look closer, not a finding against the party. The test is whether its
+    cause reaches the party.
+  due_by: diligence
+  when:
+  - {check: OBS_MARKET_005, against: true}
+  look_in: [01.03.a, 03.01.a, 10.03.a]
+  evidence:
+    best: [credit_rating_report, consultant_report, audited_annual_report]
+    supporting: [market_study, management_accounts, public_source, press_article, internal_memo]
+    stated: [management_presentation, call, analyst_note]
+  ask: What made that competitor fail, and why would the same not happen to you?
+  if_unknown: If it is not known why the competitor failed, or whether the party shares the cause, the failure of a business
+    like it stands against the claim.
+  note: Name the cause recorded under OBS_MARKET_005 and set the party's own position against it, on figures, such as its
+    cost per unit against the market's, its debt against its cash flow, its buyers, its inputs and the government measures
+    it relies on. Where the cause was a fall in the market's price or volume, which the party faces too, the answer is yes
+    unless the party would cover its cash costs and its debt service through a fall as deep; OBS_MARKET_004 answers this
+    where the fall lies within its ten years. Where several competitors failed, answer for each; one shared cause is enough
+    for a yes. Whether the party shares a cause is a judgement, which the analyst makes and bases on stated figures.
 - id: OBS_MARKET_006
   question: Does the party's margin depend on an import tariff, a quota, an export ban or levy, a subsidy or a regulated
     price that the government can change or end during the life of the loan?
   answer: yes_no
   assumption: The party's margin does not rest on a measure that the government can withdraw
   disproved_by: 'yes'
+  tested_by: [OBS_MARKET_012]
   look_in: [07.01.a, 03.01.a, 01.03.a]
   evidence:
     best: [regulatory_document, tax_clearance, audited_annual_report]
@@ -113,12 +169,42 @@ checks:
     stated: [business_plan, management_presentation, call, analyst_note]
   ask: Would you still make money if the import duty, the quota, the export ban or levy, the subsidy or the regulated price
     that applies to your business were changed or taken away?
+  if_unknown: If it is not known whether the margin rests on a government measure, a decision the party does not control
+    could take away the margin that services the loan.
   note: A regulated price, an export ban, a quota or a levy can protect the party in one year and squeeze it in the next.
     The test is whether a decision the party does not control can change its margin. Name the measure. A tax holiday or
-    reduced rate is asked under OBS_TAX_008.
+    reduced rate is asked under OBS_TAX_008. A yes does not by itself go against the claim. OBS_MARKET_012 asks whether
+    the party still covers its costs and its debt service without the measure.
   leads_to:
   - {indicator: CAS_REGULATORY_001, is: true, reason: A measure the margin rests on should be checked for any change that
       is pending}
+- id: OBS_MARKET_012
+  question: If the measure named under OBS_MARKET_006 were taken away during the life of the loan, would the party's revenue
+    still cover its cash operating costs and its debt service, the proposed loan included?
+  answer: yes_no
+  assumption: The party covers its cash costs and its debt service without the government measure its margin rests on
+  disproved_by: 'no'
+  why: A measure the government can change says only that the margin is exposed to a decision the party does not control.
+    The test is whether the party still pays without it.
+  due_by: diligence
+  when:
+  - {check: OBS_MARKET_006, against: true}
+  look_in: [03.02.b, 03.01.a, 07.01.a]
+  evidence:
+    best: [internal_memo, consultant_report]
+    supporting: [financial_model, audited_annual_report, management_accounts, regulatory_document]
+    stated: [business_plan, management_presentation, call, analyst_note]
+  if_unknown: Nobody knows whether the party could still pay if the measure its margin rests on were changed or ended.
+  note: Run the case without the measure from the earliest date on which it can end or be changed, on the party's own prices,
+    volumes and costs. Taking the measure away is the default, and an institution can set its own case, such as a change
+    already proposed. Where the measure is a regulated price or an import tariff, take the price the party would get without
+    it, from the market study or from the price of imports, and say how it was set. Where no market price stands behind
+    a regulated price, run instead a cut or a freeze of that price that the institution sets, and say which. For a power
+    project, OBS_EREG_004 asks the same of a subsidy, a tax incentive or a tariff; where its case has been run, use it.
+    Record the case, its inputs, the model or spreadsheet with its version, and the date. If no such case has been run,
+    the check stays open. The test does not wait for the terms of the loan. If the answer already goes against the assumption
+    on the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms
+    are known.
 - id: OBS_MARKET_007
   question: Is there a substitute product, a source of cheaper imports, or new capacity already announced or being built,
     that would take sales from the party or force its price down during the life of the loan?
@@ -132,6 +218,8 @@ checks:
     stated: [business_plan, management_presentation, call, analyst_note]
   ask: Who could take your customers in the next few years? Is anyone building new capacity, or importing at a lower price
     than yours?
+  if_unknown: If it is not known what could take the party's sales or force its price down, the claim rests on the market
+    staying as it is.
   note: Count only what can be named today, such as a plant under construction, an import that is already landing or a product
     that buyers are already switching to. If the search finds nothing, record what was searched, where and when.
 - id: OBS_MARKET_009
@@ -147,6 +235,8 @@ checks:
     stated: [business_plan, management_presentation, call, analyst_note]
   ask: How have your sales moved over the last three years compared with your market as a whole? Who has gained share, and
     who has lost it?
+  if_unknown: If the party's sales cannot be set against the market's, it is not known whether the market is still taking
+    its output.
   note: Set the party's sales, from its accounts, against the figures for the market used in OBS_MARKET_001, in volume where
     both are known. Name the source of the market figures. Where the party has traded for less than three years, answer
     for the time it has traded and say so.
@@ -171,6 +261,8 @@ checks:
     best: [offtake_agreement, material_contract]
     supporting: [company_record, financial_model]
     stated: [business_plan, management_presentation, call, analyst_note]
-  note: A contract that follows the market price, or that the buyer can end at short notice, does not count.
+  note: A contract that follows the market price, or that the buyer can end at short notice, does not count. A yes transfers
+    the price risk to the buyer, whose ability to pay and record of keeping to its terms are checked under CAS_OFFTAKER_CREDIT_001.
+    The answer to the test that opened this check stands.
   leads_to:
   - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: A sales contract is worth what the buyer behind it can pay}
