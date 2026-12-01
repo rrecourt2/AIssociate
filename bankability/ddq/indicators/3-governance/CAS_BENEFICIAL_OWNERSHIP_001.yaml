@@ -46,8 +46,8 @@ checks:
   ask: 'Who holds your shares directly: people in their own name, companies, a trust, or someone who holds them for another
     person? A copy of the shareholder register would answer this.'
   note: 'Give every kind that applies. Enter each holder above the lender''s threshold as a party with an ''owns'' link,
-    so that it gets these checks itself. For a party that is a natural person, answer party_is_a_person: the chain ends
-    there.'
+    so that it gets these checks itself. Where the institution has set no threshold, take a tenth as the guide and say so.
+    For a party that is a natural person, answer party_is_a_person: the chain ends there.'
 - id: OBS_BO_001
   question: Has the party given the lender its whole chain of ownership in writing, step by step and with the share held
     at each step, up to natural persons?

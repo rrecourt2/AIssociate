@@ -34,9 +34,11 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, financial_model, annual_report, prospectus]
     stated: [call, analyst_note, management_presentation]
-  note: Take the figure from the cash flow statement. Leave out revaluations and other gains without cash, and money raised
+  note: 'Take the figure from the cash flow statement. Leave out revaluations and other gains without cash, and money raised
     from new debt or new shares. Say which year and which currency. For a business with no full year behind it, use the
-    first full year of the lender's base case and say so.
+    first full year of the lender''s base case and say so. Where the accounts do not split capital spending between upkeep
+    and growth, take depreciation as the guide to upkeep and say so, and give in the reason the figure with no upkeep at
+    all: the answer is the cautious end.'
 - id: OBS_DS_002
   question: How much interest and principal must the party pay on all its debt, this loan included, in the first full year
     in which this loan is being repaid?
@@ -54,7 +56,8 @@ checks:
     fall due on each.
   note: Include lease payments, and shareholder loans that must be paid. Take the interest on seasonal lines at the amounts
     drawn through the year, not at the year-end balance. Leave out the principal of revolving lines that are committed beyond
-    the year, and say so.
+    the year, and say so. Where the debt has changed since the last schedule of repayments and no new one exists, take what
+    the latest balance sheet shows as due within a year, say so, and ask for the new schedule.
 - id: OBS_DS_003
   question: How many times did the party's cash flow available for debt service in the last financial year cover the debt
     service of the first full year of repayment, this loan included?
@@ -76,7 +79,9 @@ checks:
   note: Divide the answer to OBS_DS_001 by the answer to OBS_DS_002. A cover worked out from EBITDA (profit before interest,
     tax, depreciation and amortisation), before tax, working capital and capital spending, is not this figure. The test
     does not wait for the terms of the loan. If the cover is already below the reference point on the debt the party owes
-    today, record that figure now and say that it is before the new loan. Record it again when the terms are known.
+    today, record that figure now and say that it is before the new loan. Record it again when the terms are known. Where
+    the party reports a cover of its own, or an existing loan sets one, record that figure as well, with how it is worked
+    out, and say in the reason why the two differ.
 - id: OBS_DS_008
   question: In the lender's base case, what is the lowest yearly cover of debt service by cash flow available for debt service
     over the life of the loan?
@@ -152,7 +157,8 @@ checks:
   if_unknown: Until the multiple is known, nobody knows whether the debt is heavy enough to call for a test of the cover
     in later years.
   note: Count all borrowing, leases and shareholder loans that must be repaid, without taking cash off. Take the debt at
-    its highest point in the year, not at the year-end. Take EBITDA without one-off items. Record in the reason the multiple
+    its highest point in the year, not at the year-end. Where the debt fell for good during the year, as after an issue
+    of shares, take the debt after that and say so. Take EBITDA without one-off items. Record in the reason the multiple
     before the loan, and the multiple on net debt (after the cash the party is free to use). Where the multiple stays below
     the guide, the answer still records it and the EBITDA it was measured against. The test does not wait for the terms
     of the loan. If the multiple is already above the reference point on the debt the party owes today, record that figure

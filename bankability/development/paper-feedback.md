@@ -115,10 +115,32 @@ What the paper could say differently, beside the ten points above:
 13. Annex A.1, rule 7: say what a mitigant is when the claim itself names it.
 14. Annex A.4: say whether a test in one claim may settle a signal in another.
 
+**From a trial on a listed company, 1 December 2026.** A real company, an invented loan, and what was changed after it: see [what the trial taught](research/a-trial-on-a-listed-company.md).
+
+What held up:
+
+- **Risk signal against test** (section 6). Debt in another currency than the revenue showed as a signal with its test, and the concept note said so in those terms. The readers found that the right weight.
+- **The memo index** (Annex A.4). The first concept note had no shape and walked the pillars. With the claims mapped to the parts of a memo, a second note scored 38 to 39 of 40 with three readers who did not know which was which, against 28 to 30. The index is now in the list: [decision](decisions/the-memo-index-is-the-outline-of-a-draft.md).
+- **"Not finding a problem counts only insofar as the test could have detected it"** (section 6). The audit found that every answer against a claim was right, and that nine favourable or neutral answers did not follow the method of their check. The tool now holds a favourable answer against the note of its check.
+- **"Retain inputs"** (section 6). An assumption behind a worked figure, recorded as a fact of its own, let the tool name every figure that rested on it when it changed.
+
+What was unclear or hard to apply:
+
+- **Who settles a check** (Annex A.4, the roadmap "grouped by specialist or source"). About twenty checks could be settled only by the lender's own screening. The list no longer says who settles a check, so the AI assistant wrote a note on each by hand. The paper groups the roadmap by source, and does not say where the list should hold that.
+- **A failed necessary condition** (section 5). "The objective cannot be met as specified unless the condition changes" reads as stopping the deal. Four claims of that type were challenged in the trial, among them a rise in receivables without a known cause. A credit reader would not stop a deal on that.
+- **What an index may say** (Annex A.4). "An index is a way into the record, not another assessment." The memo index says for each part what it holds, which is also an instruction to whoever drafts it. The paper does not say whether an index may carry that.
+- **The decision of a concept note** (section 7). The paper lists what the DDQ supports at each stage, and not what is decided there. The guide had taken the decision of a financial proposal for the only one, so the first note asked a committee for nothing.
+
+What the paper could say differently:
+
+15. Annex A.4: say where the list or an index holds who can settle a check: the company, the lender's own search, counsel or a specialist.
+16. Section 5: say whether every failed necessary condition stops a deal, or whether materiality still applies to it.
+17. Section 7: name the decision that each document asks for: a concept note asks whether to spend the work of due diligence, and on which terms.
+
 ## Assumptions and open points
 
-- This feedback comes from reading and from one invented deal, Cedar Foods, not from a live deal.
-- The private trials were not replayed.
+- This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company from public documents, not from a live deal.
+- The three earlier private trials were not replayed.
 - Nobody who does credit work has read it.
 
 ## Sources

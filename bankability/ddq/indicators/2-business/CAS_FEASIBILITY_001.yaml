@@ -68,6 +68,38 @@ checks:
     is the supplier''s word. For a power plant, answer for the chosen model of the main generating equipment, not for its
     maker or its technology family: a new model from an established maker is a no. Two years of operation at several plants
     is a guide.'
+- id: OBS_FEAS_009
+  question: Has the company that will run the project, or a technical partner bound by contract to run the plant or to train
+    its staff, already made each product the project adds, by the process the project will use, at a commercial scale?
+  answer: yes_no
+  assumption: Those who will run the project have made what it makes, by the same process, at a commercial scale
+  disproved_by: 'no'
+  why: OBS_FEAS_002 asks whether the technology works elsewhere. It can work elsewhere and still fail in the hands of a
+    company that has never run it. A company that builds and runs its own expansion has no builder or operator link, so
+    Builder and operator is not asked.
+  when:
+  - {check: OBS_LIFECYCLE_001, is: expanding}
+  look_in: [05.01.a, 01.02.a, 02.05.b]
+  evidence:
+    best: [technical_feasibility, consultant_report]
+    supporting: [material_contract, management_cv, audited_annual_report, company_record, internal_memo, annual_report,
+      prospectus]
+    stated: [business_plan, management_presentation, correspondence, call, analyst_note]
+  ask: Which products will the new plant make, and which of them do you make today, and how? For one you do not make yet,
+    who on your staff, or which partner under contract, has made it before, where and at what scale?
+  if_unknown: Without knowing who has made each product, whether the project can be run as planned may rest on a company
+    learning a new product while it repays the loan.
+  note: 'The set is every product the project adds and every process it uses for the first time. A newer model of equipment
+    for a process the company already runs is not a new process. A yes needs each one examined, and the reason names them,
+    with where and since when the company or the partner has made each. A product the company sells but buys in, or has
+    made only in a pilot, is a no. Made and sold for about a year at about this scale is a guide to commercial. A partner
+    counts only under a signed contract that names the line, the period and what the partner answers for, and only if it
+    has made the product itself. Where a firm runs the line under an operates link, its record is tested in Builder and
+    operator (OBS_BUILDOP_001): say so. Whether management has run a business like this through a bad year is asked in Management
+    (OBS_MGMT_001).'
+  leads_to:
+  - {indicator: CAS_PROJECTIONS_001, is: false, reason: A party that learns a new product as it goes needs a slower start
+      of the new line in the lender's case}
 - id: OBS_FEAS_005
   question: Does the project hold the rights of way and the connections it needs (the way in to the site, and the connections
     to water and transport) under signed agreements that run beyond the final maturity of the loan?

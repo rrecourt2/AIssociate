@@ -50,11 +50,12 @@ def slots_of(std):
 
 
 def find(std, target):
-    """The indicator, the check or the list entry that an ID names, or None. A list entry is named as "stage:concept"."""
+    """The indicator, the check or the list entry that an ID names, or None. A list entry is named as "stage:concept",
+    and a part of the memo as "part:financials"."""
     if ":" in target:
         name, _, rid = target.partition(":")
-        entries = {"stage": std["stages"], "slot": slots_of(std), "kind": std["source_kinds"],
-                   "link": std["link_types"]}.get(name, [])
+        entries = {"stage": std["stages"], "slot": slots_of(std), "kind": std["source_kinds"], "link": std["link_types"],
+                   "part": (std.get("memo") or {}).get("parts", [])}.get(name, [])
         return next((entry for entry in entries if entry["id"] == rid), None)
     for ind in std["indicators"]:
         if ind["id"] == target:
@@ -115,6 +116,7 @@ def effective(deal, extra=()):
     for layer, path in (("institution", files.INSTITUTION), ("deal", files.DEAL_LAYER)):
         stored = files.read_json(deal, path, {})
         std["systems"] += stored.get("systems", [])
+        std["memo"] = stored.get("memo") or std.get("memo")  # a layer may give the parts of its own memo
         for item in stored.get("adjustments", []) + (list(extra) if layer == "deal" else []):
             problem = adjust(std, item, layer)
             if problem:
@@ -137,6 +139,17 @@ def index(std):
             check["indicator"] = ind["id"]
             std["checks"][check["id"]] = check
     return std
+
+
+def memo_problems(std, indicators):
+    """What is unsound in the index of a memo: a part without an id or a title, and a claim that it names twice or that is
+    no indicator. A claim has one place in a memo, or none."""
+    parts = (std.get("memo") or {}).get("parts", [])
+    placed = [iid for part in parts for iid in part.get("claims", [])]
+    return [f"part {part.get('id')!r} of the memo: needs an id and a title, and draws nothing, risks or decision" for part in parts
+            if not (part.get("id") and part.get("title") and part.get("draws") in (None, "risks", "decision"))] + [
+        f"the memo names {iid}, which is {'in two parts' if iid in indicators else 'no indicator'}"
+        for iid in sorted(set(placed)) if placed.count(iid) > 1 or iid not in indicators]
 
 
 def problems(std):
@@ -172,6 +185,7 @@ def problems(std):
             need(where, not named or not item.get("against") or "assumption" in named,
                  f"{item.get('check')} tests no assumption, so no answer can go against it")
 
+    found += memo_problems(std, indicators)
     for kind in std["source_kinds"]:
         need(kind["id"], kind.get("slot") is None or kind["slot"] in slots, f"unknown slot {kind.get('slot')!r}")
     for link in std["link_types"]:

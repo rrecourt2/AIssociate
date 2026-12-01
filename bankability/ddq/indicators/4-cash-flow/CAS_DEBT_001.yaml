@@ -113,7 +113,8 @@ checks:
   note: 'A guarantee or security for the debt of a member of the group that repayment relies on does not count: that debt
     is already counted as the group''s own. A tenth is a guide to what matters. What counts is whether the party could pay
     if the guarantee were called and still service its own debt. Below the guide the answer is no: record for whom, how
-    much and what share of the party''s own debt in the reason. Count the full amounts guaranteed, not what is drawn today.'
+    much and what share of the party''s own debt in the reason. Count the full amounts guaranteed, not what is drawn today.
+    What the party could have to pay back if it misses a condition, such as an incentive, is asked in Liquidity (OBS_LIQ_010).'
 - id: OBS_DEBT_MIT_001
   question: Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived?
   answer: yes_no

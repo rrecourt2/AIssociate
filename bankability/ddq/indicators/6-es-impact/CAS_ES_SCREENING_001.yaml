@@ -131,9 +131,10 @@ checks:
   note: A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known
     measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk
     sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The
-    category is a judgement by the lender's environmental and social specialist. Category A does not by itself contradict
-    the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category A deal at all, say so in
-    the reason, because the claim then fails whatever the assessment finds.
+    category is a judgement by the lender's environmental and social specialist. Until the specialist has set it, a category
+    that the team proposes, with its reasons, goes into the draft and into a note on this check, not into an answer. Category
+    A does not by itself contradict the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category
+    A deal at all, say so in the reason, because the claim then fails whatever the assessment finds.
 - id: OBS_ES_006
   question: Does the financial intermediary screen the loans it makes against an exclusion list and for environmental and
     social risk, under a written procedure with a named person in charge, and can it show loans that it refused or made

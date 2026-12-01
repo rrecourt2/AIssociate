@@ -245,7 +245,8 @@ The standard says what a deal folder holds and what must be known. It is data on
 | Structure | Holds | Size |
 |---|---|---|
 | Data room | Where each document belongs: an index, not folders on disk | 10 folders, 32 sub-folders, 64 slots |
-| Checks | What must be known, as claims in nine pillars | 9 pillars, 72 indicators, 640 checks |
+| Memo | Which claims belong in which part of a credit memo: an index, and the outline of a draft | 9 parts |
+| Checks | What must be known, as claims in nine pillars | 9 pillars, 72 indicators, 643 checks |
 | Systems | What each of the bank's systems asks for | Private to the institution |
 
 ### 6.1 Claims and checks
@@ -369,7 +370,7 @@ These rules are checked by a test that fails when the code breaks one:
 - No network access, no starting of other programs, no `eval`, no reading of environment variables, no deleting.
 - One module touches the disk. It writes through three functions, and each refuses a path outside the deal folder.
 - No function longer than 100 lines.
-- The whole tool stays under 2,600 lines of Python, in at most seven files.
+- The whole tool stays under 2,750 lines of Python, in at most seven files.
 
 The view for a browser is one more file, `aissociate/wiki.html`: about 330 lines of HTML, CSS and plain JavaScript that load nothing from the network. A test checks that it names no address and no outside file.
 

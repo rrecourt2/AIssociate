@@ -195,7 +195,8 @@ checks:
     else's brand, technology or franchise?
   if_unknown: The party may produce on a plant, a technology or a brand that someone else can take away.
   note: 'A permit from an authority is not meant here: those are asked under Licences and regulation. Record who the other
-    party is and when its contract or licence ends.'
+    party is and when its contract or licence ends. Software and know-how count where only one party supplies them and production
+    stops without them. What can be bought from several vendors does not.'
   leads_to:
   - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: 'The lease, the operating contract or the licence is then a contract
       the party cannot afford to lose'}

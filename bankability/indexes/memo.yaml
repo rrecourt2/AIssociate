@@ -1,0 +1,128 @@
+# The parts of a credit memo, and the claims that belong in each: a way into the record for whoever writes or reads
+# the memo. It decides nothing. Which claims apply to a deal is for the list, and where a claim stands is for its tests.
+# An institution gives its own parts in its layer: see bankability/README.md.
+version: 1.0.0
+title: Credit memo
+parts:
+- id: transaction
+  title: The transaction
+  holds: What is asked, by whom and for what. The terms that are known, assumed and open. What the loan pays for, with what
+    it costs and who pays for which part. How the loan is to be repaid, in figures, and what the lender falls back on if that
+    fails.
+  claims:
+  - CAS_DISCOVERY_INVESTOR_ROLE_001
+  - CAS_DISCOVERY_BORROWER_001
+  - CAS_REPAYMENT_THESIS_001
+- id: business
+  title: Business and market
+  holds: Who runs the business. What it sells and to whom, what it buys and from whom, its plants and how full they are, its
+    market and where it stands in it, and what is particular about it. The project the loan pays for.
+  claims:
+  - CAS_DISCOVERY_SECTOR_001
+  - CAS_DISCOVERY_LIFECYCLE_001
+  - CAS_COUNTRY_RISK_001
+  - CAS_REGULATORY_001
+  - CAS_SECTOR_MARKET_001
+  - CAS_REVENUE_001
+  - CAS_OFFTAKER_CREDIT_001
+  - CAS_INPUT_CONC_001
+  - CAS_SUPPLIER_LINK_001
+  - CAS_AGRI_SUPPLY_001
+  - CAS_OPERATIONS_001
+  - CAS_ASSET_CONDITION_001
+  - CAS_COVERAGE_001
+  - CAS_CONTRACT_REVIEW_001
+  - CAS_FEASIBILITY_001
+  - CAS_ENERGY_CONSTRUCTION_001
+  - CAS_BUILDER_OPERATOR_001
+  - CAS_ENERGY_GENERATION_001
+  - CAS_ENERGY_RESOURCE_001
+  - CAS_ENERGY_REGULATORY_001
+- id: financials
+  title: Financials
+  holds: Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before
+    depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity,
+    and the cause of each large movement. The debt lender by lender, with what falls due when. The loan on top. Its size in the
+    currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it,
+    beside the reference point and the borrower's own figures. What currency and interest rates could do.
+  claims:
+  - CAS_ACCOUNTS_001
+  - CAS_CHANGES_001
+  - CAS_COST_001
+  - CAS_DEBT_001
+  - CAS_DEBT_SERVICE_001
+  - CAS_PROJECTIONS_001
+  - CAS_LIQUIDITY_001
+  - CAS_WORKING_CAP_001
+  - CAS_CLIENT_FINANCE_001
+  - CAS_FX_001
+  - CAS_RATE_PRICE_RISK_001
+  - CAS_TAX_STRUCTURE_001
+  - CAS_FI_CAPITAL_001
+  - CAS_FI_EARNINGS_001
+  - CAS_FI_PORTFOLIO_001
+  - CAS_FI_LIQUIDITY_001
+- id: structure
+  title: Structure and security
+  holds: The security and what it is worth, the guarantees and support, the other lenders, where the loan ranks and what
+    they must consent to, and what the owner owes and receives. What the findings mean for the structure. For each risk that
+    matters, the condition, covenant, security or tranche to explore.
+  claims:
+  - CAS_TERM_SHEET_001
+  - CAS_COVENANT_DESIGN_001
+  - CAS_CONDITIONS_001
+  - CAS_SECURITY_PACKAGE_001
+  - CAS_SECURITY_ASSET_001
+  - CAS_SECURITY_LEGAL_001
+  - CAS_GUARANTEE_001
+  - CAS_GUARANTOR_CAPACITY_001
+  - CAS_SUPPORT_UNDERTAKING_001
+  - CAS_COMPLETION_SUPPORT_001
+  - CAS_PORTFOLIO_SUPPORT_001
+  - CAS_OTHER_LENDERS_001
+  - CAS_GROUP_LINK_001
+  - CAS_AUTHORIZATION_001
+  - CAS_LEGAL_CAPACITY_001
+- id: integrity
+  title: Integrity and governance
+  holds: Who owns and controls the business, their record, the board and the controls, the related parties and the disputes.
+    What is known, and what nobody has searched yet.
+  claims:
+  - CAS_BENEFICIAL_OWNERSHIP_001
+  - CAS_OWNERSHIP_001
+  - CAS_SOURCE_OF_FUNDS_001
+  - CAS_KYC_AML_001
+  - CAS_SANCTIONS_001
+  - CAS_PEP_001
+  - CAS_BOARD_001
+  - CAS_SUCCESSION_001
+  - CAS_INTERNAL_CONTROLS_001
+  - CAS_FI_GOVERNANCE_001
+  - CAS_RELATED_PARTY_001
+  - CAS_LITIGATION_001
+- id: es
+  title: Environmental and social
+  holds: The category, or the one the team proposes for the specialist to confirm, and why. The environmental and social
+    matters of the business, its sites and its supply chain.
+  claims:
+  - CAS_ES_SCREENING_001
+  - CAS_ENVIRONMENTAL_001
+  - CAS_SOCIAL_001
+  - CAS_LAND_SUPPLY_CHAIN_001
+- id: impact
+  title: Impact and additionality
+  holds: What the loan is to change and for whom, with a figure to start from. Why the lender's money is needed. The terms
+    asked, beside those the borrower already gets from others.
+  claims:
+  - CAS_IMPACT_001
+  - CAS_OUTCOME_TARGET_001
+- id: risks
+  title: Risks and mitigants
+  holds: The few risks the decision turns on, in plain words. For each, what could turn out false, what is known for it and
+    against it, what limits it and what that costs, and what would test it.
+  draws: risks
+- id: decision
+  title: Decision
+  holds: What the reader is asked to decide, and what would change the view. The conditions and the actions agreed. The work
+    that is left, by who can do it, each piece with what it would settle.
+  draws: decision

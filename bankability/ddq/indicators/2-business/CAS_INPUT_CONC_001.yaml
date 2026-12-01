@@ -39,7 +39,9 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Is there one input that your production cannot run without, such as a feedstock, a fuel or a utility? Or one supplier
     from which you buy a large part of what you need? If so, please name the input and the supplier.
-  note: A fifth is a guide. The checks below call this input "the critical input".
+  note: 'A fifth is a guide. The checks below call this input "the critical input". Where the critical input comes from
+    many small suppliers, none of which provides a fifth, no single supplier is called for: record a decision that covers
+    this check and says so.'
   leads_to:
   - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: The supplier's own standing and the supply contract then need their
       own look}

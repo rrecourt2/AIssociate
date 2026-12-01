@@ -164,6 +164,67 @@ checks:
   leads_to:
   - {indicator: CAS_DEBT_001, is: true, reason: A party that ran short of cash has often asked its lenders for more time
       as well}
+- id: OBS_LIQ_010
+  question: Could the party have to pay back a duty or a tax it was let off, or a grant or an incentive it received, with
+    interest or a penalty, if it misses a condition it accepted for it, such as a target of exports, investment or jobs
+    by a set date, for amounts that together come to more than about a tenth of a year's profit before tax?
+  answer: yes_no
+  assumption: Nothing large that the party received on a condition could have to be paid back
+  disproved_by: 'yes'
+  tested_by: [OBS_LIQ_011]
+  why: A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation
+    in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked where a tax regime or another
+    government measure that the party relies on goes against its assumption, because such measures are often granted on
+    conditions.
+  applies_to: [borrower, repayment_source]
+  when:
+  - {check: OBS_TAX_008, against: true}
+  - {check: OBS_MARKET_006, against: true}
+  look_in: [03.01.a, 07.01.a, 06.01.a]
+  evidence:
+    best: [audited_annual_report, regulatory_document]
+    supporting: [material_contract, legal_opinion, board_minutes, management_accounts, annual_report, prospectus]
+    stated: [correspondence, call, analyst_note]
+  ask: Have you received a duty exemption, a grant, a subsidy or an incentive on a condition, such as exports, investment
+    or jobs by a set date? What would you have to pay back if the condition were not met, and by when?
+  if_unknown: The party may owe a large amount that falls due when a condition is missed, and nobody has counted it.
+  note: 'A tenth of a year''s profit before tax is a guide, as in OBS_TAX_005. What counts is whether the party could pay
+    if the amounts fell due. Count the full amount that would be paid back, with interest and penalties, not what is likely.
+    Leave out what is asked elsewhere: guarantees and security for others (OBS_DEBT_009), tax assessed or in dispute (OBS_TAX_005),
+    court cases and inquiries (Litigation), and contracts to buy goods, services or plant, which OBS_LIQ_007 counts as committed
+    spending. OBS_TAX_008 and OBS_MARKET_012 ask what the party loses from now on; this asks what it must pay back. Read
+    the note on contingent liabilities and commitments in the latest audited accounts and the terms of each licence, grant
+    or incentive the party holds. A no needs both read: say which. For each obligation, record what it is, the condition,
+    how far the party is from meeting it, the amount and the earliest date it can fall due.'
+- id: OBS_LIQ_011
+  question: If the amounts found under OBS_LIQ_010 that could fall due within the next twelve months fell due in full, with
+    interest and penalties, in the party's weakest month, would the party still pay everything that falls due in those twelve
+    months from its free cash, its committed lines and the cash its business brings in, without new borrowing?
+  answer: yes_no
+  assumption: The party could pay back what it received on a condition and still pay everything else that falls due
+  disproved_by: 'no'
+  why: An amount that falls due on a condition says only that the party is exposed. The test is whether it could pay if
+    the condition were missed.
+  applies_to: [borrower, repayment_source]
+  when:
+  - {check: OBS_LIQ_010, against: true}
+  look_in: [03.02.b, 03.02.a, 03.01.a]
+  evidence:
+    best: [internal_memo, consultant_report]
+    supporting: [financial_model, financial_projections, management_accounts, audited_annual_report, regulatory_document]
+    stated: [management_presentation, call, analyst_note]
+  ask: If you had to pay back the duty, grant or incentive now, with interest, how would you pay it?
+  if_unknown: Nobody knows whether the party could pay back what it received on a condition, so the claim that it can pay
+    everything that falls due is untested.
+  note: 'Run the forecast of OBS_LIQ_007 again, on the same base case and with the same exclusions, with each amount recorded
+    under OBS_LIQ_010 that could fall due within the twelve months paid in full in the month in which cash is lowest. This
+    is the severe case, and it is meant to be: it asks whether the party could bear the condition being missed, not whether
+    it will be. An institution can set its own case, such as the earliest date on which each amount can fall due, and says
+    so. Count each amount once, and none already counted as debt, as a provision or as committed spending. Leave out an
+    amount that cannot fall due within the twelve months, and record its earliest date in the reason, so that a case over
+    the life of the loan can count it; where no amount can fall due within them, the answer is yes. Record the new lowest
+    balance in the reason, with the case, its inputs, the model or spreadsheet with its version, and the date. If no forecast
+    has been run, the check stays open.'
 - id: OBS_LIQ_MIT_001
   question: 'Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking
     by an owner to pay in cash, or a standby line signed with a bank?'

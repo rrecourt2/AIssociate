@@ -4,10 +4,10 @@ Bankability says what to investigate on a deal, how what is learned is represent
 
 Its list of checks is the Bankability DDQ, an adjustable list of due diligence checks. The tool, the guide and the files here call it the standard. It says what a deal folder holds and what must be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
 
-Version 5.0.0 holds 72 indicators with 640 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
+Version 5.1.0 holds 72 indicators with 643 checks in nine pillars, a data room of 10 folders with 64 slots, an index of a credit memo in nine parts, and 82 kinds of source.
 
 - [FRAMEWORK.md](FRAMEWORK.md) explains how the standard is organised, and why. Read it first.
-- [CHANGES.md](CHANGES.md) lists what changed: after trials on three real companies, and from the first Bankability's standard.
+- [CHANGES.md](CHANGES.md) lists what changed: after trials on four real companies, and from the first Bankability's standard.
 
 ## The files
 
@@ -25,7 +25,8 @@ bankability/
 │   ├── pillars.yaml        the nine pillars, each in one layer
 │   └── indicators/         one file per indicator, in a folder per pillar
 ├── indexes/                ways into the same claims and checks from somewhere else
-│   └── dataroom.yaml       folders, sub-folders and slots: an index of where a document belongs
+│   ├── dataroom.yaml       folders, sub-folders and slots: an index of where a document belongs
+│   └── memo.yaml           the parts of a credit memo, and the claims that belong in each
 ├── development/            the wiki of the development: the methodology paper, a page for every claim and concept, and the decisions
 └── build.py                checks the standard, builds it, and keeps the wiki in step with it
 ```
@@ -45,6 +46,19 @@ A few fields in the lists decide who is asked what. AIssociate's tool only appli
 | `source-kinds.yaml` | `slot` | The slot of the data room where such a document belongs. A kind without a slot is internal. |
 
 The data room is an index. A deal folder keeps every document of the client in one folder, and lists them by these folders and slots.
+
+## The memo
+
+`indexes/memo.yaml` is an index too: the parts of a credit memo, and the claims that belong in each (paper, Annex A.4). It has a version of its own. It decides nothing: which claims apply to a deal is for the list, and where a claim stands is for its tests. AIssociate's tool prints a deal by these parts with `show <deal> memo`, and its guide takes them as the outline of a draft.
+
+| Field | Meaning |
+|---|---|
+| `id`, `title` | The part. The ID names it in an adjustment: `part:financials`. |
+| `holds` | What the part says, in a few sentences. The tool prints it above the part, so it is also the instruction to whoever drafts it. |
+| `claims` | The indicators whose claims belong in the part, in the order they are read. A claim has one place. The build refuses an indicator that no part names. |
+| `draws` | What the part brings together instead of claims of its own: `risks`, the claims that are challenged, contested or under a risk signal, with the checks marked as what matters; or `decision`, the challenged necessary conditions, the actions agreed, the structure that is open and the questions without an answer. |
+
+An institution gives the parts of its own memo as `memo` in its layer, in the same form, or changes one part with an adjustment such as `{"do": "change", "target": "part:financials", "set": {"title": "Financial analysis"}}`. A claim that its parts leave out stays visible: the tool prints it under "In no part of the memo".
 
 ## An indicator
 

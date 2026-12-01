@@ -52,9 +52,11 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Is there a customer that brings in a tenth or more of your sales, or that will once a signed contract starts? If
     so, who is it and what share does it bring?
-  note: 'A tenth is a guide, not a gate. Listed companies that report under IFRS disclose reliance on a customer of that
-    size (IFRS 8), so look for that note in their accounts. Count customers under common control as one. This check does
-    not hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.'
+  note: 'A tenth is a guide, not a gate. Listed companies that report under IFRS, or under a national standard that follows
+    it, disclose reliance on a customer of that size (IFRS 8), so look for that note in their accounts. Where the note on
+    segments is there and reports no customer of that size, that is evidence that there is none: record it as a search that
+    found nothing, and name the standard and the note. Count customers under common control as one. This check does not
+    hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.'
   leads_to:
   - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: The customer's own ability and obligation to pay then decide
       part of the party's revenue}

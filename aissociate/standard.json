@@ -1,6 +1,6 @@
 {
  "name": "Bankability Standard",
- "version": "5.0.0",
+ "version": "5.1.0",
  "description": "A standard for investment due diligence built on claims that can be disproved. It says what a deal folder holds and what must be known.",
  "licence": "Under discussion; MIT proposed",
  "renamed": {
@@ -1458,6 +1458,145 @@
    }
   ]
  },
+ "memo": {
+  "version": "1.0.0",
+  "title": "Credit memo",
+  "parts": [
+   {
+    "id": "transaction",
+    "title": "The transaction",
+    "holds": "What is asked, by whom and for what. The terms that are known, assumed and open. What the loan pays for, with what it costs and who pays for which part. How the loan is to be repaid, in figures, and what the lender falls back on if that fails.",
+    "claims": [
+     "CAS_DISCOVERY_INVESTOR_ROLE_001",
+     "CAS_DISCOVERY_BORROWER_001",
+     "CAS_REPAYMENT_THESIS_001"
+    ]
+   },
+   {
+    "id": "business",
+    "title": "Business and market",
+    "holds": "Who runs the business. What it sells and to whom, what it buys and from whom, its plants and how full they are, its market and where it stands in it, and what is particular about it. The project the loan pays for.",
+    "claims": [
+     "CAS_DISCOVERY_SECTOR_001",
+     "CAS_DISCOVERY_LIFECYCLE_001",
+     "CAS_COUNTRY_RISK_001",
+     "CAS_REGULATORY_001",
+     "CAS_SECTOR_MARKET_001",
+     "CAS_REVENUE_001",
+     "CAS_OFFTAKER_CREDIT_001",
+     "CAS_INPUT_CONC_001",
+     "CAS_SUPPLIER_LINK_001",
+     "CAS_AGRI_SUPPLY_001",
+     "CAS_OPERATIONS_001",
+     "CAS_ASSET_CONDITION_001",
+     "CAS_COVERAGE_001",
+     "CAS_CONTRACT_REVIEW_001",
+     "CAS_FEASIBILITY_001",
+     "CAS_ENERGY_CONSTRUCTION_001",
+     "CAS_BUILDER_OPERATOR_001",
+     "CAS_ENERGY_GENERATION_001",
+     "CAS_ENERGY_RESOURCE_001",
+     "CAS_ENERGY_REGULATORY_001"
+    ]
+   },
+   {
+    "id": "financials",
+    "title": "Financials",
+    "holds": "Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity, and the cause of each large movement. The debt lender by lender, with what falls due when. The loan on top. Its size in the currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it, beside the reference point and the borrower's own figures. What currency and interest rates could do.",
+    "claims": [
+     "CAS_ACCOUNTS_001",
+     "CAS_CHANGES_001",
+     "CAS_COST_001",
+     "CAS_DEBT_001",
+     "CAS_DEBT_SERVICE_001",
+     "CAS_PROJECTIONS_001",
+     "CAS_LIQUIDITY_001",
+     "CAS_WORKING_CAP_001",
+     "CAS_CLIENT_FINANCE_001",
+     "CAS_FX_001",
+     "CAS_RATE_PRICE_RISK_001",
+     "CAS_TAX_STRUCTURE_001",
+     "CAS_FI_CAPITAL_001",
+     "CAS_FI_EARNINGS_001",
+     "CAS_FI_PORTFOLIO_001",
+     "CAS_FI_LIQUIDITY_001"
+    ]
+   },
+   {
+    "id": "structure",
+    "title": "Structure and security",
+    "holds": "The security and what it is worth, the guarantees and support, the other lenders, where the loan ranks and what they must consent to, and what the owner owes and receives. What the findings mean for the structure. For each risk that matters, the condition, covenant, security or tranche to explore.",
+    "claims": [
+     "CAS_TERM_SHEET_001",
+     "CAS_COVENANT_DESIGN_001",
+     "CAS_CONDITIONS_001",
+     "CAS_SECURITY_PACKAGE_001",
+     "CAS_SECURITY_ASSET_001",
+     "CAS_SECURITY_LEGAL_001",
+     "CAS_GUARANTEE_001",
+     "CAS_GUARANTOR_CAPACITY_001",
+     "CAS_SUPPORT_UNDERTAKING_001",
+     "CAS_COMPLETION_SUPPORT_001",
+     "CAS_PORTFOLIO_SUPPORT_001",
+     "CAS_OTHER_LENDERS_001",
+     "CAS_GROUP_LINK_001",
+     "CAS_AUTHORIZATION_001",
+     "CAS_LEGAL_CAPACITY_001"
+    ]
+   },
+   {
+    "id": "integrity",
+    "title": "Integrity and governance",
+    "holds": "Who owns and controls the business, their record, the board and the controls, the related parties and the disputes. What is known, and what nobody has searched yet.",
+    "claims": [
+     "CAS_BENEFICIAL_OWNERSHIP_001",
+     "CAS_OWNERSHIP_001",
+     "CAS_SOURCE_OF_FUNDS_001",
+     "CAS_KYC_AML_001",
+     "CAS_SANCTIONS_001",
+     "CAS_PEP_001",
+     "CAS_BOARD_001",
+     "CAS_SUCCESSION_001",
+     "CAS_INTERNAL_CONTROLS_001",
+     "CAS_FI_GOVERNANCE_001",
+     "CAS_RELATED_PARTY_001",
+     "CAS_LITIGATION_001"
+    ]
+   },
+   {
+    "id": "es",
+    "title": "Environmental and social",
+    "holds": "The category, or the one the team proposes for the specialist to confirm, and why. The environmental and social matters of the business, its sites and its supply chain.",
+    "claims": [
+     "CAS_ES_SCREENING_001",
+     "CAS_ENVIRONMENTAL_001",
+     "CAS_SOCIAL_001",
+     "CAS_LAND_SUPPLY_CHAIN_001"
+    ]
+   },
+   {
+    "id": "impact",
+    "title": "Impact and additionality",
+    "holds": "What the loan is to change and for whom, with a figure to start from. Why the lender's money is needed. The terms asked, beside those the borrower already gets from others.",
+    "claims": [
+     "CAS_IMPACT_001",
+     "CAS_OUTCOME_TARGET_001"
+    ]
+   },
+   {
+    "id": "risks",
+    "title": "Risks and mitigants",
+    "holds": "The few risks the decision turns on, in plain words. For each, what could turn out false, what is known for it and against it, what limits it and what that costs, and what would test it.",
+    "draws": "risks"
+   },
+   {
+    "id": "decision",
+    "title": "Decision",
+    "holds": "What the reader is asked to decide, and what would change the view. The conditions and the actions agreed. The work that is left, by who can do it, each piece with what it would settle.",
+    "draws": "decision"
+   }
+  ]
+ },
  "indicators": [
   {
    "id": "CAS_DISCOVERY_BORROWER_001",
@@ -2792,7 +2931,7 @@
       ]
      },
      "ask": "What does the business do, and which activity earns the largest part of its profit?",
-     "note": "Choose the sector that earns the largest part of the profit, also where another activity brings in more revenue. A business that trades more than it makes, and earns most of its profit from what it makes, is in manufacturing. OBS_VALUE_CHAIN_001 goes by the same rule. Agribusiness covers growing, processing and trading farm produce. Power covers generating, transmitting and selling electricity."
+     "note": "Choose the sector that earns the largest part of the profit, also where another activity brings in more revenue. A business that trades more than it makes, and earns most of its profit from what it makes, is in manufacturing. OBS_VALUE_CHAIN_001 goes by the same rule. Agribusiness covers growing, processing and trading farm produce: a dairy, a mill or another processor of produce that it buys from farms is in agribusiness, not in manufacturing. Power covers generating, transmitting and selling electricity."
     },
     {
      "id": "OBS_SECTOR_003",
@@ -7681,6 +7820,57 @@
      "note": "A pilot plant, a demonstration unit or the first plant of its kind is a no. So is a known technology used at several times its largest size so far, or with a feedstock or in a climate it has not run in. The supplier's own list of references is the supplier's word. For a power plant, answer for the chosen model of the main generating equipment, not for its maker or its technology family: a new model from an established maker is a no. Two years of operation at several plants is a guide."
     },
     {
+     "id": "OBS_FEAS_009",
+     "question": "Has the company that will run the project, or a technical partner bound by contract to run the plant or to train its staff, already made each product the project adds, by the process the project will use, at a commercial scale?",
+     "answer": "yes_no",
+     "assumption": "Those who will run the project have made what it makes, by the same process, at a commercial scale",
+     "disproved_by": "no",
+     "why": "OBS_FEAS_002 asks whether the technology works elsewhere. It can work elsewhere and still fail in the hands of a company that has never run it. A company that builds and runs its own expansion has no builder or operator link, so Builder and operator is not asked.",
+     "when": [
+      {
+       "check": "OBS_LIFECYCLE_001",
+       "is": "expanding"
+      }
+     ],
+     "look_in": [
+      "05.01.a",
+      "01.02.a",
+      "02.05.b"
+     ],
+     "evidence": {
+      "best": [
+       "technical_feasibility",
+       "consultant_report"
+      ],
+      "supporting": [
+       "material_contract",
+       "management_cv",
+       "audited_annual_report",
+       "company_record",
+       "internal_memo",
+       "annual_report",
+       "prospectus"
+      ],
+      "stated": [
+       "business_plan",
+       "management_presentation",
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "ask": "Which products will the new plant make, and which of them do you make today, and how? For one you do not make yet, who on your staff, or which partner under contract, has made it before, where and at what scale?",
+     "if_unknown": "Without knowing who has made each product, whether the project can be run as planned may rest on a company learning a new product while it repays the loan.",
+     "note": "The set is every product the project adds and every process it uses for the first time. A newer model of equipment for a process the company already runs is not a new process. A yes needs each one examined, and the reason names them, with where and since when the company or the partner has made each. A product the company sells but buys in, or has made only in a pilot, is a no. Made and sold for about a year at about this scale is a guide to commercial. A partner counts only under a signed contract that names the line, the period and what the partner answers for, and only if it has made the product itself. Where a firm runs the line under an operates link, its record is tested in Builder and operator (OBS_BUILDOP_001): say so. Whether management has run a business like this through a bad year is asked in Management (OBS_MGMT_001).",
+     "leads_to": [
+      {
+       "indicator": "CAS_PROJECTIONS_001",
+       "is": false,
+       "reason": "A party that learns a new product as it goes needs a slower start of the new line in the lender's case"
+      }
+     ]
+    },
+    {
      "id": "OBS_FEAS_005",
      "question": "Does the project hold the rights of way and the connections it needs (the way in to the site, and the connections to water and transport) under signed agreements that run beyond the final maturity of the loan?",
      "answer": "yes_no",
@@ -7956,7 +8146,7 @@
       ]
      },
      "ask": "Is there one input that your production cannot run without, such as a feedstock, a fuel or a utility? Or one supplier from which you buy a large part of what you need? If so, please name the input and the supplier.",
-     "note": "A fifth is a guide. The checks below call this input \"the critical input\".",
+     "note": "A fifth is a guide. The checks below call this input \"the critical input\". Where the critical input comes from many small suppliers, none of which provides a fifth, no single supplier is called for: record a decision that covers this check and says so.",
      "leads_to": [
       {
        "indicator": "CAS_SUPPLIER_LINK_001",
@@ -8851,7 +9041,7 @@
      },
      "ask": "Do you produce in a plant that someone else owns or runs for you? Do you make or sell your products under someone else's brand, technology or franchise?",
      "if_unknown": "The party may produce on a plant, a technology or a brand that someone else can take away.",
-     "note": "A permit from an authority is not meant here: those are asked under Licences and regulation. Record who the other party is and when its contract or licence ends.",
+     "note": "A permit from an authority is not meant here: those are asked under Licences and regulation. Record who the other party is and when its contract or licence ends. Software and know-how count where only one party supplies them and production stops without them. What can be bought from several vendors does not.",
      "leads_to": [
       {
        "indicator": "CAS_CONTRACT_REVIEW_001",
@@ -9069,7 +9259,7 @@
       ]
      },
      "ask": "Is there a customer that brings in a tenth or more of your sales, or that will once a signed contract starts? If so, who is it and what share does it bring?",
-     "note": "A tenth is a guide, not a gate. Listed companies that report under IFRS disclose reliance on a customer of that size (IFRS 8), so look for that note in their accounts. Count customers under common control as one. This check does not hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.",
+     "note": "A tenth is a guide, not a gate. Listed companies that report under IFRS, or under a national standard that follows it, disclose reliance on a customer of that size (IFRS 8), so look for that note in their accounts. Where the note on segments is there and reports no customer of that size, that is evidence that there is none: record it as a search that found nothing, and name the standard and the note. Count customers under common control as one. This check does not hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.",
      "leads_to": [
       {
        "indicator": "CAS_OFFTAKER_CREDIT_001",
@@ -9574,7 +9764,7 @@
       ]
      },
      "ask": "Who holds your shares directly: people in their own name, companies, a trust, or someone who holds them for another person? A copy of the shareholder register would answer this.",
-     "note": "Give every kind that applies. Enter each holder above the lender's threshold as a party with an 'owns' link, so that it gets these checks itself. For a party that is a natural person, answer party_is_a_person: the chain ends there."
+     "note": "Give every kind that applies. Enter each holder above the lender's threshold as a party with an 'owns' link, so that it gets these checks itself. Where the institution has set no threshold, take a tenth as the guide and say so. For a party that is a natural person, answer party_is_a_person: the chain ends there."
     },
     {
      "id": "OBS_BO_001",
@@ -10743,7 +10933,7 @@
      },
      "ask": "Could we have the auditor's last two management letters, with your replies?",
      "if_unknown": "If no management letter has been seen, ask the auditor whether one was issued. That none was issued is an answer. That none was shown is not.",
-     "note": "A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points, and many do not touch the claim; OBS_IC_008 asks whether any of them does."
+     "note": "A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points, and many do not touch the claim; OBS_IC_008 asks whether any of them does. Where the law has the auditor report on the controls in the audit report itself, those remarks count as the auditor's word: record them, and say that no management letter was seen."
     },
     {
      "id": "OBS_IC_008",
@@ -13003,7 +13193,7 @@
      },
      "ask": "Has your chief executive or head of finance changed in the last two years? Why did the previous one leave, and where is that person now?",
      "if_unknown": "The lender does not know whether the record it relies on was built by the people now in charge.",
-     "note": "If both changed, give the worse of the two. A change of auditor in the same period is worth noting beside it. So that a change nobody mentions is found, compare the directors and managers in the registry's record of appointments with those of two years ago, and, since the head of finance is often not registered, the annual reports or organisation charts of the two years.",
+     "note": "If both changed, give the worse of the two. A change of auditor in the same period is worth noting beside it. So that a change nobody mentions is found, compare the directors and managers in the registry's record of appointments with those of two years ago, and, since the head of finance is often not registered, the annual reports or organisation charts of the two years. A post that stood empty before its present holder came is not a planned handover: say how long it was empty, and answer reason_not_known where nobody says why it stood empty.",
      "leads_to": [
       {
        "indicator": "CAS_ACCOUNTS_001",
@@ -14566,7 +14756,7 @@
      },
      "ask": "Have you signed a guarantee for anyone else's borrowing, or pledged any of your assets for it? For example for a sister company, a shareholder or a supplier. For whom, and for how much?",
      "if_unknown": "The party may answer for debt of others that would compete with this loan for its cash if it were called.",
-     "note": "A guarantee or security for the debt of a member of the group that repayment relies on does not count: that debt is already counted as the group's own. A tenth is a guide to what matters. What counts is whether the party could pay if the guarantee were called and still service its own debt. Below the guide the answer is no: record for whom, how much and what share of the party's own debt in the reason. Count the full amounts guaranteed, not what is drawn today."
+     "note": "A guarantee or security for the debt of a member of the group that repayment relies on does not count: that debt is already counted as the group's own. A tenth is a guide to what matters. What counts is whether the party could pay if the guarantee were called and still service its own debt. Below the guide the answer is no: record for whom, how much and what share of the party's own debt in the reason. Count the full amounts guaranteed, not what is drawn today. What the party could have to pay back if it misses a condition, such as an incentive, is asked in Liquidity (OBS_LIQ_010)."
     },
     {
      "id": "OBS_DEBT_MIT_001",
@@ -14684,7 +14874,7 @@
        "management_presentation"
       ]
      },
-     "note": "Take the figure from the cash flow statement. Leave out revaluations and other gains without cash, and money raised from new debt or new shares. Say which year and which currency. For a business with no full year behind it, use the first full year of the lender's base case and say so."
+     "note": "Take the figure from the cash flow statement. Leave out revaluations and other gains without cash, and money raised from new debt or new shares. Say which year and which currency. For a business with no full year behind it, use the first full year of the lender's base case and say so. Where the accounts do not split capital spending between upkeep and growth, take depreciation as the guide to upkeep and say so, and give in the reason the figure with no upkeep at all: the answer is the cautious end."
     },
     {
      "id": "OBS_DS_002",
@@ -14713,7 +14903,7 @@
       ]
      },
      "ask": "Please send a schedule of all your loans and leases that shows, year by year, the interest and the principal that fall due on each.",
-     "note": "Include lease payments, and shareholder loans that must be paid. Take the interest on seasonal lines at the amounts drawn through the year, not at the year-end balance. Leave out the principal of revolving lines that are committed beyond the year, and say so."
+     "note": "Include lease payments, and shareholder loans that must be paid. Take the interest on seasonal lines at the amounts drawn through the year, not at the year-end balance. Leave out the principal of revolving lines that are committed beyond the year, and say so. Where the debt has changed since the last schedule of repayments and no new one exists, take what the latest balance sheet shows as due within a year, say so, and ask for the new schedule."
     },
     {
      "id": "OBS_DS_003",
@@ -14748,7 +14938,7 @@
       ]
      },
      "if_unknown": "Until the cover is worked out, nobody has shown that the loan can be repaid from cash flow.",
-     "note": "Divide the answer to OBS_DS_001 by the answer to OBS_DS_002. A cover worked out from EBITDA (profit before interest, tax, depreciation and amortisation), before tax, working capital and capital spending, is not this figure. The test does not wait for the terms of the loan. If the cover is already below the reference point on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known."
+     "note": "Divide the answer to OBS_DS_001 by the answer to OBS_DS_002. A cover worked out from EBITDA (profit before interest, tax, depreciation and amortisation), before tax, working capital and capital spending, is not this figure. The test does not wait for the terms of the loan. If the cover is already below the reference point on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known. Where the party reports a cover of its own, or an existing loan sets one, record that figure as well, with how it is worked out, and say in the reason why the two differ."
     },
     {
      "id": "OBS_DS_008",
@@ -14875,7 +15065,7 @@
       ]
      },
      "if_unknown": "Until the multiple is known, nobody knows whether the debt is heavy enough to call for a test of the cover in later years.",
-     "note": "Count all borrowing, leases and shareholder loans that must be repaid, without taking cash off. Take the debt at its highest point in the year, not at the year-end. Take EBITDA without one-off items. Record in the reason the multiple before the loan, and the multiple on net debt (after the cash the party is free to use). Where the multiple stays below the guide, the answer still records it and the EBITDA it was measured against. The test does not wait for the terms of the loan. If the multiple is already above the reference point on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known."
+     "note": "Count all borrowing, leases and shareholder loans that must be repaid, without taking cash off. Take the debt at its highest point in the year, not at the year-end. Where the debt fell for good during the year, as after an issue of shares, take the debt after that and say so. Take EBITDA without one-off items. Record in the reason the multiple before the loan, and the multiple on net debt (after the cash the party is free to use). Where the multiple stays below the guide, the answer still records it and the EBITDA it was measured against. The test does not wait for the terms of the loan. If the multiple is already above the reference point on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known."
     },
     {
      "id": "OBS_DS_006",
@@ -18734,6 +18924,102 @@
      ]
     },
     {
+     "id": "OBS_LIQ_010",
+     "question": "Could the party have to pay back a duty or a tax it was let off, or a grant or an incentive it received, with interest or a penalty, if it misses a condition it accepted for it, such as a target of exports, investment or jobs by a set date, for amounts that together come to more than about a tenth of a year's profit before tax?",
+     "answer": "yes_no",
+     "assumption": "Nothing large that the party received on a condition could have to be paid back",
+     "disproved_by": "yes",
+     "tested_by": [
+      "OBS_LIQ_011"
+     ],
+     "why": "A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked where a tax regime or another government measure that the party relies on goes against its assumption, because such measures are often granted on conditions.",
+     "applies_to": [
+      "borrower",
+      "repayment_source"
+     ],
+     "when": [
+      {
+       "check": "OBS_TAX_008",
+       "against": true
+      },
+      {
+       "check": "OBS_MARKET_006",
+       "against": true
+      }
+     ],
+     "look_in": [
+      "03.01.a",
+      "07.01.a",
+      "06.01.a"
+     ],
+     "evidence": {
+      "best": [
+       "audited_annual_report",
+       "regulatory_document"
+      ],
+      "supporting": [
+       "material_contract",
+       "legal_opinion",
+       "board_minutes",
+       "management_accounts",
+       "annual_report",
+       "prospectus"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "ask": "Have you received a duty exemption, a grant, a subsidy or an incentive on a condition, such as exports, investment or jobs by a set date? What would you have to pay back if the condition were not met, and by when?",
+     "if_unknown": "The party may owe a large amount that falls due when a condition is missed, and nobody has counted it.",
+     "note": "A tenth of a year's profit before tax is a guide, as in OBS_TAX_005. What counts is whether the party could pay if the amounts fell due. Count the full amount that would be paid back, with interest and penalties, not what is likely. Leave out what is asked elsewhere: guarantees and security for others (OBS_DEBT_009), tax assessed or in dispute (OBS_TAX_005), court cases and inquiries (Litigation), and contracts to buy goods, services or plant, which OBS_LIQ_007 counts as committed spending. OBS_TAX_008 and OBS_MARKET_012 ask what the party loses from now on; this asks what it must pay back. Read the note on contingent liabilities and commitments in the latest audited accounts and the terms of each licence, grant or incentive the party holds. A no needs both read: say which. For each obligation, record what it is, the condition, how far the party is from meeting it, the amount and the earliest date it can fall due."
+    },
+    {
+     "id": "OBS_LIQ_011",
+     "question": "If the amounts found under OBS_LIQ_010 that could fall due within the next twelve months fell due in full, with interest and penalties, in the party's weakest month, would the party still pay everything that falls due in those twelve months from its free cash, its committed lines and the cash its business brings in, without new borrowing?",
+     "answer": "yes_no",
+     "assumption": "The party could pay back what it received on a condition and still pay everything else that falls due",
+     "disproved_by": "no",
+     "why": "An amount that falls due on a condition says only that the party is exposed. The test is whether it could pay if the condition were missed.",
+     "applies_to": [
+      "borrower",
+      "repayment_source"
+     ],
+     "when": [
+      {
+       "check": "OBS_LIQ_010",
+       "against": true
+      }
+     ],
+     "look_in": [
+      "03.02.b",
+      "03.02.a",
+      "03.01.a"
+     ],
+     "evidence": {
+      "best": [
+       "internal_memo",
+       "consultant_report"
+      ],
+      "supporting": [
+       "financial_model",
+       "financial_projections",
+       "management_accounts",
+       "audited_annual_report",
+       "regulatory_document"
+      ],
+      "stated": [
+       "management_presentation",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "ask": "If you had to pay back the duty, grant or incentive now, with interest, how would you pay it?",
+     "if_unknown": "Nobody knows whether the party could pay back what it received on a condition, so the claim that it can pay everything that falls due is untested.",
+     "note": "Run the forecast of OBS_LIQ_007 again, on the same base case and with the same exclusions, with each amount recorded under OBS_LIQ_010 that could fall due within the twelve months paid in full in the month in which cash is lowest. This is the severe case, and it is meant to be: it asks whether the party could bear the condition being missed, not whether it will be. An institution can set its own case, such as the earliest date on which each amount can fall due, and says so. Count each amount once, and none already counted as debt, as a provision or as committed spending. Leave out an amount that cannot fall due within the twelve months, and record its earliest date in the reason, so that a case over the life of the loan can count it; where no amount can fall due within them, the answer is yes. Record the new lowest balance in the reason, with the case, its inputs, the model or spreadsheet with its version, and the date. If no forecast has been run, the check stays open."
+    },
+    {
      "id": "OBS_LIQ_MIT_001",
      "question": "Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking by an owner to pay in cash, or a standby line signed with a bank?",
      "answer": "yes_no",
@@ -19329,7 +19615,7 @@
       ]
      },
      "ask": "How long does it take from the day you pay for your inputs to the day your customers pay you? If the figure is not to hand, we can work it out from your stock, receivables and payables.",
-     "note": "Where the monthly figures allow it, work the cycle out at the seasonal peak as well as at the year-end, and say which date each figure is for. Give days of stock, receivables and payables separately, and set payable days against the suppliers' terms."
+     "note": "Where the monthly figures allow it, work the cycle out at the seasonal peak as well as at the year-end, and say which date each figure is for. Give days of stock, receivables and payables separately, and set payable days against the suppliers' terms. Take stock and payables over the cost of goods sold and receivables over revenue, and say so."
     },
     {
      "id": "OBS_WC_002",
@@ -20277,7 +20563,7 @@
       ]
      },
      "if_unknown": "Without a category, the lender does not know what depth of assessment its standard asks for, and the claim stays open.",
-     "note": "A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The category is a judgement by the lender's environmental and social specialist. Category A does not by itself contradict the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category A deal at all, say so in the reason, because the claim then fails whatever the assessment finds."
+     "note": "A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The category is a judgement by the lender's environmental and social specialist. Until the specialist has set it, a category that the team proposes, with its reasons, goes into the draft and into a note on this check, not into an answer. Category A does not by itself contradict the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category A deal at all, say so in the reason, because the claim then fails whatever the assessment finds."
     },
     {
      "id": "OBS_ES_006",

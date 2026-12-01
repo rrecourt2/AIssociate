@@ -13,7 +13,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 
 from aissociate import assess, files, pages, standard, store  # noqa: E402
-from aissociate.__main__ import fact_lines, main, plain  # noqa: E402
+from aissociate.__main__ import fact_lines, main, plain, show_memo  # noqa: E402
 
 EXAMPLE = os.path.join(ROOT, "examples", "cedar-foods")
 MAX_STATUS_WORDS = 1600  # what status prints on this example, which each conversation starts from. Proposed, for the owner to confirm
@@ -251,10 +251,13 @@ class Deal(unittest.TestCase):
         deal, newer = self.copy(), files.packaged_standard()
         before, newer["version"] = newer["version"], "9.9.9"
         newer["indicators"] = [ind for ind in newer["indicators"] if ind["id"] != "CAS_COST_001"]
+        for check in [check for ind in newer["indicators"] for check in ind["checks"] if check["id"] == "OBS_REV_003"]:
+            check["note"] = "Half is a guide."
         with mock.patch.object(files, "packaged_standard", return_value=newer):
             _, said = run("upgrade", deal)
         self.assertIn("- F-012: OBS_COST_004", said)  # the answer stays in the fact and no longer counts
         self.assertIn("Checks that are gone: OBS_COST_001 (CAS_COST_001)", said)  # and what the new standard changed is listed
+        self.assertIn("Checks that changed: OBS_REV_003 (CAS_REVENUE_001, note).", said)  # with the fields to read again
         memory = files.read_json(deal, files.MEMORY)
         self.assertEqual((memory["deal"]["standard"], memory["log"][-1]["changed"]), ("9.9.9", {"DEAL": {"standard": before}}))
         self.assertEqual(store.verify(memory), [])
@@ -308,6 +311,13 @@ class Deal(unittest.TestCase):
         self.assertEqual(run("show", deal, "text", "S-004", "2")[1], "Borrowings 1,300\n")
         self.assertEqual(run("show", deal, "text", "S-004", "page", "2")[1], "Borrowings 1,300\n")
         self.assertEqual(run("show", deal, "text", "S-004", "revenue")[1], "- page 1: Revenue 4,060\n- page 3: Revenue by region\n")
+        run("add", deal, self.handed({"sources": [{"id": "S-004", "page_offset": 1}]}))  # the pages are printed one lower than the PDF's
+        self.assertEqual(run("show", deal, "text", "S-004", "printed", "1")[1], "Borrowings 1,300\n")
+        self.assertEqual(run("show", deal, "text", "S-004", "borrowings")[1], "- page 2 (printed 1): Borrowings 1,300\n")
+        every = run("show", deal, "text", "all", "borrowings")[1]  # the same words in every text: before saying that no document has them
+        self.assertIn("## S-004 Scan\n- page 2 (printed 1): Borrowings 1,300\n", every)
+        self.assertIn("## S-002 Annual report 2025\n- page 1: Note 18, borrowings.", every)
+        self.assertIn("## S-001 Teaser\nNothing found.\n", every)
         self.assertTrue(run("show", deal, "text", "S-002", "4,060")[1].startswith("- page 1: Note 5, revenue."))  # an original in .md
         files.write(deal, "Internal/sources/extracts/scan.txt", "===== page 2 =====\n[read from the page]\n| Cash | 512 |\n[end]\n")
         run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cash was KES 512m.", "source": "S-004",
@@ -383,6 +393,17 @@ class Deal(unittest.TestCase):
                                                                           {"check": "OBS_REV_004", "value": 9}]}]}))
         run("pages", deal)
         self.assertNotIn(note, files.read(deal, "Internal/wiki/checks.md"))  # the answer takes its place
+        run("adjust", deal, self.handed({"do": "note", "target": "OBS_REV_004", "for": "P-001", "by": "assistant",
+                                         "reason": "The teaser gave a first figure (F-005)."}))  # a note that names a replaced fact
+        self.assertNotIn("OBS_REV_004: names F-005", run("check", deal)[1])  # is not reported once its check is answered: it shows nowhere
+        run("add", deal, self.handed({"facts": [{"id": "F-008", "answers": [{"check": "OBS_REV_001", "value": True}]}]}))
+        self.assertIn("- OBS_REV_004: names F-005, which is outdated (replaced by F-008)", run("check", deal)[1])
+        run("add", deal, self.handed({"facts": [{"id": "F-008", "add": {"answers": [{"check": "OBS_REV_004", "value": 9}]}}],
+                                      "sources": [{"id": "S-002", "add": {"map": [{"at": "note 18", "topic": "debt", "gist": "All in shillings."}]}}]}))
+        memory = files.read_json(deal, files.MEMORY)  # "add" adds to a list the record holds already, and sends nothing again
+        self.assertEqual([answer["check"] for answer in memory["facts"]["F-008"]["answers"]], ["OBS_REV_001", "OBS_REV_004"])
+        self.assertEqual([entry["at"] for entry in memory["sources"]["S-002"]["map"]][-2:], ["note 18", "note 18"])
+        self.assertIn("unknown field 'add'", run("add", deal, self.handed({"facts": [{"id": "F-008", "add": {"statement": "More."}}]}))[1])
 
     def test_where_claims_stand(self):
         memory, std = self.memory(), standard.effective(self.deal)
@@ -437,8 +458,85 @@ class Deal(unittest.TestCase):
         self.assertEqual(again(), [])
         wanted = {(call["check"], call["wanted"]) for call in assess.called_for(rows, memory, std)}
         self.assertEqual(wanted, {("OBS_INPUT_001", "a link of kind supplies_to"), ("OBS_DEBT_001", "a link of kind lends_to")})
+        memory["subjects"].update({"G-001": {"kind": "group", "name": "Cedar group"}, "P-009": {"kind": "party", "name": "A bank"}})
+        memory["links"]["R-900"] = {"from": "P-001", "type": "member_of", "to": "G-001", "state": "confirmed"}
+        owes = [{"check": "OBS_DEBT_001", "for": "G-001", "state": "answered", "value": True}]  # the group owes money: a lender is called for
+        self.assertEqual(len(assess.called_for(owes, memory, std)), 1)
+        memory["links"]["R-901"] = {"from": "P-009", "type": "lends_to", "to": "P-001", "state": "confirmed"}  # linked to the company that
+        self.assertEqual(assess.called_for(owes, memory, std), [])  # owes the debt, a member of the group: that is the group's lender
+        same = pages.claim_lines([currency, dict(currency, **{"for": "P-003"})], memory, std)  # two parties with the same signal: one line
+        self.assertIn("- **Risk signal:** Currency risk (Cedar Foods Ltd; Bluegate Supermarkets). The answer goes against", same[0])
         memory["subjects"]["J-001"]["kind"] = "asset"  # without a project, the spending plan calls for one
         self.assertIn(("OBS_CAPEX_PLAN_001", "a project"), {(c["check"], c["wanted"]) for c in assess.called_for(rows, memory, std)})
+
+    def test_the_case_by_the_parts_of_a_memo(self):
+        said = run("show", self.deal, "memo")[1]
+        self.assertIn("## 3. Financials\n\nThree years and the latest period side by side", said)  # each part says what it holds
+        self.assertIn("- **Profitability (Cedar Foods Ltd)**, robustness claim: challenged, with 1 of its 3 tests answered.\n  - Against: The party's margin has held over "
+                      "the last two years [OBS_COST_004, F-012].\n  - Still to test: OBS_COST_007, OBS_COST_008.", said)
+        self.assertIn("  - Risk signal: No more than a small part of the party's debt is owed in a currency other than that of the cash "
+                      "flow that services it [OBS_FX_008, F-007].\n  - Mitigants not known: OBS_FX_PASSTHROUGH_001,", said)
+        self.assertIn("  - Decision D-002: Cedar is to propose how it will cover the euro loan", said)
+        self.assertIn("  - Still to test: OBS_FX_009, OBS_FX_CAPEX_001; 2 more wait for an earlier answer.", said)
+        self.assertIn("- **Key customer (Cedar Foods Ltd sells_to Bluegate Supermarkets)**, robustness claim: not tested, with 1 of its 5 tests answered.", said)
+        self.assertIn("  - In favour: The customer pays on time [OBS_OFFTAKER_004, F-014] (own word).", said)  # with what it rests on
+        self.assertIn("  - Measured: What is the total debt outstanding, including leases and shareholder loans? 1300 KES m [OBS_DEBT_002, F-011].", said)
+        self.assertIn("- Not tested: for the opportunity: Impact and additionality, Development outcomes reached.", said)
+        self.assertIn("## 10. Values by date", said)  # last, what the record holds under a label: the material of the tables
+        self.assertIn("- **Cedar Foods Ltd**\n  - Legal name: Cedar Foods Ltd at 2026-10-20 [F-001]\n", said)
+        self.assertIn("  - Revenue: 4060 KES m at 2025-12-31 [F-008]\n", said)
+        self.assertIn("## 8. Risks and mitigants", said)  # what the decision turns on, drawn together
+        self.assertIn("- Profitability (Cedar Foods Ltd): challenged, in part 3.\n- Currency risk (Cedar Foods Ltd): under a risk signal, in part 3.", said)
+        self.assertIn("- Agreed action: D-002: Cedar is to propose", said.split("## 9. Decision")[1])
+        one = run("show", self.deal, "memo", "impact")[1]  # one part alone
+        self.assertTrue(one.startswith("## 7. Impact and additionality") and one.count("\n## ") == 0)
+        self.assertIn("show memo takes no part, or one of: transaction, business,", run("show", self.deal, "memo", "nothing")[1])
+        deal = self.copy()  # an institution gives the parts of its own memo. A claim it leaves out stays visible
+        path = os.path.join(deal, files.INSTITUTION)
+        layer = dict(files.read_json(deal, files.INSTITUTION), memo={"parts": [
+            {"id": "credit", "title": "Credit", "claims": ["CAS_FX_001"]}, {"id": "ask", "title": "The ask", "draws": "decision"}]})
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(layer, f)
+        own = run("show", deal, "memo")[1]
+        self.assertIn("## 1. Credit\n\n- **Currency risk (Cedar Foods Ltd)**", own)
+        self.assertIn("## 3. In no part of the memo", own)
+        self.assertIn("- **Profitability (Cedar Foods Ltd)**", own.split("## 3. In no part of the memo")[1])
+        memory, std = files.read_json(deal, files.MEMORY), standard.effective(deal)  # two that stand the same share one entry
+        rows, out = assess.assess(memory, std), io.StringIO()
+        with contextlib.redirect_stdout(out):
+            show_memo(memory, std, rows + [dict(row, **{"for": "P-003"}) for row in rows if row["indicator"] == "CAS_FX_001"], ["credit"])
+        self.assertIn("- **Currency risk (Cedar Foods Ltd; Bluegate Supermarkets)**, robustness claim: not tested, with 0 of its 5 tests answered.", out.getvalue())
+        run("adjust", deal, self.handed([{"do": "change", "target": "CAS_FX_001", "set": {"type": "necessary", "basis": "observed"}, "reason": "A test."},
+                                         {"do": "change", "target": "part:credit", "set": {"title": "Credit risk"}, "reason": "Its name here."}]))
+        run("add", deal, self.handed({"facts": [{"id": "F-007", "answers": [{"check": "OBS_FX_009", "value": False}]}]}))
+        own = run("show", deal, "memo")[1]  # a part can be changed like a stage, and a necessary condition that fails is said first
+        self.assertIn("## 1. Credit risk", own)
+        self.assertIn("- A necessary condition is challenged: Currency risk (Cedar Foods Ltd). The deal cannot go ahead as specified", own)
+        std = standard.effective(self.deal)
+        std["memo"]["parts"][0]["claims"] += ["CAS_FX_001", "CAS_NOTHING_001"]
+        self.assertEqual([line for line in standard.problems(std) if "memo" in line], [
+            "the memo names CAS_FX_001, which is in two parts", "the memo names CAS_NOTHING_001, which is no indicator"])
+        base = files.read_json(deal, files.BASE)  # a folder whose standard came before the index says how to get it
+        del base["memo"]
+        with open(os.path.join(deal, files.BASE), "w", encoding="utf-8") as f:
+            json.dump(base, f)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({key: value for key, value in layer.items() if key != "memo"}, f)
+        self.assertIn("holds no index of a memo. Bring it in with: upgrade <folder>", run("show", deal, "memo")[1])
+
+    def test_a_favourable_answer_is_held_against_the_note_of_its_check(self):
+        deal = self.copy()
+        said = run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "The three largest customers bring in 45% of revenue.",
+                                                        "source": "S-002", "answers": [{"check": "OBS_REV_003", "value": False},
+                                                                                       {"check": "OBS_COST_007", "value": False}]}]}))[1]
+        self.assertIn("Note: OBS_REV_003 is now answered in favour of its claim. Hold the answer against what its note asks: Half is a guide.", said)
+        self.assertNotIn("Note: OBS_COST_007", said)  # an answer against a claim is believed whatever it rests on
+
+    def test_a_mark_that_names_a_replaced_fact_is_reported(self):
+        deal = self.copy()
+        run("adjust", deal, self.handed({"do": "change", "target": "OBS_REV_001", "by": "assistant", "reason": "Marked as material.",
+                                         "set": {"matters": "Revenue is the base of the case (F-005)."}}))
+        self.assertIn("- OBS_REV_001: names F-005, which is outdated (replaced by F-008)", run("check", deal)[1])
 
     def test_not_now_lasts_until_the_stage_changes(self):
         memory = self.memory()
@@ -499,7 +597,7 @@ class Deal(unittest.TestCase):
             with open(os.path.join(deal, path), "w", encoding="utf-8") as f:
                 f.write("---\ntitle: Revenue\nabout: CAS_REVENUE_001\n---\n\n## What we know\n\n" + text)
             lone = "Internal/wiki/topics/revenue.md: no other page links to it"  # true of this page in every case below
-            said = pages.problems(deal, files.read_json(deal, files.MEMORY))
+            said = pages.problems(deal, files.read_json(deal, files.MEMORY), standard.effective(deal)["checks"])
             self.assertIn(lone, said)
             return [line for line in said if line != lone]
 
@@ -534,6 +632,19 @@ class Deal(unittest.TestCase):
             self.assertEqual(run("check", deal, other)[1], said)
         self.assertIn("is no page of the wiki and no draft", run("check", deal, "Wiki.html")[1])
         self.assertTrue(found("The fleet counts 13 trucks [F-019].\n")[0].endswith("paragraph holds"))  # 13 only in an ID it cites
+        # A page that a text refers to is no figure, and a fact's page backs none.
+        run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cedar owns its trucks.", "source": "S-002", "place": "page 47"}]}))
+        self.assertEqual(found("Revenue was KES 4,060m (p. 22), and the debt is on pages 31 to 33 [F-008].\n"), [])
+        self.assertTrue(found("Cedar has 47 trucks [F-021].\n")[0].endswith("paragraph holds"))
+        # The standard's own figure, such as a reference point, passes beside the check it belongs to.
+        self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times: see OBS_DS_003.\n"), [])
+        self.assertIn("has 1.2, which no record", found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times.\n")[0])
+        run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cash flow covered debt service 0.9 times in 2025.", "source": "S-002",
+                                                 "said_by": "inference", "answers": [{"check": "OBS_DS_003", "value": 0.9}]}]}))
+        self.assertEqual(found("The cover was 0.9 times, against 1.2 [F-022].\n"), [])  # and beside a fact that answers that check
+        self.assertEqual(found("The cover was 0.9 times, against 1.2 (OBS_DS_003) [F-022].\n", "Internal/outputs/cip.md"), [
+            "Internal/outputs/cip.md: names OBS_DS_003. Whoever reads a draft does not know a check by its ID: say what it asks"])
+        os.remove(os.path.join(deal, "Internal", "outputs", "cip.md"))
         # The drafts are read the same way.
         self.assertIn("Internal/outputs/fp.md", found("Revenue was KES 5,555m [F-008].\n", "Internal/outputs/fp.md")[0])
         self.assertEqual(found("Revenue was KES 5,555m [F-008].\n", "Internal/outputs/fp.md"),  # a draft that went out is left alone

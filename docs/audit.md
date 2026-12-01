@@ -1,10 +1,10 @@
 # Audit note
 
-For whoever reviews AIssociate before it is used inside an institution. Version 0.12.0, 1 December 2026.
+For whoever reviews AIssociate before it is used inside an institution. Version 0.13.0, 1 December 2026.
 
 ## What the tool is
 
-AIssociate is a set of instructions for an AI assistant and a command-line program of 2,587 lines of Python in seven files, in the folder `aissociate`. The tool implements the Bankability DDQ, the adjustable list of checks that the files call the standard. It uses the Python standard library only. It has no installer, no service, no background process and no configuration file. Beside the code the folder holds two files of data: the standard, and the template of the view for a browser.
+AIssociate is a set of instructions for an AI assistant and a command-line program of 2,739 lines of Python in seven files, in the folder `aissociate`. The tool implements the Bankability DDQ, the adjustable list of checks that the files call the standard. It uses the Python standard library only. It has no installer, no service, no background process and no configuration file. Beside the code the folder holds two files of data: the standard, and the template of the view for a browser.
 
 It is run by a person or by an AI assistant, one command at a time, on one deal folder. Each command reads files in that folder, computes, prints text, and in some cases writes files in that folder. Then it ends.
 
@@ -43,7 +43,7 @@ The file holds the whole record of the deal. It is internal, like the folder it 
 - any module other than `files.py` uses `open` or `os`;
 - `files.py` uses anything of `os` other than `os.path`, `os.replace`, `os.makedirs`, `os.walk` and `os.sep`;
 - a function in `files.py` other than `write`, `move` and `make_folder` changes the disk or opens a file for anything but reading, or one of those three does not check its path;
-- the tool grows beyond seven Python files, 2,600 lines, or 100 lines in one function;
+- the tool grows beyond seven Python files, 2,750 lines, or 100 lines in one function;
 - on Python 3.12 or later, a module opens an f-string inside another: before 3.12 Python cannot read one that reuses the quotes or runs over lines, and the tool promises 3.9.
 
 ## The record of changes

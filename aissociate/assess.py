@@ -386,7 +386,8 @@ def called_for(rows, memory, std):
             if not (call.get("answered") or value == call.get("is") or (isinstance(value, list) and call.get("is") in value)):
                 continue
             link = memory["links"].get(row["for"])
-            ends = {link["from"], link["to"]} if link else {row["for"]}
+            ends = {link["from"], link["to"]} if link else {row["for"]} | {  # what a member of a group has, the group has
+                member["from"] for member in memory["links"].values() if member["type"] == "member_of" and member["to"] == row["for"]}
             sides = [call["end"]] if "end" in call and not link else ["from", "to"]  # the end the subject must be
             kinds = {sid: subject["kind"] for sid, subject in live(memory).items()}
             there = (call["kind"] in kinds.values() if "kind" in call

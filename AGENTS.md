@@ -43,10 +43,10 @@ Tell the owner where they disagree. A difference between the list and the paper 
 
 | What | Limit | Held in |
 |---|---|---|
-| The tool | 2,600 lines of Python today, and never more than 3,000 without the owner's word. Seven files. 100 lines in a function. | `tests/test_audit.py` |
+| The tool | 2,750 lines of Python today, and never more than 3,000 without the owner's word. Seven files. 100 lines in a function. | `tests/test_audit.py` |
 | The list | 1,200 checks in 100 claims. An institution's own checks and a deal's own do not count. | `tests/test_standard.py` |
 | Checks without a condition | 220, so that the list grows by conditional checks. Proposed, for the owner to confirm. | `tests/test_standard.py` |
-| What an AI assistant reads | `status` on the Cedar Foods example: 1,600 words. `SKILL.md`: 2,500 words. The whole guide, with its references: 13,500 words. All three proposed, for the owner to confirm. | `tests/test_tool.py`, `tests/test_audit.py` |
+| What an AI assistant reads | `status` on the Cedar Foods example: 1,600 words. `SKILL.md`: 2,500 words. The whole guide, with its references: 14,400 words. All three proposed, for the owner to confirm. | `tests/test_tool.py`, `tests/test_audit.py` |
 
 Raise a number only in the commit that needs the room, and tell the owner.
 

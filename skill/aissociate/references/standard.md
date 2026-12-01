@@ -29,10 +29,10 @@ An answer against a claim is believed whatever it rests on. A favourable answer 
 - **Size.** Where the thing a test asks about is too small to matter for repayment, give the favourable answer and say in the fact how small it is: "One supplier credit in euros, KES 4m, 0.3% of all debt." A size named in a question, such as "about a tenth", is a guide.
 - **Answer a test as soon as it is decided.** If today's debt already goes against a test that speaks of "after this loan", record the answer now and say that it is before the new loan. An answer in favour waits for the terms: record today's figure as a fact and leave the test open.
 - **Not asked yet is not a no.** A test that asks whether something exists, such as a maintenance plan, is answered no when the company says there is none, or when the place that would hold it has been searched.
-- **One case can decide a test against the claim. A favourable answer needs the whole.** If a test asks about five years and the documents cover three, a bad year among the three decides it. Three good years do not: record the figures and ask for the rest.
+- **One case can decide a test against the claim. A favourable answer needs the whole.** If a test asks about five years and the documents cover three, a bad year among the three decides it. Three good years do not: record the figures and ask for the rest. A milder case than the test names decides it too, where it already fails.
 - **A remedy is not a new answer to the test.** Where a test went against the claim and the company says it has put the matter right, answer the mitigant, or record what it says as a fact that answers nothing. Answer the test again only on evidence that the remedy is in place, with its date: the latest answer takes the place of the finding.
 - **Read the open tests of a claim before you rely on it**, and answer those the record already decides.
-- **An answer that turns on your reading** of an accounting or a legal question is an inference. Say so in the fact, and list it in the working notes for the analyst to confirm.
+- **An answer that turns on your reading** of an accounting or a legal question, or on your estimate of an input the documents leave out, is an inference. Give the cautious end as the answer and the range in the statement. Say so in the fact, and list it in the working notes for the analyst to confirm.
 - **Some questions ask for description**: how the business earns its money (`OBS_BUSINESS_MODEL_001`), what is particular about it (`OBS_BUSINESS_MODEL_002`), what the project is (`OBS_FEAS_008`). Their answers feed the pages. Answer them early, and ask early what an owner owes and receives on its own account (`OBS_GROUP_011`, `OBS_GROUP_012`).
 
 ## Who is asked what
@@ -82,7 +82,7 @@ The page of checks then starts with "What matters most": one row for each of the
  "reason": "Only figures for the group exist. The company's own figures are asked in Q-004."}
 ```
 
-The note answers nothing and keeps the check on the list. It is shown beside the open check on the page of checks, in `status` where the check is among those listed (`--all` lists every one) and in `show <deal> <check>`, and no longer once the check is answered. A new note for the same check and subject replaces the old one. The records it names count as cited in the browser view and in `show <ID>`, which lists the check among what uses them, but not in `show <deal> uncited`, which is about the wiki's pages.
+For a check about the opportunity, `"for"` is `"DEAL"`. The note answers nothing and keeps the check on the list. It is shown beside the open check on the page of checks, in `status` where the check is among those listed (`--all` lists every one) and in `show <deal> <check>`, and no longer once the check is answered. A new note for the same check and subject replaces the old one. The records it names count as cited in the browser view and in `show <ID>`, which lists the check among what uses them, but not in `show <deal> uncited`, which is about the wiki's pages.
 
 ## Evidence and kinds of source
 
@@ -92,7 +92,7 @@ So choose the kind of a source for what the document is. An annual report that i
 
 ## A decision that covers a check
 
-- **A gap with an agreed action**: a condition, a covenant or a task. Record a decision that `covers` the check and names the `owner` and the `due` date. Name in `about` the subject or the link the check is asked of, or leave `about` out to cover the check for everyone it is asked of.
+- **A gap with an agreed action**: a condition, a covenant, a task or a date to look again, such as a permit that is applied for. Record a decision that `covers` the check and names the `owner` and the `due` date. Name in `about` the subject or the link the check is asked of, or leave `about` out to cover the check for everyone it is asked of.
 - **Settled for one subject**: one lender's ranking cannot matter here, or a customer is too small to count. Record a decision that `covers` the check, with the reason, and without an owner or a date. Name in `about` the ID of the subject or the link the check is asked of: `show <deal> <check>` names it, and `show <deal> subjects` or `links` gives its ID. For a check on an owner's tie that is the `owns` link, not the owner. The check then shows as `off` there, and stays asked of the others. Where a fact already answers it, the answer stays and the decision shows beside it. Do this on the analyst's word. A check the institution has locked cannot be settled this way. `add` prints a `Note:` when a decision covers a check for a subject it is not asked of.
 - **A check that opens others is answered, not settled.** For a plant that carries little, answer `OBS_ASSET_007` no, and the checks on its condition fall away.
 
@@ -126,7 +126,7 @@ The tool refuses a `change` or a `switch_off` of what the institution has locked
 
 ## A newer standard, or an older folder
 
-`upgrade` puts the standard that comes with the tool into the deal folder. It moves the pages of an older wiki to the folders this version uses, and takes the records to the names the standard now uses. It prints the answers that name a check which no longer exists, and the checks that are new, gone and changed, or how many where there are more than 40, and writes the pages again.
+`upgrade` puts the standard that comes with the tool into the deal folder. It moves the pages of an older wiki to the folders this version uses, and takes the records to the names the standard now uses. It prints the answers that name a check which no longer exists, and the checks that are new, gone and changed, each changed one with the fields that changed, or how many where there are more than 40, and writes the pages again.
 
 - Such an answer no longer counts. Look at the new checks of the same indicator. Where the fact decides one, add that answer to the fact. Where none fits, send the fact's `id` with its `answers` without the old one.
 - Read the changed checks that are already answered, which `upgrade` names where what is asked or what an answer means has changed: an answer may no longer fit its question.
@@ -135,4 +135,4 @@ The tool refuses a `change` or a `switch_off` of what the institution has locked
 
 ## The institution's layer
 
-`Internal/record/institution.json` holds what the institution set for all its deals: its names for the stages, its own checks, what it locked, and the fields of its systems. Do not change it. `show <deal> sheet` prints each system with its fields: the value, the fact and the source, or **missing**. To fill a field, add its ID to a fact's `fills`.
+`Internal/record/institution.json` holds what the institution set for all its deals: its names for the stages, its own checks, what it locked, the parts of its memo, and the fields of its systems. Do not change it. `show <deal> sheet` prints each system with its fields: the value, the fact and the source, or **missing**. To fill a field, add its ID to a fact's `fills`.

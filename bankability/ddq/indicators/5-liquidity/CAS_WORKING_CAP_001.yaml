@@ -37,7 +37,7 @@ checks:
     to hand, we can work it out from your stock, receivables and payables.
   note: Where the monthly figures allow it, work the cycle out at the seasonal peak as well as at the year-end, and say
     which date each figure is for. Give days of stock, receivables and payables separately, and set payable days against
-    the suppliers' terms.
+    the suppliers' terms. Take stock and payables over the cost of goods sold and receivables over revenue, and say so.
 - id: OBS_WC_002
   question: Do the party's customers pay, on average, within the credit terms the party gives them (days of receivables
     no longer than those terms)?

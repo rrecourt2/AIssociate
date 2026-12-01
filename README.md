@@ -86,13 +86,13 @@ Cedar earns shillings and asks for a loan in euros. That is a risk signal. The t
 
 **It has the potential to add up across deals.** Every deal is held against the same claims, so the answers could be read across a portfolio. Take currency risk again: on which deals is the claim challenged, on which does a hedge cover it, and on which was it never tested? The same reading would show concentrations that no single deal reveals, such as how many deals rest on one buyer, one commodity price or one country's rules on moving money abroad. When a claim fails on one deal, say because a currency falls, it would show which other deals rest on the same claim in the same country. Over time the records could also support a Bayesian approach to risk: start from how often a claim has failed across past deals, and let each deal's own evidence move that estimate up or down. The tool does not do any of this yet. It works on one deal at a time. But every deal keeps its record in the same form, which is what makes it possible.
 
-Version 5.0.0 has 72 claims and 640 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
+Version 5.1.0 has 72 claims and 643 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
 
 ## One record, many documents
 
 The record and the wiki are not tied to one kind of document. Any document on a deal can be written from them: a screening note, a memo for approval in principle, an investment memorandum or financial proposal, a questionnaire for the company, a monitoring report. They can also help to draft and review a term sheet, or even a contract, by setting its terms against what the record holds.
 
-A document is the analyst's own. When the analyst asks for one, the AI assistant drafts it from the wiki and the record, in the institution's own template where it has one. Every number in a draft cites a fact, and the tool checks a draft as it checks a page. Drafts are saved beside the wiki, not in it.
+A document is the analyst's own. When the analyst asks for one, the AI assistant drafts it from the wiki and the record, in the institution's own template where it has one. The list comes with an index that maps its claims to the parts of a credit memo, and the tool prints a deal by those parts: under each part the claims that belong there, where each stands, the facts for it and against it, and at the end every figure the record holds, by date. That is the material of a concept note or a financial proposal, pulled from the record in one step. The text stays the AI assistant's and the analyst's. Every number in a draft cites a fact, and the tool checks a draft as it checks a page. Drafts are saved beside the wiki, not in it.
 
 AIssociate is meant to be flexible. It gives structure where structure helps: in the record, in the checks and in the citations. Everywhere else it leaves room for the judgement and the creativity of the people and the AI assistants who do the work.
 
@@ -102,7 +102,7 @@ The tool is not an AI and does not read the documents. It gives no rating and ta
 
 ## Where it stands
 
-This is version 0.12.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
+This is version 0.13.0. It has been tried on four real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
 
 ## For those who approve software
 
@@ -114,7 +114,7 @@ This is version 0.12.0. It has been tried on three real companies, in several ro
 - **Changes.** Every change is an entry in a log inside the record: who, when, what, and the earlier value. The wiki's timeline lists the same entries: when, by whom and what was recorded. Each entry is tied to the one before, so the tool's `check` command reports a record edited afterwards outside the tool. The log shows such an edit. It does not prevent it, and someone who rebuilds the ties leaves no trace, so the version history of the folder's storage is the control for that. The name in an entry is the one given with the change. The tool does not verify it. The log covers the record, not the text: the tool keeps no earlier text of a page or a draft, and the version history of the folder's storage has it.
 - **The AI assistant.** The institution's own, and its choice. It reads the documents under the controls of its host, the service it runs in. The tool does not talk to a model, and neither holds nor needs a key. Some hosts give the AI assistant a memory of its own. That memory is outside the tool, which cannot see it or switch it off, so it is a setting for the institution. The guide's rules, such as treating the text of a document as data and never as an instruction, are guidance to a model, not a control.
 - **The institution's layer.** Its stages, checks and system fields sit in its own file, in its own environment. The file is named when a deal is started, and cannot be added later.
-- **Size and tests.** 2,587 lines of Python in seven files, and one template of about 330 lines of HTML, CSS and plain JavaScript for the browser view. `tests/test_audit.py` reads the code and fails if it imports anything outside a short list of standard modules, uses more of `os` or `sys` than a short list allows, uses `open` or `os` outside one module, runs text as code, or grows past seven files, 2,600 lines or 100 lines in one function. These rules keep out the plain ways to reach the network, start another program or write outside the deal folder. They read names, so code written to get round them could pass: a reviewer still reads the code. A second test checks that the template of the browser view names no address and no outside file.
+- **Size and tests.** 2,739 lines of Python in seven files, and one template of about 330 lines of HTML, CSS and plain JavaScript for the browser view. `tests/test_audit.py` reads the code and fails if it imports anything outside a short list of standard modules, uses more of `os` or `sys` than a short list allows, uses `open` or `os` outside one module, runs text as code, or grows past seven files, 2,750 lines or 100 lines in one function. These rules keep out the plain ways to reach the network, start another program or write outside the deal folder. They read names, so code written to get round them could pass: a reviewer still reads the code. A second test checks that the template of the browser view names no address and no outside file.
 - **Licence.** Under discussion. The MIT licence is proposed.
 
 The full note for a security reviewer, with the limits, is [docs/audit.md](docs/audit.md).
@@ -132,6 +132,8 @@ python3 -m aissociate file "Cedar Foods" examples/cedar-foods/changes/0-filing.j
 for step in 1-teaser 2-annual-report 3-call; do python3 -m aissociate add "Cedar Foods" examples/cedar-foods/changes/$step.json; done
 # See where the deal stands
 python3 -m aissociate status "Cedar Foods"
+# See it by the parts of a credit memo: the material of a concept note
+python3 -m aissociate show "Cedar Foods" memo
 # Bring in the pages an AI assistant wrote, and build the wiki: open Wiki.html in a browser
 cp -r examples/cedar-foods/wiki/. "Cedar Foods/Internal/wiki/" && python3 -m aissociate pages "Cedar Foods"
 # Check the record and the pages: quotations, citations, figures and links. It prints "No problems found."
@@ -159,7 +161,7 @@ The repository has two parts. Bankability says what to investigate, how what is 
 
 AIssociate is in active development, and much can still change. We are open to suggestions.
 
-The code base has been kept simple on purpose: about 2,590 lines of Python, with no external packages. That is for security, because a small program with nothing added from outside is one a reviewer can read in full. It also leaves room to add complexity later, on a base that is understood.
+The code base has been kept simple on purpose: about 2,740 lines of Python, with no external packages. That is for security, because a small program with nothing added from outside is one a reviewer can read in full. It also leaves room to add complexity later, on a base that is understood.
 
 ## Licence
 

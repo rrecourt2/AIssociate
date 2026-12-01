@@ -30,7 +30,7 @@ def load():
     std = read("standard.yaml")
     for name in ("ddq/stages", "ddq/pillars", "ontology/subject-kinds", "ontology/link-types", "ontology/source-kinds"):
         std.update(read(f"{name}.yaml"))  # in this order: it is the order of the built file
-    std["dataroom"] = read("indexes/dataroom.yaml")
+    std["dataroom"], std["memo"] = read("indexes/dataroom.yaml"), read("indexes/memo.yaml")
     paths = sorted(glob.glob(os.path.join(HERE, "ddq", "indicators", "*", "*.yaml")))
     order = [pillar["id"] for pillar in std["pillars"]]
     std["indicators"] = sorted((read(os.path.relpath(p, HERE)) for p in paths), key=lambda ind: order.index(ind["pillar"]) if ind.get("pillar") in order else len(order))
@@ -277,7 +277,8 @@ def wiki_problems(std, texts):
 
 def main():
     std = load()
-    found = problems(std)
+    placed = [iid for part in std["memo"]["parts"] for iid in part.get("claims", [])]
+    found = problems(std) + [f"{ind['id']} is in no part of the memo: give it one in indexes/memo.yaml" for ind in std["indicators"] if ind["id"] not in placed]
     if found:
         sys.exit("\n".join(found))
     with open(JSON_PATH, "w", encoding="utf-8") as f:

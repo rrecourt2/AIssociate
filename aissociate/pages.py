@@ -189,7 +189,7 @@ def claim_lines(found, memory, std):
     for claim in found:
         ind = std["by_id"][claim["indicator"]]
         counts[claim["stands"]] = counts.get(claim["stands"], 0) + 1
-        about = f"{ind['title']} ({name_of(claim['for'], memory)})"
+        about, mine = f"{ind['title']} (\0)", []  # the name comes last: lines that differ only in whom they are about become one
         if claim["stands"] == "challenged":
             tested = "; ".join(f"{std['checks'][cid]['assumption']} [{cid}]" for cid in claim["against"])
             parts = [f"- **Challenged:** {about}. The claim: {ind['claim']} The answers go against: {tested}."]
@@ -202,12 +202,16 @@ def claim_lines(found, memory, std):
                 parts.append(f"Mitigants not known yet: {', '.join(unknown)}.")
             if claim["actions"]:
                 parts.append(f"Decision: {', '.join(claim['actions'])}.")
-            lines.append((0, " ".join(parts)))
+            mine.append((0, " ".join(parts)))
         elif claim["stands"] == "contested":
-            lines.append((1, f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}."))
-        lines += [(2, line) for line in signals(claim, about, std, "[{}]")]
-        lines += [(3, f"- **Look again:** {about}. {reason}.") for reason in claim["look_again"]]
-    lines = [line for _, line in sorted(lines, key=lambda ranked: ranked[0])]
+            mine.append((1, f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}."))
+        mine += [(2, line) for line in signals(claim, about, std, "[{}]")]
+        mine += [(3, f"- **Look again:** {about}. {reason}.") for reason in claim["look_again"]]
+        lines += [(rank, line, name_of(claim["for"], memory)) for rank, line in mine]
+    merged = {}
+    for rank, line, name in sorted(lines, key=lambda ranked: ranked[0]):
+        merged.setdefault(line, []).append(name)
+    lines = [line.replace("\0", "; ".join(names)) for line, names in merged.items()]
     said = sum(claim["own_word"] for claim in found)
     if counts:
         lines.append("- **Claims:** " + ", ".join(f"{counts[name]} {name}" for name in VERDICTS if name in counts)
@@ -328,6 +332,18 @@ def key_values(ids, memory, here):
         rows += [f"| {label}{whose} | {shown(fact.get('value', ''))} {fact.get('unit', '')}".rstrip()
                  + f" | {fact.get('as_of', '')} | {fid} |" for label, (fid, fact) in latest.items()]
     return ["| Key value | Value | As of | Fact |", "|---|---|---|---|", *rows] if rows else []
+
+
+def values_by_date(memory):
+    """Every current value that a fact holds under a label, by whom it is about: a line for each label, in the order of its dates."""
+    held = {}
+    for fid, fact in memory["facts"].items():
+        if fact["state"] == "current" and fact.get("label"):
+            when = str(fact.get("as_of") or memory["sources"][fact["source"]].get("date") or "no date")
+            held.setdefault(fact["about"], {}).setdefault(fact["label"], []).append(
+                (when, f"{shown(fact.get('value', ''))} {fact.get('unit', '')}".strip() + f" at {when} [{fid}]"))
+    return [line for rid, labels in held.items() for line in (
+        f"- **{name_of(rid, memory)}**", *(f"  - {label}: " + "; ".join(text for _, text in sorted(series)) for label, series in labels.items()))]
 
 
 def cited_sources(text, memory, here):
@@ -591,10 +607,11 @@ def refresh(deal, memory, std, rows, held):
 
 
 def numbers(text):
-    """The numbers in a text, leaving out those inside the ID of a record or a check, and inside a link's target. Each
-    as written, then with its scale word applied, and the step it is written to: "2.5bn" is (2.5, 2.5e9, 1e8)."""
+    """The numbers in a text, leaving out those inside the ID of a record or a check, inside a link's target, and the pages
+    a text refers to, as in "p. 272" or "pages 134 to 145". Each as written, then with its scale word applied, and the step
+    it is written to: "2.5bn" is (2.5, 2.5e9, 1e8)."""
     found = set()
-    for token, word in NUMBER.findall(re.sub(r"\]\([^)]*\)|\b[A-Z]+_\w+", " ", ID.sub("", text))):
+    for token, word in NUMBER.findall(re.sub(r"\]\([^)]*\)|\b[A-Z]+_\w+|\b(?i:pp?\.|pages?)\s?\d+(?:\s?(?:[-–]|to)\s?\d+)?", " ", ID.sub("", text))):
         token, scale = token.replace(",", "").rstrip("."), SCALE.get(word.strip().lower(), 1)
         try:
             found.add((float(token), float(token) * scale, 10 ** -len(token.partition(".")[2]) * scale))
@@ -627,10 +644,10 @@ def where_held(loose, holders):
     return "".join(f". {hint}" for hint in hints)
 
 
-def problems(deal, memory):
+def problems(deal, memory, checks):
     """What looks wrong on the pages and in the drafts: citations and links that lead nowhere, citations of a record that
-    was replaced and is not marked so, numbers that no record cited in the same paragraph holds, and a page that no
-    other page links to."""
+    was replaced and is not marked so, numbers that neither a record cited in the same paragraph nor a check named there
+    holds, and a page that no other page links to."""
     found, pages, reached = [], all_pages(deal), set()
     there = set(files.listing(deal, files.WIKI) + files.listing(deal, files.OUTPUTS))
     holders = {}  # each number, and the facts that hold it
@@ -646,6 +663,9 @@ def problems(deal, memory):
         found += [f"{path}: cites {rid}, which does not exist" for rid in cited if not table_of(memory, rid)]
         if len(ID.sub("", body).split()) > 40 and not notes and not any(table_of(memory, rid) for rid in cited):
             found.append(f"{path}: has text and cites nothing")
+        named = sorted(set(re.findall(r"\b[A-Z]+_\w+", body)) & set(checks)) if path.startswith(files.OUTPUTS + "/") else []
+        found += [f"{path}: names {', '.join(named[:5])}" + f" and {len(named) - 5} more" * (len(named) > 5)
+                  + ". Whoever reads a draft does not know a check by its ID: say what it asks"] * bool(named)
         for link in re.findall(r"\]\((?![a-z]+:)([^)#\s]+\.md)", text):  # a link to another page, also in the tool's parts
             target = files.beside(path, decoded(link))
             if path in pages and target != path:
@@ -659,7 +679,8 @@ def problems(deal, memory):
                       if all(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", sentence, re.I) for word in words.split())]
         stale = {}
         for block in blocks(body):
-            marks, held = list(MARKED.finditer(block)), ""
+            marks, held = list(MARKED.finditer(block)), " ".join(  # the standard's own figures, such as a reference point
+                f"{checks[cid]['question']} {checks[cid].get('flag_when', '')}" for cid in set(re.findall(r"\b[A-Z]+_\w+", block)) & set(checks))
             for cite in ID.finditer(block):
                 entry = memory.get(table_of(memory, cite.group()), {}).get(cite.group(), {})
                 word = [mark.group(1).lower() for mark in marks if mark.start() < cite.start()][-1:]  # the nearest before it
@@ -669,7 +690,8 @@ def problems(deal, memory):
                 held += " ".join(f" {value}" for key, value in [*entry.items(), *source.items()]  # not its map of the document
                                  if key not in ("fingerprint", "rev", "value", "answers") and (key != "map" or "map" in entry))
                 unit = str(entry.get("unit", "")).split()[-1:]  # the scale word of a unit such as KES m goes with the value
-                held += f" {entry.get('value', '')}{''.join(unit)}"
+                held += f" {entry.get('value', '')}{''.join(unit)}" + "".join(  # and the reference point of a test it answers
+                    f" {checks[answer['check']].get('flag_when', '')}" for answer in entry.get("answers", []) if answer.get("check") in checks)
             held = numbers(held)  # a figure passes where a record cited beside it holds it, also rounded or with a scale word
             loose = sorted({n for n, value, step in numbers(block) if (value >= 10 or n != int(n)) and not supported((n, value, step), held)})
             if loose and not notes:  # where a cited record holds the same digits, it gives them another scale word

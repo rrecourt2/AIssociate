@@ -121,8 +121,12 @@ def place(memory, change, std, errors):
             if not isinstance(item, dict):
                 errors.append(f"{table}: each entry must be an object")
                 continue
-            fields = {key: value for key, value in item.items() if key not in ("id", "ref")}
+            more = item.get("add")  # entries to add to a list the record holds already, such as a map or its answers
+            more = more if isinstance(more, dict) and set(more) <= {"answers", "map", "fills", "covers", "rests_on", "checks"} else None
+            fields = {key: value for key, value in item.items() if key not in ("id", "ref") and (key != "add" or more is None)}
             rid = item.get("id")
+            for key, entries in (more or {}).items():
+                fields[key] = as_list(memory[table].get(rid, {}).get(key)) + as_list(entries)
             if rid is None:
                 fields = {**defaults.get(table, {}), **fields}
                 prefix = TABLES[table][0] or prefixes.get(fields.get("kind"))
