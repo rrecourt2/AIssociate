@@ -1,7 +1,10 @@
 id: CAS_ENERGY_RESOURCE_001
 title: 'Power: resource'
 pillar: business
-claim: The wind, sun, water or fuel will be there, year after year, in the quantity the projections count on.
+claim: In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a
+  year as poor as one in ten.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [financed_project]
 applies_when:
@@ -62,6 +65,7 @@ checks:
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
   ask: Who prepared the energy yield report? Please share it.
+  if_unknown: Until it is known who made the estimate, the P90 that OBS_ERES_008 tests against is the party's own word.
   note: The report must be in hand, with the name of the firm and its date. A yield figure from the developer or from the
     equipment supplier's own software is not independent.
 - id: OBS_ERES_007
@@ -95,12 +99,34 @@ checks:
     best: [technical_feasibility, consultant_report]
     supporting: [financial_model, financial_projections, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Nobody knows whether the loan would still be paid in a poor year of wind, sun or water.
   note: Paying in full means cash flow available for debt service of at least one times the debt service of that year, before
     any reserve is drawn. The model is the party's own. The case counts as tested once the lender or an independent adviser
-    has run it.
+    has run it. The single-year P90 is a guide to the poor year; an institution can set its own, such as a P99. Leave in
+    the case the yearly loss of output for wear that the projections assume (OBS_ERES_005). Record the case, the poor-year
+    yield used, the model or spreadsheet with its version, who ran it and the date. If no such case has been run, the check
+    stays open.
   leads_to:
   - {indicator: CAS_PROJECTIONS_001, is: false, reason: The downside case has to show what a poor resource year does to
       debt service}
+  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: A debt service reserve or a sponsor's undertaking may carry the
+      project through a poor year}
+- id: OBS_ERES_010
+  question: In the case run for OBS_ERES_008, what is the lowest yearly cover of debt service by cash flow available for
+    debt service over the life of the loan?
+  answer: number
+  unit: times
+  why: A yes or a no to OBS_ERES_008 does not show how close the project comes to missing a payment in a poor year. The
+    lowest cover shows how much room is left.
+  when:
+  - {check: OBS_ERES_008, answered: true}
+  look_in: [03.02.b, 05.01.a]
+  evidence:
+    best: [internal_memo, consultant_report]
+    supporting: [financial_model, financial_projections]
+    stated: [call, analyst_note]
+  note: Take it from the same run as OBS_ERES_008, before any reserve is drawn, and say which year it falls in. Where the
+    model also gives the yield at which the cover falls to one, record it in the reason as a share of the P50.
 - id: OBS_ERES_005
   question: Do the projections lower the plant's output each year for the wear of the equipment, at a rate that the maker's
     warranty or an independent study supports?
@@ -113,6 +139,8 @@ checks:
     supporting: [financial_model, supply_agreement]
     stated: [correspondence, call, analyst_note]
   ask: What yearly loss of output do your projections assume, and what is that rate based on?
+  if_unknown: Nobody knows whether the projections count on more output in the later years of the loan than worn equipment
+    will give.
   note: Record the rate. A flat output over the whole life of the loan is a no. For a plant that burns fuel, the loss shows
     as lower output and as more fuel used for each unit of energy.
 - id: OBS_ERES_009
@@ -132,6 +160,7 @@ checks:
     supporting: [technical_feasibility, company_record]
     stated: [correspondence, call, analyst_note]
   ask: Who supplies the fuel, under what contract, for what quantity and until when? Please share the contract.
+  if_unknown: Until the contract is seen, nothing shows that anyone is bound to deliver the fuel the projections count on.
   note: A contract that is shorter than the loan, or that covers less than the quantity the projections count on, is a no.
     Say what is missing. This covers fuel that is grown or collected, such as biomass, as well as gas, coal and oil.
   leads_to:

@@ -7,7 +7,7 @@ about: CAS_ENERGY_RESOURCE_001
 
 ## What it is
 
-The lender relies on a power project getting the wind, sun, water or fuel that its projections count on, in every year of the loan. A year as poor as one in ten in which the project cannot pay its debt service shows it wrong.
+The lender relies on a power project getting enough wind, sun, water or fuel to pay its debt service in full in every year of the loan, even in a year as poor as one in ten. A case at the single-year P90 in which the project cannot pay shows it wrong, and so does a fuel plant whose fuel no one is bound to deliver.
 
 ## At a glance
 
@@ -30,22 +30,24 @@ The lender relies on a power project getting the wind, sun, water or fuel that i
 
 ## What we know
 
-**How it is tested today.** OBS_ERES_006 splits the route. For a plant on a natural resource, OBS_ERES_001 and OBS_ERES_002 ask what the yield estimate rests on, OBS_ERES_007 records the P90 as a share of the P50, and OBS_ERES_008 tests debt service at the single-year P90. A no leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). For a plant that burns fuel, OBS_ERES_009 asks for a signed supply contract. OBS_ERES_005, on wear, is asked of both. No mitigant follows.
+**How it is tested today.** OBS_ERES_006 splits the route. For a plant on a natural resource, OBS_ERES_001 and OBS_ERES_002 ask what the yield estimate rests on, OBS_ERES_007 records the P90 as a share of the P50, and OBS_ERES_008 tests debt service at the single-year P90, keeping the yearly loss of output for wear that the projections assume. OBS_ERES_010 records the lowest cover in that case. A no to OBS_ERES_008 leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md) and to [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md), where the reserve and the sponsor's undertaking are asked. For a plant that burns fuel, OBS_ERES_009 asks for a signed supply contract, and a no leads to [CAS_INPUT_CONC_001](CAS_INPUT_CONC_001.md). OBS_ERES_005, on wear, is asked of both. No mitigant is asked here.
 
-**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), modelled, with the lender's repayment at stake. The wording names no shock: the reading takes it from OBS_ERES_008, a year as poor as one in ten. OBS_ERES_006 and OBS_ERES_007 are [discovery](../concepts/discovery.md). OBS_ERES_008 is the one [claim test](../concepts/claim-test.md) under this reading. Read to the letter, the claim speaks of the resource, not of debt service, and a no there would be a risk signal. OBS_ERES_001 and OBS_ERES_002 are [risk signals](../concepts/risk-signal.md) on the quality of the estimate. So are OBS_ERES_005, since the resource can be there while the plant turns less of it into power, and OBS_ERES_009, since fuel bought without a contract can still arrive. Today an adverse answer to each marks the claim challenged.
+**In the paper's terms.** A [robustness claim](../concepts/claim.md), modelled, with the lender's repayment at stake: the claim is about every future year, and its shock is a year as poor as one in ten. The basis follows OBS_ERES_008, a case run on a model, which decides the claim most directly for a plant on a natural resource. The other claim tests are observed: OBS_ERES_001, OBS_ERES_002 and OBS_ERES_005 on documents and the model's inputs, and OBS_ERES_009, which decides the claim for a fuel plant, on the contract. OBS_ERES_006 is [discovery](../concepts/discovery.md); OBS_ERES_007 records a figure the test uses, and OBS_ERES_010 the margin (paper, Annex A.1, rule 6). All five checks with an assumption are [claim tests](../concepts/claim-test.md). The earlier reading of OBS_ERES_001, OBS_ERES_002, OBS_ERES_005 and OBS_ERES_009 as [risk signals](../concepts/risk-signal.md) was not kept, because no test here can show that the exposure leaves the claim standing. A P90 drawn from regional data, or from the developer's own figures, is no sound base for OBS_ERES_008. A projection that ignores wear is not settled by OBS_ERES_008, which keeps the projections' own wear, and nothing here runs a case for a fuel plant. And fuel that no one is bound to deliver is tested for availability and price in CAS_INPUT_CONC_001, not here.
 
-**What its tests can and cannot establish.** A yes to OBS_ERES_008 holds only under that P90 and the model it was run on (paper, section 6). The yes/no hides the lowest cover and the yield at which cover falls below one. Nothing tests a resource that declines over the life of the loan. For a fuel plant nothing here tests debt service when fuel is short or dear.
+**What its tests can and cannot establish.** A yes to OBS_ERES_008 holds only under that P90, the wear the projections assume and the model it was run on (paper, section 6); OBS_ERES_010 shows how much room is left, and the institution may choose a harsher year. The P90 is only as good as the data and the review behind it, which is why OBS_ERES_001 and OBS_ERES_002 stand as tests of their own. Nothing tests a resource that declines over the life of the loan, such as a river whose flow falls or a wind farm built upwind. For a fuel plant this claim establishes only that a supplier is bound; whether the fuel arrives at a price the project can bear is left to CAS_INPUT_CONC_001.
 
-**History.** OBS_ERES_007 replaced a check that asked for both yields in one answer (CHANGES.md, checks that were dropped). The power checks apply only to power since version 3.0.1, and are asked of the financed project since 4.1.0.
+**History.** OBS_ERES_007 replaced a check that asked for both yields in one answer (CHANGES.md, checks that were dropped). The power checks apply only to power since version 3.0.1, and are asked of the financed project since 4.1.0. The rebuild reworded the claim to a stated poor year and to debt service, asked OBS_ERES_008 to keep the projections' wear and to record its case, gave it its type and basis, added the margin OBS_ERES_010, and wrote down what not knowing means for each claim test (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Where the projections use the P50, the claim as worded fails in about half the years. Proposal: reword it as robustness to a stated poor year.
-- Proposal: a [mitigant](../concepts/mitigant.md) test on a debt service reserve, opened by a no to OBS_ERES_008.
-- Proposal: a claim test for a fuel plant, on debt service with less fuel or dearer fuel.
+- A [mitigant](../concepts/mitigant.md) test on a debt service reserve, opened by a no to OBS_ERES_008, was not built: OBS_DS_MIT_001 in CAS_DEBT_SERVICE_001 asks it, and OBS_ERES_008 now leads there. That check does not yet open on OBS_ERES_008.
+- A claim test for a fuel plant on debt service with less fuel or dearer fuel was not built: CAS_INPUT_CONC_001 tests the supply and the price of a critical input, and OBS_ERES_009 leads there.
 - OBS_SECTOR_002 goes by where most of the profit comes from, and the guide does not say how to record it for a financed project. A power plant financed for a business in another sector may not be asked these checks. To confirm.
+- To confirm: the reworded claim, and the single-year P90 as the poor year. Some lenders size debt on a P99 for one year, or on a ten-year P90.
+- To confirm: OBS_ERES_010 as the margin, recorded before any reserve is drawn, and OBS_ERES_008 keeping the wear the projections assume rather than a rate set by the lender.
+- To confirm: that OBS_ERES_001, OBS_ERES_002, OBS_ERES_005 and OBS_ERES_009 stay claim tests and not risk signals.
 
 ## Sources
 
-- Paper, section 5 (claim types), section 6 ("What a test can establish").
-- CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.0.
+- Paper, section 5 (claim types), section 6 ("What a test can establish"), Annex A.1 (rules 3 and 6).
+- CHANGES.md, versions 3.0.1, 4.0.1, 4.1.0 and 5.0.0.
