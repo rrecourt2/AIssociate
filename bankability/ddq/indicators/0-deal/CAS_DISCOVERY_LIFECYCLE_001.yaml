@@ -3,6 +3,8 @@ title: Stage of the business
 pillar: deal
 claim: Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure
   as a project.
+type: necessary
+basis: observed
 due_by: screening
 applies_to: [deal]
 matters_more_when:
@@ -14,6 +16,8 @@ look_again_when:
 - {new_source: management_accounts, reason: New management accounts can show that the business has slipped into losses or
     late payment}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: A new capital spending programme changes the stage of the business}
+- {check: OBS_LIFECYCLE_003, is: true, reason: 'A loss or late payment can mean that the business is now in distress, so
+    its stage is answered again'}
 checks:
 - id: OBS_LIFECYCLE_001
   question: What stage is the business in?
@@ -61,6 +65,7 @@ checks:
   options: [current_state, future_state, blended]
   assumption: Repayment is shown on the business as it is today
   flag_when: is future_state
+  tested_by: [OBS_LIFECYCLE_MIT_001]
   why: Projections for the business as it is can be checked against its accounts. Projections for the business as it will
     be hold only if the plan is finished on time, on budget and at the planned output, so the plan has to be examined as
     a project.
@@ -77,7 +82,11 @@ checks:
   note: Compare the first projected year with the last audited year. Revenue, capacity or margin that the model shows and
     the accounts do not belongs to the future state. Choose current_state where the projections hold no planned change.
     Choose blended where they include the planned business, and today's business alone would still cover debt service in
-    every year. Choose future_state where debt service in any year is covered only with the planned business.
+    every year. Choose future_state where debt service in any year is covered only with the planned business. It is a classification
+    that the lender's analyst makes from the model and the accounts. Where the answer is blended, record in the reason the
+    lowest cover of debt service by today's business alone, the year it falls in, and the version of the model it was read
+    from. A future_state answer does not by itself go against the claim. It calls for OBS_LIFECYCLE_MIT_001, which asks
+    whether the step to the planned business is a defined project.
   leads_to:
   - {indicator: CAS_PROJECTIONS_001, is: future_state, reason: The projections describe a business that does not exist yet}
   - {indicator: CAS_FEASIBILITY_001, is: future_state, reason: Whether the planned business can be built and run as projected
@@ -88,6 +97,8 @@ checks:
   answer: yes_no
   assumption: The business makes a profit and pays what it owes on time today
   disproved_by: 'yes'
+  why: Where a business loses money or pays late today, what it earns today does not show that it can carry its debt, whatever
+    stage it was recorded in.
   due_by: concept
   when:
   - {check: OBS_LIFECYCLE_001, is: established}
@@ -99,8 +110,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is the business making a profit this year? Are all suppliers, lenders, salaries and taxes being paid on time at the
     moment?
+  if_unknown: Nobody knows whether today's business still earns and pays enough to carry the debt it has.
   note: Read the latest management accounts and the ageing list of amounts owed to suppliers, not only the last audited
-    year. A party that says yes is believed. If the answer is yes, look at the stage again.
+    year. A party that says yes is believed. If the answer is yes, look at the stage again. A no needs more than the party's
+    word. Name in the reason the accounts, the ageing list and the tax clearance or bank statements that were read, and
+    their dates.
   leads_to:
   - {indicator: CAS_LIQUIDITY_001, is: true, reason: Late payment is the first sign that cash is short}
   - {indicator: CAS_DEBT_001, is: true, reason: A business that pays late has often already missed a payment to a lender}
@@ -108,10 +122,11 @@ checks:
   question: Is the step from today's business to the projected business set out as a project, with a budget, a timetable
     and a named party that answers for its completion?
   answer: yes_no
-  mitigant: true
   assumption: The step from today's business to the projected one is a defined project, with a budget, a timetable and a
     party that answers for completion
   disproved_by: 'no'
+  why: Where repayment needs the business as it will be, the lender relies on the step to it. A step with a budget, a timetable
+    and a party that answers for it can be examined and monitored as a project. A plan without them cannot.
   due_by: diligence
   when:
   - {check: OBS_LIFECYCLE_CONFIRM_002, against: true}
@@ -122,3 +137,8 @@ checks:
     best: [technical_feasibility, epc_contract]
     supporting: [investment_plan, financial_model, board_resolution]
     stated: [business_plan, call, analyst_note]
+  ask: Is the expansion or new build set out with its own budget and timetable, and who is responsible for finishing it?
+  if_unknown: Repayment rests on a step from today's business that nobody has shown to be more than a plan.
+  note: A yes needs all three in documents dated before the answer, such as an investment plan, a construction contract
+    or a board resolution, not only the business plan. Name them in the reason. Whether the budget and the timetable are
+    sound is examined in CAS_FEASIBILITY_001, and the builder or the giver of completion support in their own indicators.
