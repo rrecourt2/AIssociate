@@ -4,6 +4,8 @@ pillar: governance
 claim: The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body
   that has at least one member independent of management and of the main shareholder, and that body sees the party's figures
   at least every quarter.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 matters_more_when:
@@ -29,9 +31,8 @@ checks:
     supporting: [board_minutes, organizational_chart, audited_annual_report]
     stated: [correspondence, call, analyst_note]
   ask: Does your company have a board of directors that meets separately from the management team?
-  note: A company led by one office-holder and no body that meets, such as a sole director or a managing partner, has
-    no board. Answer no, also where its owner's board takes its large decisions. OBS_BOARD_006 then asks who oversees
-    it.
+  note: A company led by one office-holder and no body that meets, such as a sole director or a managing partner, has no
+    board. Answer no, also where its owner's board takes its large decisions. OBS_BOARD_006 then asks who oversees it.
 - id: OBS_BOARD_003
   question: Does the board have at least one member who is not an employee of the party, is not a significant shareholder
     nor the relative or nominee of one, and does no other business with the party?
@@ -46,17 +47,21 @@ checks:
     best: [board_composition, registry_extract]
     supporting: [management_cv, corporate_governance_policy, kyc_package]
     stated: [correspondence, call, analyst_note]
-  ask: 'Is any member of your board independent: not an employee, not a significant shareholder or related to one, and
-    with no other business with the company?'
-  note: 'Significant means a holding that gives a say: about a twentieth of the votes is a guide, or the line that the
-    country''s law or listing rules draw for an independent director, where that is lower. A director named by another
-    lender, or by a financial investor that does not control the company, counts if there is no other tie. Record
-    how many members the board has and how many of them are executives.'
+  ask: 'Is any member of your board independent: not an employee, not a significant shareholder or related to one, and with
+    no other business with the company?'
+  if_unknown: The lender does not know whether anyone on the board can stand against management or the main shareholder.
+  note: 'Significant means a holding that gives a say: about a twentieth of the votes is a guide, or the line that the country''s
+    law or listing rules draw for an independent director, where that is lower. A director named by another lender, or by
+    a financial investor that does not control the company, counts if there is no other tie. Record how many members the
+    board has and how many of them are executives.'
 - id: OBS_BOARD_004
   question: Did the board meet at least four times in each of the last two financial years?
   answer: yes_no
   assumption: The board meets at least once a quarter, so that it knows the business between year-ends
   disproved_by: 'no'
+  tested_by: [OBS_BOARD_008]
+  why: Fewer meetings are a reason to look closer, not a breach of the claim. The claim is that the board sees the figures
+    each quarter, which it can also do in writing between meetings. OBS_BOARD_008 asks whether it did.
   when:
   - {check: OBS_BOARD_001, is: true}
   look_in: [02.02.a, 03.01.a]
@@ -64,13 +69,40 @@ checks:
     best: [board_minutes]
     supporting: [audited_annual_report, company_record]
     stated: [correspondence, call, analyst_note]
-  note: Four a year is a guide. A meeting counts if a quorum was present and minutes were kept.
+  if_unknown: The lender does not know how often the board meets. An answer to OBS_BOARD_008 still counts, and shows whether
+    the figures reached it each quarter.
+  note: Four a year is a guide. A meeting counts if a quorum was present and minutes were kept. Where the board met fewer
+    times, answer no and record in the reason how many meetings it held in each of the two years.
+- id: OBS_BOARD_008
+  question: In each quarter of the last financial year, were the party's figures (management accounts, or a report on its
+    results and cash) put before the board, at a meeting or in writing?
+  answer: yes_no
+  assumption: The board saw the party's figures in every quarter of the last financial year
+  disproved_by: 'no'
+  why: The claim relies on a body that knows the business between year-ends. A board that has not seen the figures for a
+    quarter cannot have checked management in it.
+  when:
+  - {check: OBS_BOARD_004, against: true}
+  look_in: [02.02.a, 03.01.b]
+  evidence:
+    best: [board_minutes]
+    supporting: [management_accounts, board_resolution, company_record]
+    stated: [correspondence, call, analyst_note]
+  ask: In the last financial year, were your management accounts, or a report on results and cash, sent to the board every
+    quarter? Could we see the minutes or the covering messages that show it?
+  if_unknown: The lender does not know whether the board follows the business between year-ends.
+  note: 'The set is the four quarters of the last financial year. Figures count if they cover the quarter, or a month of
+    it, and were put to all the members, at a meeting or by circulation. A yes needs each quarter shown, and the reason
+    names for each the minutes or the covering message. One quarter without figures is enough for a no. The party''s statement
+    that it reports to the board is its own word: ask for the minutes or the messages themselves.'
 - id: OBS_BOARD_005
   question: Are minutes kept of every board meeting, signed by the chair, and do they record what was decided and who voted
     against?
   answer: yes_no
   assumption: What the board decides, and who disagreed, is on record
   disproved_by: 'no'
+  why: The claim relies on the body's approval. Without minutes of what the board decided and who disagreed, the lender
+    cannot see that the large decisions were put to it, nor whether its independent member could stand against them.
   when:
   - {check: OBS_BOARD_001, is: true}
   look_in: [02.02.a]
@@ -79,6 +111,7 @@ checks:
     supporting: [board_resolution, company_record]
     stated: [correspondence, call, analyst_note]
   ask: Could we see the minutes of the board meetings of the last two years? Sensitive passages can be blacked out.
+  if_unknown: The lender cannot see what the board was asked, what it decided or who disagreed.
 - id: OBS_BOARD_007
   question: In the last three years, has the board, or the body that oversees management in its place, turned down, sent
     back or changed a proposal from management or from the main shareholder?
@@ -107,8 +140,38 @@ checks:
     supporting: [corporate_governance_policy, company_record]
     stated: [correspondence, call, analyst_note]
   ask: As there is no board, who reviews what management does, and how often?
+  if_unknown: The lender does not know whether anyone other than management can refuse what management proposes.
   note: 'A body counts if it can refuse a proposal and has someone on it who does not report to the manager it oversees.
-    Where it is the board of the parent, say so in the fact, and count how many of its members manage this party:
-    if all of them do, it does not count. The parent is asked the tests of its board when it is recorded as a member
-    of the group the loan relies on, so that governance is examined where the decisions are taken. Where it is not,
-    say in the fact that the parent''s board is not examined.'
+    Where it is the board of the parent, say so in the fact, and count how many of its members manage this party: if all
+    of them do, it does not count. The parent is asked the tests of its board when it is recorded as a member of the group
+    the loan relies on, so that governance is examined where the decisions are taken. Where it is not, say in the fact that
+    the parent''s board is not examined.'
+- id: OBS_BOARD_009
+  question: Do the articles, a shareholders' agreement or a written delegation of authority require the approval of the
+    board, or of the body that oversees management in its place, for new borrowing, large investments and dealings with
+    the owners?
+  answer: yes_no
+  assumption: Management cannot borrow, make a large investment or deal with the owners without the approval of the body
+  disproved_by: 'no'
+  why: The claim is that the large decisions need the body's approval. A body that is independent and well informed checks
+    nothing if management can take these decisions alone.
+  when:
+  - {check: OBS_BOARD_001, is: true}
+  - {check: OBS_BOARD_006, is: true}
+  look_in: [02.01.b, 02.02.b, 02.05.a, 02.02.a]
+  evidence:
+    best: [memorandum_and_articles, shareholder_agreement]
+    supporting: [corporate_governance_policy, board_resolution, legal_opinion]
+    stated: [correspondence, call, analyst_note]
+  ask: Which decisions must go to your board, or to the body that oversees management, such as new borrowing, large investments
+    and deals with your shareholders? Where is this written down, and above what amounts?
+  if_unknown: The lender does not know whether management can borrow, invest or deal with the owners without the body's
+    approval.
+  note: 'This is a reading of documents, and where they are unclear a judgement by counsel. A yes needs all three kinds
+    of decision reserved to the body: record for each where it is written and the amount above which it applies. A threshold
+    so high that the party''s usual large decisions fall below it counts as no reservation. Where the documents are silent,
+    the power usually rests with the board under company law, but it may have been delegated: read the delegations and signing
+    limits, and answer on what they let management do alone. Whether those with an interest in a dealing with a related
+    party may vote on it is asked under OBS_RP_004. The written rules on who may commit the party, with their limits, are
+    asked under OBS_IC_001: read the same document. Whether this loan needed the shareholders'' approval is asked under
+    OBS_AUTH_008.'

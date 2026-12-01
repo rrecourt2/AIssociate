@@ -28,24 +28,29 @@ The lender relies on a body other than management that must approve the party's 
 
 ## What we know
 
-**How it is tested today.** With a board (OBS_BOARD_001), three tests follow: an independent member (OBS_BOARD_003), four meetings in each of two years (OBS_BOARD_004) and signed minutes with decisions and dissent (OBS_BOARD_005). Without one, which includes a sole director, OBS_BOARD_006 asks whether another body oversees management, which may be a parent's board. OBS_BOARD_007, on either route, asks whether the body turned a proposal down in three years. No check is a mitigant. A parent recorded as a member of the group the loan relies on is asked these checks itself (FRAMEWORK.md, section 5; CHANGES.md, version 4.2.2).
+**How it is tested today.** With a board (OBS_BOARD_001), three tests follow: an independent member (OBS_BOARD_003), signed minutes with decisions and dissent (OBS_BOARD_005), and whether the articles, a shareholders' agreement or a delegation of authority reserve borrowing, large investments and dealings with the owners to the body (OBS_BOARD_009). OBS_BOARD_004 asks whether the board met four times in each of two years; a no opens OBS_BOARD_008, which asks whether the figures reached the board in every quarter of the last year, at a meeting or in writing. Without a board, which includes a sole director, OBS_BOARD_006 asks whether another body oversees management, which may be a parent's board, and OBS_BOARD_009 is asked of that body too. OBS_BOARD_007, on either route, asks whether the body turned a proposal down in three years. No check is a mitigant. A parent recorded as a member of the group the loan relies on is asked these checks itself (FRAMEWORK.md, section 5; CHANGES.md, version 4.2.2).
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's repayment is at stake. OBS_BOARD_001 is [discovery](../concepts/discovery.md). OBS_BOARD_003 and OBS_BOARD_006 are [claim tests](../concepts/claim-test.md). OBS_BOARD_004 and OBS_BOARD_005 are [risk signals](../concepts/risk-signal.md): the claim asks for figures seen each quarter, not for meetings or minutes. Today a no marks the claim challenged. OBS_BOARD_007 is a risk signal that marks nothing.
+**In the paper's terms.** A [necessary condition](../concepts/claim.md), observed: every test rests on the articles, the board's composition and its minutes. The lender's repayment is at stake. OBS_BOARD_001 is [discovery](../concepts/discovery.md). OBS_BOARD_003, OBS_BOARD_006, OBS_BOARD_008 and OBS_BOARD_009 are [claim tests](../concepts/claim-test.md). OBS_BOARD_004 is a [risk signal](../concepts/risk-signal.md): the claim asks for figures seen each quarter, which a board can do between meetings, and OBS_BOARD_008 settles it. OBS_BOARD_005 stays a claim test, although this page read it as a signal: no test opens on it that would show missing minutes do no harm. OBS_BOARD_009 is asked anyway and shows the rule on paper, not what the body decided, and OBS_BOARD_008 rests on the same minutes. OBS_BOARD_007 stays a question: a board that never said no does not contradict the claim (CHANGES.md, version 4.0.1), and no test a lender can answer would show whether its approval is real.
 
-**What its tests can and cannot establish.** No check asks whether borrowing, large investments and dealings with owners need the body's approval. Full coverage would reconcile a period's large decisions to its resolutions (paper, Annex A.1, rule 2). Where the parent's board stands in, OBS_BOARD_006 asks only for a member who does not report to the manager overseen, and nothing tests independence of the main shareholder, the parent itself.
+**What its tests can and cannot establish.** OBS_BOARD_009 shows that the large decisions are reserved to the body on paper, not that they were in fact put to it. Full coverage would reconcile a period's borrowing, large investments and dealings with owners to the body's resolutions (paper, Annex A.1, rule 2). Where the board met four times a year, nothing asks whether it saw the figures at those meetings. Where the parent's board stands in, OBS_BOARD_006 asks only for a member who does not report to the manager overseen; nothing tests the independence of that body from the main shareholder, the parent itself, nor whether it sees the figures each quarter, unless the parent is asked these checks as a member of the group.
 
-**History.** Version 4.0.1 rewrote the claim and made OBS_BOARD_007 a question, because a board that never said no challenged almost every sound deal (CHANGES.md, version 4.0.1). After a trial on a company overseen by its parent's board, 4.2.2 said that one office-holder is no board, set when a parent's board counts, and narrowed OBS_BOARD_003 to significant shareholders (CHANGES.md, version 4.2.2).
+**History.** Version 4.0.1 rewrote the claim and made OBS_BOARD_007 a question, because a board that never said no challenged almost every sound deal (CHANGES.md, version 4.0.1). After a trial on a company overseen by its parent's board, 4.2.2 said that one office-holder is no board, set when a parent's board counts, and narrowed OBS_BOARD_003 to significant shareholders (CHANGES.md, version 4.2.2). The rebuild gave the claim its type and basis, made OBS_BOARD_004 a signal settled by a new test of quarterly figures (OBS_BOARD_008), and added a test that the large decisions are reserved to the body (OBS_BOARD_009) (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: a test that the articles reserve borrowing, large investments and dealings with owners to the body.
-- Proposal: reword OBS_BOARD_004 to ask whether the figures were put before the body each quarter.
-- Open since version 4.2.2: whether a body counts when most of its members manage the party, and whether OBS_BOARD_007 should be a test.
+- Not built: a check that reconciles a period's large decisions to the body's resolutions. It would need a list of every such decision, which the lender rarely has by due diligence; OBS_BOARD_009 tests the reservation on paper instead.
+- Open since version 4.2.2: whether a body counts when most, and not all, of its members manage the party. Nothing tests it today.
+- Open since version 4.2.2: whether OBS_BOARD_007 should be a test. Kept a question, for the reason above, until someone who does credit work decides.
+- Open: the body that oversees in the board's place (OBS_BOARD_006) is not asked for a member independent of the main shareholder, nor for quarterly figures. For the owner to decide whether those tests should be asked of it.
+- To confirm: OBS_BOARD_008, figures before the board in every quarter of the last year, at a meeting or in writing, as the test of the claim's second half.
+- To confirm: OBS_BOARD_009, borrowing, large investments and dealings with the owners reserved to the body, with a threshold set so high that the usual large decisions fall below it counting as no reservation.
+- To confirm: OBS_BOARD_004 as a risk signal, with fewer than four meetings a year no longer marking the claim challenged by itself.
+- To confirm: OBS_BOARD_005 kept as a claim test, so that a board without signed minutes marks the claim challenged.
 - To confirm: about a twentieth of the votes as the guide to a significant shareholder in OBS_BOARD_003, where the claim says "the main shareholder".
 
 ## Sources
 
-- Paper, sections 5 and 6, Annex A.1 (rule 2).
+- Paper, sections 5 and 6, Annex A.1 (rules 1, 2 and 5).
 - FRAMEWORK.md, section 5 (pillar 3 asked of each legal entity).
-- CHANGES.md, versions 4.0.1 and 4.2.2.
+- CHANGES.md, versions 4.0.1, 4.2.2 and 5.0.0.
 
