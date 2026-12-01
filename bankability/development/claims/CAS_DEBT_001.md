@@ -30,24 +30,28 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 
 ## What we know
 
-**How it is tested today.** The indicator applies once OBS_SECTOR_001 says the credit is corporate or a project. OBS_DEBT_001, due at screening, asks whether the party owes anything. A yes calls for a `lends_to` link to each lender and opens the total (OBS_DEBT_002), the record of payment (OBS_DEBT_008) and short-term debt against stock and receivables (OBS_DEBT_010). A breach asks for the lenders' written cure or waiver (OBS_DEBT_MIT_001). Two tests are asked in any case: borrowing the party did not mention (OBS_DEBT_007), which does not wait for OBS_DEBT_001 so that the topic cannot close on one answer, and, except of a guarantor, guarantees for others (OBS_DEBT_009).
+**How it is tested today.** The indicator applies once OBS_SECTOR_001 says the credit is corporate or a project. OBS_DEBT_001, due at screening, asks whether the party owes anything. A yes calls for a `lends_to` link to each lender and opens the total (OBS_DEBT_002), the record of payment (OBS_DEBT_008) and short-term debt against stock and receivables (OBS_DEBT_010). A breach asks for the lenders' written cure or waiver (OBS_DEBT_MIT_001), which keeps the earlier answer beside it. Two tests are asked in any case: borrowing the party did not mention (OBS_DEBT_007), which does not wait for OBS_DEBT_001 so that the topic cannot close on one answer, and, except of a guarantor, guarantees for others (OBS_DEBT_009). Each test says in `if_unknown` what not knowing means.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's repayment is at stake. OBS_DEBT_001 and OBS_DEBT_002 are [discovery](../concepts/discovery.md). OBS_DEBT_008 and OBS_DEBT_007 are [claim tests](../concepts/claim-test.md), one for each half of the claim. OBS_DEBT_009 and OBS_DEBT_010 are [risk signals](../concepts/risk-signal.md): a disclosed guarantee, or short-term debt that paid for a building, leaves both halves true. Today their yes marks the claim challenged. OBS_DEBT_MIT_001 tests a remedy. A cure does not undo the past breach, and the tool keeps the claim challenged while it shows the [mitigant](../concepts/mitigant.md).
+**In the paper's terms.** The list holds it as a [necessary condition](../concepts/claim.md), observed. The lender's repayment is at stake. OBS_DEBT_001 and OBS_DEBT_002 are questions ([discovery](../concepts/discovery.md)). OBS_DEBT_008 and OBS_DEBT_007 are [claim tests](../concepts/claim-test.md), one for each half of the claim. OBS_DEBT_009 and OBS_DEBT_010 stay claim tests: a disclosed guarantee, or short-term debt that paid for a building, leaves both halves true, but no test in this indicator settles either exposure against this claim. Whether the party could pay a guarantee that is called belongs to debt service, and whether its short-term debt can be repaid belongs to liquidity. OBS_DEBT_MIT_001 tests a remedy. A cure does not undo the past breach, and the tool keeps the claim challenged while it shows the [mitigant](../concepts/mitigant.md).
 
-**What its tests can and cannot establish.** "All known" is a claim about a finite set, the party's debts. Full [coverage](../concepts/coverage.md) needs the debts recorded as links reconciled to the debt in the accounts (paper, section 5). A search under OBS_DEBT_007 that finds nothing counts only with what was searched, where and when (paper, Annex A.3). A no to OBS_DEBT_008 is the party's own word until the accounts or a lender bear it out (FRAMEWORK.md, section 8).
+**What its tests can and cannot establish.** "All known" is a claim about a finite set, the party's borrowings, leases, shareholder loans and charges at the date of the search. The note of OBS_DEBT_007 asks for the loans recorded as `lends_to` links to be set against OBS_DEBT_002 and the accounts, and names the searches a no needs: the accounts, the security registry and a credit bureau where one exists. Full [coverage](../concepts/coverage.md) needs that reconciliation (paper, section 5). Outside the party's own figures, debt taken on after the date of the accounts shows only in the registry, a credit report or the bank statements, and the registry shows only secured debt. A no to OBS_DEBT_008 is the party's own word until the accounts or a lender bear it out (FRAMEWORK.md, section 8); its note says what to read. A yes to OBS_DEBT_009 or OBS_DEBT_010 marks the claim challenged although it shows an exposure rather than a failure of the claim.
 
-**History.** OBS_DEBT_009 now asks about an amount that matters and leaves out guarantees within the group that repayment relies on, after such a guarantee overstated a challenge in a trial (CHANGES.md, version 4.1.0).
+**History.** OBS_DEBT_009 now asks about an amount that matters and leaves out guarantees within the group that repayment relies on, after such a guarantee overstated a challenge in a trial (CHANGES.md, version 4.1.0). The rebuild gave the claim its type and basis, gave each test an `if_unknown`, and wrote into the notes of OBS_DEBT_007 and OBS_DEBT_008 the set, the reconciliation and the searches that a no needs, and wrote into the note of OBS_DEBT_MIT_001 that a cure is a remedy that keeps the earlier answer (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: a test that sets the recorded `lends_to` links against the total in OBS_DEBT_002 and the accounts, as the coverage test of "all known".
-- Proposal: treat OBS_DEBT_009 and OBS_DEBT_010 as risk signals that do not mark the claim challenged.
-- OBS_DEBT_007 has no mitigant.
+- Not built: a separate test that sets the recorded `lends_to` links against OBS_DEBT_002 and the accounts. OBS_DEBT_007 already asks whether the accounts show debt not mentioned; its note now asks for the reconciliation.
+- Not built: OBS_DEBT_009 and OBS_DEBT_010 as risk signals. The tests that would settle them answer other claims (Cash flow against debt service, Liquidity), not this one, so here they stay tests.
+- The claim joins two claims, a record of payment and a complete account of debt. A split is for the whole list to decide.
+- OBS_DEBT_007 has no mitigant. None is built: once debt is found it is known, and the finding of concealment should stand.
 - To confirm: three years as the window of OBS_DEBT_008, and about a tenth as the guide of OBS_DEBT_009.
+- To confirm: that OBS_DEBT_009 and OBS_DEBT_010 should mark this claim challenged, or move to the claims they test.
+- To confirm: the searches that the note of OBS_DEBT_007 asks for a no (accounts, security registry, credit bureau where one exists).
 
 ## Sources
 
 - Paper, section 5 (reconcile to reported debt), Annex A.3 (searches).
 - FRAMEWORK.md, section 8 (an admission stands on the speaker's word).
-- CHANGES.md, version 4.1.0.
+- Paper, section 6 (a claim about a finite set needs full coverage), Annex A.1, rule 1 (type and basis).
+- CHANGES.md, versions 4.1.0 and 5.0.0.
 
