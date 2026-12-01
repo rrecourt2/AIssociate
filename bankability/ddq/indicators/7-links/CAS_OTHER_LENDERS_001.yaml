@@ -3,6 +3,8 @@ title: Other lenders
 pillar: links
 claim: The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party
   down, without the lender having a say.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [lends_to, ranks_behind]
 matters_more_when:
@@ -33,6 +35,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: 'If the company could not pay everyone, who would be paid first: us, this other lender, or both side by side? Where
     is that written down?'
+  if_unknown: Nobody knows whether the other lender would be paid first from what the lender would recover.
   note: 'Count ranking by agreement (a subordination), by law, and by place in the group: a loan to the company that holds
     the assets is paid from them before a loan to its owner. Take the worst of the three. Security is asked about in OBS_LENDER_002.
     This indicator is for a loan that a party the lender counts on owes to someone else. A loan that such a party has made
@@ -43,6 +46,7 @@ checks:
   answer: yes_no
   assumption: What the lender counts on is free of the other lender's security and control
   disproved_by: 'yes'
+  tested_by: [OBS_LENDER_MIT_001]
   due_by: concept
   look_in: [02.01.c, 04.02.b, 03.01.a]
   evidence:
@@ -51,6 +55,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: What have you pledged or charged to this lender? Does it include the assets or the bank accounts that we would rely
     on?
+  if_unknown: Nobody knows whether the other lender could seize what the lender counts on.
   note: A right of set-off over accounts kept with the other lender counts as control. If the search finds nothing, record
     what was searched, where and when.
 - id: OBS_LENDER_003
@@ -81,9 +86,10 @@ checks:
     best: [facility_agreement, audited_annual_report]
     supporting: [debt_schedule, management_accounts, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
-  note: A line that runs for a year and is then renewed falls due at its next renewal date. Where several lines of the
-    party come up for renewal in the same year, take them together. A loan that is repaid in instalments from cash flow
-    is a no.
+  if_unknown: Nobody knows whether the party will need a refinancing that the other lender can refuse, and so bring the
+    party down.
+  note: A line that runs for a year and is then renewed falls due at its next renewal date. Where several lines of the party
+    come up for renewal in the same year, take them together. A loan that is repaid in instalments from cash flow is a no.
   leads_to:
   - {indicator: CAS_DEBT_SERVICE_001, is: true, reason: 'The other loan is repaid or refinanced during the life of the lender''s
       loan, so that payment has to be in the cash flow'}
@@ -93,12 +99,14 @@ checks:
   answer: yes_no
   assumption: The other loan stays in place until its agreed maturity unless the party defaults
   disproved_by: 'yes'
+  tested_by: [OBS_LENDER_MIT_001]
   look_in: [04.01.b, 03.01.a, 04.03.a]
   evidence:
     best: [facility_agreement, audited_annual_report]
     supporting: [debt_schedule, management_accounts, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Is this line committed for a fixed period, or can the lender reduce it or ask for its money back whenever it chooses?
+  if_unknown: Nobody knows whether the other lender could withdraw its money at any moment.
   leads_to:
   - {indicator: CAS_LIQUIDITY_001, is: true, reason: A line that can be withdrawn at will is not liquidity the party can
       count on}
@@ -108,11 +116,13 @@ checks:
   answer: yes_no
   assumption: The other lender gets no default before the lender does
   disproved_by: 'yes'
+  tested_by: [OBS_LENDER_MIT_001]
   look_in: [04.01.b, 04.01.a, 04.03.a]
   evidence:
     best: [facility_agreement]
     supporting: [term_sheet, debt_schedule, financial_model]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Nobody knows whether the other lender could call its loan on a default the lender cannot yet act on.
   note: Compare the same ratio on the same definitions. A looser level on a stricter definition can still be breached first.
   leads_to:
   - {indicator: CAS_COVENANT_DESIGN_001, is: true, reason: The lender's covenants can be set so that they are breached no
@@ -121,9 +131,10 @@ checks:
   question: Have the lenders agreed in writing that the other lender will not call its loan or enforce its security for
     a fixed period without the lender's consent (a standstill), and that the lender has a vote on enforcement?
   answer: yes_no
-  mitigant: true
   assumption: An agreement between the lenders gives the lender a vote and holds the other lender back for a fixed period
   disproved_by: 'no'
+  why: The claim holds where the lender has a say. Once the other lender is shown able to get ahead of the lender or to
+    call its loan, only an agreement between the lenders gives the lender that say.
   when:
   - {check: OBS_LENDER_001, against: true}
   - {check: OBS_LENDER_002, against: true}
@@ -134,8 +145,15 @@ checks:
     best: [intercreditor_agreement]
     supporting: [term_sheet, facility_agreement]
     stated: [correspondence, call, analyst_note]
+  ask: Is there, or will there be, an agreement between us and this lender on who may call the loans or enforce security,
+    and when? What needs our consent?
+  if_unknown: Nobody knows whether the other lender can act against the party on its own, which is what the claim is about.
   note: A vote that the other lender can always outvote is not a say. Record the lender's share of the vote and what needs
-    its consent. Until the agreement is signed, a term sheet agreed by both lenders is supporting evidence only.
+    its consent. Until the agreement is signed, a term sheet agreed by both lenders is supporting evidence only. The agreement
+    must reach the right that the earlier check showed (the security or control over accounts, the right to cancel or demand
+    repayment, the earlier default); one that leaves that right out is a no for it, and the reason names which right. A
+    yes does not change who is paid first in an insolvency, so a 'behind' to OBS_LENDER_001 still stands. Whether the agreement
+    binds the other lender as read is a legal reading, for counsel to confirm.
 - id: OBS_LENDER_MIT_002
   question: Has the other lender agreed in writing that no principal is repaid on its loan before the lender's loan is repaid
     in full, and that nothing at all is paid on it while the lender's loan is in default?
@@ -146,6 +164,7 @@ checks:
   when:
   - {check: OBS_LENDER_004, against: true}
   - {check: OBS_LENDER_005, against: true}
+  - {check: OBS_LENDER_MIT_001, against: true}
   look_in: [04.02.c, 04.01.a]
   evidence:
     best: [intercreditor_agreement]
@@ -153,4 +172,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: This is the usual answer for loans from shareholders and related parties. A bank will seldom agree to it. A subordination
     that is only promised in a term sheet, or only mentioned in the notes to the accounts, is not yet an agreement signed
-    by the other lender.
+    by the other lender. Once it is signed it is a remedy, so answer OBS_LENDER_004 again on its date, counting the other
+    loan as falling due after the lender's loan, and keep the earlier answer. It does not give the lender a say. Where OBS_LENDER_MIT_001
+    has gone against, the claim stays contradicted, and the reason records that the other lender has agreed to be paid after
+    the lender.
