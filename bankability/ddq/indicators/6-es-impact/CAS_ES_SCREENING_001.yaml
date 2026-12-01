@@ -3,6 +3,8 @@ title: E&S screening
 pillar: es_impact
 claim: No activity of the business is on an exclusion list that applies to the deal, and the environmental and social risk
   of the deal is of a kind the lender can assess and take on.
+type: necessary
+basis: observed
 due_by: screening
 applies_to: [deal]
 matters_more_when:
@@ -92,15 +94,19 @@ checks:
   assumption: Neither the sites nor the main supplies of the business lie in a setting known for armed conflict, for child
     or forced labour, or for forest clearing
   disproved_by: 'yes'
+  tested_by: [OBS_ES_005]
   look_in: [07.02.a, 10.03.a, 02.06.d]
   evidence:
     best: [consultant_report, esia_report, adverse_media_screen]
     supporting: [public_source, press_article, market_study, internal_memo]
     stated: [correspondence, call, analyst_note]
   ask: Where are your sites, and where do your main raw materials come from? Please name the regions, not only the countries.
+  if_unknown: Until the regions of the sites and main supplies are known, the lender cannot tell whether the risk can be
+    assessed from documents alone, and the claim stays open.
   note: This is about the setting, not about what the business has done. A yes means that the tests on land, labour and
-    supply need evidence from the ground and not from the office. Say which lists, maps or reports were used, and their
-    dates. If the search finds nothing, record what was searched, where and when.
+    supply need evidence from the ground and not from the office. A yes does not by itself contradict the claim; it calls
+    for OBS_ES_005, an independent assessment that covers each flagged site and supply region. Say which lists, maps or
+    reports were used, and their dates. If the search finds nothing, record what was searched, where and when.
   leads_to:
   - {indicator: CAS_LAND_SUPPLY_CHAIN_001, is: true, reason: 'Forest clearing and child or forced labour are tested there,
       site by site and supplier by supplier'}
@@ -111,6 +117,7 @@ checks:
   options: [A, B, C, FI]
   assumption: The harm the deal could do is limited in extent, can largely be reversed and can be dealt with by known measures
   flag_when: is A
+  tested_by: [OBS_ES_005]
   why: Category A is given where the possible harm is diverse, irreversible or without precedent. Lenders that follow the
     IFC Performance Standards or the Equator Principles then ask for a full impact assessment, its disclosure and an independent
     review before approval, and some lenders cannot take such a deal at all.
@@ -119,9 +126,14 @@ checks:
     best: [internal_memo, consultant_report]
     supporting: [esia_report, executive_summary]
     stated: [call, analyst_note]
+  if_unknown: Without a category, the lender does not know what depth of assessment its standard asks for, and the claim
+    stays open.
   note: A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known
     measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk
-    sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when.
+    sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The
+    category is a judgement by the lender's environmental and social specialist. Category A does not by itself contradict
+    the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category A deal at all, say so in
+    the reason, because the claim then fails whatever the assessment finds.
 - id: OBS_ES_006
   question: Does the financial intermediary screen the loans it makes against an exclusion list and for environmental and
     social risk, under a written procedure with a named person in charge, and can it show loans that it refused or made
@@ -140,15 +152,18 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: How do you check the loans you make for activities on an exclusion list and for environmental and social risk? Who
     is in charge of it, and can you show us loans that you turned down or attached conditions to for these reasons?
+  if_unknown: Without evidence that the intermediary screens its lending, the lender cannot tell whether the loan funds
+    excluded activities or risks it cannot see, and the claim is not shown.
   note: A procedure on paper is not enough. Ask for the list of loans screened in the last twelve months, with the result
     for each. OBS_ENV_007 asks about the management system for the party's own operations, not for its lending.
 - id: OBS_ES_005
   question: Has a specialist who is independent of the borrower assessed the deal against the environmental and social standard
     that the lender applies, covering every topic that arises?
   answer: yes_no
-  mitigant: true
   assumption: An independent assessment against the lender's standard covers every topic that arises
   disproved_by: 'no'
+  why: A setting or a category that calls for more than a desk review can be assessed only once someone independent of the
+    borrower has looked against the lender's standard.
   due_by: diligence
   when:
   - {check: OBS_ES_003, against: true}
@@ -158,6 +173,12 @@ checks:
     best: [consultant_report, esia_report]
     supporting: [esap, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without an independent assessment, the lender has only the borrower's account of a setting or a category that
+    calls for more, and the claim is not shown.
   note: The topics are those named in OBS_ES_002. An impact assessment written for a permit answers the law of the country,
     not the lender's standard, and is not enough by itself. The report should say, topic by topic, where the business falls
-    short of the standard.
+    short of the standard. Where OBS_ES_003 flagged a setting, the assessment covers each flagged site and supply region,
+    and the reason names them. A flagged site of the business is visited, not only reviewed from documents; the supply from
+    a flagged region is traced supplier by supplier in CAS_LAND_SUPPLY_CHAIN_001. Whether the assessment is adequate is
+    a judgement by the lender's environmental and social specialist; record who made it and when. A yes shows that the risk
+    has been assessed against the lender's standard; the gaps it finds are tested in the indicators of each topic.
