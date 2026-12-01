@@ -30,24 +30,24 @@ The lender relies on a map of the deal that leaves out no party, asset or contra
 
 ## What we know
 
-**How it is tested today.** Six questions build the structure. OBS_TRANSACTION_TOPOLOGY_001 puts the parties, assets and contracts in, and OBS_BORROWER_001, OBS_BORROWER_003, OBS_SUPPORT_TOPOLOGY_001 and OBS_KEY_CONTRACTS_002 each call for a link or a subject on a given answer. The test OBS_BORROWER_004 is asked only where OBS_BORROWER_001 is `operating_entity`, and a no calls for a `relies_on` link to the company that holds the staff or the assets. The test OBS_STRUCTURE_002, due by due diligence, follows the money. There is no mitigant. A yes to OBS_STRUCTURE_001, or a new chart or term sheet, asks for a fresh look.
+**How it is tested today.** Six questions build the structure. OBS_TRANSACTION_TOPOLOGY_001 puts the parties, assets and contracts in, and OBS_BORROWER_001, OBS_BORROWER_003, OBS_SUPPORT_TOPOLOGY_001 and OBS_KEY_CONTRACTS_002 each call for a link or a subject on a given answer. Three tests follow. OBS_BORROWER_004 is asked only where OBS_BORROWER_001 is `operating_entity`, and a no calls for a `relies_on` link to the company that holds the staff or the assets. OBS_BORROWER_005, due by due diligence, is asked only where OBS_BORROWER_001 is `spv`: do the vehicle's own accounts and records show nothing but the project or asset, with no other business and no debt or guarantee for anything else. OBS_STRUCTURE_002, due by due diligence, follows the money, and its note defines the set as the path of the cash from the customers to the lender with the owners of the site, licences and brand. There is no signal and no mitigant. A yes to OBS_STRUCTURE_001, or a new chart or term sheet, asks for a fresh look.
 
-**In the paper's terms.** Our reading: a [discovery](../concepts/discovery.md) topic, observed. The objective at stake is the lender's repayment, but the claim speaks of the record, not of whether the business can pay. The six questions are discovery. OBS_BORROWER_004 and OBS_STRUCTURE_002 are [claim tests](../concepts/claim-test.md): either adverse answer makes the claim false as worded.
+**In the paper's terms.** A [necessary condition](../concepts/claim.md), observed (paper, section 5): a lender cannot be repaid as specified through a structure that leaves out a party able to stop the cash, or from a borrower that is not the party it lends to. The objective at stake is the lender's repayment. The six questions are [discovery](../concepts/discovery.md). OBS_BORROWER_004, OBS_BORROWER_005 and OBS_STRUCTURE_002 are [claim tests](../concepts/claim-test.md): each adverse answer makes the claim false as worded. All three rest on documents and registers.
 
-**What its tests can and cannot establish.** The claim speaks of a set, every party that repayment depends on, and the set has no register to reconcile to ([coverage of a set](../concepts/coverage.md)). A no to OBS_STRUCTURE_002 counts only for the search behind it, which its note asks to record (paper, Annex A.3). The second half of the claim is tested for one kind of borrower only: no test sets the accounts of a holding company, a vehicle for one project or a fund against the kind recorded.
+**What its tests can and cannot establish.** The claim speaks of a set, every party that repayment depends on, and the set has no register to reconcile to ([coverage of a set](../concepts/coverage.md)). A no to OBS_STRUCTURE_002 counts only for the search behind it, which its note asks to record (paper, Annex A.3). The second half of the claim is now tested for an operating company and for a vehicle for one project or asset. No test sets the accounts of a holding company or a fund against the kind recorded; a holding company is examined through CAS_GROUP_LINK_001. A yes to OBS_BORROWER_005 shows what the vehicle has done until the date of the records read, not that it will do nothing else.
 
-**History.** OBS_BORROWER_004 replaced a check that asked only whether the borrower has employees (CHANGES.md, version 4.0.1).
+**History.** OBS_BORROWER_004 replaced a check that asked only whether the borrower has employees (CHANGES.md, version 4.0.1). The claim was given its type and basis, OBS_BORROWER_005 was added for a vehicle for one project or asset, OBS_BORROWER_004 and OBS_STRUCTURE_002 now say what not knowing means, and OBS_STRUCTURE_002 what set a no covers (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Once the missing party is in the structure, nothing records the repair. Proposal: a [mitigant](../concepts/mitigant.md) check, a remedy (paper, Annex A.1, rule 7), that asks whether the party found is now in the structure with its link.
-- Proposal: a test for a borrower recorded as `spv`: do its own accounts show any business or debt besides the project or asset?
-- The claim joins two propositions, and a challenge does not say which failed.
-- The claim is about the record, which none of the paper's types of claim names.
-- Someone who does credit work should confirm that OBS_STRUCTURE_002 can wait until due diligence.
+- Proposal not built: a [mitigant](../concepts/mitigant.md) that asks whether the party found is now in the structure with its link. The `calls_for` on a yes to OBS_STRUCTURE_002 already asks for that link, the tool lists it until it is there, and the party's own checks then test it.
+- The claim joins two propositions, the completeness of the structure and the kind of borrower, and a challenge does not say which failed. A split is left to the review of the whole list.
+- The claim is about the record. It is read here as a necessary condition on the ground that an unknown party able to stop the cash leaves repayment unassessed. To confirm.
+- To confirm: OBS_BORROWER_005, the new claim test, what it counts as part of the project (its own debt and guarantees, and shareholder loans that fund it), and that it can wait until due diligence. A guarantee for others that it finds is also counted in CAS_DEBT_001, where a guide of about a tenth applies to other borrowers.
+- To confirm: that OBS_STRUCTURE_002 can wait until due diligence.
 
 ## Sources
 
-- Paper, section 6, Annex A.1 (rule 7), Annex A.3.
+- Paper, sections 5 and 6, Annex A.1 (rules 1 and 7), Annex A.3.
 - FRAMEWORK.md, sections 1 and 7.
-- CHANGES.md, version 4.0.1.
+- CHANGES.md, versions 4.0.1 and 5.0.0.

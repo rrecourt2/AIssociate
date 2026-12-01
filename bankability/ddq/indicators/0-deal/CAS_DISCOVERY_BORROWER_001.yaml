@@ -3,6 +3,8 @@ title: Who is in the deal
 pillar: deal
 claim: Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party
   it is said to be.
+type: necessary
+basis: observed
 due_by: screening
 applies_to: [deal]
 matters_more_when:
@@ -144,8 +146,39 @@ checks:
     stated: [management_presentation, call, analyst_note]
   ask: Does the borrower itself employ the people and hold the plant, premises and equipment of the business, or are they
     in another company of the group?
+  if_unknown: Until it is known, the lender cannot say whether the business it lends to is run by the borrower or by another
+    company that the loan does not reach, and the claim stays open.
   note: Read the borrower's own accounts, not the consolidated accounts of its group. Staff costs and fixed assets are in
     the notes. Where the staff or the assets sit in another company, that company is what the business runs on.
+- id: OBS_BORROWER_005
+  question: Do the borrower's own accounts and records show that it does nothing but the project or asset it was set up
+    for, with no other business and no debt or guarantee for anything else?
+  answer: yes_no
+  assumption: The borrower does no business, and owes or guarantees nothing, besides the project or asset it was set up
+    for
+  disproved_by: 'no'
+  why: A lender to a vehicle for one project or asset counts on no other creditor or loss reaching the project's cash, and
+    other indicators read the answer spv as a company with nothing but the project. A vehicle that carries something else
+    is not the kind of party it is said to be.
+  due_by: diligence
+  when:
+  - {check: OBS_BORROWER_001, is: spv}
+  look_in: [03.01.a, 03.01.b, 02.01.c, 04.03.a]
+  evidence:
+    best: [audited_annual_report, registry_extract]
+    supporting: [management_accounts, debt_schedule, company_record, memorandum_and_articles, facility_agreement]
+    stated: [management_presentation, call, analyst_note]
+  ask: Does the company set up for this project or asset do anything else? Does it run another business, hold other assets,
+    or owe or guarantee money for anything other than the project?
+  if_unknown: Until it is known, the project's cash may be reachable by creditors or losses of another business, and the
+    lender cannot treat the borrower as a vehicle for one project or asset.
+  note: The set is the borrower's business, assets, debts and guarantees from the day it was set up to the date of the records
+    read; a company bought or reused for the project counts from the day it was set up, not the day it was bought. A yes
+    needs all of it examined, and the reason names the accounts, registers and documents read and their dates. Read its
+    own accounts, or for a company set up recently its management accounts and its list of contracts, and a registry extract
+    with its record of charges where the country keeps one. An objects clause that limits the company to the project does
+    not show what it has done. Debt and guarantees for the project itself, and shareholder loans that fund it, count as
+    part of the project. The amounts of debt and of guarantees for others are recorded in CAS_DEBT_001.
 - id: OBS_STRUCTURE_002
   question: Is there a party that the cash passes through on its way to the borrower or to the lender, or that could stop
     it, and that the client has not mentioned (for example a holding company, a collection agent, a marketing or trading
@@ -162,6 +195,10 @@ checks:
     best: [audited_annual_report, registry_extract, material_contract, offtake_agreement]
     supporting: [bank_statement, management_accounts, organizational_chart, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Until the cash has been followed, a party that could stop it may be missing from the structure, and the claim
+    stays open.
   note: Follow the money. Who invoices the customer, into whose account does the customer pay, and who owns the site, the
     licences and the brand? This check does not hang on what the client has said. If the search finds nothing, record what
-    was searched, where and when.
+    was searched, where and when. The set is every party on the path of the cash from the customers to the lender, and every
+    owner of a site, licence or brand that the business uses. A no needs that whole path followed, and the reason names
+    the contracts, bank statements, accounts and registers read.
