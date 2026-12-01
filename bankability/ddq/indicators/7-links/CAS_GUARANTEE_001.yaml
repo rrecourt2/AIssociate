@@ -2,6 +2,8 @@ id: CAS_GUARANTEE_001
 title: The guarantee
 pillar: links
 claim: If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [guarantees]
 matters_more_when:
@@ -25,17 +27,21 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: What exactly would the guarantor sign up to? To pay when we ask, to pay only after we have enforced against the borrower,
     to share a loss, or to make sure something is done?
+  if_unknown: Until the kind of promise is known, the lender cannot count on being paid when it asks.
 - id: OBS_GUARANTEE_CAP_001
   question: What is the most the guarantor can be made to pay?
   answer: number
   unit: currency
-  why: The cap is set against what is owed under the facility and against the guarantor's own means.
+  why: The cap is set against the most the lender can be owed under the facility (OBS_FACILITY_EXPOSURE_001) and against
+    the guarantor's own means.
   due_by: screening
   look_in: [04.02.a, 04.01.a]
   evidence:
     best: [guarantee_agreement]
     supporting: [term_sheet, facility_agreement]
     stated: [correspondence, call, analyst_note]
+  note: Give the currency. Where there is no cap, answer with the figure in OBS_FACILITY_EXPOSURE_001 and say that the guarantee
+    has no cap. Where the cap is below that figure, say so in the reason, with both figures.
 - id: OBS_GUARANTEE_SCOPE_001
   question: Does the guarantee cover everything owed under the facility (principal, interest, default interest, fees and
     enforcement costs) for the whole life of the loan?
@@ -48,6 +54,10 @@ checks:
     best: [guarantee_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the clause is read, the lender does not know which of the amounts it is owed, or which period, the guarantee
+    covers.
+  note: Read the definition of what is guaranteed. A yes needs each of the five kinds of amount found in it. A cap on the
+    amount is recorded under OBS_GUARANTEE_CAP_001 and does not by itself make this answer no.
 - id: OBS_GUARANTEE_DEFENCES_001
   question: Could the guarantor refuse or delay payment by raising the borrower's defences, a set-off or a dispute about
     the loan?
@@ -59,7 +69,9 @@ checks:
     best: [guarantee_agreement, legal_opinion]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
-  note: Read the waiver clause itself. A summary that says "unconditional" is not enough.
+  if_unknown: Until the waiver is read, the guarantor may be able to hold up payment by disputing the loan.
+  note: Read the waiver clause itself. A summary that says "unconditional" is not enough. Whether the waiver holds under
+    the law that governs the guarantee is a judgement of counsel; record who gave it.
 - id: OBS_GUARANTEE_RELEASE_001
   question: Can the guarantee end or shrink before the loan is repaid (an expiry date, a release on a ratio or an event,
     a change to the loan made without the guarantor's consent)?
@@ -71,6 +83,8 @@ checks:
     best: [guarantee_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the terms on expiry and release are read, the lender cannot count on the guarantee lasting as long as
+    the loan.
 - id: OBS_GUARANTEE_POWER_001
   question: Does the guarantor receive a benefit of its own from the loan it guarantees, or has counsel confirmed that the
     guarantee cannot be set aside for lack of benefit to the guarantor or as financial assistance?
@@ -84,7 +98,10 @@ checks:
     supporting: [board_resolution, shareholder_resolution, memorandum_and_articles]
     stated: [correspondence, call, analyst_note]
   if_unknown: A guarantee that brings its giver no benefit may be challenged when it is called.
-  note: Power and approvals are asked under Legal standing and Authorisation.
+  note: Power and approvals are asked under Legal standing and Authorisation. Whether the guarantee could be set aside is
+    a judgement of counsel under the law of the guarantor's country; record who gave it. Answer no where the guarantor has
+    no benefit of its own and counsel, once asked, has not confirmed that the guarantee will stand. While counsel has not
+    been asked, leave it open.
 - id: OBS_GUARANTEE_ENFORCE_001
   question: Could the lender enforce a claim under the guarantee where the guarantor's assets are, and collect within about
     two years?
@@ -96,7 +113,11 @@ checks:
     best: [legal_opinion]
     supporting: [consultant_report, internal_memo]
     stated: [call, analyst_note]
-  note: Two years is a guide. What counts is that the money arrives while it still matters.
+  if_unknown: Without counsel's view, the lender does not know whether a refusal to pay could be turned into money.
+  note: Two years is a guide. What counts is that the money arrives while it still matters. Whether a judgment or award
+    can be enforced is a judgement of counsel in the country where the guarantor's assets are; record who gave it and for
+    which country. Payment at once on a demand is asked under OBS_GUARANTEE_KIND_001 and OBS_GUARANTEE_DEFENCES_001; this
+    check asks whether a refusal to pay could be turned into money.
 - id: OBS_GUARANTEE_SIGNED_001
   question: Is the guarantee signed by the guarantor and in force?
   answer: yes_no
@@ -108,6 +129,9 @@ checks:
     best: [guarantee_agreement]
     supporting: [conditions_precedent_checklist]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the signed guarantee is seen, the lender has only a promise to give one.
+  note: Before signing, leave this open or record the signing as an agreed action. Answer no only where the guarantee should
+    already be in force and is not.
 - id: OBS_GUARANTEE_MIT_001
   question: Is the guarantee backed by something the lender can reach without going to court (cash collateral, a standby
     letter of credit, a pledge over the guarantor's assets)?
@@ -115,6 +139,8 @@ checks:
   mitigant: true
   assumption: Something the lender can reach directly stands behind the guarantee
   disproved_by: 'no'
+  why: Backing that the lender can reach directly limits the loss where the guarantee would pay late, could be resisted
+    or could not be enforced.
   when:
   - {check: OBS_GUARANTEE_KIND_001, against: true}
   - {check: OBS_GUARANTEE_DEFENCES_001, against: true}
@@ -124,3 +150,7 @@ checks:
     best: [security_agreement, guarantee_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  note: Record what backs the guarantee, its amount and currency, and how the lender would reach it. The test that went
+    against the claim keeps its answer. Say how much of the guaranteed amount the backing covers, and do not count it again
+    as security for the facility. A standby letter of credit moves the risk to the bank that issues it, whose capacity to
+    pay then needs to be examined. A pledge over the guarantor's assets needs to be examined as security.
