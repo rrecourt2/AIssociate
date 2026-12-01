@@ -2,6 +2,11 @@
 
 What is understood about each claim of the Bankability DDQ and about the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.
 
+## The methodology paper
+
+- [The Methodology Behind the Bankability DDQ](methodology.md): This is the methodology paper, working draft v76 of 28 November 2026, put into Markdown word for word.
+- [Feedback on the methodology paper](paper-feedback.md): What the work on the list and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently.
+
 ## Claims
 
 ### The opportunity
@@ -171,6 +176,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [The wiki of a deal stays as it is](decisions/the-deal-wiki-stays.md): The wiki of a deal changes only when a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
 - [The methodology leads](decisions/the-methodology-leads.md): The methodology paper guides the list, and the list does not narrow the paper.
 - [The methodology develops the ontology](decisions/the-ontology-follows-the-methodology.md): The ontology is not a project of its own, and it must not be overdone.
+- [The methodology paper is in the wiki, as Markdown](decisions/the-paper-is-in-the-wiki.md): The methodology paper is public, and stands in this wiki as one page in Markdown.
 - [The parts stay tied](decisions/the-parts-stay-tied.md): Some fields in the three lists of the ontology point at checks and at the data room, and they stay as they are.
 - [The type of a claim stays a reading](decisions/the-type-of-a-claim-stays-a-reading.md): The list does not record whether a claim is a necessary condition, a robustness claim or an outcome target.
 - [The trials stay private](decisions/trials-stay-private.md): The trials on real companies are never committed.
@@ -180,7 +186,3 @@ What is understood about each claim of the Bankability DDQ and about the concept
 
 - [What the pages propose](research/proposals-by-theme.md): This page counts the proposals on the pages of the claims and the concepts by theme.
 - [Reference standards](research/reference-standards.md): The reference standards are the outside standards that the paper names as possible sources of definitions for the common model.
-
-## Feedback on the paper
-
-- [Feedback on the methodology paper](paper-feedback.md): What the work on the list and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently.

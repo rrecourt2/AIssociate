@@ -11,7 +11,7 @@ For an AI assistant, or a person, who develops Bankability or AIssociate here. T
 
 ## Three sources, each right about one thing
 
-- **The methodology paper** says where Bankability is heading. It leads: where a page here and the paper disagree about the design, the paper is right. It is not in the repository yet. It goes into `bankability/methodology/` once the owner confirms that it may be public, so ask him for the latest version.
+- **The methodology paper** says where Bankability is heading. It leads: where a page here and the paper disagree about the design, the paper is right. It is in the wiki, in Markdown and word for word: [`bankability/development/methodology.md`](bankability/development/methodology.md), version 76. The owner writes it, so ask him for the latest version, and do not edit it unless he asks.
 - **The repository** says what exists. Where a page and the repository disagree about a fact, the repository is right.
 - **The development wiki** says what is understood, and holds the decisions with their reasons.
 

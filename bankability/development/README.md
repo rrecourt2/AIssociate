@@ -13,11 +13,11 @@ It is not part of the plugin. `dist/aissociate.zip` holds the guide and the tool
 | [`decisions/`](index.md#decisions) | decision: what was decided, why, when, and what was rejected |
 | `research/` | piece of research, in our own words, with links to its sources. A page is added when a change or a decision draws on it |
 
-[index.md](index.md) is the contents page: one line for every page. [paper-feedback.md](paper-feedback.md) holds the feedback on the methodology paper, and grows with each change.
+[methodology.md](methodology.md) is the methodology paper itself, version 76, in Markdown and word for word. Its author writes it: it is not edited here unless he asks, and it does not have the parts of a page. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change. [index.md](index.md) is the contents page: one line for every page.
 
 ## Three sources, each right about one thing
 
-- **The methodology paper** says where Bankability is heading. Where a page and the paper disagree about the design, the paper is right.
+- **[The methodology paper](methodology.md)** says where Bankability is heading. Where a page and the paper disagree about the design, the paper is right.
 - **The list**, in `ddq/`, `ontology/` and `indexes/`, says what exists. Where a page and the list disagree about a fact, the list is right.
 - **This wiki** says what is understood: why a claim is tested the way it is, what a trial taught, where the list differs from the paper, and what is proposed.
 

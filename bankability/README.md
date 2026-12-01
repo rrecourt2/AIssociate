@@ -26,7 +26,7 @@ bankability/
 │   └── indicators/         one file per indicator, in a folder per pillar
 ├── indexes/                ways into the same claims and checks from somewhere else
 │   └── dataroom.yaml       folders, sub-folders and slots: an index of where a document belongs
-├── development/            the wiki of the development: a page for every claim and concept, and the decisions
+├── development/            the wiki of the development: the methodology paper, a page for every claim and concept, and the decisions
 └── build.py                checks the standard, builds it, and keeps the wiki in step with it
 ```
 

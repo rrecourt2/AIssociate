@@ -146,7 +146,7 @@ The repository has two parts. Bankability says what to investigate, how what is 
 
 | Part | Folder | What it holds |
 |---|---|---|
-| Bankability | [`bankability/`](bankability/README.md) | The Bankability DDQ, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the list is built, and [a wiki of its development](bankability/development/index.md): a page for every claim and concept |
+| Bankability | [`bankability/`](bankability/README.md) | The Bankability DDQ, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the list is built, and [a wiki of its development](bankability/development/index.md): [the methodology paper](bankability/development/methodology.md), and a page for every claim and concept |
 | AIssociate | [`skill/aissociate/`](skill/aissociate/SKILL.md) | The guide for the AI assistant |
 | | `aissociate/` | The tool |
 | | `examples/` | The invented deal and institution |
