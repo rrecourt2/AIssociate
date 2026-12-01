@@ -3,6 +3,8 @@ title: Builder and operator
 pillar: links
 claim: The builder or operator has done this kind of work well before, is bound by contract to do it here, and can be made
   to pay or be replaced if it fails.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [builds, operates]
 matters_more_when:
@@ -30,11 +32,14 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Which comparable jobs has this firm done in the last five years? For each, was it finished on time, did the plant
     pass its tests, and who at the client can confirm it?
+  if_unknown: Without a confirmed record of comparable work, nothing shows that this firm can do this job.
   note: For a builder, delivered means built and handed over. For an operator, it means run for at least a full year. Removal
     from a contract, a job left unfinished, a bond that was called or damages paid on comparable work is a no. Five years
     and "about the same size" are guides. The firm's own list of references is its own word until a client, a lender or
-    an independent engineer confirms it. If a search for such events finds nothing, record what was searched, where and
-    when.
+    an independent engineer confirms it. The set is the firm's comparable jobs in the period. A yes needs each one found
+    to be examined, and the reason names them. Search the lender's own adverse media screening, the public company and court
+    registers of the firm's home country and of the countries where it did the work, where they can be searched, and the
+    independent engineer's report. If a search for such events finds nothing, record what was searched, where and when.
 - id: OBS_BUILDOP_002
   question: Is the net worth of the builder or operator, in its latest audited accounts, at least three times the most it
     can owe under the contract (the cap on its liability)?
@@ -50,6 +55,7 @@ checks:
   note: Take the accounts of the company that signs the contract, not those of its group. Where liability has no cap, set
     the net worth against the contract price. Three times is a guide. What counts is that paying the cap would not break
     the firm. A thinly capitalised local subsidiary is a no, and its parent's guarantee is then asked for in OBS_BUILDOP_007.
+    Record the net worth, the cap, the date of the accounts and the multiple, so that a yes or a no shows how close it was.
 - id: OBS_BUILDOP_003
   question: Does the builder take on the whole of the works for a fixed price and a fixed completion date, as the one party
     responsible for design, supply and construction?
@@ -65,6 +71,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is the construction contract a fixed-price, fixed-date contract for the whole of the works? If the works are split,
     who answers for the gaps between the contracts?
+  if_unknown: If nobody is known to answer for the whole of the works at a fixed price and date, delay and extra cost may
+    fall on the borrower.
   note: Where the works are split between several contracts, the answer is no unless one party has signed to answer for
     the whole. Say which parts of the price can still move, such as provisional sums, indexation or ground conditions. For
     equipment added to a running plant, a supply and installation contract with the maker, with a fixed price and a date,
@@ -81,6 +89,8 @@ checks:
     best: [om_agreement]
     supporting: [technical_feasibility, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: If the term of the operator's contract is not known, the lender cannot count on the operator staying for the
+    life of the loan.
   note: Where the contract is shorter, record when it ends, whether it renews by itself, and on what price.
 - id: OBS_BUILDOP_005
   question: If the builder or operator fails to perform, do the contract and a direct agreement with the lender allow it
@@ -93,6 +103,8 @@ checks:
     best: [epc_contract, om_agreement, material_contract, legal_opinion]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: If it is not known whether a failing firm can be removed and replaced, the lender cannot count on the work
+    going on when it fails.
   note: A direct agreement is signed by the builder or operator with the lender. It lets the lender step into the contract
     or appoint a substitute before the contract can be ended. A right to replace is worth little where only this firm can
     do the work (its own technology, a licence, the only local presence). Say whether other firms could take over.
@@ -102,6 +114,7 @@ checks:
   assumption: The builder or operator is independent of the sponsor and the borrower, so the contract will be enforced against
     it
   disproved_by: 'yes'
+  tested_by: [OBS_BUILDOP_008]
   due_by: concept
   calls_for:
   - is: true
@@ -112,8 +125,11 @@ checks:
     supporting: [organizational_chart, shareholder_register, beneficial_ownership_declaration, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Is the builder or the operator part of the sponsor's group, or owned by any of the same people?
+  if_unknown: If the ownership of the firm is not known, the lender cannot rule out that the sponsor controls both sides
+    of the contract.
   note: A sponsor that controls both sides of the contract decides whether damages are claimed, a bond is called or the
-    contract is ended.
+    contract is ended. A yes is a reason to look closer, not by itself a finding against the claim. OBS_BUILDOP_008 then
+    asks whether the lender can enforce the contract itself, and a no there goes against the claim.
   leads_to:
   - {indicator: CAS_RELATED_PARTY_001, is: true, reason: A contract with a related party needs the price and the terms an
       outsider would get}
@@ -133,7 +149,10 @@ checks:
     supporting: [technical_feasibility, internal_memo]
     stated: [correspondence, call, analyst_note]
   note: Say which kind, who issued it, its amount as a share of the contract price, and when it expires. Set the amount
-    against the damages the firm can owe. A bond that lapses at handover does not cover defects.
+    against the damages the firm can owe. A bond that lapses at handover does not cover defects. Security of this kind shifts
+    the risk to whoever issued it. A parent's guarantee is weighed in CAS_GUARANTOR_CAPACITY_001. For a bank bond or a letter
+    of credit, name the issuing bank and its rating in the reason. Once it holds, set what it covers against what OBS_BUILDOP_001
+    or OBS_BUILDOP_002 found, and keep the earlier answer to that test.
   leads_to:
   - {indicator: CAS_GUARANTOR_CAPACITY_001, is: true, reason: 'Where the security is a parent''s guarantee, it is worth
       what the parent can pay'}
@@ -141,7 +160,6 @@ checks:
   question: Are the rights under the contract, and under its bonds and guarantees, assigned to the lender, so that the lender
     can claim damages and call the security without the sponsor or the borrower acting?
   answer: yes_no
-  mitigant: true
   assumption: The lender can enforce the contract and call its security itself
   disproved_by: 'no'
   when:
@@ -151,5 +169,8 @@ checks:
     best: [security_agreement, material_contract, legal_opinion]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: If it is not known whether the rights are assigned, a sponsor that controls the firm may stand between the
+    lender and the contract.
   note: An assignment that takes effect only after the borrower defaults under the loan comes late. Say from when the lender
-    can act.
+    can act. Whether the documents give the lender these rights is a reading of the security documents, and counsel's view
+    decides it where there is one.
