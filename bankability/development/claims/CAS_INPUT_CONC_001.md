@@ -14,20 +14,23 @@ The lender relies on the party getting the inputs it cannot work without, at a p
 <!-- build:begin glance -->
 - **Claim:** The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.
 - **Pillar:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 5 tests, 3 mitigants. With a condition of their own: 7 of 10.
+- **Checks:** 3 questions, 1 signal, 5 tests, 3 mitigants. With a condition of their own: 9 of 12.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_INPUT_001 | question | yes/no |  | Is there one input (a feedstock, a fuel, a utility, a component or goods for resale) that the party cannot ... |
 | OBS_INPUT_002 | question | number |  | What share of the party's cost of sales does its largest single bought-in input take? |
-| OBS_INPUT_010 | test | yes/no |  | In any of the last five financial years in which the price of the party's largest input rose by about a tenth ... |
+| OBS_INPUT_010 | signal | yes/no |  | In any of the last five financial years in which the price of the party's largest input rose by about a tenth ... |
+| OBS_INPUT_011 | test | yes/no | OBS_INPUT_010 goes against its assumption | If the price of the party's largest input rose by as much as in its worst twelve months of the last ten ... |
+| OBS_INPUT_012 | question | number | OBS_INPUT_011 is answered | In the case of OBS_INPUT_011, how many times would the party's cash flow cover the service of all its debt ... |
 | OBS_INPUT_003 | test | choice | OBS_INPUT_001 is yes | How many suppliers could deliver the critical input in the volume the party needs? |
 | OBS_INPUT_004 | test | yes/no | OBS_INPUT_001 is yes | Does a government body set the price of the critical input, or decide how much of it the party receives? |
 | OBS_INPUT_005 | test | yes/no | OBS_INPUT_001 is yes | Has the supply of the critical input been cut, reduced or suspended in the last 24 months, even for a short ... |
 | OBS_INPUT_007 | test | yes/no | OBS_INPUT_001 is yes | Is there a court case, a dispute with an authority or a regulatory proceeding, pending or threatened, that ... |
-| OBS_INPUT_MIT_001 | mitigant | choice | OBS_INPUT_010 or OBS_INPUT_004 goes against its assumption | What limits the effect on the party of a rise in the price of the critical input? |
-| OBS_INPUT_MIT_002 | mitigant | yes/no | OBS_INPUT_010 or OBS_INPUT_003 or OBS_INPUT_004 or OBS_INPUT_005 goes against its assumption | Could the party keep producing within three months of losing the critical input, by switching to another ... |
+| OBS_INPUT_MIT_001 | mitigant | choice | OBS_INPUT_010 or OBS_INPUT_011 or OBS_INPUT_003 or OBS_INPUT_004 goes against its assumption | What limits the effect on the party of a rise in the price of the critical input? |
+| OBS_INPUT_MIT_002 | mitigant | yes/no | OBS_INPUT_010 or OBS_INPUT_011 or OBS_INPUT_003 or OBS_INPUT_004 or OBS_INPUT_005 goes against its assumption | Could the party keep producing within three months of losing the critical input, by switching to another ... |
 | OBS_INPUT_MIT_003 | mitigant | number | OBS_INPUT_010 or OBS_INPUT_003 or OBS_INPUT_004 or OBS_INPUT_005 goes against its assumption | What share of the party's operating earnings comes from operations that do not need the critical input or its ... |
 <!-- build:end -->
 

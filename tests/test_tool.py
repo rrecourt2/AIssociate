@@ -183,6 +183,11 @@ class Deal(unittest.TestCase):
         std["link_types"][0]["counts_for"], std["subject_kinds"][0]["asked_only"] = ["loan"], ["CAS_NOTHING_001"]
         std["checks"]["OBS_FX_008"]["tested_by"] = ["OBS_REV_001"]  # and a signal that names a test of another indicator
         self.assertEqual(len(standard.problems(std)), 3)  # the build refuses a kind or an indicator that does not exist
+        std["checks"]["OBS_FX_008"]["tested_by"] = ["OBS_FX_009"]
+        std["checks"]["OBS_FX_009"]["when"] = [{"check": "OBS_FX_001", "is": True}]  # a test that does not open on its signal could
+        del std["by_id"]["CAS_FX_001"]["basis"]  # hide it; and a type comes with a basis
+        std["by_id"]["CAS_COST_001"]["checks"] = []  # and with a test of the claim
+        self.assertEqual(len(standard.problems(std)), 5)
 
     def test_add_says_what_it_made_and_an_answer_can_be_withdrawn(self):
         deal = self.copy()
@@ -397,6 +402,10 @@ class Deal(unittest.TestCase):
         self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(off, memory, std)}["CAS_FX_001", "P-001"]["against"],
                          ["OBS_FX_008"])  # the answer goes against the claim, as that of any test does
         lines = pages.claim_lines([currency, found["CAS_COST_001", "P-001"]], memory, std)  # what goes against a claim comes first
+        both = pages.claim_lines([dict(currency, signals=["OBS_FX_008", "OBS_FX_INPUT_001"])], memory, std)  # two signals: one line
+        self.assertIn("- **Risk signals:** Currency risk (Cedar Foods Ltd). 2 answers go against their assumptions: [OBS_FX_008], "
+                      "[OBS_FX_INPUT_001]. That shows exposures, not that the claim fails. To test: ", both[0])
+        self.assertIn("Under a risk signal: 1.", both[-1])
         self.assertEqual([line[4:line.index(":")] for line in lines[:3]], ["Challenged", "Risk signal", "Look again"])
         self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "not tested")  # it rests on the seller's word
         self.assertEqual(assess.view(found.values(), std)["cash_flow"][0], 1)  # one challenged claim in that pillar: the margin fell

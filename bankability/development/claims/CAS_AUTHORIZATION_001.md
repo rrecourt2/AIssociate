@@ -14,6 +14,7 @@ The lender relies on the party having given every approval that its own rules an
 <!-- build:begin glance -->
 - **Claim:** Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has been given as its own rules and the law require, and those who sign have the power to bind it.
 - **Pillar:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Legal documentation.
+- **Type:** necessary condition, observed.
 - **Checks:** 6 tests. With a condition of their own: 1 of 6.
 
 | Check | Job | Answer | Asked when | Question |

@@ -14,13 +14,16 @@ The lender relies on the loan adding something that commercial money would not, 
 <!-- build:begin glance -->
 - **Claim:** The loan makes possible something that would not happen without the lender, the impact claimed for it can be measured, and nothing it finances runs against the lender's climate commitment.
 - **Pillar:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Concept note.
-- **Checks:** 4 questions, 3 tests. With a condition of their own: 0 of 7.
+- **Type:** necessary condition, observed.
+- **Applies only when:** OBS_ESG_MANDATE_001 is `dfi_impact`.
+- **Checks:** 4 questions, 1 signal, 3 tests. With a condition of their own: 1 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_IMPACT_006 | question | text |  | Who is better off because of what the loan finances, in what way, and about how many are they? |
 | OBS_IMPACT_007 | question | text |  | What does the lender add besides money: for example higher environmental, social or governance standards, ... |
-| OBS_IMPACT_008 | test | yes/no |  | Has a commercial bank or investor offered the borrower financing for the same purpose with a tenor, a ... |
+| OBS_IMPACT_008 | signal | yes/no |  | Has a commercial bank or investor offered the borrower financing for the same purpose with a tenor, a ... |
+| OBS_IMPACT_013 | test | yes/no | OBS_IMPACT_008 goes against its assumption | Can the borrower itself obtain financing for the same purpose from commercial banks or investors, with a ... |
 | OBS_IMPACT_009 | test | yes/no |  | Does every impact claimed have an indicator with a baseline figure, a target, a date and a named source of ... |
 | OBS_IMPACT_010 | test | yes/no |  | Does the loan finance any activity that the lender treats as not aligned with the Paris Agreement? |
 | OBS_IMPACT_011 | question | number |  | What share of the loan amount counts as climate finance, for mitigation or adaptation, under the method the ... |

@@ -14,18 +14,19 @@ The lender relies on a large customer buying and paying until the loan is repaid
 <!-- build:begin glance -->
 - **Claim:** The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
 - **Pillar:** Links. **Asked of:** sells_to. **Ideally by:** Due diligence.
-- **Checks:** 3 questions, 5 tests, 1 mitigant. With a condition of their own: 7 of 9.
+- **Type:** robustness claim, observed.
+- **Checks:** 3 questions, 3 signals, 2 tests, 1 mitigant. With a condition of their own: 7 of 9.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_OFFTAKER_001 | question | yes/no |  | Does this customer bring in about a tenth or more of the seller's revenue, now or in the projections, or do ... |
 | OBS_OFFTAKER_002 | question | number |  | What share of the seller's revenue comes from this customer? |
 | OBS_OFFTAKER_006 | question | yes/no | OBS_OFFTAKER_001 is yes | Does the customer buy under a signed contract that fixes a volume or a price for more than a year ahead? |
-| OBS_OFFTAKER_009 | test | choice | OBS_OFFTAKER_001 is yes | What is the customer's credit standing? |
+| OBS_OFFTAKER_009 | signal | choice | OBS_OFFTAKER_001 is yes | What is the customer's credit standing? |
 | OBS_OFFTAKER_004 | test | yes/no | OBS_OFFTAKER_001 is yes | Over the last twelve months, has the customer paid the seller within the agreed payment term or, where it has ... |
-| OBS_OFFTAKER_007 | test | yes/no | OBS_OFFTAKER_001 is yes | If this customer stopped buying, could the seller sell the same volume to other buyers within about six ... |
-| OBS_OFFTAKER_010 | test | yes/no | OBS_OFFTAKER_001 is yes | In the last three years, has the customer cut the price it pays, lengthened its payment term, charged the ... |
-| OBS_OFFTAKER_005 | test | yes/no | OBS_OFFTAKER_006 is yes | If the customer ends the contract early, takes less than the agreed volume or pays late, does the contract ... |
+| OBS_OFFTAKER_007 | test | yes/no | OBS_OFFTAKER_006 is no; or OBS_OFFTAKER_009 or OBS_OFFTAKER_004 or OBS_OFFTAKER_010 or OBS_OFFTAKER_005 goes against its assumption | If this customer stopped buying, could the seller sell the same volume to other buyers within about six ... |
+| OBS_OFFTAKER_010 | signal | yes/no | OBS_OFFTAKER_001 is yes | In the last three years, has the customer cut the price it pays, lengthened its payment term, charged the ... |
+| OBS_OFFTAKER_005 | signal | yes/no | OBS_OFFTAKER_006 is yes | If the customer ends the contract early, takes less than the agreed volume or pays late, does the contract ... |
 | OBS_OFFTAKER_MIT_001 | mitigant | yes/no | OBS_OFFTAKER_009 or OBS_OFFTAKER_004 goes against its assumption | Are the customer's payments backed by something other than its own promise: a letter of credit or a bank ... |
 <!-- build:end -->
 

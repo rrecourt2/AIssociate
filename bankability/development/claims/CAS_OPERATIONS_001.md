@@ -14,19 +14,22 @@ The lender relies on the party producing and delivering the volume, at the quali
 <!-- build:begin glance -->
 - **Claim:** The party can keep producing and delivering at the volume and quality its projections assume.
 - **Pillar:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 1 question, 6 tests, 2 mitigants. With a condition of their own: 2 of 9.
+- **Checks:** 2 questions, 5 tests, 2 signals, 2 mitigants. With a condition of their own: 4 of 11.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_OPS_001 | question | number |  | What share of its production or delivery capacity did the party use over the last full financial year? |
 | OBS_OPS_002 | test | yes/no |  | Can the party's existing plant, equipment and staff produce the highest yearly volume in the projections, ... |
+| OBS_OPS_009 | question | number | OBS_OPS_002 is yes | By what share does the output that the party can produce, as counted in OBS_OPS_002, exceed the highest ... |
 | OBS_OPS_003 | test | yes/no |  | Would the loss of one site, one production line or one machine stop more than half of the party's output for ... |
-| OBS_OPS_004 | test | yes/no |  | In the last 24 months, did a failure of power, water or transport (grid outages, a water shortage, a closed ... |
-| OBS_OPS_005 | test | yes/no |  | In any of the last three financial years, did the party's output or deliveries fall short of its own budget ... |
+| OBS_OPS_004 | signal | yes/no |  | In the last 24 months, did a failure of power, water or transport (grid outages, a water shortage, a closed ... |
+| OBS_OPS_005 | signal | yes/no |  | In any of the last three financial years, did the party's output or deliveries fall short of its own budget ... |
+| OBS_OPS_008 | test | yes/no | OBS_OPS_004 or OBS_OPS_005 goes against its assumption | In every year of the projections, is the share of its capacity that the party is assumed to use no higher ... |
 | OBS_OPS_006 | test | yes/no |  | In the last three years, because of quality or safety, was a product of the party recalled, a whole batch or ... |
 | OBS_OPS_007 | test | yes/no |  | Does the party's production depend on a plant that someone else owns or runs, or on a brand, a technology or ... |
-| OBS_OPS_MIT_001 | mitigant | yes/no | OBS_OPS_004 goes against its assumption | Does the party have a second site or line, or a back-up (stand-by power, a second water source, another route ... |
+| OBS_OPS_MIT_001 | mitigant | yes/no | OBS_OPS_003 or OBS_OPS_004 or OBS_OPS_008 goes against its assumption | Does the party have a second site or line, or a back-up (stand-by power, a second water source, another route ... |
 | OBS_OPS_MIT_002 | mitigant | yes/no | OBS_OPS_003 goes against its assumption | Do property and business interruption policies in force cover the cost of rebuilding the site or line as new ... |
 <!-- build:end -->
 

@@ -14,17 +14,19 @@ The lender relies on the party having, in its own name, every licence, permit an
 <!-- build:begin glance -->
 - **Claim:** The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken by a new rule before the loan is repaid.
 - **Pillar:** Environment. **Asked of:** borrower, repayment_source. **Ideally by:** Concept note.
-- **Checks:** 1 question, 5 tests, 2 mitigants. With a condition of their own: 5 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 1 question, 5 tests, 2 signals, 1 mitigant. With a condition of their own: 6 of 9.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_REG_001 | question | yes/no |  | Does the party need a licence, a permit or a concession from an authority to carry on its main business? |
 | OBS_REG_002 | test | yes/no |  | Does the party hold, in force today and in its own name, every licence, permit and concession that the law ... |
 | OBS_REG_003 | test | yes/no | OBS_REG_001 is yes | In the last three years, has a regulator or a licensing authority sent the party a warning, a notice of ... |
-| OBS_REG_005 | test | yes/no | OBS_REG_001 is yes | Does any licence, permit or concession that the business depends on expire, or come up for renewal, before ... |
+| OBS_REG_005 | signal | yes/no | OBS_REG_001 is yes | Does any licence, permit or concession that the business depends on expire, or come up for renewal, before ... |
 | OBS_REG_006 | test | yes/no | OBS_REG_001 is yes | Can any licence or concession be withdrawn, or does it need a fresh approval, when the ownership of the party ... |
-| OBS_REG_004 | test | yes/no |  | Has a law, a regulation or a change to licence terms been proposed, or passed but not yet brought into force, ... |
-| OBS_REG_007 | mitigant | yes/no | OBS_REG_005 goes against its assumption | Does the licence or the law give the party a right to renewal if it has met its conditions, or has the same ... |
+| OBS_REG_004 | signal | yes/no |  | Has a law, a regulation or a change to licence terms been proposed, or passed but not yet brought into force, ... |
+| OBS_REG_010 | test | yes/no | OBS_REG_004 goes against its assumption | Once the measure found under OBS_REG_004 is in force, could the party still lawfully carry on its main ... |
+| OBS_REG_007 | test | yes/no | OBS_REG_005 goes against its assumption | Does the licence or the law give the party a right to renewal if it has met its conditions, or has the same ... |
 | OBS_REG_008 | mitigant | yes/no | OBS_REG_002 or OBS_REG_003 goes against its assumption | Has the authority concerned confirmed in writing that the breach is put right, or that the missing licence is ... |
 <!-- build:end -->
 

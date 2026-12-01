@@ -14,13 +14,16 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 <!-- build:begin glance -->
 - **Claim:** The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets from leaving the borrower before it does.
 - **Pillar:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Applies only when:** OBS_TS_011 is answered.
-- **Checks:** 1 question, 10 tests. With a condition of their own: 0 of 11.
+- **Checks:** 3 questions, 10 tests, 1 signal. With a condition of their own: 3 of 14.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_COV_001 | question | choice |  | Which financial covenants does the facility carry? |
 | OBS_COV_004 | test | choice |  | As results fall from the lender's base case towards the point where cash flow no longer covers debt service, ... |
+| OBS_COV_013 | question | number | OBS_COV_004 is `before_cash_falls_short` | In the lender's downside case, by what percentage does cash flow available for debt service have to fall ... |
+| OBS_COV_014 | question | number | OBS_COV_004 is `before_cash_falls_short` | In the lender's downside case, how many months pass from the first test date at which a financial covenant is ... |
 | OBS_COV_006 | test | yes/no |  | Are the financial covenants tested on the accounts of every party that repayment relies on (consolidated ... |
 | OBS_COV_002 | test | yes/no |  | Do the terms of the facility oblige the borrower to deliver audited annual accounts, interim accounts and a ... |
 | OBS_COV_003 | test | yes/no |  | Do the terms of the facility forbid the borrower to give security to anyone else (a negative pledge) and ... |
@@ -29,7 +32,8 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 | OBS_COV_009 | test | yes/no |  | Can the owners cure a breach of a financial covenant with new money without a limit on how often, or in test ... |
 | OBS_COV_010 | test | yes/no |  | Do the terms of the facility give the lender the right to demand repayment if control of the borrower passes ... |
 | OBS_COV_011 | test | yes/no |  | Does a default under another loan of the borrower, or of a party that repayment relies on, give the lender ... |
-| OBS_COV_008 | test | yes/no |  | Does the compliance certificate for the latest test date show every financial covenant within its limit? |
+| OBS_COV_008 | signal | yes/no |  | Does the compliance certificate for the latest test date show every financial covenant within its limit? |
+| OBS_COV_012 | test | yes/no | OBS_COV_008 goes against its assumption | At the first test date at which a financial covenant was breached, did the borrower's own cash flow over that ... |
 <!-- build:end -->
 
 ## What we know

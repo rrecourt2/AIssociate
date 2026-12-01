@@ -12,9 +12,10 @@ The lender relies on the tie between an owner and the company it owns or sponsor
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost.
+- **Claim:** The tie works as the lender counts on: the owner puts money in when the company is short, and none is taken up at the lender's cost.
 - **Pillar:** Links. **Asked of:** owns, sponsors. **Ideally by:** Due diligence.
-- **Checks:** 3 questions, 9 tests, 2 mitigants. With a condition of their own: 12 of 14.
+- **Type:** robustness claim, observed.
+- **Checks:** 3 questions, 6 tests, 1 mitigant. With a condition of their own: 9 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -25,13 +26,9 @@ The lender relies on the tie between an owner and the company it owns or sponsor
 | OBS_GROUP_003 | test | yes/no | OBS_GROUP_001 is `support_from_owner`; or OBS_GROUP_001 is `both` | Would the company's failure hurt the owner itself: would the owner lose about a fifth or more of its own ... |
 | OBS_GROUP_004 | test | choice | OBS_GROUP_001 is `support_from_owner`; or OBS_GROUP_001 is `both` | When the company was last short of money (a loss, a cost overrun, a covenant breach, a payment it could not ... |
 | OBS_GROUP_005 | test | yes/no | OBS_GROUP_001 is `support_from_owner`; or OBS_GROUP_001 is `both` | Could the owner, from its own cash and unused committed credit lines and after paying its own debt due in the ... |
-| OBS_GROUP_006 | test | yes/no | OBS_GROUP_001 is `cash_from_owned`; or OBS_GROUP_001 is `both` | Can anything stop or limit the company from paying dividends or lending to the owner: a rule on reserves that ... |
-| OBS_GROUP_007 | test | yes/no | OBS_GROUP_001 is `cash_from_owned`; or OBS_GROUP_001 is `both` | Does the company owe debt of its own (loans, bonds, leases, guarantees it has given) that is paid from its ... |
 | OBS_GROUP_008 | test | yes/no | OBS_GROUP_001 is `support_from_owner`; or OBS_GROUP_001 is `cash_from_owned`; or OBS_GROUP_001 is `both` | In the last five years, did the owner take cash out of the company (dividends, loans to itself, fees, or ... |
 | OBS_GROUP_009 | test | yes/no | OBS_GROUP_001 is `support_from_owner`; or OBS_GROUP_001 is `cash_from_owned`; or OBS_GROUP_001 is `both` | Is the company's cash swept into, or mixed with, the cash of the owner or the group (a cash pool, a common ... |
-| OBS_GROUP_010 | test | yes/no |  | Does the owner, or a holding company between the owner and the company, owe debt that it can service only ... |
 | OBS_GROUP_MIT_001 | mitigant | yes/no | OBS_GROUP_008 or OBS_GROUP_009 or OBS_GROUP_010 goes against its assumption | Do the lender's loan terms bind the company itself to limits on dividends, on loans and guarantees to the ... |
-| OBS_GROUP_MIT_002 | mitigant | yes/no | OBS_GROUP_006 or OBS_GROUP_007 goes against its assumption | Does the lender hold a direct claim on the company: a guarantee from it, security over its assets, or the ... |
 <!-- build:end -->
 
 ## What we know

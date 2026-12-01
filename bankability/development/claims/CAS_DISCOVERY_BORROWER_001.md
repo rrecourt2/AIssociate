@@ -14,7 +14,8 @@ The lender relies on a map of the deal that leaves out no party, asset or contra
 <!-- build:begin glance -->
 - **Claim:** Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party it is said to be.
 - **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Checks:** 6 questions, 2 tests. With a condition of their own: 1 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 6 questions, 3 tests. With a condition of their own: 2 of 9.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -25,6 +26,7 @@ The lender relies on a map of the deal that leaves out no party, asset or contra
 | OBS_KEY_CONTRACTS_002 | question | yes/no |  | Does repayment depend on one contract or a few contracts (for example a sales or offtake contract, a ... |
 | OBS_STRUCTURE_001 | question | yes/no |  | Could the borrower, or another party that repayment relies on, still change before signing (a company that is ... |
 | OBS_BORROWER_004 | test | yes/no | OBS_BORROWER_001 is `operating_entity` | Do the borrower's own accounts show that it carries on the business itself, with its own employees and with ... |
+| OBS_BORROWER_005 | test | yes/no | OBS_BORROWER_001 is `spv` | Do the borrower's own accounts and records show that it does nothing but the project or asset it was set up ... |
 | OBS_STRUCTURE_002 | test | yes/no |  | Is there a party that the cash passes through on its way to the borrower or to the lender, or that could stop ... |
 <!-- build:end -->
 

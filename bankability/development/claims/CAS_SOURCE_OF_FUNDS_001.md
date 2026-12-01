@@ -14,15 +14,19 @@ The lender relies on the owners' money in the business being theirs, from a name
 <!-- build:begin glance -->
 - **Claim:** The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.
 - **Pillar:** People and governance. **Asked of:** sponsor, shareholder. **Ideally by:** Due diligence.
-- **Checks:** 1 question, 5 tests. With a condition of their own: 4 of 6.
+- **Type:** necessary condition, observed.
+- **Checks:** 2 questions, 6 tests, 1 signal. With a condition of their own: 7 of 9.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_SOF_006 | question | yes/no |  | Is the party to put money or assets into the business as part of this financing: equity, a shareholder loan, ... |
 | OBS_SOF_001 | test | yes/no | OBS_SOF_006 is yes | Has the party stated in writing where that money comes from (which business, sale, inheritance or loan) and ... |
 | OBS_SOF_002 | test | yes/no | OBS_SOF_001 is yes | Do the party's accounts, tax returns or other records of its wealth show that it could have earned or saved ... |
+| OBS_SOF_007 | question | number | OBS_SOF_002 goes against its assumption | How much of the money the party puts in is not explained by the source it names? |
 | OBS_SOF_004 | test | yes/no | OBS_SOF_001 is yes | Do documents from someone other than the party (a bank's statement, a sale agreement, a notary's deed) show ... |
-| OBS_SOF_003 | test | yes/no | OBS_SOF_006 is yes | Does the money reach the business by a roundabout way: from a third party's account, through several accounts ... |
+| OBS_SOF_008 | test | yes/no | OBS_SOF_001 is yes | Does the lender's screening, or any document it holds, show that the source the party names is unlawful: the ... |
+| OBS_SOF_003 | signal | yes/no | OBS_SOF_006 is yes | Does the money reach the business by a roundabout way: from a third party's account, through several accounts ... |
+| OBS_SOF_009 | test | yes/no | OBS_SOF_003 goes against its assumption | Do bank statements and the documents behind them trace the money at each step of its route, from the party's ... |
 | OBS_SOF_005 | test | yes/no |  | Has the party borrowed the money for its stake in the business, or does anyone have a right to get that money ... |
 <!-- build:end -->
 

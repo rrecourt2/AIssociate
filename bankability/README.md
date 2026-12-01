@@ -4,7 +4,7 @@ Bankability says what to investigate on a deal, how what is learned is represent
 
 Its list of checks is the Bankability DDQ, an adjustable list of due diligence checks. The tool, the guide and the files here call it the standard. It says what a deal folder holds and what must be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
 
-Version 4.5.0 holds 70 indicators with 551 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
+Version 5.0.0 holds 73 indicators with 640 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
 
 - [FRAMEWORK.md](FRAMEWORK.md) explains how the standard is organised, and why. Read it first.
 - [CHANGES.md](CHANGES.md) lists what changed: after trials on three real companies, and from the first Bankability's standard.
@@ -54,7 +54,8 @@ An indicator is one claim: what the lender relies on, in a sentence that can tur
 |---|---|
 | `id`, `title` | The ID never changes and is never used again for something else. |
 | `pillar` | The pillar it belongs to. |
-| `claim` | What the lender relies on. |
+| `claim` | What the lender relies on, in one sentence of at most about 40 words. |
+| `type`, `basis` | The type of the claim: `necessary`, a state of fact or law that must hold; `robustness`, what a shock, a price, a forecast or the loss of something relied on would do; or `outcome`, a dated target that can be measured. And what its tests rest on: `observed`, or `modelled` under assumptions. A topic that only discovers has neither. |
 | `due_by` | The stage its checks are ideally answered by. A target, not a gate. |
 | `applies_to` | Who or what it is asked about: `deal`, a role such as `borrower` or `financed_project`, a kind of subject such as `facility`, or a kind of link such as `guarantees`. |
 | `applies_when` | Optional. It applies only when discovery has given one of these answers. Until that is known its checks show as waiting. An answer recorded meanwhile still counts. |
@@ -67,11 +68,11 @@ An indicator is one claim: what the lender relies on, in a sentence that can tur
 A check has one of four jobs.
 
 - A **question** opens the topic or describes it. It tests nothing.
-- A **signal** shows an exposure: a reason to look more closely. It is written like a test, and names in `tested_by` the tests that settle what it shows. An answer against its assumption calls for those tests. It does not go against the claim.
+- A **signal** shows an exposure: a reason to look more closely. It is written like a test, and names in `tested_by` the test that settles what it shows. That test opens on the signal: its `when` names the signal. An answer against the signal's assumption calls for that test. It does not go against the claim.
 - A **test** can disprove the claim. It has an `assumption`, and `disproved_by` or `flag_when`.
 - A **mitigant** is asked once a signal or a test that it names has gone against its assumption. It has `mitigant: true`.
 
-A test is marked as a signal only where the list holds the test that settles it. Version 4.5.0 marks one, `OBS_FX_008`: debt in a currency the party does not earn calls for the test of a fall of that currency, `OBS_FX_009`. [The pages of the claims](development/index.md#claims) say which other tests read as signals.
+A check is a signal only where three things hold. With the wrong answer, the claim can still be true. The indicator holds a test that the signal opens, and whose favourable answer shows that this very exposure does not break the claim. And a lender can answer that test: from figures the list asks for, from documents, or from a model that the borrower or the lender usually has by then. Where one of these fails, the check stays a test of the claim: an exposure that nobody can test further is, for the lender, a finding against the claim. Version 5.0.0 holds 87 signals. `OBS_FX_008` with `OBS_FX_009` is the model: debt in a currency the party does not earn calls for the test of a fall of that currency.
 
 | Field | Meaning |
 |---|---|
@@ -81,7 +82,7 @@ A test is marked as a signal only where the list holds the test that settles it.
 | `disproved_by` | On a yes/no check: the answer that disproves the assumption, `yes` or `no`. |
 | `flag_when` | On a number or a choice: the reference point, such as `above 20`, `is merchant` or `is poor or end_of_life`. An answer that meets it goes against the assumption. |
 | `why` | Why the question is asked. With `flag_when`: why the reference point is where it is. |
-| `tested_by` | On a signal: the tests of the same indicator that settle what it shows. |
+| `tested_by` | On a signal: the test of the same indicator that settles what it shows, and that opens on it. |
 | `mitigant` | `true` on a mitigant. |
 | `due_by` | Only if it differs from the indicator's. |
 | `applies_to` | Only if it differs from the indicator's. |
@@ -111,13 +112,29 @@ This checks the standard and writes `aissociate/standard.json`, the one file the
 
 It also keeps [the development wiki](development/README.md) in step: it makes a page for an indicator that has none, writes on each such page what the standard holds, writes the contents page, and reports a page that names an indicator or a check the standard does not hold.
 
-It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a signal names no test of its own indicator, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
+It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a signal names no test of its own indicator or a test that does not open on it, a claim with a type has no test of the claim, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
 
 ```bash
 python3 bankability/build.py --site site
 ```
 
 This also writes one Markdown page per indicator and per data-room folder, an index and the lists. A site generator can publish that folder as it is.
+
+## Writing a claim and its checks
+
+Version 5.0.0 rebuilt every claim by these rules, from its page in [the development wiki](development/index.md). They hold for every later change.
+
+- **A claim** is one sentence of at most about 40 words that can turn out false, with a type and a basis. It is reworded only to repair a defect, never to make a check fit.
+- **The job of a check** follows from one question: if the answer goes the wrong way, is the claim false as worded? If so, the check is a test of the claim. Observed harm to people or to the environment, a breach of law, and a right or a permission that is missing are tests of the claim.
+- **A signal** meets the three conditions above. Several signals on one driver share one test, which opens on any of them.
+- **A test of a robustness claim** names the driver, the shock, the horizon and what is assumed. Its severity is a guide, and an institution can set its own. Its note asks to record the case, its inputs, the model with its version, and the date.
+- **A test of a claim about every member of a set** is decided by one counterexample. Its note says what the set is, and that a favourable answer needs the whole set examined.
+- **"Not found" is not "no".** Where a favourable answer could mean that nobody looked, the note names a search that a lender can do by the stage of the check.
+- **A margin** is a number question beside a test, asked when the test is answered. It is added where the model or the document that answers the test gives that number anyway.
+- **A mitigant** names in its `when` the signals it answers and the test those signals call for. Its note says what follows once it holds: after a remedy, the test is answered again on a new date; with a buffer, the case of the test is run again; after a transfer, whoever now carries the risk is looked at.
+- **Every test of a claim says in `if_unknown`** what not knowing means for the claim.
+- **A new check is asked only when something calls for it.** It has a `when`. No check is added for symmetry or for completeness.
+- **No check is removed, and no question changes its meaning.** Earlier deal folders hold answers to it. A check may move to another indicator with its ID.
 
 ## Change it
 
@@ -129,9 +146,9 @@ An institution or a deal does not edit these files. It adjusts the standard in i
 
 ## Limits
 
-The common list holds at most 1,200 checks in at most 100 claims. It holds 551 in 70 today. An institution's own checks and a deal's own checks do not count.
+The common list holds at most 1,200 checks in at most 100 claims. It holds 640 in 73 today. An institution's own checks and a deal's own checks do not count.
 
-It grows by conditional checks: at most 220 checks carry no condition, and 205 do today. A check is conditional when it has a `when` or its indicator has an `applies_when`. The limit of 220 is proposed, and not yet confirmed.
+It grows by conditional checks: at most 220 checks carry no condition, and 199 do today. A check is conditional when it has a `when` or its indicator has an `applies_when`. The limit of 220 is proposed, and not yet confirmed.
 
 `tests/test_standard.py` fails when the list passes a limit.
 

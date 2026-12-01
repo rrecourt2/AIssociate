@@ -12,6 +12,20 @@ The lender relies on a business that lends to its customers or pays its supplier
 ## At a glance
 
 <!-- build:begin glance -->
+- **Claim:** The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came back as late and short as in its worst recent year, and the one owing most paid nothing.
+- **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
+- **Applies only when:** OBS_ACTIVITY_001 is `finances_customers_or_suppliers`.
+- **Checks:** 4 signals, 1 test, 1 mitigant. With a condition of their own: 2 of 6.
+
+| Check | Job | Answer | Asked when | Question |
+|---|---|---|---|---|
+| OBS_CLIENTFIN_001 | signal | number |  | At its highest point in the last twelve months, how large was the amount the party had lent or advanced to ... |
+| OBS_WC_009 | signal | yes/no |  | Does the party's balance sheet carry advances paid to suppliers, farmers or contractors that are still ... |
+| OBS_CLIENTFIN_002 | signal | number |  | What share of the loans and advances, by value, is more than ninety days past its due date, or was ... |
+| OBS_CLIENTFIN_003 | signal | yes/no |  | Does any one borrower, or group of linked borrowers (such as the members of one cooperative or the companies ... |
+| OBS_CLIENTFIN_005 | test | yes/no | OBS_CLIENTFIN_001 or OBS_WC_009 or OBS_CLIENTFIN_002 or OBS_CLIENTFIN_003 goes against its assumption | If, over the next twelve months, the party's loans and advances came back no faster and no fuller than in its ... |
+| OBS_CLIENTFIN_MIT_001 | mitigant | choice | OBS_CLIENTFIN_001 or OBS_WC_009 or OBS_CLIENTFIN_002 or OBS_CLIENTFIN_003 or OBS_CLIENTFIN_005 goes against its assumption | What would recover the loans and advances if the borrowers did not repay: deduction from what the party pays ... |
 <!-- build:end -->
 
 ## What we know

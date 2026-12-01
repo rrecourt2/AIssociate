@@ -12,10 +12,11 @@ The lender relies on a power project getting enough wind, sun, water or fuel to 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The wind, sun, water or fuel will be there, year after year, in the quantity the projections count on.
+- **Claim:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.
 - **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
-- **Applies only when:** OBS_SECTOR_002 is `power`.
-- **Checks:** 2 questions, 5 tests. With a condition of their own: 5 of 7.
+- **Type:** robustness claim, modelled.
+- **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
+- **Checks:** 3 questions, 5 tests. With a condition of their own: 6 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -24,6 +25,7 @@ The lender relies on a power project getting enough wind, sun, water or fuel to 
 | OBS_ERES_002 | test | yes/no | OBS_ERES_006 is yes | Has a specialist who is independent of the sponsor and the equipment supplier made or reviewed the energy ... |
 | OBS_ERES_007 | question | number | OBS_ERES_006 is yes | What is the P90 annual energy yield (the yield the plant should exceed in nine years out of ten) as a share ... |
 | OBS_ERES_008 | test | yes/no | OBS_ERES_006 is yes | Does the project still pay its debt service in full in every year of the loan if the yield is the single-year ... |
+| OBS_ERES_010 | question | number | OBS_ERES_008 is answered | In the case run for OBS_ERES_008, what is the lowest yearly cover of debt service by cash flow available for ... |
 | OBS_ERES_005 | test | yes/no |  | Do the projections lower the plant's output each year for the wear of the equipment, at a rate that the ... |
 | OBS_ERES_009 | test | yes/no | OBS_ERES_006 is no | Is the fuel the plant needs secured under a signed supply contract, for the quantity the projections count on ... |
 <!-- build:end -->

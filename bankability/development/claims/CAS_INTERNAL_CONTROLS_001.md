@@ -14,7 +14,8 @@ The lender relies on the party's cash and books being safe from any one person a
 <!-- build:begin glance -->
 - **Claim:** No one person can move the party's money or change its books unseen.
 - **Pillar:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Checks:** 6 tests, 1 mitigant. With a condition of their own: 1 of 7.
+- **Type:** necessary condition, observed.
+- **Checks:** 6 tests, 1 signal, 1 mitigant. With a condition of their own: 2 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -23,7 +24,8 @@ The lender relies on the party's cash and books being safe from any one person a
 | OBS_IC_006 | test | yes/no |  | Does every payment above a set amount need two people to release it at the bank, with no exception for the ... |
 | OBS_IC_003 | test | yes/no |  | Does someone who does not report to the head of finance check at least once a year that the controls work: an ... |
 | OBS_IC_004 | test | yes/no |  | In the last three years, has the party had a fraud, an unauthorised payment, or an unexplained loss of cash ... |
-| OBS_IC_005 | test | yes/no |  | Does the auditor's latest management letter, or the latest internal audit report, list weaknesses in the ... |
+| OBS_IC_005 | signal | yes/no |  | Does the auditor's latest management letter, or the latest internal audit report, list weaknesses in the ... |
+| OBS_IC_008 | test | yes/no | OBS_IC_005 goes against its assumption | Does any of the open weaknesses let one person make, approve or record a payment, or change an entry in the ... |
 | OBS_IC_007 | mitigant | yes/no | OBS_IC_004 goes against its assumption | Has the cause of the failure been found and the control changed, and has the auditor or a later internal ... |
 <!-- build:end -->
 

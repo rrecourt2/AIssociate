@@ -14,15 +14,16 @@ The lender relies on repayment that rests on the business as it runs today, or e
 <!-- build:begin glance -->
 - **Claim:** Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure as a project.
 - **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Checks:** 2 questions, 2 tests, 1 mitigant. With a condition of their own: 2 of 5.
+- **Type:** necessary condition, observed.
+- **Checks:** 2 questions, 1 signal, 2 tests. With a condition of their own: 2 of 5.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LIFECYCLE_001 | question | choice |  | What stage is the business in? |
 | OBS_CAPEX_PLAN_001 | question | yes/no |  | Is a capital spending programme planned or under way that the business cannot pay for from one year of its ... |
-| OBS_LIFECYCLE_CONFIRM_002 | test | choice |  | Do the projections show the loan repaid by the business as it is today (current_state), by today's business ... |
+| OBS_LIFECYCLE_CONFIRM_002 | signal | choice |  | Do the projections show the loan repaid by the business as it is today (current_state), by today's business ... |
 | OBS_LIFECYCLE_003 | test | yes/no | OBS_LIFECYCLE_001 is `established`; or OBS_LIFECYCLE_001 is `expanding` | Did the business make a loss in its latest financial year or in the current year to date, or is it paying ... |
-| OBS_LIFECYCLE_MIT_001 | mitigant | yes/no | OBS_LIFECYCLE_CONFIRM_002 goes against its assumption | Is the step from today's business to the projected business set out as a project, with a budget, a timetable ... |
+| OBS_LIFECYCLE_MIT_001 | test | yes/no | OBS_LIFECYCLE_CONFIRM_002 goes against its assumption | Is the step from today's business to the projected business set out as a project, with a budget, a timetable ... |
 <!-- build:end -->
 
 ## What we know

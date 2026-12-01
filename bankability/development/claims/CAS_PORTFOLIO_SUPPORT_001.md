@@ -14,18 +14,22 @@ The lender to one project relies on cash from a second project to cover a shortf
 <!-- build:begin glance -->
 - **Claim:** When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the owners.
 - **Pillar:** Links. **Asked of:** portfolio_support. **Ideally by:** Due diligence.
-- **Checks:** 7 tests, 1 question. With a condition of their own: 0 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 9 tests, 1 question, 1 signal. With a condition of their own: 3 of 11.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_PORTSUPPORT_001 | test | yes/no |  | Is the support set out in a signed agreement that binds the supporting project? |
 | OBS_PORTSUPPORT_002 | question | choice |  | What form does the support take? |
 | OBS_PORTSUPPORT_005 | test | choice |  | Which events oblige the supporting project to pay? |
+| OBS_PORTSUPPORT_010 | test | yes/no | OBS_PORTSUPPORT_005 is `dscr_breach`; or OBS_PORTSUPPORT_005 is `construction_delay`; or OBS_PORTSUPPORT_005 is `cost_overrun`; or OBS_PORTSUPPORT_005 is `distribution_lockup`; or OBS_PORTSUPPORT_005 is `event_of_default`; or OBS_PORTSUPPORT_005 is `other` | Is the supporting project obliged to pay whenever the supported project's cash falls short of its debt ... |
 | OBS_PORTSUPPORT_003 | test | yes/no |  | Once a trigger event has occurred, must the supporting project pay without a further decision by its board or ... |
 | OBS_PORTSUPPORT_004 | test | choice |  | Where does the support come in the supporting project's order of payments (its cash waterfall)? |
 | OBS_PORTSUPPORT_007 | test | yes/no |  | Can the supporting project pay the support without the consent of its own lenders (no bar on payments to ... |
 | OBS_PORTSUPPORT_006 | test | choice |  | Which events end the support? |
-| OBS_PORTSUPPORT_008 | test | yes/no |  | Do the supporting project and the supported project depend on the same customer, the same resource or the ... |
+| OBS_PORTSUPPORT_011 | test | yes/no | OBS_PORTSUPPORT_006 is `project_completion`; or OBS_PORTSUPPORT_006 is `financial_completion`; or OBS_PORTSUPPORT_006 is `commercial_operation_date`; or OBS_PORTSUPPORT_006 is `dsra_funded`; or OBS_PORTSUPPORT_006 is `lender_approval`; or OBS_PORTSUPPORT_006 is `other` | Does the obligation to pay the support last until the supported loan is repaid in full? |
+| OBS_PORTSUPPORT_008 | signal | yes/no |  | Do the supporting project and the supported project depend on the same customer, the same resource or the ... |
+| OBS_PORTSUPPORT_009 | test | yes/no | OBS_PORTSUPPORT_008 goes against its assumption | If the event that would leave the supported project short of cash for its debt service struck the supporting ... |
 <!-- build:end -->
 
 ## What we know

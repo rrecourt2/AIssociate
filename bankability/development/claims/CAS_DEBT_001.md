@@ -14,8 +14,9 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 <!-- build:begin glance -->
 - **Claim:** The party has paid its lenders as agreed, and what it already owes is all known to the lender.
 - **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 4 tests, 1 mitigant. With a condition of their own: 4 of 7.
+- **Checks:** 2 questions, 3 tests, 1 mitigant. With a condition of their own: 3 of 6.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -24,7 +25,6 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 | OBS_DEBT_008 | test | yes/no | OBS_DEBT_001 is yes | In the last three years, has the party missed a payment, breached a covenant, asked a lender for a waiver or ... |
 | OBS_DEBT_007 | test | yes/no |  | Do the audited accounts, the security registry or a credit report show borrowings, leases or charges that the ... |
 | OBS_DEBT_009 | test | yes/no |  | Has the party guaranteed the debt of someone else, or given security for it, for amounts that together come ... |
-| OBS_DEBT_010 | test | yes/no | OBS_DEBT_001 is yes | Is the party's debt that falls due within twelve months larger than its stock and trade receivables together, ... |
 | OBS_DEBT_MIT_001 | mitigant | yes/no | OBS_DEBT_008 goes against its assumption | Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived? |
 <!-- build:end -->
 

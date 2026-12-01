@@ -14,6 +14,7 @@ The lender relies on the project it pays for being built for its estimated cost 
 <!-- build:begin glance -->
 - **Claim:** The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.
 - **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Type:** robustness claim, observed.
 - **Checks:** 1 question, 6 tests, 1 mitigant. With a condition of their own: 2 of 8.
 
 | Check | Job | Answer | Asked when | Question |

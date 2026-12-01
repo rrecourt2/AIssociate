@@ -14,18 +14,21 @@ The lender relies on the party treating its workers lawfully and safely and bein
 <!-- build:begin glance -->
 - **Claim:** The party employs its workers lawfully and safely and has no unresolved conflict with the people around its sites, so that no strike, protest or sanction over either could stop its operations or discredit its lenders.
 - **Pillar:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
-- **Checks:** 7 tests, 1 mitigant. With a condition of their own: 1 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 8 tests, 1 signal, 1 mitigant. With a condition of their own: 3 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_SOC_001 | test | yes/no |  | Does the party meet the labour law of each country where it employs people, on written contracts, minimum ... |
 | OBS_SOC_005 | test | yes/no |  | In the last three years, has a worker of the party, or of a contractor on its sites, died or been permanently ... |
-| OBS_SOC_006 | test | yes/no |  | Are seasonal, agency, contract or migrant workers who do the party's regular work paid less, housed worse or ... |
+| OBS_SOC_010 | test | yes/no | OBS_ES_004 is `A`; or OBS_ES_004 is `B` | At the latest inspection of each of the party's sites by a safety specialist or by the authority that ... |
+| OBS_SOC_006 | signal | yes/no |  | Are seasonal, agency, contract or migrant workers who do the party's regular work paid less, housed worse or ... |
+| OBS_SOC_009 | test | yes/no | OBS_SOC_006 goes against its assumption | Has any seasonal, agency, contract or migrant worker who does the party's regular work paid a fee for the ... |
 | OBS_SOC_004 | test | yes/no |  | In the last three years, has the party had a strike, a lock-out, a collective dismissal, a claim brought by a ... |
 | OBS_SOC_002 | test | yes/no |  | Have people who live or work near the party's sites raised a complaint, a protest or a claim about its ... |
 | OBS_SOC_007 | test | yes/no |  | Is any site of the party protected by armed guards, police or soldiers who work without written rules on the ... |
 | OBS_SOC_003 | test | yes/no |  | Can workers and people near the party's sites raise a complaint through a channel that is written down, made ... |
-| OBS_SOC_008 | mitigant | yes/no | OBS_SOC_001 or OBS_SOC_005 or OBS_SOC_006 or OBS_SOC_004 or OBS_SOC_002 or OBS_SOC_007 or OBS_SOC_003 goes against its assumption | Has the party agreed with the lender a written action plan that deals with every labour and community ... |
+| OBS_SOC_008 | mitigant | yes/no | OBS_SOC_001 or OBS_SOC_005 or OBS_SOC_010 or OBS_SOC_006 or OBS_SOC_009 or OBS_SOC_004 or OBS_SOC_002 or OBS_SOC_007 or OBS_SOC_003 goes against its assumption | Has the party agreed with the lender a written action plan that deals with every labour and community ... |
 <!-- build:end -->
 
 ## What we know

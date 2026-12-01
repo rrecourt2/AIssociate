@@ -12,21 +12,22 @@ The lender relies on the party holding its land securely and having taken it fai
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The land the party uses is held securely and was acquired fairly, and neither that land nor the party's supply chain involves the clearing of natural forest or forced or child labour.
+- **Claim:** The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's main raw materials and goods involves the clearing of natural forest or forced or child labour.
 - **Pillar:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 6 tests, 3 mitigants, 1 question. With a condition of their own: 6 of 10.
+- **Checks:** 5 tests, 2 signals, 1 question, 2 mitigants. With a condition of their own: 6 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LAND_001 | test | yes/no |  | Does the party hold every site that its operations need under a title or a lease that is registered in its ... |
-| OBS_LAND_002 | test | yes/no |  | In the last ten years, was any land that the party now uses, or that the loan would pay for, acquired from ... |
+| OBS_LAND_002 | signal | yes/no |  | In the last ten years, was any land that the party now uses, or that the loan would pay for, acquired from ... |
 | OBS_LAND_003 | test | yes/no |  | Does anyone contest the party's right to any of its sites, in a court, before a land authority, or through a ... |
-| OBS_LAND_004 | test | yes/no |  | Do indigenous peoples, or people who farm, graze, fish or gather by custom without a registered right, live ... |
-| OBS_LAND_005 | mitigant | yes/no | OBS_LAND_002 or OBS_LAND_004 goes against its assumption | Were the people concerned consulted and compensated under a written plan or agreement (at replacement cost ... |
-| OBS_SUPPLYCHAIN_001 | question | number | OBS_SECTOR_002 is `agribusiness`; or OBS_ES_003 is yes | What share of the party's main raw materials, by volume, can be traced to the farm, the forest or the mine ... |
-| OBS_SUPPLYCHAIN_002 | test | yes/no | OBS_SECTOR_002 is `agribusiness`; or OBS_ES_003 is yes | Has natural forest, or another habitat that is protected or of high conservation value, been cleared after ... |
-| OBS_SUPPLYCHAIN_003 | test | yes/no | OBS_SECTOR_002 is `agribusiness`; or OBS_ES_003 is yes | In the last three years, has an audit, an authority, a customer, a civil society group or the press found ... |
+| OBS_LAND_004 | signal | yes/no |  | Do indigenous peoples, or people who farm, graze, fish or gather by custom without a registered right, live ... |
+| OBS_LAND_005 | test | yes/no | OBS_LAND_002 or OBS_LAND_004 goes against its assumption | Were the people concerned consulted and compensated under a written plan or agreement (at replacement cost ... |
+| OBS_SUPPLYCHAIN_001 | question | number | OBS_SECTOR_002 is `agribusiness`; or OBS_ACTIVITY_001 is `farm_produce`; or OBS_ES_003 is yes | What share of the party's main raw materials, by volume, can be traced to the farm, the forest or the mine ... |
+| OBS_SUPPLYCHAIN_002 | test | yes/no | OBS_SECTOR_002 is `agribusiness`; or OBS_ACTIVITY_001 is `farm_produce`; or OBS_ES_003 is yes | Has natural forest, or another habitat that is protected or of high conservation value, been cleared after ... |
+| OBS_SUPPLYCHAIN_003 | test | yes/no | OBS_SECTOR_002 is `agribusiness`; or OBS_ACTIVITY_001 is `farm_produce`; or OBS_ES_003 is yes | In the last three years, has an audit, an authority, a customer, a civil society group or the press found ... |
 | OBS_SUPPLYCHAIN_004 | mitigant | yes/no | OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 goes against its assumption | Are the raw materials concerned covered by a certification scheme that sets rules on forest clearing and on ... |
 | OBS_SUPPLYCHAIN_005 | mitigant | yes/no | OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 goes against its assumption | Does the party run a system that maps the suppliers concerned down to the place of production, checks them at ... |
 <!-- build:end -->

@@ -14,7 +14,8 @@ The lender relies on the guarantor having means of its own to pay the guaranteed
 <!-- build:begin glance -->
 - **Claim:** The guarantor can pay the guaranteed amount when it is called, and would not fail for the same reason as the borrower.
 - **Pillar:** Links. **Asked of:** guarantor. **Ideally by:** Due diligence.
-- **Checks:** 3 questions, 6 tests. With a condition of their own: 3 of 9.
+- **Type:** robustness claim, observed.
+- **Checks:** 3 questions, 6 tests, 1 signal. With a condition of their own: 4 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -22,10 +23,11 @@ The lender relies on the guarantor having means of its own to pay the guaranteed
 | OBS_GTOR_002 | question | number |  | What is the guarantor's net worth (all it owns less all it owes), leaving out its shares in the borrower and ... |
 | OBS_GTOR_003 | test | yes/no |  | Could the guarantor pay the full guaranteed amount within 90 days of a demand, from cash, committed credit ... |
 | OBS_GTOR_004 | test | yes/no |  | Do the guarantees, sureties and other contingent liabilities that the guarantor has already given, added to ... |
-| OBS_GTOR_005 | test | yes/no |  | Leaving out everything that comes from the borrower and the companies the borrower controls (dividends, fees, ... |
+| OBS_GTOR_005 | signal | yes/no |  | Leaving out everything that comes from the borrower and the companies the borrower controls (dividends, fees, ... |
 | OBS_GTOR_006 | test | yes/no | OBS_GTOR_001 is `company`; or OBS_GTOR_001 is `person`; or OBS_GTOR_001 is `public_body` | Do the guarantor's latest accounts (for a person: a list of assets with the register or account that shows ... |
 | OBS_GTOR_007 | test | choice |  | When a guarantee given by the guarantor was called in the past, or a company it stood behind ran short of ... |
 | OBS_GTOR_008 | test | yes/no | OBS_GTOR_001 is `person` | Are the assets that the guarantor has named as its means to pay held in the guarantor's own name alone, and ... |
+| OBS_GTOR_010 | test | yes/no | OBS_GTOR_005 goes against its assumption | If the borrower's cash flow fell far enough for it to miss a payment on the loan, and what the guarantor ... |
 | OBS_GTOR_009 | question | choice | OBS_GTOR_001 is `bank_or_insurer` | What is the guarantor's credit rating from a rating agency? |
 <!-- build:end -->
 

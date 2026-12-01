@@ -14,6 +14,7 @@ The lender relies on a request it is allowed to meet, on uses it can check that 
 <!-- build:begin glance -->
 - **Claim:** The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already in the business, and with the other sources it pays for the whole plan.
 - **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
+- **Type:** necessary condition, observed.
 - **Checks:** 5 questions, 5 tests, 1 mitigant. With a condition of their own: 3 of 11.
 
 | Check | Job | Answer | Asked when | Question |

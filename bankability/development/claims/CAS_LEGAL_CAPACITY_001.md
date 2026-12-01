@@ -14,6 +14,7 @@ The lender relies on each borrower and guarantor being a legal person that exist
 <!-- build:begin glance -->
 - **Claim:** The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what it signs in this deal.
 - **Pillar:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Checks:** 4 tests. With a condition of their own: 1 of 4.
 
 | Check | Job | Answer | Asked when | Question |

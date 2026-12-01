@@ -14,20 +14,23 @@ The lender relies on a bank or other lending institution having enough liquid mo
 <!-- build:begin glance -->
 - **Claim:** The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling assets at a loss.
 - **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 2 questions, 6 tests, 2 mitigants. With a condition of their own: 2 of 10.
+- **Checks:** 3 questions, 4 tests, 3 signals, 2 mitigants. With a condition of their own: 4 of 12.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_FIL_001 | question | number |  | What are the institution's liquid assets (cash, balances at the central bank above the required reserve, ... |
 | OBS_FIL_006 | test | yes/no |  | Has the institution met every liquidity requirement its regulator sets (such as a liquid asset ratio, a ... |
-| OBS_FIL_002 | test | yes/no |  | Do the twenty largest depositors hold more than about a quarter of the institution's deposits? |
-| OBS_FIL_003 | test | yes/no |  | Are the institution's loans larger than its customer deposits, its funding with more than a year left to run ... |
-| OBS_FIL_007 | test | yes/no |  | Does the wholesale funding that falls due within twelve months (loans from banks, funds and development ... |
+| OBS_FIL_002 | signal | yes/no |  | Do the twenty largest depositors hold more than about a quarter of the institution's deposits? |
+| OBS_FIL_003 | signal | yes/no |  | Are the institution's loans larger than its customer deposits, its funding with more than a year left to run ... |
+| OBS_FIL_007 | signal | yes/no |  | Does the wholesale funding that falls due within twelve months (loans from banks, funds and development ... |
+| OBS_FIL_011 | test | yes/no | OBS_FIL_002 or OBS_FIL_003 or OBS_FIL_007 goes against its assumption | If none of the institution's wholesale funding were renewed, its twenty largest depositors withdrew all they ... |
+| OBS_FIL_012 | question | number | OBS_FIL_011 is answered | In the case of OBS_FIL_011, what is the institution's smallest cumulative surplus, at any of the three ... |
 | OBS_FIL_005 | question | number |  | What share of the institution's total funding (all its liabilities) is owed to other banks: interbank ... |
 | OBS_FIL_008 | test | yes/no |  | Is the institution's net open position in foreign currency, all currencies taken together and with items off ... |
 | OBS_FIL_009 | test | yes/no |  | In the last three years, has the institution missed a payment to a lender, breached a financial covenant in a ... |
-| OBS_FIL_004 | mitigant | yes/no | OBS_FIL_006 or OBS_FIL_002 or OBS_FIL_003 or OBS_FIL_007 goes against its assumption | Is the institution admitted to a standing lending facility of its central bank, and does it hold unpledged ... |
+| OBS_FIL_004 | mitigant | yes/no | OBS_FIL_006 or OBS_FIL_002 or OBS_FIL_003 or OBS_FIL_007 or OBS_FIL_011 goes against its assumption | Is the institution admitted to a standing lending facility of its central bank, and does it hold unpledged ... |
 | OBS_FIL_010 | mitigant | yes/no | OBS_FIL_009 goes against its assumption | Have the lenders concerned confirmed in writing that the breach is cured or waived? |
 <!-- build:end -->
 

@@ -14,6 +14,7 @@ The lender relies on a forecast whose assumptions can be traced to the party's o
 <!-- build:begin glance -->
 - **Claim:** The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.
 - **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
 - **Checks:** 3 questions, 5 tests. With a condition of their own: 4 of 8.
 
 | Check | Job | Answer | Asked when | Question |

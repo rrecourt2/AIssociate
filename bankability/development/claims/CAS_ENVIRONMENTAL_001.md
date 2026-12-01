@@ -12,9 +12,10 @@ The lender relies on the party's operations leaving no environmental harm unreme
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** No environmental harm done by the party's operations, now or in the past, could close a site, cost more than the party has set aside, or come back on the lender.
+- **Claim:** No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.
 - **Pillar:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
-- **Checks:** 6 tests, 1 question, 2 mitigants. With a condition of their own: 2 of 9.
+- **Type:** necessary condition, observed.
+- **Checks:** 6 tests, 2 questions, 2 mitigants. With a condition of their own: 3 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -27,6 +28,7 @@ The lender relies on the party's operations leaving no environmental harm unreme
 | OBS_ENV_004 | question | yes/no |  | Does the party measure its greenhouse gas emissions every year, at least those from its own operations and ... |
 | OBS_ENV_008 | mitigant | yes/no | OBS_ENV_001 or OBS_ENV_003 or OBS_ENV_006 or OBS_ENV_002 or OBS_ENV_007 goes against its assumption | Has the party agreed with the lender a written action plan that deals with every environmental gap found, ... |
 | OBS_ENV_009 | mitigant | yes/no | OBS_ENV_002 goes against its assumption | Has a specialist who is independent of the party estimated the cost of the clean-up or restoration, and is ... |
+| OBS_ENV_010 | question | number | OBS_ENV_009 is answered | By how much does what covers the clean-up or restoration cost (a provision, a funded reserve, an indemnity or ... |
 <!-- build:end -->
 
 ## What we know

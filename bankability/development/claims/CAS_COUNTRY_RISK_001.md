@@ -14,6 +14,7 @@ The lender relies on the country letting a sound business turn its earnings into
 <!-- build:begin glance -->
 - **Claim:** Nothing in the country would stop a sound business from paying a foreign lender on time, or stop that lender from enforcing its claim there.
 - **Pillar:** Environment. **Asked of:** deal. **Ideally by:** Screening.
+- **Type:** necessary condition, observed.
 - **Checks:** 1 question, 5 tests, 2 mitigants. With a condition of their own: 2 of 8.
 
 | Check | Job | Answer | Asked when | Question |

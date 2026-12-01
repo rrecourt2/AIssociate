@@ -14,6 +14,7 @@ The lender relies on knowing why the party's figures moved: every large change o
 <!-- build:begin glance -->
 - **Claim:** Every large change in the party's figures over the last three years has a cause that is known and that a document supports.
 - **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Checks:** 6 tests. With a condition of their own: 0 of 6.
 

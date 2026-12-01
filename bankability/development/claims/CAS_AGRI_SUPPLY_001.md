@@ -14,20 +14,23 @@ The lender relies on an agribusiness still paying its debt through a poor harves
 <!-- build:begin glance -->
 - **Claim:** A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
 - **Pillar:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Applies only when:** OBS_SECTOR_002 is `agribusiness`.
-- **Checks:** 3 questions, 5 tests, 1 mitigant. With a condition of their own: 1 of 9.
+- **Type:** robustness claim, modelled.
+- **Applies only when:** OBS_SECTOR_002 is `agribusiness`; or OBS_ACTIVITY_001 is `farm_produce`.
+- **Checks:** 4 questions, 2 signals, 4 tests, 1 mitigant. With a condition of their own: 3 of 11.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_AGRI_001 | question | number |  | What share of the crop or other farm produce that the party processes or trades, by volume, does it buy from ... |
-| OBS_AGRI_002 | test | yes/no |  | In any of the last five seasons, did farmers that the party had contracted or financed deliver less than ... |
+| OBS_AGRI_002 | signal | yes/no |  | In any of the last five seasons, did farmers that the party had contracted or financed deliver less than ... |
 | OBS_AGRI_010 | test | yes/no |  | Is the highest yearly volume of crop, milk or other farm produce that the projections count on no more than ... |
 | OBS_AGRI_004 | question | number |  | What was the party's lowest yearly harvest or intake in the last ten years, as a percentage of the average of ... |
-| OBS_AGRI_005 | test | yes/no |  | In the last five years, has drought, flood, frost, a pest or a disease cut the party's harvest or intake in a ... |
+| OBS_AGRI_005 | signal | yes/no |  | In the last five years, has drought, flood, frost, a pest or a disease cut the party's harvest or intake in a ... |
 | OBS_AGRI_007 | test | yes/no |  | In the last five years, was a shipment of the party stopped at a border for food safety, residues or pests, ... |
 | OBS_AGRI_008 | test | yes/no |  | Does the party own, or hold under a contract that runs through the season, what it needs to keep the produce ... |
 | OBS_AGRI_009 | question | text |  | In which months of the year is the party's cash lowest and its borrowing highest, and what causes it? |
-| OBS_AGRI_MIT_001 | mitigant | choice | OBS_AGRI_005 goes against its assumption | What protects the party against a bad season? |
+| OBS_AGRI_011 | test | yes/no | OBS_AGRI_005 or OBS_AGRI_002 goes against its assumption | If the party's harvest or intake fell for one season by as much as in its worst season of the last ten years, ... |
+| OBS_AGRI_012 | question | number | OBS_AGRI_011 is answered | In the case of OBS_AGRI_011, how many times would the party's cash flow cover the service of all its debt in ... |
+| OBS_AGRI_MIT_001 | mitigant | choice | OBS_AGRI_005 or OBS_AGRI_011 goes against its assumption | What protects the party against a bad season? |
 <!-- build:end -->
 
 ## What we know

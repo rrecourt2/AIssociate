@@ -14,18 +14,22 @@ The lender relies on a lending institution having enough capital to take the los
 <!-- build:begin glance -->
 - **Claim:** The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory minimum.
 - **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 2 questions, 4 tests, 1 mitigant. With a condition of their own: 1 of 7.
+- **Checks:** 3 questions, 5 tests, 1 signal, 1 mitigant. With a condition of their own: 4 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_FIC_001 | question | number |  | What is the institution's total capital adequacy ratio (regulatory capital as a percentage of risk-weighted ... |
 | OBS_FIC_002 | test | number |  | By how many percentage points does the total capital adequacy ratio exceed the minimum the regulator requires ... |
 | OBS_FIC_006 | test | yes/no |  | If the non-performing loans that are not covered by provisions were written off against capital today, would ... |
-| OBS_FIC_003 | test | choice |  | Set against its profit and its capital headroom, how much has the institution paid out to its shareholders ... |
+| OBS_FIC_007 | question | number | OBS_FIC_006 is answered | After the write-off of OBS_FIC_006, by how many percentage points does the capital adequacy ratio stand above ... |
+| OBS_FIC_003 | signal | choice |  | Set against its profit and its capital headroom, how much has the institution paid out to its shareholders ... |
+| OBS_FIC_008 | test | yes/no | OBS_FIC_003 goes against its assumption | If the institution kept paying out to its shareholders at the rate of the last three years, would its capital ... |
 | OBS_FIC_005 | test | yes/no |  | Does the institution's business plan keep its capital adequacy ratio above the regulatory minimum in every ... |
 | OBS_FIC_004 | question | yes/no |  | Does part of the institution's regulatory capital consist of subordinated debt (tier 2 capital)? |
-| OBS_FIC_MIT_001 | mitigant | yes/no | OBS_FIC_002 or OBS_FIC_006 or OBS_FIC_005 goes against its assumption | Have the shareholders bound themselves in writing to pay in new capital of a stated amount by a stated date ... |
+| OBS_FIC_009 | test | number | OBS_FIC_004 is yes | By how many percentage points does the institution's tier 1 ratio exceed the tier 1 minimum the regulator ... |
+| OBS_FIC_MIT_001 | mitigant | yes/no | OBS_FIC_002 or OBS_FIC_006 or OBS_FIC_005 or OBS_FIC_008 or OBS_FIC_009 goes against its assumption | Have the shareholders bound themselves in writing to pay in new capital of a stated amount by a stated date ... |
 <!-- build:end -->
 
 ## What we know

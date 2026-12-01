@@ -14,17 +14,20 @@ The lender relies on the party having the cash to pay all it owes over the next 
 <!-- build:begin glance -->
 - **Claim:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.
 - **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 1 question, 4 tests, 1 mitigant. With a condition of their own: 1 of 6.
+- **Checks:** 2 questions, 5 tests, 1 mitigant. With a condition of their own: 3 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LIQ_006 | question | number |  | How much cash and bank deposits does the party hold today that it is free to use to pay its own debts? |
 | OBS_LIQ_007 | test | yes/no |  | Does a month-by-month cash forecast for the next twelve months show the party paying everything that falls ... |
+| OBS_LIQ_009 | question | number | OBS_LIQ_007 is answered | In the month-by-month forecast used for OBS_LIQ_007, what is the party's lowest cash balance over the next ... |
 | OBS_LIQ_008 | test | yes/no |  | Is about a fifth or more of the cash in the party's balance sheet out of its reach: pledged or blocked in ... |
 | OBS_LIQ_003 | test | yes/no |  | Is every undrawn credit line that the party counts on for the next twelve months committed: the bank is bound ... |
+| OBS_DEBT_010 | test | yes/no | OBS_DEBT_001 is yes | Is the party's debt that falls due within twelve months larger than its stock and trade receivables together, ... |
 | OBS_LIQ_004 | test | yes/no |  | In the last two years, has the party paid wages, taxes or suppliers late for lack of cash, or needed money ... |
-| OBS_LIQ_MIT_001 | mitigant | yes/no | OBS_LIQ_007 goes against its assumption | Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking ... |
+| OBS_LIQ_MIT_001 | mitigant | yes/no | OBS_LIQ_007 or OBS_REV_009 goes against its assumption | Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking ... |
 <!-- build:end -->
 
 ## What we know

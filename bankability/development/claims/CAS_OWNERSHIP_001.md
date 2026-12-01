@@ -14,7 +14,8 @@ The lender relies on the party's shareholders staying in control for the life of
 <!-- build:begin glance -->
 - **Claim:** The party's shareholders are settled and agree on how it is run, and they take out no more than it earns.
 - **Pillar:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Checks:** 2 questions, 6 tests. With a condition of their own: 3 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 3 questions, 6 tests, 1 signal. With a condition of their own: 5 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -22,10 +23,12 @@ The lender relies on the party's shareholders staying in control for the life of
 | OBS_OWN_005 | test | yes/no |  | Are there circular or cross holdings: does the party, or a company it controls, hold shares in any of its own ... |
 | OBS_OWN_003 | test | yes/no | OBS_OWN_006 is yes | Have the shareholders agreed in writing how they decide together, how shares may change hands and how a ... |
 | OBS_OWN_004 | question | yes/no | OBS_OWN_006 is yes | Do the shareholders' agreement or the articles give minority shareholders rights of their own: a veto on ... |
-| OBS_OWN_007 | test | yes/no | OBS_OWN_006 is yes | Is there now, or has there been in the last five years, a dispute among the party's shareholders, or between ... |
+| OBS_OWN_007 | signal | yes/no | OBS_OWN_006 is yes | Is there now, or has there been in the last five years, a dispute among the party's shareholders, or between ... |
+| OBS_OWN_011 | test | yes/no | OBS_OWN_007 goes against its assumption | Has every dispute found under OBS_OWN_007 ended, with no claim between the parties still open, nothing left ... |
 | OBS_OWN_008 | test | yes/no |  | Are any of the party's shares pledged, charged or under an option in favour of someone other than the lender? |
 | OBS_OWN_009 | test | yes/no |  | Is a sale of shares, the entry of a new investor, a listing, a merger or a handover between generations ... |
 | OBS_OWN_010 | test | yes/no |  | Over the last three financial years taken together, did dividends, share buy-backs and loans or advances to ... |
+| OBS_OWN_012 | question | number | OBS_OWN_010 is no | Over the same three financial years, what share of the party's profit after tax did dividends, share ... |
 <!-- build:end -->
 
 ## What we know

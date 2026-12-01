@@ -185,6 +185,8 @@ def problems(std):
         need(iid, ind.get("title") and ind.get("claim"), "needs a title and a claim")
         need(iid, ind.get("type") in (None, *TYPES) and ind.get("basis") in ((None,) if "type" not in ind else ("observed", "modelled")),
              "type is necessary, robustness or outcome, and comes with a basis: observed or modelled")
+        need(iid, "type" not in ind or any("assumption" in check and not (check.get("mitigant") or "tested_by" in check) for check in ind["checks"]),
+             "a claim with a type needs a test of the claim: a check with an assumption that is neither a mitigant nor a signal")
         need(iid, ind.get("pillar") in {pillar["id"] for pillar in std["pillars"]}, "unknown pillar")
         need(iid, ind.get("due_by") in stages, f"unknown stage {ind.get('due_by')!r}")
         need(iid, set(ind.get("applies_to", ["?"])) <= applicable, "applies_to names something unknown")
@@ -220,6 +222,10 @@ def problems(std):
                 need(cid, "assumption" in check and not check.get("mitigant") and named and all(
                     one.get("id") in own and "assumption" in one and not (one.get("mitigant") or "tested_by" in one) for one in named),
                     "tested_by needs an assumption, and names tests of the same indicator that are neither mitigants nor signals")
+                bad = {"yes": True, "no": False}.get(check.get("disproved_by"), "")  # the answer that calls for the test
+                need(cid, all(any(cond.get("check") == cid and (cond.get("against") or cond.get("is") is bad) for cond in one.get("when", []))
+                              for one in named if one.get("id") in own),
+                     "a test it names must open on it: a test that is asked anyway could hide what the signal shows")
             for call in check.get("calls_for", []):
                 need(cid, call.get("answered") is True or ("is" in call and fits(check, call["is"])),
                      "calls_for names an answer the check cannot have")

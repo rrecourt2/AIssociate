@@ -14,6 +14,7 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 <!-- build:begin glance -->
 - **Claim:** Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.
 - **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Screening.
+- **Type:** necessary condition, observed.
 - **Checks:** 3 tests, 2 mitigants. With a condition of their own: 2 of 5.
 
 | Check | Job | Answer | Asked when | Question |

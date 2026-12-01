@@ -31,7 +31,7 @@ Tell the owner where they disagree. A difference between the list and the paper 
 - **The repository is public.** Name no institution as a user of the tool, and no real company, person or deal as a subject of investigation. Published work, standards and products may be named. A real company as an example on a research page needs the owner's yes.
 - **The trials are never committed.** Keep them outside the repository, and their names out of commits, tests and the wiki. What a trial taught may be written down in general form.
 - **Third-party text.** Write in your own words and link the source. Copy nothing whose licence does not allow it to be published here.
-- **Change the list in place**, one idea at a time. It is not written anew: its checks got good through trials.
+- **Change the list from the page of the claim**, one idea at a time, by the rules in [`bankability/README.md`](bankability/README.md) ("Writing a claim and its checks"). Version 5.0.0 rebuilt every claim from its page, on the owner's word. No check is removed, and no question changes its meaning: its wording often carries what a trial showed.
 - **Earlier deal folders keep working.** A folder made by an earlier version must still open, through `upgrade` where needed.
 - **The wiki of a deal stays as it is** unless a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
 - **The ontology grows from use.** A definition is added when a check, an investigation or a consistency rule needs it.

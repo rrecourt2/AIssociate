@@ -14,16 +14,18 @@ A support undertaking that is not a guarantee counts as a second way out only wh
 <!-- build:begin glance -->
 - **Claim:** The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the loan is repaid.
 - **Pillar:** Links. **Asked of:** supports. **Ideally by:** Due diligence.
-- **Checks:** 1 question, 5 tests. With a condition of their own: 0 of 6.
+- **Type:** necessary condition, observed.
+- **Checks:** 6 tests, 1 signal. With a condition of their own: 1 of 7.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
-| OBS_SUPPORTLTR_001 | question | choice |  | What does the giver of the undertaking promise to do? |
+| OBS_SUPPORTLTR_001 | test | choice |  | What does the giver of the undertaking promise to do? |
 | OBS_SUPPORTLTR_002 | test | yes/no |  | Is the undertaking given to the lender, so that the lender can demand performance and sue the giver in its ... |
 | OBS_SUPPORTLTR_003 | test | yes/no |  | Can the giver withdraw the undertaking, or does it lapse, before the loan is repaid (an end date, a right to ... |
-| OBS_SUPPORTLTR_004 | test | choice |  | When the giver was asked in the past to do what an undertaking of this kind promised, for the borrower or for ... |
+| OBS_SUPPORTLTR_004 | signal | choice |  | When the giver was asked in the past to do what an undertaking of this kind promised, for the borrower or for ... |
 | OBS_SUPPORTLTR_005 | test | yes/no |  | Does a legal opinion confirm that the undertaking binds the giver under the law that governs it, as a duty ... |
 | OBS_SUPPORTLTR_006 | test | yes/no |  | Has the giver's board, or the body that its articles require, approved the giving of the undertaking? |
+| OBS_SUPPORTLTR_007 | test | yes/no | OBS_SUPPORTLTR_004 goes against its assumption | Does this undertaking leave the giver free to walk away on the ground it relied on when it refused or ... |
 <!-- build:end -->
 
 ## What we know

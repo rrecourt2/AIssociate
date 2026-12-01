@@ -177,8 +177,9 @@ def signals(claim, about, std, mark):
         return "; ".join(f"{std['checks'][cid]['assumption']} {mark.format(cid)}" for cid in ids)
 
     tests, one = list(dict.fromkeys(tid for cid in claim["signals"] for tid in std["checks"][cid]["tested_by"])), len(claim["signals"]) == 1
-    return [f"- **Risk signal{'' if one else 's'}:** {about}. The answer{' goes' if one else 's go'} against: {said(claim['signals'])}. "
-            f"That shows an exposure, not that the claim fails. To test: {said(tests)}."
+    shown = f"The answer goes against: {said(claim['signals'])}. That shows an exposure" if one else (
+        f"{len(claim['signals'])} answers go against their assumptions: {', '.join(mark.format(cid) for cid in claim['signals'])}. That shows exposures")
+    return [f"- **Risk signal{'' if one else 's'}:** {about}. {shown}, not that the claim fails. To test: {said(tests)}."
             + f" Decision: {', '.join(claim['actions'])}." * bool(claim["actions"])] * bool(claim["signals"])
 
 
@@ -210,6 +211,7 @@ def claim_lines(found, memory, std):
     said = sum(claim["own_word"] for claim in found)
     if counts:
         lines.append("- **Claims:** " + ", ".join(f"{counts[name]} {name}" for name in VERDICTS if name in counts)
+                     + (f". Under a risk signal: {sum(bool(claim['signals']) for claim in found)}" if any(claim["signals"] for claim in found) else "")
                      + (f". Answers that rest only on someone's own word: {said}" if said else "") + ".")
     return lines
 

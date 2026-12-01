@@ -14,18 +14,19 @@ The lender relies on no other creditor of a party it counts on being able to tak
 <!-- build:begin glance -->
 - **Claim:** The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party down, without the lender having a say.
 - **Pillar:** Links. **Asked of:** lends_to, ranks_behind. **Ideally by:** Due diligence.
-- **Checks:** 6 tests, 2 mitigants. With a condition of their own: 2 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 4 tests, 3 signals, 1 mitigant. With a condition of their own: 2 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LENDER_001 | test | choice |  | Security aside, would the lender's claim be paid ahead of, beside or behind the other loan if the party ... |
-| OBS_LENDER_002 | test | yes/no |  | Does the other lender hold security over, or control of, anything the lender counts on: the assets offered to ... |
+| OBS_LENDER_002 | signal | yes/no |  | Does the other lender hold security over, or control of, anything the lender counts on: the assets offered to ... |
 | OBS_LENDER_003 | test | yes/no |  | Is the party free under the other loan agreement to take the lender's loan and to give the lender's security, ... |
 | OBS_LENDER_004 | test | yes/no |  | Does the other loan fall due in a single payment, or come up for renewal, before the lender's loan is repaid, ... |
-| OBS_LENDER_005 | test | yes/no |  | Can the other lender cancel its loan or demand repayment at any time without a default (an uncommitted line, ... |
-| OBS_LENDER_006 | test | yes/no |  | Are the other loan's covenants tighter than the lender's own, so that they would be breached first (tighter ... |
-| OBS_LENDER_MIT_001 | mitigant | yes/no | OBS_LENDER_001 or OBS_LENDER_002 or OBS_LENDER_005 or OBS_LENDER_006 goes against its assumption | Have the lenders agreed in writing that the other lender will not call its loan or enforce its security for a ... |
-| OBS_LENDER_MIT_002 | mitigant | yes/no | OBS_LENDER_004 or OBS_LENDER_005 goes against its assumption | Has the other lender agreed in writing that no principal is repaid on its loan before the lender's loan is ... |
+| OBS_LENDER_005 | signal | yes/no |  | Can the other lender cancel its loan or demand repayment at any time without a default (an uncommitted line, ... |
+| OBS_LENDER_006 | signal | yes/no |  | Are the other loan's covenants tighter than the lender's own, so that they would be breached first (tighter ... |
+| OBS_LENDER_MIT_001 | test | yes/no | OBS_LENDER_001 or OBS_LENDER_002 or OBS_LENDER_005 or OBS_LENDER_006 goes against its assumption | Have the lenders agreed in writing that the other lender will not call its loan or enforce its security for a ... |
+| OBS_LENDER_MIT_002 | mitigant | yes/no | OBS_LENDER_004 or OBS_LENDER_005 or OBS_LENDER_MIT_001 goes against its assumption | Has the other lender agreed in writing that no principal is repaid on its loan before the lender's loan is ... |
 <!-- build:end -->
 
 ## What we know

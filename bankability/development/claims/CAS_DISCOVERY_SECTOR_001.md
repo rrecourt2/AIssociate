@@ -14,7 +14,8 @@ The lender relies on the business being what it is described as, because the des
 <!-- build:begin glance -->
 - **Claim:** The business earns its revenue and its profit from the activity it is described as, and not mainly from something else.
 - **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Checks:** 6 questions, 2 tests. With a condition of their own: 2 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 8 questions, 2 tests. With a condition of their own: 3 of 10.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -24,8 +25,10 @@ The lender relies on the business being what it is described as, because the des
 | OBS_VALUE_CHAIN_001 | question | choice |  | Where does the business sit in its value chain? |
 | OBS_BUSINESS_MODEL_001 | question | text |  | How does the business earn its money: what does it buy, what does it do with it, whom does it sell to, and ... |
 | OBS_BUSINESS_MODEL_002 | question | text |  | What is particular about this business compared with others of its kind, and how does that show in its ... |
+| OBS_ACTIVITY_001 | question | choice |  | Besides what the business is described as, which of these does it do at a scale that matters for repayment, ... |
 | OBS_SECTOR_CONFIRM_003 | test | yes/no | OBS_LIFECYCLE_001 is `expanding`; or OBS_LIFECYCLE_001 is `established`; or OBS_LIFECYCLE_001 is `distressed` | Is the largest revenue line in the latest audited accounts the activity that the business is described as? |
 | OBS_SECTOR_CONFIRM_004 | test | yes/no | OBS_LIFECYCLE_001 is `expanding`; or OBS_LIFECYCLE_001 is `established`; or OBS_LIFECYCLE_001 is `distressed` | Does more than half of the profit before tax come from something other than the stated business (for example ... |
+| OBS_SECTOR_CONFIRM_005 | question | number | OBS_SECTOR_CONFIRM_004 is answered | Over the years read for OBS_SECTOR_CONFIRM_004, what share of the profit before tax came from the stated ... |
 <!-- build:end -->
 
 ## What we know

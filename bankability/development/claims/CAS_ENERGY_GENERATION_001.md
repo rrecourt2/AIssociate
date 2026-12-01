@@ -14,18 +14,23 @@ The lender relies on a power plant getting the energy the projections sell onto 
 <!-- build:begin glance -->
 - **Claim:** The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for it.
 - **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Concept note.
-- **Applies only when:** OBS_SECTOR_002 is `power`.
-- **Checks:** 2 questions, 5 tests. With a condition of their own: 2 of 7.
+- **Type:** necessary condition, observed.
+- **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
+- **Checks:** 2 questions, 8 tests, 1 signal. With a condition of their own: 5 of 11.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_EGEN_001 | question | number |  | What is the plant's installed or planned generating capacity? |
 | OBS_EGEN_002 | question | number |  | What capacity factor do the projections assume (the energy sold in a year as a share of what the plant would ... |
+| OBS_EGEN_010 | test | yes/no | OBS_ERES_002 is yes | In every year of the loan, is the energy the projections count on no more than the P50 yield of the ... |
 | OBS_EGEN_004 | test | yes/no |  | Has the project signed a power purchase agreement, or another contract of sale, for its output? |
+| OBS_EGEN_009 | test | number | OBS_EGEN_004 is yes | What share of the yearly energy the projections count on does the signed agreement bind the buyer to take or ... |
 | OBS_EGEN_007 | test | choice | OBS_EGEN_004 is yes | Under the purchase agreement, who bears the loss when the grid cannot take the plant's output (curtailment or ... |
 | OBS_EGEN_003 | test | yes/no |  | Is the plant connected to the grid, or does it hold a signed connection agreement for its full capacity with ... |
+| OBS_EREG_005 | test | yes/no |  | Has the grid operator or an independent engineer confirmed that the plant meets, or as designed will meet, ... |
 | OBS_EGEN_005 | test | yes/no |  | Does a grid study, or the grid operator's record for this area, show that more of the plant's output is ... |
-| OBS_EGEN_008 | test | yes/no | OBS_LIFECYCLE_001 is `established`; or OBS_LIFECYCLE_001 is `expanding`; or OBS_LIFECYCLE_001 is `distressed` | Has the energy the plant delivered in each of the last three full years reached the yearly figure the ... |
+| OBS_EGEN_008 | signal | yes/no | OBS_LIFECYCLE_001 is `established`; or OBS_LIFECYCLE_001 is `expanding`; or OBS_LIFECYCLE_001 is `distressed` | Has the energy the plant delivered in each of the last three full years reached the yearly figure the ... |
+| OBS_EGEN_011 | test | yes/no | OBS_EGEN_008 goes against its assumption | Over the years asked about in OBS_EGEN_008 taken together, has the plant delivered on average at least the ... |
 <!-- build:end -->
 
 ## What we know

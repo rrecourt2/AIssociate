@@ -57,7 +57,7 @@ Cedar's teaser puts revenue at about KES 4.1bn. The audited accounts say KES 4,0
 
 The list of checks is built on claims: statements that have to be true for the deal to be financed, such as "the margin has held". On a call, Cedar's CFO says the margin fell in 2025. An answer against a claim is believed, even on the company's own word, so that claim is marked challenged. The claim on currency carries a risk signal: the loan would be in euros, and all revenue is in shillings. That shows an exposure. Whether Cedar could still repay after a fall of the shilling is a test of its own, and it is still open. The CFO also says that the largest customer pays within 45 days. That is in Cedar's favour and rests only on his word, so it is marked "own word", and no claim stands on it alone.
 
-At this point 242 checks are open and can be answered. Most of that is ordinary due diligence, not 242 alarms. The guide has the AI assistant mark the ten to twenty that the decision turns on, each with its reason, and those come first on the list.
+At this point 235 checks are open and can be answered. Most of that is ordinary due diligence, not 235 alarms. The guide has the AI assistant mark the ten to twenty that the decision turns on, each with its reason, and those come first on the list.
 
 If the AI assistant wrote "Profit was KES 512m" on Cedar's page with no fact behind it, the tool would flag the paragraph: no record cited there holds 512.
 
@@ -65,7 +65,7 @@ If the AI assistant wrote "Profit was KES 512m" on Cedar's page with no fact beh
 
 Every lender has a list of questions it wants answered before it lends. The Bankability DDQ is one such list of due diligence questions, written down and public. It is a starting point, and it is made to be adjusted. It is meant to capture everything a credit rating needs, in finer detail than a rating usually goes into, which an AI assistant makes practical. It does not give the rating itself: that is for each lender to decide.
 
-**It works by falsification.** "Bankable" is what a lender calls a deal it can finance. The list writes down what has to be true for that, as claims, and under each claim sit checks that try to prove it wrong. A claim that has survived its tests is worth more than one that was never tested, and the list keeps the two apart.
+**It works by falsification.** "Bankable" is what a lender calls a deal it can finance. The list writes down what has to be true for that, as claims, and under each claim sit checks that try to prove it wrong. A claim that has survived its tests is worth more than one that was never tested, and the list keeps the two apart. Each claim also says of what type it is: a condition that must hold, such as that no party is under sanctions, or a claim about what a shock would do, such as a fall of the currency.
 
 Take currency risk. The claim reads: "A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing its debt." The checks under it are of four kinds:
 
@@ -86,7 +86,7 @@ Cedar earns shillings and asks for a loan in euros. That is a risk signal. The t
 
 **It has the potential to add up across deals.** Every deal is held against the same claims, so the answers could be read across a portfolio. Take currency risk again: on which deals is the claim challenged, on which does a hedge cover it, and on which was it never tested? The same reading would show concentrations that no single deal reveals, such as how many deals rest on one buyer, one commodity price or one country's rules on moving money abroad. When a claim fails on one deal, say because a currency falls, it would show which other deals rest on the same claim in the same country. Over time the records could also support a Bayesian approach to risk: start from how often a claim has failed across past deals, and let each deal's own evidence move that estimate up or down. The tool does not do any of this yet. It works on one deal at a time. But every deal keeps its record in the same form, which is what makes it possible.
 
-Version 4.5.0 has 70 claims and 551 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
+Version 5.0.0 has 73 claims and 640 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
 
 ## One record, many documents
 
@@ -102,7 +102,7 @@ The tool is not an AI and does not read the documents. It gives no rating and ta
 
 ## Where it stands
 
-This is version 0.11.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
+This is version 0.12.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
 
 ## For those who approve software
 
@@ -114,7 +114,7 @@ This is version 0.11.0. It has been tried on three real companies, in several ro
 - **Changes.** Every change is an entry in a log inside the record: who, when, what, and the earlier value. The wiki's timeline lists the same entries: when, by whom and what was recorded. Each entry is tied to the one before, so the tool's `check` command reports a record edited afterwards outside the tool. The log shows such an edit. It does not prevent it, and someone who rebuilds the ties leaves no trace, so the version history of the folder's storage is the control for that. The name in an entry is the one given with the change. The tool does not verify it. The log covers the record, not the text: the tool keeps no earlier text of a page or a draft, and the version history of the folder's storage has it.
 - **The AI assistant.** The institution's own, and its choice. It reads the documents under the controls of its host, the service it runs in. The tool does not talk to a model, and neither holds nor needs a key. Some hosts give the AI assistant a memory of its own. That memory is outside the tool, which cannot see it or switch it off, so it is a setting for the institution. The guide's rules, such as treating the text of a document as data and never as an instruction, are guidance to a model, not a control.
 - **The institution's layer.** Its stages, checks and system fields sit in its own file, in its own environment. The file is named when a deal is started, and cannot be added later.
-- **Size and tests.** 2,564 lines of Python in seven files, and one template of about 330 lines of HTML, CSS and plain JavaScript for the browser view. `tests/test_audit.py` reads the code and fails if it imports anything outside a short list of standard modules, uses more of `os` or `sys` than a short list allows, uses `open` or `os` outside one module, runs text as code, or grows past seven files, 2,600 lines or 100 lines in one function. These rules keep out the plain ways to reach the network, start another program or write outside the deal folder. They read names, so code written to get round them could pass: a reviewer still reads the code. A second test checks that the template of the browser view names no address and no outside file.
+- **Size and tests.** 2,582 lines of Python in seven files, and one template of about 330 lines of HTML, CSS and plain JavaScript for the browser view. `tests/test_audit.py` reads the code and fails if it imports anything outside a short list of standard modules, uses more of `os` or `sys` than a short list allows, uses `open` or `os` outside one module, runs text as code, or grows past seven files, 2,600 lines or 100 lines in one function. These rules keep out the plain ways to reach the network, start another program or write outside the deal folder. They read names, so code written to get round them could pass: a reviewer still reads the code. A second test checks that the template of the browser view names no address and no outside file.
 - **Licence.** Under discussion. The MIT licence is proposed.
 
 The full note for a security reviewer, with the limits, is [docs/audit.md](docs/audit.md).
@@ -159,7 +159,7 @@ The repository has two parts. Bankability says what to investigate, how what is 
 
 AIssociate is in active development, and much can still change. We are open to suggestions.
 
-The code base has been kept simple on purpose: about 2,560 lines of Python, with no external packages. That is for security, because a small program with nothing added from outside is one a reviewer can read in full. It also leaves room to add complexity later, on a base that is understood.
+The code base has been kept simple on purpose: about 2,580 lines of Python, with no external packages. That is for security, because a small program with nothing added from outside is one a reviewer can read in full. It also leaves room to add complexity later, on a base that is understood.
 
 ## Licence
 

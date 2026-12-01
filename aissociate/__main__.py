@@ -716,6 +716,12 @@ def upgrade(args):
         if ids:  # with the indicator of each, where the check that took the place of a removed one is found
             print(f"{title}: " + (f"{len(ids)} checks. `show <check>` has each." if len(ids) > 40 else ", ".join(
                 f"{cid} ({(now.get(cid) or was[cid])['indicator']})" for cid in sorted(ids)) + "."))
+    counts = [cid for cid in now.keys() & was.keys() if any(now[cid].get(key) != was[cid].get(key) for key in (
+        "question", "answer", "options", "unit", "assumption", "disproved_by", "flag_when", "tested_by", "mitigant", "when", "applies_to", "indicator"))]
+    if counts:  # of the checks that changed, those to read again: the rest changed only in their guidance
+        held = sorted({answer["check"] for fact in memory["facts"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])} & set(counts))
+        print(f"In {len(counts)} of the checks that changed, what is asked, of whom, when, or what an answer means has changed. "
+              f"Of these, the deal holds answers to: {', '.join(held) or 'none'}.")
     for note in std["notes"]:
         print(f"Note: {note}")
     refresh(args)

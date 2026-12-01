@@ -14,8 +14,9 @@ The lender relies on the party still servicing its debt after the currency it ea
 <!-- build:begin glance -->
 - **Claim:** A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing its debt.
 - **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 4 questions, 3 tests, 1 signal, 5 mitigants. With a condition of their own: 9 of 13.
+- **Checks:** 5 questions, 3 signals, 2 tests, 5 mitigants. With a condition of their own: 11 of 15.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -23,15 +24,17 @@ The lender relies on the party still servicing its debt after the currency it ea
 | OBS_FX_003 | question | choice | OBS_FX_001 is yes | In which foreign currencies does the party earn revenue? |
 | OBS_FX_002 | question | number | OBS_FX_001 is yes | What share of the party's revenue is earned in a foreign currency, or at prices set in one? |
 | OBS_FX_007 | question | yes/no |  | Does the party pay any of its costs in a foreign currency, or at prices that follow one (imported inputs, ... |
-| OBS_FX_INPUT_001 | test | number | OBS_FX_007 is yes | What share of the party's input costs is imported, or priced at import parity so that it rises when the local ... |
+| OBS_FX_INPUT_001 | signal | number | OBS_FX_007 is yes | What share of the party's input costs is imported, or priced at import parity so that it rises when the local ... |
 | OBS_FX_008 | signal | yes/no |  | Is more than about a tenth of the party's debt, the proposed loan included, owed in a currency other than the ... |
 | OBS_FX_009 | test | yes/no | OBS_FX_008 is yes | If the currency in which the party earns its cash flow fell against the currency of its debt by as much as in ... |
-| OBS_FX_CAPEX_001 | test | yes/no |  | Is any committed capital expenditure, or other large purchase commitment, priced in a currency other than ... |
-| OBS_FX_PASSTHROUGH_001 | mitigant | choice | OBS_FX_INPUT_001 or OBS_FX_008 goes against its assumption | When the local currency falls, can the party raise its selling prices within one quarter to recover the rise ... |
-| OBS_HEDGE_004 | mitigant | yes/no | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 goes against its assumption | In each foreign currency, is the gap between what the party receives and what it pays in a year (costs, ... |
-| OBS_HEDGE_003 | mitigant | number | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 goes against its assumption | What share of the party's net foreign-currency exposure of the next twelve months is covered by hedging ... |
-| OBS_HEDGE_TENOR_001 | mitigant | yes/no | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 goes against its assumption | Do the hedging contracts run for as long as the exposure they cover: for a loan in a foreign currency, to its ... |
-| OBS_HEDGE_COUNTERPARTY_001 | mitigant | yes/no | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 goes against its assumption | Are the hedging contracts made under a signed master agreement with a supervised bank that is not part of the ... |
+| OBS_FX_CAPEX_001 | signal | yes/no |  | Is any committed capital expenditure, or other large purchase commitment, priced in a currency other than ... |
+| OBS_FX_010 | test | yes/no | OBS_FX_INPUT_001 or OBS_FX_CAPEX_001 goes against its assumption | If the currency in which the party earns its cash flow fell against the currencies of its imported inputs and ... |
+| OBS_FX_011 | question | number | OBS_FX_009 or OBS_FX_010 is answered | In the case of OBS_FX_009 or OBS_FX_010, how many times would the party's cash flow cover the service of all ... |
+| OBS_FX_PASSTHROUGH_001 | mitigant | choice | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_009 or OBS_FX_010 goes against its assumption | When the local currency falls, can the party raise its selling prices within one quarter to recover the rise ... |
+| OBS_HEDGE_004 | mitigant | yes/no | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 or OBS_FX_009 or OBS_FX_010 goes against its assumption | In each foreign currency, is the gap between what the party receives and what it pays in a year (costs, ... |
+| OBS_HEDGE_003 | mitigant | number | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 or OBS_FX_009 or OBS_FX_010 goes against its assumption | What share of the party's net foreign-currency exposure of the next twelve months is covered by hedging ... |
+| OBS_HEDGE_TENOR_001 | mitigant | yes/no | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 or OBS_FX_009 or OBS_FX_010 goes against its assumption | Do the hedging contracts run for as long as the exposure they cover: for a loan in a foreign currency, to its ... |
+| OBS_HEDGE_COUNTERPARTY_001 | mitigant | yes/no | OBS_FX_INPUT_001 or OBS_FX_008 or OBS_FX_CAPEX_001 or OBS_FX_009 or OBS_FX_010 goes against its assumption | Are the hedging contracts made under a signed master agreement with a supervised bank that is not part of the ... |
 <!-- build:end -->
 
 ## What we know

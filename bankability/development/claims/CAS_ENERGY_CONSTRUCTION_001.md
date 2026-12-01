@@ -14,8 +14,9 @@ The lender relies on the project that the loan pays for being built and working 
 <!-- build:begin glance -->
 - **Claim:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
 - **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Type:** robustness claim, observed.
 - **Applies only when:** OBS_LIFECYCLE_001 is `greenfield`; or OBS_CAPEX_PLAN_001 is yes.
-- **Checks:** 5 tests, 1 mitigant. With a condition of their own: 3 of 6.
+- **Checks:** 5 tests, 1 question, 1 mitigant. With a condition of their own: 4 of 7.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -23,8 +24,9 @@ The lender relies on the project that the loan pays for being built and working 
 | OBS_ECON_003 | test | yes/no | OBS_ECON_001 is yes | Does the construction contract make handover depend on performance tests against stated figures (such as ... |
 | OBS_ECON_004 | test | yes/no | OBS_ECON_001 is yes | Would the damages the builder must pay for delay, up to their cap, cover the interest and repayments that ... |
 | OBS_ECON_005 | test | choice |  | How does the construction budget compare with the cost incurred so far and an independent estimate of the ... |
+| OBS_ECON_009 | question | number | OBS_ECON_005 is `minor_overrun`; or OBS_ECON_005 is `material_overrun` | By how much does the budget still unspent, with its contingency, exceed the independent estimate of the cost ... |
 | OBS_ECON_007 | test | yes/no |  | Is the first repayment of principal due at least six months after the date on which the project is expected ... |
-| OBS_ECON_008 | mitigant | yes/no | OBS_ECON_001 or OBS_ECON_004 or OBS_ECON_005 goes against its assumption | Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed? |
+| OBS_ECON_008 | mitigant | yes/no | OBS_ECON_001 or OBS_ECON_004 or OBS_ECON_005 or OBS_ECON_007 goes against its assumption | Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed? |
 <!-- build:end -->
 
 ## What we know

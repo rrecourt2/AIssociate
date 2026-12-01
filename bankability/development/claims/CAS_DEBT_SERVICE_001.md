@@ -14,18 +14,19 @@ The lender relies on the party's own cash flow to pay the interest and principal
 <!-- build:begin glance -->
 - **Claim:** The party's own cash flow covers the service of all its debt, this loan included, with room to spare in a bad year.
 - **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 5 tests, 2 mitigants. With a condition of their own: 4 of 9.
+- **Checks:** 2 questions, 3 tests, 2 signals, 2 mitigants. With a condition of their own: 4 of 9.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_DS_001 | question | number |  | How much cash did the party generate in the last financial year that was free to service debt: cash from ... |
 | OBS_DS_002 | question | number |  | How much interest and principal must the party pay on all its debt, this loan included, in the first full ... |
 | OBS_DS_003 | test | number |  | How many times did the party's cash flow available for debt service in the last financial year cover the debt ... |
-| OBS_DS_008 | test | number | OBS_SECTOR_001 is `project`; or OBS_LIFECYCLE_001 is `greenfield`; or OBS_CASHFLOW_BASIS_001 is `projected` | In the lender's base case, what is the lowest yearly cover of debt service by cash flow available for debt ... |
+| OBS_DS_008 | test | number | OBS_SECTOR_001 is `project`; or OBS_LIFECYCLE_001 is `greenfield`; or OBS_CASHFLOW_BASIS_001 is `projected`; or OBS_DS_005 or OBS_DS_006 goes against its assumption | In the lender's base case, what is the lowest yearly cover of debt service by cash flow available for debt ... |
 | OBS_DS_004 | test | yes/no |  | Would the party's cash flow available for debt service in the worst of the last five financial years have ... |
-| OBS_DS_005 | test | number | OBS_SECTOR_001 is `corporate` | What is the party's total debt after this loan, as a multiple of its EBITDA (profit before interest, tax, ... |
-| OBS_DS_006 | test | yes/no |  | Over the last three financial years taken together, was the party's cash from operations (before interest and ... |
+| OBS_DS_005 | signal | number | OBS_SECTOR_001 is `corporate` | What is the party's total debt after this loan, as a multiple of its EBITDA (profit before interest, tax, ... |
+| OBS_DS_006 | signal | yes/no |  | Over the last three financial years taken together, was the party's cash from operations (before interest and ... |
 | OBS_DS_MIT_001 | mitigant | yes/no | OBS_DS_003 or OBS_DS_008 or OBS_DS_004 goes against its assumption | Do the loan terms require a debt service reserve account that is funded in cash before the first repayment, ... |
 | OBS_DS_MIT_003 | mitigant | yes/no | OBS_DS_003 or OBS_DS_008 or OBS_DS_004 goes against its assumption | Has an owner or sponsor undertaken in writing to pay in cash when the party's cash flow falls short of its ... |
 <!-- build:end -->

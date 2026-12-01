@@ -14,6 +14,7 @@ The lender relies on managers who have led a business like this one before, and 
 <!-- build:begin glance -->
 - **Claim:** The people who run the party have run a business like this before, and it would survive the loss of any one of them.
 - **Pillar:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Type:** robustness claim, observed.
 - **Checks:** 4 tests, 3 mitigants. With a condition of their own: 3 of 7.
 
 | Check | Job | Answer | Asked when | Question |

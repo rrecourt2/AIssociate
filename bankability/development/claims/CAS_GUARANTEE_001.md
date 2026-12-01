@@ -14,6 +14,7 @@ The lender relies on being able to claim the guaranteed amount from the guaranto
 <!-- build:begin glance -->
 - **Claim:** If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
 - **Pillar:** Links. **Asked of:** guarantees. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Checks:** 7 tests, 1 question, 1 mitigant. With a condition of their own: 1 of 9.
 
 | Check | Job | Answer | Asked when | Question |

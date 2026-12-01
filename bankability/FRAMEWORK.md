@@ -79,12 +79,14 @@ An indicator is one claim: **what the lender relies on**, in one sentence that c
 
 Because every claim says what the lender relies on, a claim that is disproved is always bad news.
 
-There are 70 claims. People and assistants work from them. The checks are the detail behind a claim.
+There are 73 claims. People and assistants work from them. The checks are the detail behind a claim.
+
+A claim has a type. A **necessary condition** is a state of fact or law that must hold: no party is under sanctions, the borrower may lawfully sign. If it is false, the deal cannot go ahead as specified unless the condition changes. A **robustness claim** says what a shock, a price, a forecast or the loss of something relied on would do. A failure shows how the deal might fail, and does not by itself rule it out. An **outcome target** is a dated target that can be measured. A claim also has a basis: its tests rest on what is observed, or on a model under assumptions.
 
 A check has one of four jobs:
 
 - **A question** opens the topic or describes it. It tests nothing. "What is the total debt outstanding?"
-- **A signal** shows an exposure, and names the tests that settle it. Debt in a currency the party does not earn is a signal: it calls for the test of a fall of that currency, and does not by itself go against the claim.
+- **A signal** shows an exposure, and names the test that settles it. That test opens on the signal. Debt in a currency the party does not earn is a signal: it calls for the test of a fall of that currency, and does not by itself go against the claim. A check is a signal only where such a test exists and a lender can answer it. An exposure that nobody can test further stays a test of the claim.
 - **A test** can disprove the claim. It states its own assumption and which answer disproves it, or a reference point with a reason.
 - **A mitigant** is asked once a signal or a test has gone against its assumption. It asks what limits the damage.
 

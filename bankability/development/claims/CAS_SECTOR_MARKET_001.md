@@ -14,8 +14,9 @@ The lender relies on the party's market buying its output, through the life of t
 <!-- build:begin glance -->
 - **Claim:** For the life of the loan, the market the party sells into will take its output at a price that covers its costs and its debt service.
 - **Pillar:** Environment. **Asked of:** borrower, repayment_source. **Ideally by:** Concept note.
+- **Type:** robustness claim, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 6 tests, 1 mitigant. With a condition of their own: 1 of 9.
+- **Checks:** 3 questions, 6 tests, 2 signals, 1 mitigant. With a condition of their own: 4 of 12.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -23,8 +24,11 @@ The lender relies on the party's market buying its output, through the life of t
 | OBS_MARKET_002 | question | number |  | In the worst downturn of the last ten years, by how much did the market price of the party's main product ... |
 | OBS_MARKET_003 | test | yes/no |  | Is the party's selling price set by a market or by its buyers, so that the party cannot raise it when its own ... |
 | OBS_MARKET_004 | test | yes/no |  | At the lowest price of the last ten years (for a processor or a trader: in the year in which the gap between ... |
-| OBS_MARKET_005 | test | yes/no |  | In the last five years, has a direct competitor of the party, of similar size or larger, become insolvent, ... |
-| OBS_MARKET_006 | test | yes/no |  | Does the party's margin depend on an import tariff, a quota, an export ban or levy, a subsidy or a regulated ... |
+| OBS_MARKET_010 | question | number | OBS_MARKET_004 is answered | In the case of OBS_MARKET_004, how many times would the party's revenue less its cash operating costs cover ... |
+| OBS_MARKET_005 | signal | yes/no |  | In the last five years, has a direct competitor of the party, of similar size or larger, become insolvent, ... |
+| OBS_MARKET_011 | test | yes/no | OBS_MARKET_005 goes against its assumption | Does the party share what made that competitor fail, so that it could fail the same way during the life of ... |
+| OBS_MARKET_006 | signal | yes/no |  | Does the party's margin depend on an import tariff, a quota, an export ban or levy, a subsidy or a regulated ... |
+| OBS_MARKET_012 | test | yes/no | OBS_MARKET_006 goes against its assumption | If the measure named under OBS_MARKET_006 were taken away during the life of the loan, would the party's ... |
 | OBS_MARKET_007 | test | yes/no |  | Is there a substitute product, a source of cheaper imports, or new capacity already announced or being built, ... |
 | OBS_MARKET_009 | test | yes/no |  | Over the last three years, has the party lost share in its main market (its sales grew more slowly than the ... |
 | OBS_MARKET_008 | mitigant | yes/no | OBS_MARKET_003 or OBS_MARKET_004 or OBS_MARKET_007 goes against its assumption | Does the party hold signed sales contracts, at a fixed or floor price and for volumes the buyer must take or ... |

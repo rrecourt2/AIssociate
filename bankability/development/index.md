@@ -31,7 +31,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Insurance](claims/CAS_COVERAGE_001.md): The lender relies on insurance to pay for a loss too large for the party to carry, such as the destruction of its plant or a large claim by others.
 - [Construction](claims/CAS_ENERGY_CONSTRUCTION_001.md): The lender relies on the project that the loan pays for being built and working as designed before the first repayment, within the money already committed.
 - [Power: generation and sale](claims/CAS_ENERGY_GENERATION_001.md): The lender relies on a power plant getting the energy the projections sell onto the grid, and on a buyer that must take that energy or pay for it.
-- [Power: resource](claims/CAS_ENERGY_RESOURCE_001.md): The lender relies on a power project getting the wind, sun, water or fuel that its projections count on, in every year of the loan.
+- [Power: resource](claims/CAS_ENERGY_RESOURCE_001.md): The lender relies on a power project getting enough wind, sun, water or fuel to pay its debt service in full in every year of the loan, even in a year as poor as one in ten.
 - [Feasibility](claims/CAS_FEASIBILITY_001.md): The lender relies on the project it pays for being built for its estimated cost and run as planned, with a technology that has already worked at that scale.
 - [Inputs and suppliers](claims/CAS_INPUT_CONC_001.md): The lender relies on the party getting the inputs it cannot work without, at a price it can carry, until the loan is repaid.
 - [Operations](claims/CAS_OPERATIONS_001.md): The lender relies on the party producing and delivering the volume, at the quality, that its projections assume.
@@ -43,7 +43,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Board](claims/CAS_BOARD_001.md): The lender relies on a body other than management that must approve the party's borrowing, large investments and dealings with its owners, has at least one independent member and sees the figures each quarter.
 - [Bank: supervision and governance](claims/CAS_FI_GOVERNANCE_001.md): Where the party is a bank or another lending institution, the lender relies on two things: its supervisor has no unresolved concern about it, and its risk control can stop a loan that the people who make its loans, or its owners, want.
 - [Internal controls](claims/CAS_INTERNAL_CONTROLS_001.md): The lender relies on the party's cash and books being safe from any one person acting alone and unnoticed.
-- [Integrity record](claims/CAS_KYC_AML_001.md): The lender relies on the party and the people who run it having no record of financial crime, and on the party having rules against bribery.
+- [Integrity record](claims/CAS_KYC_AML_001.md): The lender relies on the party and the people who direct and manage it having no record of financial crime, and on the party having rules against bribery.
 - [Litigation and disputes](claims/CAS_LITIGATION_001.md): The lender relies on no court case, claim or inquiry being able to take the cash or the assets that repay it.
 - [Shareholders](claims/CAS_OWNERSHIP_001.md): The lender relies on the party's shareholders staying in control for the life of the loan, deciding together, and leaving in the business what it earns.
 - [Political exposure](claims/CAS_PEP_001.md): The lender relies on any politically exposed person behind the party having wealth that can be explained, and on the business not living on what that person's office can give or take away.
@@ -66,6 +66,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 
 ### Liquidity and financial risks
 
+- [Financing given to customers and suppliers](claims/CAS_CLIENT_FINANCE_001.md): The lender relies on a business that lends to its customers or pays its suppliers and farmers in advance still paying its own debts when those borrowers repay as badly as they already have once, and the one owing most pays nothing.
 - [Bank: funding and liquidity](claims/CAS_FI_LIQUIDITY_001.md): The lender relies on a bank or other lending institution having enough liquid money to pay depositors and its own lenders as they leave or fall due, in each currency, without a forced sale of its assets.
 - [Currency risk](claims/CAS_FX_001.md): The lender relies on the party still servicing its debt after the currency it earns falls against the currencies of its debt, its inputs and its committed purchases.
 - [Liquidity](claims/CAS_LIQUIDITY_001.md): The lender relies on the party having the cash to pay all it owes over the next twelve months, month by month, without having to borrow again.
@@ -74,10 +75,11 @@ What is understood about each claim of the Bankability DDQ and about the concept
 
 ### Environmental, social and impact
 
-- [Environment](claims/CAS_ENVIRONMENTAL_001.md): The lender relies on the party's environmental record and duties never turning into a closed site, an unfunded clean-up or a liability that reaches the lender.
+- [Environment](claims/CAS_ENVIRONMENTAL_001.md): The lender relies on the party's operations leaving no environmental harm unremedied, and on its environmental record and duties never turning into a closed site, an unfunded clean-up or a liability that reaches the lender.
 - [E&S screening](claims/CAS_ES_SCREENING_001.md): The lender relies on the deal holding no activity that an exclusion list binding on it forbids, and on its environmental and social risk being one the lender may take on.
 - [Impact and additionality](claims/CAS_IMPACT_001.md): The lender relies on the loan adding something that commercial money would not, on its benefits being measurable, and on nothing it pays for breaking the lender's climate commitment.
-- [Land and supply chain](claims/CAS_LAND_SUPPLY_CHAIN_001.md): The lender relies on the party holding its land securely and having taken it fairly, and on neither the land nor what the party buys being tied to forest clearing or to forced or child labour.
+- [Land and supply chain](claims/CAS_LAND_SUPPLY_CHAIN_001.md): The lender relies on the party holding its land securely and having taken it fairly, and on neither the land nor the supply of its main raw materials and goods being tied to forest clearing or to forced or child labour.
+- [Development outcomes reached](claims/CAS_OUTCOME_TARGET_001.md): The lender relies on each development outcome agreed for the loan reaching its target by its date, measured as its baseline was.
 - [Labour and community](claims/CAS_SOCIAL_001.md): The lender relies on the party treating its workers lawfully and safely and being at peace with its neighbours.
 
 ### Links
@@ -85,7 +87,8 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Builder and operator](claims/CAS_BUILDER_OPERATOR_001.md): The lender relies on the firm that builds or runs the project to have done such work before, to be bound to do it here, and to pay or be replaced if it fails.
 - [Completion support](claims/CAS_COMPLETION_SUPPORT_001.md): The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until it is proved complete.
 - [Material contract](claims/CAS_CONTRACT_REVIEW_001.md): The lender relies on a contract that the business cannot do without giving the party what the projections count on, for as long as the loan runs.
-- [Owner and group](claims/CAS_GROUP_LINK_001.md): The lender relies on the tie between an owner and the company it owns or sponsors: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained.
+- [Cash up from the company](claims/CAS_GROUP_CASH_001.md): The lender relies on the cash that an owner needs from the company it owns to reach the owner, after the company's own lenders are paid and past any limit on what the company may pay up, even in a weak year.
+- [Owner and group](claims/CAS_GROUP_LINK_001.md): The lender relies on the tie between an owner and the company it owns or sponsors: money comes down when the company is short, and none is drained.
 - [The guarantee](claims/CAS_GUARANTEE_001.md): The lender relies on being able to claim the guaranteed amount from the guarantor, in full, as soon as the borrower fails to pay.
 - [The guarantor's capacity](claims/CAS_GUARANTOR_CAPACITY_001.md): The lender relies on the guarantor having means of its own to pay the guaranteed amount in time once the borrower has failed.
 - [Key customer](claims/CAS_OFFTAKER_CREDIT_001.md): The lender relies on a large customer buying and paying until the loan is repaid, or on the seller finding other buyers if it stops.
@@ -153,9 +156,9 @@ What is understood about each claim of the Bankability DDQ and about the concept
 ## Decisions
 
 - [A contradicted source reopens what else rests on it](decisions/a-contradicted-source.md): When a fact gives way to a fact from another source that answers a check differently, each claim with a test that rests on the first source is to look at again.
-- [A risk signal names the test that settles it](decisions/a-risk-signal-names-its-test.md): A test of the list can be marked as a risk signal.
+- [A risk signal names the test that settles it](decisions/a-risk-signal-names-its-test.md): A check of the list can be a risk signal.
 - [A small tool](decisions/a-small-tool.md): The tool never passes 3,000 lines of Python, and ideally stays well under.
-- [A check opens on what is discovered, not on the kind of credit](decisions/activation-by-feature.md): The list opens 19 of its 70 claims on one answer: the kind of credit.
+- [A check opens on what is discovered, not on the kind of credit](decisions/activation-by-feature.md): The paper asks that checks follow what is found in the business, wherever it is found, and not the category the deal appears to fit.
 - [Coverage of a set is not built yet](decisions/coverage-is-not-built-yet.md): An answer carries no coverage.
 - [A wiki of the development, with a page for every claim](decisions/development-wiki.md): The development of Bankability has a wiki of its own, with a page for every indicator and for many of the concepts.
 - [Earlier choices that stand](decisions/earlier-choices.md): Four choices from earlier rounds stand, and are not reopened unless the owner asks.
@@ -167,22 +170,24 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Most checks are conditional](decisions/most-checks-are-conditional.md): Most checks of the list are conditional: a check is not put in front of the AI assistant until something calls for it.
 - [Names](decisions/names.md): The product is the AIssociate plugin.
 - [No check waits merely for another check](decisions/no-check-waits-for-another.md): The list uses no `after`, and a check that waits can always be answered.
-- [No wholesale regeneration](decisions/no-wholesale-regeneration.md): The list is changed in place, one idea at a time.
+- [No wholesale regeneration](decisions/no-wholesale-regeneration.md): The list is not written anew: a change keeps every check and every ID.
 - [One repository with two parts](decisions/one-repository-two-parts.md): Bankability and AIssociate live in one repository, as two visible parts: `bankability/` on one side, and the tool, the guide and the examples on the other.
 - [The ontology stays small, in one flat folder](decisions/ontology-one-flat-folder.md): `bankability/ontology/` holds the part of the ontology that is written down as data, which today is three lists: the kinds of subject, the types of link between subjects, and the kinds of source.
 - [Regression cases come in two sets](decisions/regression-cases-in-two-sets.md): The public set is invented deals in `examples/`, each with what the tool must report and what must not be inferred.
 - [Saving the AI assistant's context is a goal of the design](decisions/saving-context.md): What the AI assistant has to read depends on what the deal needs now, not on how large the list or the record has grown.
 - [The stages and the pillars stay with the DDQ](decisions/stages-and-pillars-stay-with-the-ddq.md): `stages.yaml` and `pillars.yaml` stay in `bankability/ddq/`, with the checks.
 - [The wiki of a deal stays as it is](decisions/the-deal-wiki-stays.md): The wiki of a deal changes only when a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
+- [The list is rebuilt from the wiki](decisions/the-list-is-rebuilt-from-the-wiki.md): Version 5.0.0 rebuilt every claim of the Bankability DDQ from its page in this wiki, so that the list follows the methodology paper: checks were updated, and new checks and new claims were created.
 - [The methodology leads](decisions/the-methodology-leads.md): The methodology paper guides the list, and the list does not narrow the paper.
 - [The methodology develops the ontology](decisions/the-ontology-follows-the-methodology.md): The ontology is not a project of its own, and it must not be overdone.
 - [The methodology paper is in the wiki, as Markdown](decisions/the-paper-is-in-the-wiki.md): The methodology paper is public, and stands in this wiki as one page in Markdown.
 - [The parts stay tied](decisions/the-parts-stay-tied.md): Some fields in the three lists of the ontology point at checks and at the data room, and they stay as they are.
-- [The type of a claim stays a reading](decisions/the-type-of-a-claim-stays-a-reading.md): The list does not record whether a claim is a necessary condition, a robustness claim or an outcome target.
+- [The type of a claim is in the list](decisions/the-type-of-a-claim-stays-a-reading.md): Each claim records its type, which is a necessary condition, a robustness claim or an outcome target, and its basis, which is observed or modelled.
 - [The trials stay private](decisions/trials-stay-private.md): The trials on real companies are never committed.
 - [Who is asked stays with the pillar](decisions/who-is-asked-stays-with-the-pillar.md): `asked_of` stays on the pillar: the business and its money are asked once, of the perimeter, and governance of each legal entity.
 
 ## Research
 
 - [What the pages propose](research/proposals-by-theme.md): This page counts the proposals on the pages of the claims and the concepts by theme.
+- [What the rebuild of version 5.0.0 changed](research/rebuild-5-0-0.md): Every change that the rebuild of version 5.0.0 made to the claims and checks of the Bankability DDQ, claim by claim, each with the reason its AI assistant gave.
 - [Reference standards](research/reference-standards.md): The reference standards are the outside standards that the paper names as possible sources of definitions for the common model.

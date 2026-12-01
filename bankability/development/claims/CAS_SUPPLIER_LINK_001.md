@@ -14,16 +14,18 @@ The buyer's production, and so its cash for repayment, relies on a supplier that
 <!-- build:begin glance -->
 - **Claim:** The supplier will keep delivering until the loan is repaid, or the buyer can replace it before its own production stops.
 - **Pillar:** Links. **Asked of:** supplies_to. **Ideally by:** Due diligence.
-- **Checks:** 1 question, 4 tests, 1 mitigant. With a condition of their own: 2 of 6.
+- **Type:** robustness claim, modelled.
+- **Checks:** 2 questions, 3 signals, 2 tests. With a condition of their own: 3 of 7.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_SUPPLIER_001 | question | number |  | What share of the buyer's need for this input does the supplier deliver? |
-| OBS_SUPPLIER_002 | test | yes/no |  | If this supplier stopped delivering, could the buyer get the same input in the volume it needs from other ... |
-| OBS_SUPPLIER_003 | test | yes/no |  | In the last 24 months, has the supplier shown a sign that it may not keep delivering: a missed or short ... |
-| OBS_SUPPLIER_004 | test | yes/no | OBS_SUPPLIER_002 goes against its assumption | Does a signed contract oblige the supplier to deliver the volume the buyer needs, at a fixed price or under a ... |
+| OBS_SUPPLIER_002 | signal | yes/no |  | If this supplier stopped delivering, could the buyer get the same input in the volume it needs from other ... |
+| OBS_SUPPLIER_003 | signal | yes/no |  | In the last 24 months, has the supplier shown a sign that it may not keep delivering: a missed or short ... |
+| OBS_SUPPLIER_004 | signal | yes/no | OBS_SUPPLIER_002 goes against its assumption | Does a signed contract oblige the supplier to deliver the volume the buyer needs, at a fixed price or under a ... |
 | OBS_SUPPLIER_005 | test | yes/no |  | Has the buyer paid the supplier in advance for more than about one month of deliveries (advances, deposits or ... |
-| OBS_SUPPLIER_MIT_001 | mitigant | choice | OBS_SUPPLIER_002 or OBS_SUPPLIER_003 goes against its assumption | What would keep the buyer supplied if this supplier stopped: stock of the input that lasts until a new ... |
+| OBS_SUPPLIER_MIT_001 | test | choice | OBS_SUPPLIER_002 or OBS_SUPPLIER_003 or OBS_SUPPLIER_004 goes against its assumption | What would keep the buyer supplied if this supplier stopped: stock of the input that lasts until a new ... |
+| OBS_SUPPLIER_006 | question | number | OBS_SUPPLIER_MIT_001 is answered | In the case of OBS_SUPPLIER_MIT_001, by how many days would the buyer's stock and its second supplier carry ... |
 <!-- build:end -->
 
 ## What we know

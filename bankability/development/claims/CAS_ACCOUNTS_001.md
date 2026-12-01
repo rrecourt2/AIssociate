@@ -14,7 +14,8 @@ The lender relies on the party's accounts as the record of its past results: aud
 <!-- build:begin glance -->
 - **Claim:** The party's accounts can be relied on: an independent auditor has signed them without reservation, they cover the companies the lender relies on, and the profit they show was earned in cash.
 - **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
-- **Checks:** 10 tests, 1 question. With a condition of their own: 6 of 11.
+- **Type:** necessary condition, observed.
+- **Checks:** 10 tests, 1 question, 1 signal. With a condition of their own: 7 of 12.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -24,7 +25,8 @@ The lender relies on the party's accounts as the record of its past results: aud
 | OBS_ACC_003 | test | yes/no | OBS_ACC_001 is yes | Does the auditor's report on the latest accounts carry a qualified or adverse opinion, a disclaimer, an ... |
 | OBS_ACC_004 | test | choice |  | Which companies do the accounts used for the analysis cover, set against the party the lender relies on? |
 | OBS_ACC_005 | test | number | OBS_ACC_001 is yes | How many months have passed since the year-end of the latest audited accounts? |
-| OBS_ACC_006 | test | yes/no | OBS_ACC_001 is yes | In the last three years, has the party's auditor resigned, declined to stand again, or been replaced for a ... |
+| OBS_ACC_006 | signal | yes/no | OBS_ACC_001 is yes | In the last three years, has the party's auditor resigned, declined to stand again, or been replaced for a ... |
+| OBS_ACC_013 | test | yes/no | OBS_ACC_006 goes against its assumption | Did the auditor who left early do so after a disagreement with management about the accounts, the scope of ... |
 | OBS_ACC_007 | test | yes/no |  | In the last three years, has the party restated earlier figures to correct an error, or changed an accounting ... |
 | OBS_ACC_008 | test | yes/no |  | In any of the last three years, did items that brought in no cash make up more than about a quarter of profit ... |
 | OBS_ACC_009 | test | yes/no | OBS_ACC_001 is yes | Do the party's management accounts for the latest audited year agree with the audited accounts for that year, ... |

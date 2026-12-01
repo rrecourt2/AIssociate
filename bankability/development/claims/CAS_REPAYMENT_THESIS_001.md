@@ -14,6 +14,7 @@ The lender relies on knowing whose cash flow repays the loan, on a second source
 <!-- build:begin glance -->
 - **Claim:** The loan has a first way out in cash flow that can be named and checked, a second way out if that fails, and the two would not fail for the same reason.
 - **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
+- **Type:** robustness claim, modelled.
 - **Checks:** 4 questions, 4 tests, 2 mitigants. With a condition of their own: 2 of 10.
 
 | Check | Job | Answer | Asked when | Question |

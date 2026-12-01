@@ -11,7 +11,7 @@ What the work on the list and the tool teaches about the methodology paper: what
 
 ## What we know
 
-The feedback is against version 76 of the paper, of 28 November 2026, and comes from writing a page for each of the 70 claims and 41 concepts and from the five changes of standard 4.5.0 and tool 0.11.0.
+The feedback is against version 76 of the paper, of 28 November 2026, and comes from writing a page for each of the 70 claims and 41 concepts, from the five changes of standard 4.5.0 and tool 0.11.0, and from the rebuild of the list in standard 5.0.0.
 
 **What held up.**
 
@@ -88,7 +88,32 @@ Annex B:
 7. Annex A.1, rule 3: say whether a historical worst case counts as a stated shock.
 8. Section 6 and Annex A.4: define a contradicted source, and say whether reassessment is a check kind.
 9. Section 6, human review row: name the unit of review and which version counts until review.
-10. Annex A.4: give the test that tells a minimum input from waiting merely for another check. And in the last line of the paper, name the versions it describes: it says DDQ v4.4.0 and prototype v0.10.0, and the working branch is at 4.5.0 and 0.11.0.
+10. Annex A.4: give the test that tells a minimum input from waiting merely for another check. And in the last line of the paper, name the versions it describes: it says DDQ v4.4.0 and prototype v0.10.0, and the working branch is at 5.0.0 and 0.12.0.
+
+**From the rebuild of version 5.0.0.** Every claim was rebuilt on the paper: see [the list is rebuilt from the wiki](decisions/the-list-is-rebuilt-from-the-wiki.md).
+
+What held up:
+
+- A type and a basis could be given to all 73 claims: 40 necessary conditions, 32 robustness claims and one outcome target (Annex A.1, rule 1).
+- "The meaning of unknown" (Annex A.1, rule 5) could be written for every test of a claim: all 347 now say it.
+- Example D gave the first outcome claim, [Development outcomes reached](claims/CAS_OUTCOME_TARGET_001.md). Example B gave a test of workplace safety, and Example A the case of a lost customer with its funding step.
+- "Financing provided to customers or suppliers" (section 3) became a claim that a discovery question opens: [Financing given to customers and suppliers](claims/CAS_CLIENT_FINANCE_001.md).
+
+What was unclear or hard to apply:
+
+- **What makes a check a risk signal** (section 6; Annex A.1, rule 5). The pages had read 226 tests as signals. A trial run then showed a signal that pointed at a test asked of every deal: the test had been answered before, and a manager's past default no longer showed. The paper does not say that the test must be one the signal calls for, nor what an exposure means that nobody can test further. With three conditions added, 87 checks are signals ([decision](decisions/a-risk-signal-names-its-test.md)).
+- **Necessary or robustness** (section 5). A claim that rests on a forecast, such as liquidity over the next twelve months, read as necessary to some AI assistants, because the lender cannot do without it. The list now takes a necessary condition as a state of fact or law that observation settles ([decision](decisions/the-type-of-a-claim-stays-a-reading.md)).
+- **A mitigant that is part of the claim** (Annex A.1, rule 7). Eleven mitigants became tests of their claim, because the claim itself names what they ask: a tax claim that is provided for, people who were compensated. Remedy, buffer and transfer do not cover that case.
+- **A signal whose test sits in another claim** (Annex A.1, rule 8; Annex A.4). The rebuild asked most often for this, and "avoid duplicate tests" points the same way. The tool lets a signal name a test of its own claim only.
+- **Size and the test** (section 6). A test that needs a model opens on its signals, and a signal with a guide figure stays silent below it. So size can still exclude.
+- **A project that is not financed** (section 3). The checks on power are asked of the project the loan pays for. A plant that sells power and is not financed by the loan gets none, though the paper follows the cash wherever it is earned.
+
+What the paper could say differently, beside the ten points above:
+
+11. Section 6: say that a risk signal calls for a test that looks at that very exposure, and what an exposure means that cannot be tested further.
+12. Section 5: say whether a necessary condition is a state of fact or law at a date, and whether a claim about the future can be one.
+13. Annex A.1, rule 7: say what a mitigant is when the claim itself names it.
+14. Annex A.4: say whether a test in one claim may settle a signal in another.
 
 ## Assumptions and open points
 

@@ -12,6 +12,19 @@ The lender relies on the cash that an owner needs from the company it owns to re
 ## At a glance
 
 <!-- build:begin glance -->
+- **Claim:** The cash the owner needs from the company for the owner's own debt service can reach the owner, past the company's own lenders and any limit on the company's payments, even in the company's weakest recent year.
+- **Pillar:** Links. **Asked of:** owns, sponsors. **Ideally by:** Due diligence.
+- **Type:** robustness claim, modelled.
+- **Checks:** 2 tests, 2 signals, 1 question, 1 mitigant. With a condition of their own: 5 of 6.
+
+| Check | Job | Answer | Asked when | Question |
+|---|---|---|---|---|
+| OBS_GROUP_006 | test | yes/no | OBS_GROUP_001 is `cash_from_owned`; or OBS_GROUP_001 is `both` | Can anything stop or limit the company from paying dividends or lending to the owner: a rule on reserves that ... |
+| OBS_GROUP_007 | signal | yes/no | OBS_GROUP_001 is `cash_from_owned`; or OBS_GROUP_001 is `both` | Does the company owe debt of its own (loans, bonds, leases, guarantees it has given) that is paid from its ... |
+| OBS_GROUP_010 | signal | yes/no |  | Does the owner, or a holding company between the owner and the company, owe debt that it can service only ... |
+| OBS_GROUP_013 | test | yes/no | OBS_GROUP_007 or OBS_GROUP_010 goes against its assumption | If the company's cash flow fell to that of its weakest of the last three financial years, would it still ... |
+| OBS_GROUP_014 | question | number | OBS_GROUP_013 is answered | In the case of OBS_GROUP_013, by how much does the company's cash left after its own debt service exceed what ... |
+| OBS_GROUP_MIT_002 | mitigant | yes/no | OBS_GROUP_006 or OBS_GROUP_007 or OBS_GROUP_013 goes against its assumption | Does the lender hold a direct claim on the company: a guarantee from it, security over its assets, or the ... |
 <!-- build:end -->
 
 ## What we know

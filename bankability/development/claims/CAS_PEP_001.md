@@ -14,7 +14,8 @@ The lender relies on any politically exposed person behind the party having weal
 <!-- build:begin glance -->
 - **Claim:** Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is explained and the business does not depend on that person's office.
 - **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
-- **Checks:** 2 questions, 4 tests, 1 mitigant. With a condition of their own: 5 of 7.
+- **Type:** necessary condition, observed.
+- **Checks:** 2 questions, 5 tests, 1 mitigant. With a condition of their own: 6 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -23,6 +24,7 @@ The lender relies on any politically exposed person behind the party having weal
 | OBS_PEP_006 | test | yes/no |  | Did a screening against a database of politically exposed persons, or a search of public sources, find a ... |
 | OBS_PEP_005 | test | yes/no | OBS_PEP_001 is yes | Does the business that the lender finances hold a licence, a concession, a public contract, a subsidy or a ... |
 | OBS_PEP_003 | test | yes/no | OBS_PEP_001 is yes | Has the lender examined the person more closely and put the result on file: where the person's wealth comes ... |
+| OBS_PEP_008 | test | yes/no | OBS_PEP_001 is yes | Does the lender's closer look show where the person's wealth comes from: sources that are known, lawful and ... |
 | OBS_PEP_004 | test | yes/no | OBS_PEP_001 is yes | While the loan is outstanding, does the lender look again at least once a year at the person's office and at ... |
 | OBS_PEP_007 | mitigant | yes/no | OBS_PEP_005 goes against its assumption | Was that licence, contract, subsidy or loan won in an open procedure (a public tender, or a published rule ... |
 <!-- build:end -->

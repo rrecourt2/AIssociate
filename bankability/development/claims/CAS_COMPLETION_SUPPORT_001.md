@@ -14,13 +14,15 @@ The lender relies on a sponsor or another giver who has promised to pay or to ac
 <!-- build:begin glance -->
 - **Claim:** The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers a plausible overrun.
 - **Pillar:** Links. **Asked of:** completion_support. **Ideally by:** Due diligence.
-- **Checks:** 5 tests. With a condition of their own: 0 of 5.
+- **Type:** necessary condition, observed.
+- **Checks:** 6 tests. With a condition of their own: 1 of 6.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_COMPSUPPORT_002 | test | choice |  | Which events oblige the giver of the support to pay or to act? |
 | OBS_COMPSUPPORT_006 | test | yes/no |  | Is the support unlimited in amount, or capped at no less than the cost overrun in the independent engineer's ... |
 | OBS_COMPSUPPORT_003 | test | choice |  | Which events end the support? |
+| OBS_COMPSUPPORT_007 | test | yes/no | OBS_COMPSUPPORT_003 is `other` | Does every fixed end date of the support fall after the latest date by which the loan requires the project to ... |
 | OBS_COMPSUPPORT_004 | test | choice |  | What proof does the undertaking require before the support is released? |
 | OBS_COMPSUPPORT_005 | test | yes/no |  | Could the lender itself enforce the undertaking against its giver (it is signed, the lender is a party to it ... |
 <!-- build:end -->

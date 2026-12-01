@@ -12,8 +12,9 @@ The lender relies on the party and the people who direct and manage it having no
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Nothing in the record of the party or of the people who own and run it points to fraud, corruption or money laundering, and the party has its own rules against bribery.
+- **Claim:** Nothing in the record of the party or of the people who direct and manage it points to fraud, corruption or money laundering, and the party has its own rules against bribery.
 - **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Type:** necessary condition, observed.
 - **Checks:** 7 tests, 1 mitigant. With a condition of their own: 3 of 8.
 
 | Check | Job | Answer | Asked when | Question |

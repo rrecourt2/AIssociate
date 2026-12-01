@@ -14,7 +14,8 @@ The lender relies on the deal holding no activity that an exclusion list binding
 <!-- build:begin glance -->
 - **Claim:** No activity of the business is on an exclusion list that applies to the deal, and the environmental and social risk of the deal is of a kind the lender can assess and take on.
 - **Pillar:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Screening.
-- **Checks:** 3 questions, 4 tests, 1 mitigant. With a condition of their own: 2 of 8.
+- **Type:** necessary condition, observed.
+- **Checks:** 3 questions, 3 tests, 2 signals. With a condition of their own: 2 of 8.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -22,10 +23,10 @@ The lender relies on the deal holding no activity that an exclusion list binding
 | OBS_ESG_MANDATE_003 | question | text |  | Which exclusion lists apply to the deal: the lender's own, and any list of those who fund the lender, of ... |
 | OBS_ES_001 | test | yes/no |  | Does the business that the loan finances, including the companies the borrower controls, carry on any ... |
 | OBS_ES_002 | question | choice |  | Which environmental and social topics arise from what the business does and from where it does it? |
-| OBS_ES_003 | test | yes/no |  | Is any site of the business, or the source of any of its main raw materials, in an area of armed conflict, in ... |
-| OBS_ES_004 | test | choice |  | Which environmental and social risk category does the lender give the deal: A, B, C or FI? |
+| OBS_ES_003 | signal | yes/no |  | Is any site of the business, or the source of any of its main raw materials, in an area of armed conflict, in ... |
+| OBS_ES_004 | signal | choice |  | Which environmental and social risk category does the lender give the deal: A, B, C or FI? |
 | OBS_ES_006 | test | yes/no | OBS_ES_004 is `FI` | Does the financial intermediary screen the loans it makes against an exclusion list and for environmental and ... |
-| OBS_ES_005 | mitigant | yes/no | OBS_ES_003 or OBS_ES_004 goes against its assumption | Has a specialist who is independent of the borrower assessed the deal against the environmental and social ... |
+| OBS_ES_005 | test | yes/no | OBS_ES_003 or OBS_ES_004 goes against its assumption | Has a specialist who is independent of the borrower assessed the deal against the environmental and social ... |
 <!-- build:end -->
 
 ## What we know
