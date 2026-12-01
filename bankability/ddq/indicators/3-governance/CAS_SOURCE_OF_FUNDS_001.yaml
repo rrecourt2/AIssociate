@@ -2,6 +2,8 @@ id: CAS_SOURCE_OF_FUNDS_001
 title: Source of the owners' funds
 pillar: governance
 claim: The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [sponsor, shareholder]
 matters_more_when:
@@ -56,8 +58,25 @@ checks:
     best: [audited_annual_report, tax_returns]
     supporting: [bank_statement, management_accounts, kyc_package, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without the party's accounts or tax returns, the amount rests on the party's word, and the part the source
+    cannot explain is not known.
   note: Set the amount against several years of profit after tax, or against the price in the sale agreement. A source that
     explains a tenth of the money explains a tenth of it.
+- id: OBS_SOF_007
+  question: How much of the money the party puts in is not explained by the source it names?
+  answer: number
+  unit: currency
+  why: A "no" to OBS_SOF_002 says that part of the money came from elsewhere. This says how much, because only the part
+    that the source explains can be counted as the party's own money from a known source.
+  when:
+  - {check: OBS_SOF_002, against: true}
+  look_in: [03.01.a, 03.01.d, 02.06.a]
+  evidence:
+    best: [audited_annual_report, tax_returns]
+    supporting: [bank_statement, management_accounts, kyc_package]
+    stated: [correspondence, call, analyst_note]
+  note: Take it from the comparison made for OBS_SOF_002, the amount put in less what the named source could have produced.
+    Record the currency, the years and the figures compared.
 - id: OBS_SOF_004
   question: Do documents from someone other than the party (a bank's statement, a sale agreement, a notary's deed) show
     the money in the party's own account and coming from the source it names?
@@ -73,12 +92,42 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: 'Could we have the documents that show where the money comes from: the bank statements, and the sale agreement or
     the accounts behind them?'
+  if_unknown: Without documents from others, the source rests on the party's word, and the money is not shown to be its
+    own.
+  note: Answer no where the documents show another source, or the money in someone else's hands. Where the documents have
+    not been given, the answer is unknown, not no.
+- id: OBS_SOF_008
+  question: 'Does the lender''s screening, or any document it holds, show that the source the party names is unlawful: the
+    proceeds of crime, corruption or tax evasion?'
+  answer: yes_no
+  assumption: Nothing found shows the named source to be unlawful
+  disproved_by: 'yes'
+  why: The claim says the source is lawful. A source that is named, could have produced the amount and is borne out by documents
+    can still be the proceeds of a crime, and such money can be frozen or seized.
+  when:
+  - {check: OBS_SOF_001, is: true}
+  look_in: [02.06.d, 02.06.b, 03.01.d]
+  evidence:
+    best: [adverse_media_screen, aml_screening]
+    supporting: [tax_returns, registry_extract, legal_opinion, kyc_package]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: A source that has not been searched is lawful only on the party's word.
+  note: Search each source named under OBS_SOF_001 (the business whose profits are named, the buyer in a sale, the lender
+    of borrowed money) in the lender's own screening, the press, the court records and the public registers of the countries
+    where the money was earned. A favourable answer needs every named source searched; record what was searched, where and
+    when. Whether a source is unlawful is a judgement, made by the lender's integrity or compliance specialist, with counsel
+    where the law of another country decides it. A conviction is not needed. The specialist weighs what was found, an allegation
+    not yet ruled on included, and records the basis of the judgement. The party's own record is examined under CAS_KYC_AML_001;
+    this check is about where the money came from.
 - id: OBS_SOF_003
   question: 'Does the money reach the business by a roundabout way: from a third party''s account, through several accounts
     or countries without a business reason, or in cash?'
   answer: yes_no
   assumption: The money comes straight from the party's own account to the business
   disproved_by: 'yes'
+  tested_by: [OBS_SOF_009]
+  why: A detour, a third party's account or cash is how another person's money, or money of unlawful origin, is often hidden.
+    It does not show that by itself, so it calls for OBS_SOF_009, which traces the route.
   when:
   - {check: OBS_SOF_006, is: true}
   look_in: [03.01.b, 01.02.a]
@@ -87,6 +136,29 @@ checks:
     supporting: [investment_plan, company_record, internal_memo]
     stated: [correspondence, call, analyst_note]
   note: 'Look again when the money is paid in: the statement of the receiving account names the sender.'
+- id: OBS_SOF_009
+  question: Do bank statements and the documents behind them trace the money at each step of its route, from the party's
+    own account to the business, and show that every account it passed through held it for the party?
+  answer: yes_no
+  assumption: Each step of the route is traced, and the money stays the party's own along it
+  disproved_by: 'no'
+  why: A roundabout route leaves the claim standing only if every step can be followed and the money stays the party's own
+    along it.
+  when:
+  - {check: OBS_SOF_003, against: true}
+  look_in: [03.01.b, 06.01.a, 02.06.a]
+  evidence:
+    best: [bank_statement, material_contract]
+    supporting: [company_record, kyc_package, legal_opinion]
+    stated: [correspondence, call, analyst_note]
+  ask: The money reaches the business through other accounts or in cash. Could we have the statements for each account it
+    passes through, and the documents that show who holds each of them and why?
+  if_unknown: A route that has not been traced leaves open whose money it is.
+  note: 'The route is every account, person and payment between the party''s own account and the business: a favourable
+    answer needs all of them traced. A step that the documents show to break, or that the party says it cannot document,
+    gives no; a step whose statements have not yet been given leaves the answer unknown. An account counts as held for the
+    party only where a document shows it: the party''s own company, a notary or an escrow agent acting for it. Cash breaks
+    the trail: a yes then needs the records of where the cash came from. Record each step and the document that shows it.'
 - id: OBS_SOF_005
   question: Has the party borrowed the money for its stake in the business, or does anyone have a right to get that money
     back from the party or from the business (a loan to the owner, a put option, a promised return)?
@@ -105,6 +177,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Did you borrow to fund your stake in the company, or does any investor or lender have a right to be bought out or
     repaid from it?
+  if_unknown: A stake whose funding is not known may be someone else's debt, to be served from what the business pays out.
   note: Equity that is someone else's debt has to be served from dividends, and whoever lent it can end up as the owner.
     The accounts meant here are the owner's own, not those of the business.
   leads_to:
