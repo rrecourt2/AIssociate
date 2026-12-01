@@ -3,6 +3,8 @@ title: Interest rate and price risk
 pillar: liquidity
 claim: A rise in interest rates, or a move in commodity prices against the party's stock and forward contracts, would not
   stop the party from servicing its debt.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -20,6 +22,8 @@ look_again_when:
     rate'}
 - {new_source: hedge_document, reason: 'A new hedge, or one that has run off, changes what is covered'}
 - {new_source: audited_annual_report, reason: The notes on derivatives and on stock show the positions at a new date}
+- {new_source: term_sheet, reason: 'The amount, the rate basis or the repayments of the proposed loan may have changed,
+    and the tests on rates and prices are answered again on its terms'}
 checks:
 - id: OBS_RATE_001
   question: What share of the party's debt, the proposed loan included, carries a floating rate or falls due for refinancing
@@ -47,12 +51,32 @@ checks:
     best: [audited_annual_report, facility_agreement]
     supporting: [debt_schedule, financial_model, management_accounts, annual_report, prospectus]
     stated: [management_presentation, call, analyst_note]
-  note: Three points is a guide. Where the reference rate has stood more than three points above today's level within the
-    last ten years, test against that level. For a business without a full year of trading, use the first full year of the
-    base case. The test does not wait for the terms of the loan. If the answer already goes against the assumption on the
-    debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms are known.
+  if_unknown: Nobody knows whether the party could still pay if rates rose by the amount tested.
+  note: Three points is a guide, and an institution can set its own. Where the reference rate has stood more than three
+    points above today's level within the last ten years, test against that level. For a business without a full year of
+    trading, use the first full year of the base case. Record the case in the reason or in the file it rests on, with the
+    rise, the year of cash flow, the debt service before and after the rise, the spreadsheet or model with its version,
+    and the date. The test does not wait for the terms of the loan. If the answer already goes against the assumption on
+    the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms are
+    known.
   leads_to:
   - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cover for debt service is too thin to take a rise in rates}
+- id: OBS_RATE_004
+  question: In the case of OBS_RATE_002, how many times would the party's operating cash flow of the last full year cover
+    the interest and the scheduled repayments on its debt after the rise in rates?
+  answer: number
+  unit: times
+  why: A yes or a no hides how close the result is. The cover in the same case shows the headroom, and below 1 how far the
+    cash flow falls short.
+  when:
+  - {check: OBS_RATE_002, answered: true}
+  look_in: [03.01.a, 04.03.a, 03.02.b]
+  evidence:
+    best: [audited_annual_report, facility_agreement]
+    supporting: [debt_schedule, financial_model, management_accounts, annual_report, prospectus]
+    stated: [management_presentation, call, analyst_note]
+  note: Take the figures of the case used for OBS_RATE_002, before any hedge, and divide the operating cash flow by the
+    debt service after the rise. Where that case is on the debt owed before the new loan, say so here too.
 - id: OBS_PRICE_001
   question: Does the party buy or sell a commodity whose price is set on a market and changes from day to day?
   answer: yes_no
@@ -71,6 +95,7 @@ checks:
   answer: yes_no
   assumption: A price move of a fifth against the party's open position would cost less than a year's operating profit
   disproved_by: 'yes'
+  tested_by: [OBS_PRICE_006]
   when:
   - {check: OBS_PRICE_001, is: true}
   look_in: [04.03.a, 03.01.a, 10.03.a]
@@ -80,8 +105,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: At the busiest point of your season, how much stock do you hold that is not yet sold or hedged? And how much have
     you sold forward at a fixed price without having bought the goods?
+  if_unknown: The size of the open position at the peak is not known, so neither is what a price move would cost.
   note: A fifth is a guide. Use a larger move where the price of this commodity has moved by more within a season. The year-end
-    accounts seldom show the peak, so ask for the position report of the peak month.
+    accounts seldom show the peak, so ask for the position report of the peak month. Where the loss stays below the year's
+    operating profit, the answer is no, and the reason records the open position, the loss and the operating profit it was
+    measured against. A yes calls for OBS_PRICE_006, which asks whether the party could still pay after the loss.
   leads_to:
   - {indicator: CAS_WORKING_CAP_001, is: true, reason: 'Stock that is not sold is also financed, usually with short-term
       debt'}
@@ -97,6 +125,8 @@ checks:
     best: [audited_annual_report, hedge_document]
     supporting: [company_record, management_accounts, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Nobody knows whether the party's positions are bounded by its physical business, so a price move could cost
+    more than its stock and forward contracts suggest.
   note: This check does not hang on OBS_PRICE_001, so that the topic cannot close on one answer. Large gains or losses on
     derivatives in the accounts of a party that says it does not deal in commodities are a sign. If the search finds nothing,
     record what was searched, where and when.
@@ -106,6 +136,7 @@ checks:
   answer: yes_no
   assumption: The party's buyers and suppliers have honoured their forward contracts when the price moved against them
   disproved_by: 'yes'
+  tested_by: [OBS_PRICE_006]
   due_by: concept
   when:
   - {check: OBS_PRICE_001, is: true}
@@ -116,7 +147,39 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: When prices last moved sharply, did any buyer refuse to take delivery, or any supplier fail to deliver at the agreed
     price? What did it cost you?
-  note: A forward contract fixes the price only as long as the other side performs. A party that says yes is believed.
+  if_unknown: Nobody knows whether the party's forward contracts would hold when the price moves.
+  note: A forward contract fixes the price only as long as the other side performs. A party that says yes is believed. A
+    yes calls for OBS_PRICE_006, which counts such contracts as open.
+- id: OBS_PRICE_006
+  question: If the price moved by a fifth against the party's open position at its seasonal peak, could the party still
+    pay the interest and the scheduled repayments on its debt of the next twelve months, the proposed loan included, from
+    its operating cash flow of the last full year less the loss, its unrestricted cash and the lines it could still draw?
+  answer: yes_no
+  assumption: The party can service its debt after a price move of a fifth against its open position
+  disproved_by: 'no'
+  why: A large open position, or forward contracts that may not be honoured, say only that a price move would cost the party
+    money. The test is whether, after that loss, the cash it has and earns still meets the debt service due.
+  when:
+  - {check: OBS_PRICE_002, against: true}
+  - {check: OBS_PRICE_004, against: true}
+  look_in: [04.03.a, 03.01.a, 03.02.b]
+  evidence:
+    best: [internal_memo, hedge_document]
+    supporting: [financial_model, audited_annual_report, management_accounts, company_record, debt_schedule]
+    stated: [call, analyst_note]
+  if_unknown: Nobody knows whether a price move of the size tested would leave the party unable to pay.
+  note: A fifth is a guide, and an institution can set its own. Use the same move and the same peak position as in OBS_PRICE_002.
+    Count only cash free of restriction, and only lines that are committed and could be drawn after the move; a borrowing
+    base shrinks with the price of the stock it finances. Leave out of the debt service the principal of short-term lines
+    that the sale of the stock they finance would repay at the price after the move; the loss already counts what that sale
+    would not repay. Where a buyer or a supplier has walked away before (OBS_PRICE_004), also count as open each forward
+    contract whose other side would gain by walking away after the move, unless margin or a bank guarantee covers it, and
+    say which were counted. Record the case in the reason or in the file it rests on, with the move, the position, the loss,
+    the cash and lines counted, the debt service, the spreadsheet or model with its version, and the date. The test does
+    not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party owes today,
+    record it now and say that it is before the new loan. Answer again when the terms are known.
+  leads_to:
+  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt after the price move}
 - id: OBS_RATE_003
   question: Has the party fixed or capped the interest rate on enough of its floating-rate debt, by a swap, a cap or a switch
     to a fixed rate, that it could service its debt after a rise of three percentage points?
@@ -131,7 +194,10 @@ checks:
     best: [hedge_document, facility_agreement]
     supporting: [debt_schedule, term_sheet, management_accounts]
     stated: [correspondence, call, analyst_note]
-  note: A hedge that ends before the debt does covers only the years it runs.
+  note: A hedge that ends before the debt does covers only the years it runs. Once it holds, run the case of OBS_RATE_002
+    again with the hedge in place, counting nothing twice, and record the cover in the reason. The answers to OBS_RATE_002
+    and OBS_RATE_004 stay as they are, before any hedge. A swap or a cap moves the risk to the bank that wrote it, which
+    must then pay when rates are high.
 - id: OBS_PRICE_005
   question: Does the party have a written price-risk policy with position limits, and does someone who does not trade (finance,
     risk or the board) check the positions against those limits at least once a month?
@@ -142,6 +208,7 @@ checks:
   when:
   - {check: OBS_PRICE_002, against: true}
   - {check: OBS_PRICE_003, against: true}
+  - {check: OBS_PRICE_006, against: true}
   look_in: [02.05.a, 03.01.e, 02.02.a]
   evidence:
     best: [corporate_governance_policy, audit_management_letter]
@@ -150,7 +217,9 @@ checks:
   ask: Who sets the limits on how much unsold stock and how many open contracts the traders may hold? Who checks them, and
     how often? Please share the policy and a recent limit report.
   note: Ask for a limit report from a month in which the price moved. A limit that was raised each time it was reached is
-    not a limit.
+    not a limit. Once it holds, the open position may not go beyond its limit. Where OBS_PRICE_006 was asked, answer it
+    again on a new date, with the position at the limit. Where only OBS_PRICE_003 opened this check, answer that check again
+    on a new date against the limit reports. Keep the earlier answers.
   leads_to:
   - {indicator: CAS_INTERNAL_CONTROLS_001, is: false, reason: Trading without limits that someone else checks is a gap in
       control}
