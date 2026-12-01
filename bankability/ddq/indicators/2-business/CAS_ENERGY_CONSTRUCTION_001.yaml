@@ -3,6 +3,8 @@ title: Construction
 pillar: business
 claim: The project will be complete and performing as designed before the first repayment falls due, for no more money than
   is committed.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [financed_project]
 applies_when:
@@ -22,6 +24,8 @@ checks:
   answer: yes_no
   assumption: A builder is bound by contract to carry out all the works
   disproved_by: 'no'
+  why: Without a contract that binds a builder to the whole of the works, the price and the completion date are not fixed,
+    and any work that falls between contracts falls on the project.
   due_by: screening
   calls_for:
   - is: true
@@ -34,14 +38,18 @@ checks:
   ask: Is the construction contract signed? Please share it. If the works are split between several contracts, please list
     them and say who answers for the whole.
   if_unknown: Until a contract is signed, the scope, the price and the completion date are estimates.
-  note: A letter of intent, a preferred bidder or a contract still under negotiation is a no. The terms of the contract
-    and the builder itself are examined on the link to the builder (CAS_BUILDER_OPERATOR_001).
+  note: A letter of intent, a preferred bidder or a contract still under negotiation is a no. The works are those in the
+    scope the independent engineer or the feasibility study sets out, connections to the grid or to utilities included.
+    A yes needs that whole scope set against the signed contracts. The reason names the contracts examined and any works
+    left outside them. The terms of the contract and the builder itself are examined on the link to the builder (CAS_BUILDER_OPERATOR_001).
 - id: OBS_ECON_003
   question: Does the construction contract make handover depend on performance tests against stated figures (such as capacity,
     output or efficiency), with damages or a right to reject the works if the figures are not met?
   answer: yes_no
   assumption: The builder must hand over works that pass stated performance tests, or pay
   disproved_by: 'no'
+  why: Without performance tests at handover, nothing in the contract shows that the works perform as designed, and a shortfall
+    in output falls on the project for the life of the loan.
   when:
   - {check: OBS_ECON_001, is: true}
   look_in: [06.02.a, 05.01.a]
@@ -50,6 +58,9 @@ checks:
     supporting: [technical_feasibility, internal_memo]
     stated: [correspondence, call, analyst_note]
   if_unknown: The project may have to accept and pay for a plant that does not perform as designed.
+  note: Record the figures and the damages or the right to reject that goes with each. A yes does not depend on how the
+    figures compare with the design. Whether they match the design that the projections assume is a judgement for the independent
+    engineer; record it in the reason where the engineer gives it.
 - id: OBS_ECON_004
   question: Would the damages the builder must pay for delay, up to their cap, cover the interest and repayments that fall
     due during a delay of six months and that the existing business could not pay from its own cash flow?
@@ -57,6 +68,8 @@ checks:
   assumption: Damages for delay cover the debt service that falls due while the project is late and that the existing business
     cannot pay
   disproved_by: 'no'
+  why: A delay postpones the revenue but not the interest and the repayments. Damages for delay are what the project has
+    to pay them with while it is late.
   when:
   - {check: OBS_ECON_001, is: true}
   look_in: [06.02.a, 03.02.b]
@@ -64,10 +77,14 @@ checks:
     best: [epc_contract, technical_feasibility]
     supporting: [financial_model, internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: Six months is a guide. Use the delay the independent engineer thinks plausible where there is one. For a new project
-    with no existing business, the damages have to cover all the debt service of those months. For a line added to a running
-    business, take off what the existing business can pay, and say how much that is. Record the daily rate, the cap as a
-    share of the contract price, and for how long after handover the builder must repair defects.
+  if_unknown: The lender does not know whether a delay would leave debt service that neither the builder's damages nor the
+    existing business would pay.
+  note: Six months is a guide. An institution can set its own. Use the delay the independent engineer thinks plausible where
+    there is one. For a new project with no existing business, the damages have to cover all the debt service of those months.
+    For a line added to a running business, take off what the existing business can pay, and say how much that is. Record
+    the daily rate, the cap as a share of the contract price, and for how long after handover the builder must repair defects.
+    Record the delay assumed, the debt service it was set against, the number of months of that debt service the capped
+    damages would cover, the model or schedule used with its version, and the date.
 - id: OBS_ECON_005
   question: How does the construction budget compare with the cost incurred so far and an independent estimate of the cost
     to complete?
@@ -84,8 +101,30 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has an independent engineer or cost consultant reviewed the budget? If construction has started, please share the
     latest report on cost to date and cost to complete.
+  if_unknown: The lender does not know whether the committed money will finish the project.
   note: minor_overrun means the overrun fits within the contingency that is left. material_overrun means it does not. For
     a project that has not started, compare the budget with the independent engineer's or cost consultant's own estimate.
+    The estimate is a judgement of the independent engineer or cost consultant; record who made it and its date. A budget
+    reviewed only by the sponsor or the builder is no_comparison_available.
+- id: OBS_ECON_009
+  question: By how much does the budget still unspent, with its contingency, exceed the independent estimate of the cost
+    to complete, as a share of that estimate?
+  answer: number
+  unit: percent
+  why: The overrun choice says only on which side of the contingency the estimate falls. The margin shows how close the
+    project is to running out of committed money, and how much a sponsor's undertaking would have to cover.
+  when:
+  - {check: OBS_ECON_005, is: minor_overrun}
+  - {check: OBS_ECON_005, is: material_overrun}
+  look_in: [05.01.a, 10.03.a, 03.02.b]
+  evidence:
+    best: [technical_feasibility, consultant_report]
+    supporting: [management_accounts, financial_model]
+    stated: [correspondence, call, analyst_note]
+  ask: In the latest cost report, how much of the budget and contingency is left, and what is the estimate of the cost to
+    complete?
+  note: Give a shortfall as a negative figure. Take both figures from the same report and on the same date. Record the budget
+    left, the contingency left, the estimate of the cost to complete, the currency and the date of the report in the reason.
 - id: OBS_ECON_007
   question: Is the first repayment of principal due at least six months after the date on which the project is expected
     to be complete?
@@ -97,9 +136,11 @@ checks:
     best: [facility_agreement, epc_contract, technical_feasibility]
     supporting: [term_sheet, financial_model, company_record]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The lender does not know whether a delay would leave a repayment due before the project earns.
   note: Take the completion date the independent engineer expects where there is one, and the date in the contract otherwise.
-    Say which. Six months is a guide. What counts is that a plausible delay does not leave a repayment due before the project
-    earns.
+    Say which. Six months is a guide. An institution can set its own. What counts is that a plausible delay does not leave
+    a repayment due before the project earns. Record both dates and the number of months between them; a repayment due before
+    the expected completion is a negative number of months.
 - id: OBS_ECON_008
   question: Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed?
   answer: yes_no
@@ -110,6 +151,7 @@ checks:
   - {check: OBS_ECON_001, against: true}
   - {check: OBS_ECON_004, against: true}
   - {check: OBS_ECON_005, against: true}
+  - {check: OBS_ECON_007, against: true}
   calls_for:
   - is: true
     link: [completion_support]
@@ -118,7 +160,10 @@ checks:
     best: [guarantee_agreement, jv_agreement, facility_agreement]
     supporting: [term_sheet, board_resolution]
     stated: [correspondence, call, analyst_note]
-  note: A letter of comfort or a statement of intent is a no.
+  note: A letter of comfort or a statement of intent is a no. The undertaking transfers the overrun or the delay to its
+    giver. Once it holds, keep the earlier answers to the tests it answers; whether the undertaking covers the overrun or
+    the delay found, and whether its giver can pay, is examined in CAS_COMPLETION_SUPPORT_001 and the indicators it leads
+    to.
   leads_to:
   - {indicator: CAS_COMPLETION_SUPPORT_001, is: true, reason: 'The undertaking is worth what its triggers, its cap and its
       giver are worth'}
