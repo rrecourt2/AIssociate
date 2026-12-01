@@ -29,23 +29,27 @@ Where the party is a bank or another lending institution, the lender relies on t
 
 ## What we know
 
-**How it is tested today.** It [applies](../concepts/applicability.md) once OBS_SECTOR_001 is `financial_institution`. Three of the five options of OBS_FIG_001 go against the claim. An adverse answer to it or to OBS_FIG_002 opens OBS_FIG_MIT_001, which needs the supervisor's own confirmation. `not_supervised` is not flagged and leads to [CAS_REGULATORY_001](CAS_REGULATORY_001.md). OBS_FIG_004 (a risk committee, the head of risk's line) and OBS_FIG_006 (one person who can approve alone) ask about the second half. A yes to OBS_FIG_003, insider lending above the regulator's limit, leads to [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md). These three have no mitigant.
+**How it is tested today.** It [applies](../concepts/applicability.md) once OBS_SECTOR_001 is `financial_institution`. Three of the five options of OBS_FIG_001 go against the claim; `not_supervised` is not flagged and leads to [CAS_REGULATORY_001](CAS_REGULATORY_001.md). A yes to OBS_FIG_002, a fine, restriction or written order in the last three years, opens OBS_FIG_007, which asks whether each one is now closed on the supervisor's own record. An adverse answer to OBS_FIG_001, OBS_FIG_002 or OBS_FIG_007 opens the mitigant OBS_FIG_MIT_001, which needs the supervisor's own confirmation that the concern is closed or the plan on schedule. For the second half, a no to OBS_FIG_004 (a risk committee meeting each quarter, the head of risk reporting to it) opens OBS_FIG_008, the line of the head of risk; OBS_FIG_006 asks whether one person can approve a loan alone. A yes to OBS_FIG_003, insider lending above the regulator's limit, opens the mitigant OBS_FIG_MIT_002, the lending brought back within the limit at a later date, and leads to [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md).
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's repayment by the institution is at stake. Its [discovery](../concepts/discovery.md) is OBS_SECTOR_001. OBS_FIG_001 and OBS_FIG_006 are [claim tests](../concepts/claim-test.md). OBS_FIG_002 is a [risk signal](../concepts/risk-signal.md): a finding closed within the three years leaves "no open concern" true. So is OBS_FIG_003: it shows where owners may weigh on lending, not that risk control was overridden. So is OBS_FIG_004 as worded: of its conditions, only a head of risk who reports through the people who make the loans contradicts the claim. Today an adverse answer to any of them marks the claim challenged. OBS_FIG_MIT_001 is a [mitigant](../concepts/mitigant.md) test, a remedy.
+**In the paper's terms.** A [necessary condition](../concepts/claim.md), observed. The lender's repayment by the institution is at stake. Its [discovery](../concepts/discovery.md) is OBS_SECTOR_001. OBS_FIG_001, OBS_FIG_007, OBS_FIG_003, OBS_FIG_008 and OBS_FIG_006 are [claim tests](../concepts/claim-test.md). OBS_FIG_002 is a [risk signal](../concepts/risk-signal.md), tested by OBS_FIG_007: a finding closed within the three years leaves "no open concern" true. OBS_FIG_004 is a risk signal, tested by OBS_FIG_008: a committee that met too rarely or kept poor minutes leaves the claim possibly true, and only a head of risk who answers to the people who make the loans contradicts it. OBS_FIG_003 stays a claim test, though an earlier reading took it for a signal: lending to insiders beyond the regulator's limit is a breach of the rules that independent risk control would have stopped, and no test in this indicator could show that the exposure leaves the claim intact. OBS_FIG_MIT_001 and OBS_FIG_MIT_002 test [mitigants](../concepts/mitigant.md), both remedies: once one holds, the failed test is answered again on a new date and the earlier answer is kept (paper, Annex A.1, rule 7).
 
-**What its tests can and cannot establish.** A measure may be unpublished, and the institution not free to say so: a search that found nothing counts only within its scope (paper, Annex A.3). Without a supervisor the first half holds by default. OBS_FIG_006 is tested against practice: full coverage needs every loan of the period approved against the risk function.
+**What its tests can and cannot establish.** A measure may be unpublished, and the institution not free to say so: a search that found nothing counts only within its scope (paper, Annex A.3). Without a supervisor the first half holds by default. OBS_FIG_007 covers only the findings named in answer to OBS_FIG_002, and a yes needs each one examined. Whether the line of the head of risk is independent is a judgement made from the chart, the policy and the minutes; a line that the minutes of the last year do not show in use counts against the claim. OBS_FIG_006 is tested against practice: full coverage needs every loan of the period approved against the risk function. A yes to OBS_FIG_MIT_002 removes the breach, not what allowed it.
 
-**History.** By version 4.0.1 one check of the series was dropped: OBS_ACC_001 and OBS_ACC_003 in [CAS_ACCOUNTS_001](CAS_ACCOUNTS_001.md) ask it in a better place (CHANGES.md, version 4.0.1).
+**History.** By version 4.0.1 one check of the series was dropped: OBS_ACC_001 and OBS_ACC_003 in [CAS_ACCOUNTS_001](CAS_ACCOUNTS_001.md) ask it in a better place (CHANGES.md, version 4.0.1). The rebuild gave the claim its type and basis, made OBS_FIG_002 and OBS_FIG_004 signals tested by the new OBS_FIG_007 and OBS_FIG_008, and added the mitigant OBS_FIG_MIT_002 for insider lending (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: let OBS_FIG_002 open OBS_FIG_MIT_001 without marking the claim challenged, and challenge only when it fails.
-- Proposal: a mitigant for OBS_FIG_003, insider lending brought within the limit and retested at a new date (paper, Annex A.1, rule 7).
-- Proposal: split OBS_FIG_004, so that the line of the head of risk is a test and the committee's meetings a risk signal.
-- To confirm: whether [CAS_REGULATORY_001](CAS_REGULATORY_001.md) is enough without a supervisor, the guide of a tenth of capital, and the three-year window of OBS_FIG_002.
+- Not built as proposed: letting OBS_FIG_002 open OBS_FIG_MIT_001 in place of a test. A mitigant cannot settle a signal, so the new claim test OBS_FIG_007 does, and OBS_FIG_MIT_001 still follows when a finding is open.
+- Not built as proposed: splitting OBS_FIG_004. Its meaning is kept for earlier answers; OBS_FIG_008 asks the line of the head of risk beside it.
+- To confirm: OBS_FIG_007, the new claim test, and that a finding under a plan with deadlines counts as open.
+- To confirm: OBS_FIG_008, the new claim test, and that a line to a chief executive who approves loans goes against the claim.
+- To confirm: OBS_FIG_002 and OBS_FIG_004 made risk signals, so a closed finding or a committee that met too rarely no longer marks the claim challenged by itself.
+- To confirm: OBS_FIG_003 kept as a claim test rather than a signal.
+- To confirm: OBS_FIG_MIT_002, the new mitigant for insider lending.
+- To confirm: whether [CAS_REGULATORY_001](CAS_REGULATORY_001.md) is enough without a supervisor, the guide of a tenth of capital (a yes against the guide is not a breach of law), and the three-year window of OBS_FIG_002.
 
 ## Sources
 
-- Paper, sections 5 and 6, Annex A.1 (rule 7), Annex A.3.
-- CHANGES.md, version 4.0.1.
+- Paper, sections 5 and 6, Annex A.1 (rules 5 and 7), Annex A.3.
+- CHANGES.md, versions 4.0.1 and 5.0.0.
 
