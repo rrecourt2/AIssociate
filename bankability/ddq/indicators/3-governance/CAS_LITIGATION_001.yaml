@@ -2,6 +2,8 @@ id: CAS_LITIGATION_001
 title: Litigation and disputes
 pillar: governance
 claim: No lawsuit or investigation could take away the cash or the assets the lender counts on.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
 matters_more_when:
@@ -52,19 +54,29 @@ checks:
   disproved_by: 'no'
   when:
   - {check: OBS_LIT_001, is: true}
+  - {check: OBS_LIT_003, against: true}
+  - {check: OBS_LIT_007, against: true}
   look_in: [08.01.a, 03.01.a, 03.02.b]
   evidence:
     best: [legal_opinion, audited_annual_report]
     supporting: [financial_model, management_accounts, internal_memo, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
-  note: This is the worst case, and it is meant to be. If the answer is no, OBS_LIT_003 and OBS_LIT_008 show how likely
-    the loss is and who else would bear it.
+  if_unknown: It is not known whether the party could bear the loss of its pending cases, so the claim is not tested.
+  note: 'This is the worst case, and it is meant to be. If the answer is no, OBS_LIT_003 and OBS_LIT_008 show how likely
+    the loss is and who else would bear it. The amount claimed is a default severity: an institution can set its own, such
+    as the loss the lawyers expect, and says so. Count every case known, including any found under OBS_LIT_007 that the
+    party had not mentioned. Where OBS_LIT_003 found a case without a provision, nothing in the accounts has absorbed it:
+    count the whole amount claimed in it, once. Assume the amounts fall due at the date of the answer, unless counsel''s
+    advice gives a later date, and say which. Record the cases and amounts counted, what the party could pay with its source,
+    the model or spreadsheet with its version where one is used, and the date. OBS_LIT_010 records the largest amount the
+    party could pay.'
 - id: OBS_LIT_003
   question: Do the latest audited accounts carry a provision for every case the party's lawyers expect it to lose, at the
     amount they expect?
   answer: yes_no
   assumption: The accounts already carry the losses that the party's own lawyers expect
   disproved_by: 'no'
+  tested_by: [OBS_LIT_006]
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_LIT_001, is: true}
@@ -74,14 +86,19 @@ checks:
     supporting: [management_accounts, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Which of the pending cases have you provided for in your accounts, and for how much?
+  if_unknown: It is not known whether the accounts carry the losses the party's lawyers expect, so its profit and equity
+    may be overstated.
   note: Set the lawyers' letter to the auditor beside the note on provisions and contingent liabilities. A case the lawyers
-    call likely to be lost, with no provision, means that profit and equity are overstated by that amount.
+    call likely to be lost, with no provision, means that profit and equity are overstated by that amount. A no shows an
+    exposure and does not by itself mean that the party cannot pay. OBS_LIT_006 asks whether it can, at the amount claimed,
+    which is at least the loss the lawyers expect. Record each case without a provision and the amount missing.
 - id: OBS_LIT_004
   question: Is a regulator, a competition authority or a prosecutor investigating the party, or has one given notice that
     it will?
   answer: yes_no
   assumption: No authority has an inquiry open that could end in a penalty or the loss of a licence
   disproved_by: 'yes'
+  tested_by: [OBS_LIT_009]
   due_by: concept
   look_in: [07.01.a, 08.01.a, 03.01.a]
   evidence:
@@ -90,11 +107,59 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: 'Is any authority looking into your company at the moment: a regulator, the competition authority, a prosecutor?
     A routine inspection with no findings does not count.'
-  note: This check does not hang on OBS_LIT_001. Tax audits and tax disputes are asked under OBS_TAX_005.
+  if_unknown: It is not known whether an authority is looking into the party, so a penalty or the loss of a licence cannot
+    be ruled out.
+  note: This check does not hang on OBS_LIT_001. Tax audits and tax disputes are asked under OBS_TAX_005. A yes shows an
+    exposure and does not by itself mean that the party cannot pay. OBS_LIT_009 asks whether it could bear the worst outcome.
   leads_to:
   - {indicator: CAS_KYC_AML_001, is: true, reason: 'An inquiry into fraud, bribery or money laundering is also a matter
       of integrity'}
   - {indicator: CAS_REGULATORY_001, is: true, reason: An inquiry by a regulator can put a licence at risk}
+- id: OBS_LIT_009
+  question: If each inquiry found under OBS_LIT_004 ended in the heaviest penalty or sanction that counsel thinks open to
+    the authority on the facts known, and every pending case were lost at the amount claimed, could the party pay and still
+    meet what it owes its lenders (and, for a guarantor, what it has guaranteed)?
+  answer: yes_no
+  assumption: The party could bear the worst outcome of every open inquiry, with its pending cases lost, and still pay its
+    lenders
+  disproved_by: 'no'
+  why: An open inquiry shows an exposure and does not by itself mean that the party cannot pay. The test is whether the
+    worst outcome counsel sees, added to the cases, still leaves the lenders paid. OBS_LIT_006 counts the cases alone.
+  when:
+  - {check: OBS_LIT_004, against: true}
+  look_in: [07.01.a, 08.01.a, 03.02.b]
+  evidence:
+    best: [legal_opinion, regulatory_document]
+    supporting: [financial_model, audited_annual_report, management_accounts, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: For each inquiry, what is the heaviest fine or sanction your lawyers think the authority could impose, and how would
+    you pay it?
+  if_unknown: It is not known whether an open inquiry could leave the party unable to pay its lenders.
+  note: 'The heaviest penalty or sanction open on the facts known is a judgement by counsel: record the law, the sanction,
+    its amount and the date of the advice. This is a default severity: an institution can set its own, such as the most
+    the law allows, and says so. Assume the amounts fall due at the date of the answer, unless counsel''s advice gives a
+    later date, and say which. Where the sanction could include the withdrawal of a licence, or a debarment from contracts,
+    that the business depends on, the answer is no unless the lenders could still be paid without that business. Where no
+    case is pending, count the inquiries alone. Record what the party could pay with its source, the model or spreadsheet
+    with its version where one is used, and the date.'
+- id: OBS_LIT_010
+  question: What is the largest amount the party could pay on losing its cases and inquiries and still meet what it owes
+    its lenders (and, for a guarantor, what it has guaranteed)?
+  answer: number
+  unit: currency
+  why: The point of failure. Set against the amount claimed under OBS_LIT_002, and any penalty counted under OBS_LIT_009,
+    it shows how close the answer to those tests is.
+  when:
+  - {check: OBS_LIT_006, answered: true}
+  - {check: OBS_LIT_009, answered: true}
+  look_in: [03.02.b, 03.01.a]
+  evidence:
+    best: [financial_model, audited_annual_report]
+    supporting: [management_accounts, internal_memo, legal_opinion]
+    stated: [correspondence, call, analyst_note]
+  note: Take the figure already worked out to answer OBS_LIT_006 or OBS_LIT_009, on the same basis and at the same date.
+    Say what it counts (cash the party can use, funding it can draw, assets it could sell without touching what the lender
+    relies on) and over what period.
 - id: OBS_LIT_007
   question: Does a search of the court and insolvency registers, a credit report or the lawyers' letter to the auditor show
     a case, a judgment or an attachment against the party that it had not mentioned?
@@ -106,8 +171,10 @@ checks:
     best: [legal_opinion, credit_rating_report, adverse_media_screen]
     supporting: [audited_annual_report, registry_extract, public_source, press_article]
     stated: [call, analyst_note]
+  if_unknown: It is not known whether the party's account of its cases is complete, so the other tests may count too few.
   note: This check does not hang on OBS_LIT_001, so that the topic cannot close on one answer. Search where the party is
-    registered and where its main assets are. If the search finds nothing, record what was searched, where and when.
+    registered and where its main assets are. If the search finds nothing, record what was searched, where and when. Where
+    it finds something, count it under OBS_LIT_006, and do not rest any other answer on the party's own list of cases.
 - id: OBS_LIT_008
   question: Is the amount at stake covered by insurance, or by an indemnity from someone able to pay it, and has the insurer
     or the giver of the indemnity confirmed cover for these cases in writing?
@@ -123,4 +190,5 @@ checks:
     supporting: [insurance_broker_report, legal_opinion]
     stated: [call, analyst_note]
   note: 'The letter has to come from the insurer or from whoever gave the indemnity. A policy that exists is not cover that
-    has been confirmed: insurers reserve their rights. An indemnity is worth what its giver can pay.'
+    has been confirmed: insurers reserve their rights. An indemnity is worth what its giver can pay. Once it holds, answer
+    OBS_LIT_006 again on a new date with only the confirmed cover set against the amount claimed, and keep the earlier answer.'
