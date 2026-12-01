@@ -1,8 +1,10 @@
 id: CAS_ENVIRONMENTAL_001
 title: Environment
 pillar: es_impact
-claim: No environmental harm done by the party's operations, now or in the past, could close a site, cost more than the
-  party has set aside, or come back on the lender.
+claim: No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site,
+  could cost more than the party has set aside, or could come back on the lender.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, financed_project]
 matters_more_when:
@@ -36,7 +38,9 @@ checks:
     share the report and the authority's approval of it. If none was needed, who confirmed that?
   if_unknown: Without the assessment, nobody has set out what harm the operations can do.
   note: Where neither the law nor the category requires an assessment, answer yes and record who confirmed that and on what
-    basis. An assessment done for an earlier, smaller plant does not cover an expansion.
+    basis. Whether one is required is a judgement, made by counsel or an environmental and social specialist. An assessment
+    done for an earlier, smaller plant does not cover an expansion. The set is every site of the party and everything the
+    loan finances. A yes needs each of them examined, and the reason names what was examined.
 - id: OBS_ENV_003
   question: Does the party hold, in force, every environmental permit that its sites need (for example for emissions to
     air, discharge to water, waste, and the taking of water), and do its latest monitoring results meet the limits those
@@ -52,7 +56,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Please share your environmental permits and your latest monitoring results for emissions, effluent and waste. Is
     any permit expired, under renewal or held in another name?
+  if_unknown: Nobody knows whether the party may run its sites as it does, or whether an authority could close one.
   note: Compare the monitoring results with the limits written in the permit itself. Record the expiry date of each permit.
+    The set is every site of the party and every permit each needs. Which permits a site needs is a judgement, made by counsel
+    or an environmental and social specialist. A yes needs every site examined, and the reason names the sites and permits
+    examined.
   leads_to:
   - {indicator: CAS_REGULATORY_001, is: false, reason: A missing environmental permit can also mean the party may not operate
       at all}
@@ -72,6 +80,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, has there been a spill, a leak or any other environmental incident at your sites? Has an
     environmental authority fined you, sent you a notice or told you to stop work? What happened, and how did it end?
+  if_unknown: A past incident or sanction may still be open, and nobody knows what it would cost or whether it could stop
+    a site.
   note: A party that says yes is believed. A party that says no is believed once its incident log, the authority's record
     or a press search bears it out. If the search finds nothing, record what was searched, where and when. A site that is
     not yet built has no record. Say so instead of answering no.
@@ -88,9 +98,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Do you know of any contamination of soil or water at your sites, or at sites you used before? Do you have to clean
     up, dismantle or restore any site, now or when operations end? Is there a provision for it in your accounts?
-  if_unknown: Old contamination tends to come to light at a sale, an expansion or an enforcement.
+  if_unknown: Old contamination tends to come to light at a sale, an expansion or an enforcement. Until it is looked for,
+    the claim is not verified for that site.
   note: A site with a long industrial past that nobody has tested is not known to be clean. Ask what the land was used for
-    before the party came.
+    before the party came. The set is every site the party owns, leases or used to operate. A no needs each of them examined,
+    by a site investigation or at least a study of its past use, and the reason names the sites and how each was examined.
   leads_to:
   - {indicator: CAS_SECURITY_ASSET_001, is: true, reason: 'A contaminated site is worth less as security, and whoever takes
       it over may be asked to pay for the clean-up'}
@@ -108,6 +120,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Who in your company is responsible for environmental and social matters, and to whom does that person report? Please
     share your environmental and social policy and procedures, and the latest monitoring report made under them.
+  if_unknown: Nobody can show that the party finds its environmental risks and deals with them before they cause harm.
   note: A policy on paper is not a system. Look for monitoring records made under it in the last twelve months. A current
     certificate under a standard such as ISO 14001, with its audit report, counts as best evidence. For a financial institution,
     the system is the one by which it screens and follows the loans it makes, including against the exclusion lists.
@@ -124,6 +137,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Have your main sites been assessed for flood, drought, heat, storm or rising sea level? Who did the assessment, and
     what did it find?
+  if_unknown: Nobody knows which hazards could damage or stop the party's main sites over the life of the loan.
   note: An assessment that finds a high hazard is still a yes. Record the hazards found, so that the operations and the
     insurance can be read against them. Risks from climate policy, such as a carbon price or a ban, belong to CAS_REGULATORY_001.
   leads_to:
@@ -163,7 +177,9 @@ checks:
     supporting: [term_sheet, board_minutes, internal_memo]
     stated: [correspondence, call, analyst_note]
   note: The plan counts once the party has signed it or it is part of the facility agreement. A draft is not an agreement.
-    An action that needs money counts only if the money is in the party's budget or in the loan.
+    An action that needs money counts only if the money is in the party's budget or in the loan. The plan is a remedy and
+    does not undo a finding. Once an action is done, answer the check it deals with again on a new date, and keep the earlier
+    answer.
 - id: OBS_ENV_009
   question: Has a specialist who is independent of the party estimated the cost of the clean-up or restoration, and is that
     cost provided for in the audited accounts or covered by a funded reserve, an indemnity from a previous owner or insurance?
@@ -180,4 +196,28 @@ checks:
     supporting: [management_accounts, company_record, material_contract, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   note: An indemnity is worth what the one who gave it can pay. A provision is not cash. Say when the money will be needed
-    and where it will come from.
+    and where it will come from. The contamination found under OBS_ENV_002 stays recorded. A provision or a funded reserve
+    absorbs the cost, and OBS_ENV_010 says by how much the cover falls short or has room. Insurance passes the cost to the
+    insurer only where the policy covers this pollution at this site. Read that here, since CAS_COVERAGE_001 checks the
+    cover of the party's assets and lost profit, not this.
+- id: OBS_ENV_010
+  question: By how much does what covers the clean-up or restoration cost (a provision, a funded reserve, an indemnity or
+    insurance) exceed the independent estimate of that cost?
+  answer: number
+  unit: currency
+  why: A yes or a no on OBS_ENV_009 hides how close the cover comes to the cost. The figure, above or below zero, is the
+    room left, or the part of the cost that nothing covers.
+  when:
+  - {check: OBS_ENV_009, answered: true}
+  look_in: [10.03.a, 03.01.a, 08.03.a]
+  evidence:
+    best: [consultant_report, audited_annual_report]
+    supporting: [insurance_policy, management_accounts, material_contract]
+    stated: [correspondence, call, analyst_note]
+  ask: What did the specialist estimate the clean-up or restoration would cost, and how much of that is covered by a provision,
+    a reserve, an indemnity or insurance?
+  note: Take both figures from the documents that answer OBS_ENV_009. Nothing new is estimated. Count each cover once, and
+    an indemnity or a policy only up to what it would pay towards this cost. Say which covers make up the figure. Where
+    the provision is discounted and the estimate is not, bring them to the same basis and say how. Give a shortfall as a
+    negative figure. Say which currency, the date of the estimate and which of its cases was used. Where there is no independent
+    estimate, leave this open.
