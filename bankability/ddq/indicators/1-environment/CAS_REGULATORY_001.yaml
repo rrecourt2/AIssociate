@@ -3,6 +3,8 @@ title: Licences and regulation
 pillar: environment
 claim: The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken
   by a new rule before the loan is repaid.
+type: necessary
+basis: observed
 due_by: concept
 applies_to: [borrower, repayment_source]
 matters_more_when:
@@ -41,10 +43,14 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Please share your key licences and permits, or a confirmation from the authority that they are in force. Is any of
     them held by another company of the group, or by a person?
+  if_unknown: It is not known whether the party may lawfully carry on its main business.
   note: This check does not hang on OBS_REG_001, so that the topic cannot close on one answer. Where the party says it needs
-    no licence, a legal opinion or the authority's own register should bear that out. A licence held by a sister company
-    or by the owner in person is not held by the party. For a power project this is first of all the licence to generate
-    and sell electricity. A provisional licence or an application is a no.
+    no licence, a legal opinion or the authority's own register should bear that out. Where this check finds a licence that
+    the law requires and the party said it needs none, answer OBS_REG_001 again. A licence held by a sister company or by
+    the owner in person is not held by the party. For a power project this is first of all the licence to generate and sell
+    electricity. A provisional licence or an application is a no. The set is every licence, permit and concession that the
+    law requires for the main business, as listed by counsel or by the authority's register. A yes needs each of them set
+    against what the party holds, and the reason names that list and its source.
 - id: OBS_REG_003
   question: In the last three years, has a regulator or a licensing authority sent the party a warning, a notice of breach,
     a fine or an order to show cause?
@@ -61,6 +67,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, has any regulator or authority sent you a warning, a notice of breach, a fine or a request
     to explain yourself? What was it about, and how did it end?
+  if_unknown: It is not known whether an authority has found fault with how the party keeps to its licences.
   note: A party that says yes is believed. A party that says no is believed once the authority's record or counsel's review
     bears it out. If the search finds nothing, record what was searched, where and when.
   leads_to:
@@ -71,6 +78,7 @@ checks:
   answer: yes_no
   assumption: Every licence the business depends on runs beyond the final maturity of the loan
   disproved_by: 'yes'
+  tested_by: [OBS_REG_007]
   when:
   - {check: OBS_REG_001, is: true}
   look_in: [07.01.a, 06.05.a]
@@ -79,7 +87,9 @@ checks:
     supporting: [company_record, legal_opinion]
     stated: [correspondence, call, analyst_note]
   ask: When does each of your key licences and permits expire? What do you have to do to renew it?
-  note: Record the expiry date of each licence, not only the answer.
+  if_unknown: It is not known whether a licence the business depends on runs out before the loan is repaid.
+  note: Record the expiry date of each licence, not only the answer. A yes is common, since many permits run for a shorter
+    term than the loan. It shows an exposure, and OBS_REG_007 asks whether the licence will be renewed.
 - id: OBS_REG_006
   question: Can any licence or concession be withdrawn, or does it need a fresh approval, when the ownership of the party
     changes or when a lender enforces its security?
@@ -95,6 +105,8 @@ checks:
     supporting: [company_record, internal_memo]
     stated: [correspondence, call, analyst_note]
   if_unknown: Security over the shares or the business may be worth little if the licence does not pass to a buyer.
+  note: Whether a licence passes on a change of owner or on enforcement is counsel's reading of the licence and the law,
+    and the reason names counsel and the date.
   leads_to:
   - {indicator: CAS_SECURITY_PACKAGE_001, is: true, reason: 'A lender that cannot pass the licence to a buyer needs a direct
       agreement with the authority, or other security'}
@@ -104,6 +116,7 @@ checks:
   answer: yes_no
   assumption: No rule now proposed or passed would restrict the party's business or cut its margin
   disproved_by: 'yes'
+  tested_by: [OBS_REG_010]
   look_in: [07.01.a, 08.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, legal_opinion, consultant_report]
@@ -113,13 +126,43 @@ checks:
     price controls, taxes on your product, or environmental standards. What would it cost you?
   if_unknown: Nobody has looked at what is in preparation.
   note: Name the measure and the date it is due. If the search finds nothing, record what was searched, where and when.
+    A yes shows an exposure, since a measure may change before it passes or may leave the licence untouched. OBS_REG_010
+    asks whether the party could still carry on its main business under it.
+  leads_to:
+  - {indicator: CAS_PROJECTIONS_001, is: true, reason: A measure that raises costs or caps prices belongs in the lender's
+      base case and its downside}
+- id: OBS_REG_010
+  question: Once the measure found under OBS_REG_004 is in force, could the party still lawfully carry on its main business
+    at the scale the lender relies on?
+  answer: yes_no
+  assumption: The pending measure leaves the party free to carry on its main business at the scale the lender relies on
+  disproved_by: 'no'
+  why: A measure in preparation may never pass, or may only raise costs. The test is whether it would take away the party's
+    right to carry on the business that repays the loan.
+  due_by: diligence
+  when:
+  - {check: OBS_REG_004, against: true}
+  look_in: [07.01.a, 08.01.a, 10.03.a]
+  evidence:
+    best: [legal_opinion, regulatory_document]
+    supporting: [consultant_report, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: If the new rule comes into force as now drafted, could you carry on your main business as you do today? Would you
+    need a new licence or have to change how you work, and could you do that in time?
+  if_unknown: It is not known whether a rule in preparation would stop the party from carrying on the business that repays
+    the loan.
+  note: Answer for each measure found under OBS_REG_004. A no for any one is a no, and the reason names it. Read the measure
+    as last published, and record its version and date. The scale the lender relies on is that of its base case. A measure
+    that only raises costs or caps prices is a yes here, and the reason says so. Where the party would need a new licence
+    or new works to comply, the answer is yes only if it can be expected to have them by the date the measure takes effect.
+    This is counsel's judgement, and the reason names counsel and the date.
 - id: OBS_REG_007
   question: Does the licence or the law give the party a right to renewal if it has met its conditions, or has the same
     licence been renewed at every expiry so far without a break?
   answer: yes_no
-  mitigant: true
   assumption: Renewal is a right, or has been granted at every expiry so far
   disproved_by: 'no'
+  why: A licence that expires before maturity breaks the claim only if it may not be renewed.
   due_by: diligence
   when:
   - {check: OBS_REG_005, against: true}
@@ -128,8 +171,13 @@ checks:
     best: [operational_license, lease_agreement, legal_opinion, regulatory_document]
     supporting: [company_record]
     stated: [correspondence, call, analyst_note]
+  ask: For each licence that expires before the loan is repaid, do you have a right to renew it if you meet its conditions?
+    Has it been renewed at every expiry so far?
+  if_unknown: It is not known whether a licence that expires before the loan is repaid will be renewed.
   note: Say which of the two it is. A record of renewals is weaker than a right, and weaker still where the authority or
-    the policy has changed since the last renewal.
+    the policy has changed since the last renewal. Answer for each licence that OBS_REG_005 found expiring before maturity.
+    A no for any one is a no, and the reason names it. Whether renewal is a right is counsel's reading of the licence and
+    the law.
 - id: OBS_REG_008
   question: Has the authority concerned confirmed in writing that the breach is put right, or that the missing licence is
     now granted?
@@ -146,4 +194,6 @@ checks:
     best: [regulatory_document, operational_license]
     supporting: [legal_opinion, board_minutes]
     stated: [correspondence, call, analyst_note]
-  note: The confirmation must come from the authority. The party's own account of it is not a confirmation.
+  note: The confirmation must come from the authority. The party's own account of it is not a confirmation. It is a remedy.
+    Once it holds for a missing licence, answer OBS_REG_002 again on a new date, and keep the earlier answer. A breach found
+    under OBS_REG_003 stays on the record. The confirmation shows that it is put right, not that it did not happen.
