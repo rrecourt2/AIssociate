@@ -3,6 +3,8 @@ title: Changes that need a cause
 pillar: cash_flow
 claim: Every large change in the party's figures over the last three years has a cause that is known and that a document
   supports.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -34,8 +36,11 @@ checks:
     supporting: [management_accounts, company_record, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Revenue moved a good deal between these years. What was behind it, and which document shows that?
+  if_unknown: Until revenue for each of the three years is known, nobody has shown that its moves are understood.
   note: A fifth is a guide. If there was no such change, answer no and say so. A cause is supported when a contract, a sales
     record, a bank statement or a note to the audited accounts bears it out. Management's explanation alone is not support.
+    A no needs the revenue of each of the three years read from the accounts; with fewer than three full years, use the
+    years there are and say so. The reason names the years and the accounts read.
   leads_to:
   - {indicator: CAS_REVENUE_001, is: true, reason: 'The cause of a move in revenue usually lies with customers, contracts
       or prices'}
@@ -52,8 +57,12 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [management_accounts, company_record, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  ask: Your margin moved a good deal between these years. What was behind it, and which document shows that?
+  if_unknown: Until the margin of each of the three years is known on one basis, nobody has shown that its moves are understood.
   note: Three points is a guide. For a trader on thin margins, take a move of about a fifth of the margin itself. If there
-    was no such change, answer no and say so. Management's explanation alone is not support.
+    was no such change, answer no and say so. Management's explanation alone is not support. A no needs the gross and the
+    operating margin of each of the three years worked out on one basis; with fewer than three full years, use the years
+    there are and say so. The reason names the years and the accounts read.
   leads_to:
   - {indicator: CAS_COST_001, is: true, reason: Whether the margin holds over good years and bad is tested there}
   - {indicator: CAS_INPUT_CONC_001, is: true, reason: The cause of a move in margin often lies with the price of inputs}
@@ -70,9 +79,15 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [management_accounts, company_record, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
-  note: A fifth is a guide. Compare working capital as days of sales at the start and at the end of the three years. If
-    there was no such change, answer no and say so. Support for a cause is an ageing list, a stock count or a contract with
-    new payment terms. Management's explanation alone is not support.
+  ask: Your receivables or stock grew faster than your sales. Why, and which document shows that, such as an ageing list
+    or a stock count?
+  if_unknown: Until receivables and stock at each year end are known, nobody has shown that they grew in step with sales.
+  note: A fifth is a guide. Compare receivables and stock as days of sales at each year end with the year end before, and
+    the last year end with the one at the start of the three years, so that a rise inside the three years counts as well
+    as one across them. If there was no such change, answer no and say so. Support for a cause is an ageing list, a stock
+    count or a contract with new payment terms. Management's explanation alone is not support. A no needs the figures at
+    each of these year ends; with fewer than three full years, use the years there are and say so. The reason names the
+    years and the accounts read.
   leads_to:
   - {indicator: CAS_WORKING_CAP_001, is: true, reason: Whether the receivables can be collected and the stock sold is tested
       there}
@@ -80,7 +95,7 @@ checks:
   question: Did the party's debt rise in any of the last three years by more than it spent in that year on fixed assets,
     acquisitions and added working capital, without a cause that a document supports?
   answer: yes_no
-  assumption: The money the party borrowed went into assets that are still there
+  assumption: The party's debt rose by no more than it invested, or the cause of the excess is known and supported
   disproved_by: 'yes'
   why: Borrowed money that did not go into assets went somewhere else, such as into losses, to the owners or to related
     parties.
@@ -89,8 +104,15 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [debt_schedule, management_accounts, bank_statement, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  ask: Your debt rose by more than you spent on assets, acquisitions and working capital. Where did the rest of the money
+    go, and which document shows that?
+  if_unknown: Until the cash flow statement of each of the three years is read, nobody has shown where the borrowed money
+    went.
   note: Read the cash flow statement for each year. Set new borrowing against capital spending, acquisitions and the change
-    in working capital. If debt did not rise in this way, answer no and say so.
+    in working capital. If debt did not rise in this way, answer no and say so. Support for a cause is a note to the audited
+    accounts, a loan agreement or a bank statement that shows where the money went. Management's explanation alone is not
+    support. A no needs the cash flow statement of each of the three years; with fewer than three full years, use the years
+    there are and say so. The reason names the years read.
   leads_to:
   - {indicator: CAS_DEBT_001, is: true, reason: 'What the party owes, and to whom, is set out there'}
   - {indicator: CAS_RELATED_PARTY_001, is: true, reason: Borrowed money that left the business often went to related parties}
@@ -107,8 +129,12 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [management_accounts, bank_statement, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  ask: Your profit rose while your cash from operations fell. What explains the gap, and which document shows that?
+  if_unknown: Until cash and profit are known for each of the three years, nobody has shown that the profit was paid for.
   note: Compare cash from operations in the cash flow statement with profit before tax, year by year. If the two did not
-    part in this way, answer no and say so.
+    part in this way, answer no and say so. Support for a cause is a note to the audited accounts, an ageing list or a stock
+    count that accounts for the gap. Management's explanation alone is not support. A no needs both figures for each of
+    the three years; with fewer than three full years, use the years there are and say so. The reason names the years read.
   leads_to:
   - {indicator: CAS_ACCOUNTS_001, is: true, reason: Profit without cash can come from revaluations or from costs moved to
       the balance sheet}
@@ -127,8 +153,13 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [shareholder_resolution, board_minutes, valuation_report, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  ask: Your equity moved by more than the year's profit or loss. What was behind it, and which document shows that?
+  if_unknown: Until the changes in equity of each of the three years are known, nobody has shown what the cushion under
+    the lender is made of.
   note: Read the statement of changes in equity for each year. Support for a cause is a shareholder resolution, a valuation
-    report or a note to the audited accounts. If equity moved only by profit or loss, answer no and say so.
+    report or a note to the audited accounts. Management's explanation alone is not support. If equity moved only by profit
+    or loss, answer no and say so. A no needs the statement of changes in equity of each of the three years; with fewer
+    than three full years, use the years there are and say so. The reason names the years read.
   leads_to:
   - {indicator: CAS_ACCOUNTS_001, is: true, reason: A revaluation or a restatement bears on how far the accounts can be
       relied on}
