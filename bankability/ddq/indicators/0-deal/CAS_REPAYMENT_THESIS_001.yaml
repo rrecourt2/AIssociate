@@ -3,6 +3,8 @@ title: How the loan is repaid
 pillar: deal
 claim: The loan has a first way out in cash flow that can be named and checked, a second way out if that fails, and the
   two would not fail for the same reason.
+type: robustness
+basis: modelled
 due_by: screening
 applies_to: [deal]
 matters_more_when:
@@ -16,6 +18,8 @@ look_again_when:
 - {new_source: financial_model, reason: A new model can change what repayment rests on and which assumptions carry it}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: 'In a business in distress, the cash flow that was relied on is already
     failing'}
+- {check: OBS_WAYOUT_MIT_001, is: true, reason: 'A promise to pay from an independent party changes the second way out,
+    so OBS_WAYOUT_006 is answered again with it'}
 checks:
 - id: OBS_WAYOUT_001
   question: 'What is the first way out: whose cash flow repays the loan, and what does that cash flow come from?'
@@ -60,6 +64,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Which company receives the revenue that will repay the loan? Is it the borrower itself, or another company in the
     group?
+  if_unknown: Until it is known which company earns the cash, it is not known whether that cash has to pass through other
+    companies before it can repay the loan, so the first way out cannot be checked.
   note: Read the borrower's own accounts, not the consolidated accounts of its group. A holding company's cash is whatever
     its subsidiaries pay up to it.
   leads_to:
@@ -81,6 +87,8 @@ checks:
     stated: [business_plan, call, analyst_note]
   ask: Will the loan be repaid from what the business already earns, from payments under contracts that are already signed,
     or from revenue that is still to be built up?
+  if_unknown: Until it is known what covers debt service, the first way out has not been checked against accounts or signed
+    contracts.
   note: Choose by what covers debt service, not by what the business plan calls it. Choose historical where the cash flow
     of the last years, as the accounts show it, covers debt service on its own. Choose contracted where payments due under
     signed contracts cover it on their own. Choose mixed where the two cover it together and neither does alone. Choose
@@ -134,6 +142,8 @@ checks:
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
   ask: What security is offered for the loan? One asset, several assets, everything the business owns, or none?
+  if_unknown: Until it is known what secures the loan, it is not known what the lender could be paid from, ahead of others,
+    if the cash flow failed.
   note: Choose enterprise where the security covers all, or nearly all, of the assets of the business and its shares. Record
     what is offered now. Whether the security holds, and what it is worth, is asked about the facility and about each asset.
 - id: OBS_WAYOUT_006
@@ -148,9 +158,16 @@ checks:
     best: [valuation_report, audited_annual_report, consultant_report]
     supporting: [financial_model, internal_memo, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Until it is known what the second way out would bring in when the first fails, the claim that the two would
+    not fail together is not tested.
   note: First name the most likely reason. Then ask what the security would fetch, or what the guarantor could pay, in that
     case. A plant built for one customer is worth little once that customer is gone. A guarantor that lives on the borrower's
-    dividends has nothing when the borrower stops paying them. Where there is no second way out, the answer is no.
+    dividends has nothing when the borrower stops paying them. Where there is no second way out, the answer is no. Record
+    in the reason the case taken, what the second way out would bring in to the lender after the costs of a sale and any
+    claim that ranks ahead (for an asset, the forced-sale value of OBS_SECASSET_004 where it is answered) and on what basis
+    (a valuation and its date, the guarantor's accounts), what would then be owed, the model or spreadsheet with its version
+    where one is used, and the date, so that the margin shows. The most likely reason, and what an asset would fetch in
+    that case, are judgements of the analyst or the valuer; an institution can set its own case.
 - id: OBS_WAYOUT_MIT_001
   question: Has a party whose own income does not depend on the borrower's business promised in writing to pay the lender
     if the borrower cannot (a guarantee, a completion undertaking or a standby letter of credit from a bank)?
@@ -172,7 +189,8 @@ checks:
     supporting: [term_sheet, jv_agreement]
     stated: [correspondence, call, analyst_note]
   note: A letter of comfort or a statement of intent is not a promise to pay. The promise itself is examined on its own
-    link.
+    link, and the party's means to pay in its own indicator. Once the promise holds, answer OBS_WAYOUT_006 again with it
+    as part of the second way out, counted once, and keep the earlier answer.
 - id: OBS_WAYOUT_MIT_002
   question: Is every party that earns the cash bound to the loan as co-borrower or guarantor, or is its cash paid into an
     account that the lender controls?
@@ -188,3 +206,7 @@ checks:
     best: [facility_agreement, guarantee_agreement, security_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  note: Once it holds, answer OBS_WAYOUT_003 again on the new date and keep the earlier answer. A party bound as co-borrower
+    is then a borrower. A guarantee from that party, or an account the lender controls, leaves OBS_WAYOUT_003 as it was,
+    but binds the party or its cash to the loan. Whether the lender's control of the account would hold against the party's
+    other creditors is a judgement for counsel.
