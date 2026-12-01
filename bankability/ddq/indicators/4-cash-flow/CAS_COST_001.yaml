@@ -2,6 +2,8 @@ id: CAS_COST_001
 title: Profitability
 pillar: cash_flow
 claim: The party earns its margin from its ordinary business, and that margin has held through good years and bad.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -100,7 +102,28 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, annual_report, prospectus]
     stated: [call, analyst_note, management_presentation]
-  note: For a party with fewer than five years of accounts, answer for the years there are and say how many.
+  if_unknown: Without the operating result of each year there is no worst year to read, and the claim that the margin held
+    through a bad year is untested.
+  note: For a party with fewer than five years of accounts, answer for the years there are and say how many. One year with
+    an operating loss is a no. A yes needs every one of the years read, and the reason names the years and the accounts
+    read.
+- id: OBS_COST_009
+  question: What was the party's lowest operating margin (operating profit before one-off items, as a share of revenue)
+    in any of the last five financial years?
+  answer: number
+  unit: percent
+  why: A profit in every year can hide a worst year that came close to a loss. The lowest operating margin shows how much
+    room the lender had in a bad year.
+  when:
+  - {check: OBS_COST_007, is: true}
+  look_in: [03.01.a]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [management_accounts, annual_report, prospectus]
+    stated: [call, analyst_note]
+  ask: In your worst year of the last five, what was your operating profit before one-off items, and what was your revenue?
+  note: Use the same operating profit as in OBS_COST_007, worked out on one basis for every year. Say which year it was
+    and what caused it. For a party with fewer than five years of accounts, say how many years the answer covers.
 - id: OBS_COST_008
   question: 'In any of the last three years, did items outside the ordinary business make up more than about a quarter of
     profit before tax: a gain on the sale of an asset, an insurance payout, a grant, a debt forgiven, or income from investments?'
@@ -113,4 +136,7 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, company_record, annual_report, prospectus]
     stated: [call, analyst_note]
-  note: A quarter is a guide. Gains that brought in no cash, such as revaluations, are asked about in The accounts (OBS_ACC_008).
+  if_unknown: Without a split of profit between the ordinary business and other items, the profit cannot be shown to come
+    from the ordinary business.
+  note: A quarter is a guide. A no needs each of the three years read, and the reason names them. Gains that brought in
+    no cash, such as revaluations, are asked about in The accounts (OBS_ACC_008).
