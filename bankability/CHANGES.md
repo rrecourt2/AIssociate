@@ -19,6 +19,9 @@ Small steps from the methodology paper, version 76, each tried on the Cedar Food
 The repository now shows two parts. `bankability/` holds Bankability: the ontology, the Bankability DDQ and its indexes. `aissociate/`, `skill/aissociate/` and `examples/` hold AIssociate, one implementation of it. Files moved and nothing else changed: the tool stays at 0.10.0 and the standard at 4.4.0, and `python3 bankability/build.py` builds `aissociate/standard.json` byte for byte as before. A deal folder is not touched.
 
 - **`standard/` is `bankability/`.** The kinds of subject, of link and of source are in `ontology/`. The indicators, the stages and the pillars are in `ddq/`. The data room is in `indexes/`, as the first index.
+- **Limits, held in the tests.** The common list holds at most 1,200 checks in 100 claims, and at most 220 checks without a condition. `status` on the Cedar Foods example prints at most 1,600 words, `SKILL.md` holds at most 2,500 and the whole guide 13,500. The last four numbers are proposed, and not yet confirmed.
+- **A wiki of the development**, in `bankability/development/`: a page for each of the 70 claims and for 41 concepts, the decisions with what was rejected, and the feedback on the methodology paper. The build keeps it in step with the list. It is not part of the plugin.
+- **`AGENTS.md`** says how to work in the repository: the loop, the rules and the limits.
 
 ## Tool 0.10.0: the package renamed
 

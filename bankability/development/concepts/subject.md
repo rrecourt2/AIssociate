@@ -21,6 +21,7 @@ A person is asked only six indicators (`asked_only`), and an asset that is `part
 
 ## Assumptions and open points
 
+- Under "Structure still open", `status` prints the bare name of a subject. With two subjects of one name, that line does not say which one is meant.
 - A subject has no field for an identifier such as a registration number.
 - There is no provisional match, and no merge or split that keeps its history.
 - IDs are local to the deal folder. Nothing maps them to an institution's IDs.
