@@ -2,6 +2,8 @@ id: CAS_INTERNAL_CONTROLS_001
 title: Internal controls
 pillar: governance
 claim: No one person can move the party's money or change its books unseen.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 matters_more_when:
@@ -27,6 +29,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Do you have written rules on who may sign contracts, approve payments and make entries in the accounts, and up to
     what amount? Could we have a copy?
+  if_unknown: Until the written rules are seen, it is not known who is allowed to commit the party or pay, so an unauthorised
+    act cannot be told from an authorised one.
 - id: OBS_IC_002
   question: Are ordering, approving, paying and recording done by different people, so that nobody can both make a payment
     and enter it in the books?
@@ -39,8 +43,10 @@ checks:
     supporting: [corporate_governance_policy, organizational_chart, company_record]
     stated: [correspondence, call, analyst_note]
   ask: Who orders, who approves, who pays and who books a purchase? Are these different people?
+  if_unknown: It is not known whether one person can pay and hide the payment in the books, which is the core of the claim.
   note: Include who can change supplier bank details and who reconciles the bank accounts. In a small finance team, look
-    at what the owner or an outside accountant checks each month.
+    at what the owner or an outside accountant checks each month. The claim is about everyone who can pay or record a payment,
+    so a yes needs the whole finance function examined, the owner included; the reason names the people and the duties examined.
 - id: OBS_IC_006
   question: Does every payment above a set amount need two people to release it at the bank, with no exception for the owner
     or the chief executive?
@@ -53,8 +59,11 @@ checks:
     supporting: [corporate_governance_policy, company_record, bank_statement]
     stated: [correspondence, call, analyst_note]
   ask: Above what amount does a payment need two signatures? Is there anyone who can sign alone without limit?
+  if_unknown: Until the bank's list of signatories is seen, it is not known whether one person can release a large payment
+    alone.
   note: 'Record the amount. Ask for the bank''s list of signatories: it shows what the bank will accept, which may differ
-    from what the rules say.'
+    from what the rules say. A yes needs the list for every account of the party, online banking access included; the reason
+    names the accounts examined.'
 - id: OBS_IC_003
   question: 'Does someone who does not report to the head of finance check at least once a year that the controls work:
     an internal auditor, an outside firm or an audit committee?'
@@ -68,6 +77,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Do you have an internal audit, in-house or by an outside firm? To whom does it report, and could we see its last
     report?
+  if_unknown: It is not known whether anyone outside finance would notice a control that has stopped working.
 - id: OBS_IC_004
   question: In the last three years, has the party had a fraud, an unauthorised payment, or an unexplained loss of cash
     or stock?
@@ -82,13 +92,16 @@ checks:
   ask: In the last three years, has there been a fraud, a payment nobody had approved, or a loss of cash or stock you could
     not explain? Please include cases that are settled.
   if_unknown: If neither the auditor's letters nor the board minutes have been seen, the party's no is its own word.
-  note: A party that says yes is believed.
+  note: A party that says yes is believed. A no counts only as far as someone looked. Read the auditor's letters and the
+    board minutes for the three years, and the lender's own adverse media screen of the party; the reason names what was
+    read.
 - id: OBS_IC_005
   question: Does the auditor's latest management letter, or the latest internal audit report, list weaknesses in the controls
     over cash, payments or the books that are still open?
   answer: yes_no
   assumption: The weaknesses the auditors found in the controls over money and the books are closed
   disproved_by: 'yes'
+  tested_by: [OBS_IC_008]
   look_in: [03.01.e, 02.02.a]
   evidence:
     best: [audit_management_letter]
@@ -97,7 +110,30 @@ checks:
   ask: Could we have the auditor's last two management letters, with your replies?
   if_unknown: If no management letter has been seen, ask the auditor whether one was issued. That none was issued is an
     answer. That none was shown is not.
-  note: A point that comes back in two letters running is open, whatever the reply says.
+  note: A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points,
+    and many do not touch the claim; OBS_IC_008 asks whether any of them does.
+- id: OBS_IC_008
+  question: Does any of the open weaknesses let one person make, approve or record a payment, or change an entry in the
+    books, without someone else seeing it?
+  answer: yes_no
+  assumption: None of the open weaknesses lets one person move money or change the books unseen
+  disproved_by: 'yes'
+  why: An open weakness is a reason to look closer, not a finding. The claim fails only where the weakness opens a way for
+    one person to act alone and unnoticed.
+  when:
+  - {check: OBS_IC_005, against: true}
+  look_in: [03.01.e, 02.02.a]
+  evidence:
+    best: [audit_management_letter]
+    supporting: [board_minutes, company_record]
+    stated: [correspondence, call, analyst_note]
+  ask: For each open point in the auditor's letter or the internal audit report, what could go wrong while it stays open,
+    and who checks in the meantime?
+  if_unknown: If the letter does not describe the weakness well enough to judge, the open point counts against the claim
+    until the auditor or the party explains it.
+  note: This is a judgement, made by the lender's analyst from the auditor's own description and rating of each point. Count
+    weaknesses in segregation of duties, payment release, changes to supplier bank details, access to the accounting system
+    and entries made or changed in a closed period. Name in the reason each open point read and what was decided on it.
 - id: OBS_IC_007
   question: Has the cause of the failure been found and the control changed, and has the auditor or a later internal audit
     confirmed that the change works?
@@ -112,4 +148,5 @@ checks:
     best: [audit_management_letter, consultant_report]
     supporting: [board_minutes, company_record]
     stated: [correspondence, call, analyst_note]
-  note: That the person involved has left does not close the gap. The control has to be different.
+  note: That the person involved has left does not close the gap. The control has to be different. Once this holds, answer
+    again on a new date the test of the control that failed (such as OBS_IC_002 or OBS_IC_006), and keep the answer to OBS_IC_004.
