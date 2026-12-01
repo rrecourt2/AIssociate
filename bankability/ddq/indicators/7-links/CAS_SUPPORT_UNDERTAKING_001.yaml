@@ -3,6 +3,8 @@ title: Support undertaking
 pillar: links
 claim: The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the
   loan is repaid.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [supports]
 matters_more_when:
@@ -18,6 +20,8 @@ checks:
   answer: choice
   options: [keep_ownership, keep_solvent, fund_shortfalls, complete_the_project, subordinate_its_claims, no_firm_promise]
   many: true
+  assumption: The giver promises at least one definite act that the lender could claim
+  flag_when: is no_firm_promise
   why: The promise decides what the lender could claim. A promise to keep its shares or to keep the company solvent gives,
     at best, a claim for damages. A promise to fund a named shortfall gives a claim for money. A letter that only says the
     giver knows of the loan, or states its policy, promises nothing.
@@ -27,6 +31,7 @@ checks:
     best: [guarantee_agreement, jv_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note, management_presentation]
+  if_unknown: Until the wording is read, nobody knows whether the giver has promised anything that the lender could claim.
   note: Answer from the wording of the document, not from its title. "Comfort letter", "letter of support" and "keepwell"
     are used for very different promises. Choose no_firm_promise where the letter states an intention or a policy only.
 - id: OBS_SUPPORTLTR_002
@@ -41,6 +46,7 @@ checks:
     best: [guarantee_agreement, jv_agreement, legal_opinion]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the lender knows to whom the undertaking is given, it cannot count on demanding performance itself.
   note: An undertaking given only to the borrower, to its board or to its auditors leaves the claim with the borrower.
   leads_to:
   - {indicator: CAS_REPAYMENT_THESIS_001, is: false, reason: An undertaking that the lender cannot enforce is not a second
@@ -56,6 +62,8 @@ checks:
     best: [guarantee_agreement, jv_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until its end and withdrawal terms are read, the lender does not know whether the undertaking will still stand
+    when it is needed.
 - id: OBS_SUPPORTLTR_004
   question: When the giver was asked in the past to do what an undertaking of this kind promised, for the borrower or for
     another company, what did it do?
@@ -63,6 +71,7 @@ checks:
   options: [performed, refused_or_withdrew, never_asked]
   assumption: The giver has never walked away from an undertaking of this kind
   flag_when: is refused_or_withdrew
+  tested_by: [OBS_SUPPORTLTR_007]
   why: An undertaking is weaker than a guarantee, so the giver's record counts for more. A giver that was never asked has
     shown nothing either way, so that answer is recorded and does not count against it.
   look_in: [02.06.d, 03.01.a]
@@ -70,8 +79,11 @@ checks:
     best: [adverse_media_screen, audited_annual_report, credit_rating_report]
     supporting: [board_minutes, bank_statement, public_source, press_article, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The lender does not know whether the giver has walked away from such a promise before, and so cannot tell
+    whether this undertaking leaves it the same way out.
   note: Ask other lenders to the giver's group, and search court records and the press. If the search finds nothing, record
-    what was searched, where and when.
+    what was searched, where and when. Where the giver refused or withdrew, record the ground it gave, since OBS_SUPPORTLTR_007
+    asks whether this undertaking leaves it the same ground.
 - id: OBS_SUPPORTLTR_005
   question: Does a legal opinion confirm that the undertaking binds the giver under the law that governs it, as a duty that
     a court would enforce and not as a statement of intent?
@@ -85,6 +97,9 @@ checks:
     supporting: [guarantee_agreement, jv_agreement, internal_memo]
     stated: [correspondence, call, analyst_note]
   if_unknown: Without an opinion the undertaking is counted as a statement of intent, and not as a second way out.
+  note: Whether the undertaking binds is a legal judgement, made by counsel under the law that governs it. Answer no where
+    an opinion says that it does not bind, or qualifies it so far that a court would not enforce it. Where no opinion has
+    been given yet, the check stays open and if_unknown applies.
 - id: OBS_SUPPORTLTR_006
   question: Has the giver's board, or the body that its articles require, approved the giving of the undertaking?
   answer: yes_no
@@ -97,3 +112,31 @@ checks:
     supporting: [memorandum_and_articles, board_minutes]
     stated: [correspondence, call, analyst_note]
   if_unknown: An undertaking signed by a manager without approval can be disowned by the giver when it is relied on.
+- id: OBS_SUPPORTLTR_007
+  question: Does this undertaking leave the giver free to walk away on the ground it relied on when it refused or withdrew
+    before (a statement of intent only, a right to end it, a condition it controls, a sale of its shares)?
+  answer: yes_no
+  assumption: This undertaking closes the way out that the giver used before
+  disproved_by: 'yes'
+  why: A past refusal shows that the giver will look for a way out. For this claim, what matters is whether this undertaking
+    leaves it the same one.
+  due_by: legal
+  when:
+  - {check: OBS_SUPPORTLTR_004, against: true}
+  look_in: [04.02.a, 02.02.g, 08.01.a, 02.06.d]
+  evidence:
+    best: [guarantee_agreement, legal_opinion]
+    supporting: [jv_agreement, adverse_media_screen, public_source, press_article, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: When the company that gives you this undertaking declined or withdrew support it had promised before, what reason
+    did it give?
+  if_unknown: Where the ground of the earlier refusal is not known, the lender cannot rule out that the giver would walk
+    away from this undertaking in the same way.
+  note: Take the ground of the earlier refusal from what was found for OBS_SUPPORTLTR_004 (court records, other lenders,
+    the press), then read this undertaking against it. Whether its wording closes that ground is a judgement of counsel
+    under the law that governs it. Where the giver relied on no term of its undertaking (it simply refused, or said it lacked
+    the money), answer no and say so in the reason. Its means are asked in CAS_GUARANTOR_CAPACITY_001. A no shows that the
+    same way out is closed. It does not show that the giver is willing to perform, and the lender may still have to sue.
+  leads_to:
+  - {indicator: CAS_REPAYMENT_THESIS_001, is: true, reason: An undertaking that the giver can leave as it left one before
+      is not a second way out}
