@@ -3,6 +3,8 @@ title: Legal standing
 pillar: facility
 claim: The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what
   it signs in this deal.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, guarantor]
 matters_more_when:
@@ -14,6 +16,8 @@ look_again_when:
 - {new_source: registry_extract, reason: A new extract shows the party's standing at a new date}
 - {new_source: memorandum_and_articles, reason: Amended articles can widen or narrow what the party may do}
 - {new_source: legal_opinion, reason: 'Counsel''s opinion can confirm the party''s existence and powers, or qualify them'}
+- {new_source: conditions_precedent_checklist, reason: 'The documents delivered at signing, usually with a fresh extract,
+    and the certificates delivered before a drawing show the party''s standing at the date the lender relies on it'}
 checks:
 - id: OBS_LEGAL_001
   question: Is the party incorporated and registered as a legal person?
@@ -28,9 +32,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Under which name, number and country is the company registered? Please share the certificate of incorporation or
     a recent extract from the registry.
+  if_unknown: Until the party is found on a register under its own name and number, or for a public body in the law that
+    set it up, the lender does not know that the party it relies on exists in law.
   note: Check that the name and the registration number are those of the party that will sign, not of a sister company with
-    a similar name. For a natural person an official identity document takes the place of the registration. For a public
-    body it is the law or decree that set it up.
+    a similar name. A natural person is a subject of its own and is not asked this indicator. For a public body the law
+    or decree that set it up takes the place of the registration.
 - id: OBS_LEGAL_006
   question: Is the party in insolvency proceedings, administration, receivership or a court-supervised restructuring, or
     is a petition to wind it up pending?
@@ -45,8 +51,13 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has the company, or any creditor, filed for its insolvency, administration or winding-up, or for a restructuring
     under the court's protection?
+  if_unknown: Proceedings or a petition that nobody has looked for can make the party's payments and security open to challenge,
+    so the claim stays open until the registers are searched.
   note: Search the company registry, the insolvency or court register and the press. If the search finds nothing, record
-    what was searched, where and when. This check does not hang on OBS_LEGAL_001.
+    what was searched, where and when. This check does not hang on OBS_LEGAL_001. A pending petition counts as a yes, because
+    in many legal systems a winding-up dates back to the petition, so payments and security given while it is pending can
+    be undone. Whether a court process counts as insolvency proceedings is a classification; where it is not plain, counsel
+    makes it.
   leads_to:
   - {indicator: CAS_LITIGATION_001, is: true, reason: 'A petition is a claim in court, and it is seldom the only one'}
   - {indicator: CAS_DEBT_001, is: true, reason: Proceedings follow from debts that were not paid}
@@ -66,6 +77,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Are all annual returns filed and all registry fees paid? A recent certificate of good standing or registry extract
     would show it.
+  if_unknown: A lapse that nobody has checked for can lead to the party being struck off, and a party struck off cannot
+    be held to what it signs.
   note: Record the date of the extract. Standing can lapse between diligence and signing, so a fresh extract is usual before
     the documents are signed.
   leads_to:
@@ -86,3 +99,5 @@ checks:
   if_unknown: An obligation that the party had no power to take on can be challenged when the lender comes to rely on it.
   note: Read the objects and the powers in the current articles, with all amendments. For a guarantor, look for the power
     to answer for someone else's debt, not only to borrow. Limits on what the directors may approve are asked under OBS_AUTH_004.
+    Whether the articles give the power is a reading of a legal document; where it is not plain, counsel gives it, usually
+    in the opinion on capacity.

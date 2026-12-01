@@ -26,22 +26,24 @@ The lender relies on each borrower and guarantor being a legal person that exist
 
 ## What we know
 
-**How it is tested today.** The indicator is asked of each borrower and guarantor: four tests, no question and no mitigant. OBS_LEGAL_001 and OBS_LEGAL_006 are due at screening, and the note of OBS_LEGAL_006 says it does not wait for OBS_LEGAL_001. OBS_LEGAL_002 waits for a yes to OBS_LEGAL_001. A yes to OBS_LEGAL_006 leads to [CAS_LITIGATION_001](../claims/CAS_LITIGATION_001.md) and [CAS_DEBT_001](../claims/CAS_DEBT_001.md), and a no to OBS_LEGAL_002 to [CAS_CONDITIONS_001](../claims/CAS_CONDITIONS_001.md).
+**How it is tested today.** The indicator is asked of each borrower and guarantor: four tests, no question and no mitigant. OBS_LEGAL_001 and OBS_LEGAL_006 are due at screening, and the note of OBS_LEGAL_006 says it does not wait for OBS_LEGAL_001. OBS_LEGAL_002 waits for a yes to OBS_LEGAL_001. Each test says in `if_unknown` what not knowing means for the claim. A yes to OBS_LEGAL_006 leads to [CAS_LITIGATION_001](../claims/CAS_LITIGATION_001.md) and [CAS_DEBT_001](../claims/CAS_DEBT_001.md), and a no to OBS_LEGAL_002 to [CAS_CONDITIONS_001](../claims/CAS_CONDITIONS_001.md). The claim is looked at again on a new registry extract, amended articles, counsel's opinion, and the documents delivered at signing and before a drawing.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. At stake is the lender's power to enforce what the party signs. OBS_LEGAL_001, OBS_LEGAL_002 and OBS_LEGAL_003 are [claim tests](../concepts/claim-test.md). OBS_LEGAL_006 asks two things. Proceedings contradict the claim. A pending petition is a [risk signal](../concepts/risk-signal.md): the party is not yet in proceedings, and the claim as worded can still be true. Today a yes to either marks the claim challenged.
+**In the paper's terms.** The list holds it as a [necessary condition](../concepts/claim.md), observed: registers, articles and counsel's opinion settle it. At stake is the lender's power to enforce what the party signs. All four checks are [claim tests](../concepts/claim-test.md). OBS_LEGAL_006 stays one: its single yes joins proceedings and a pending petition, and its note says why a petition counts against the claim (in many legal systems a winding-up dates back to the petition, so what the party pays or gives while it is pending can be undone). No test in the list could show that a pending petition does not break the claim, so it cannot be a [risk signal](../concepts/risk-signal.md). The notes of OBS_LEGAL_006 and OBS_LEGAL_003 say which answers are classifications that counsel makes.
 
 **What its tests can and cannot establish.** Each test speaks of one party at one date, and the note of OBS_LEGAL_002 expects a fresh extract before signing. A no to OBS_LEGAL_006 counts only for the registers searched, with what, where and when recorded (paper, section 6; Annex A.3). OBS_LEGAL_001 holds only if the name and number are those of the party that signs: a similar name is not the same company ([inferences that must not be drawn](../concepts/prohibited-inferences.md); paper, Annex A.3). OBS_LEGAL_003 reads the articles, not limits set by law.
 
-**History.** A person, once asked whether it is incorporated, is now a kind of subject of its own and is not asked this indicator (CHANGES.md, version 4.1.0). Two earlier checks on legal standing were dropped: one because nothing used its answer, one because it repeated a neighbour (CHANGES.md, version 4.0.1).
+**History.** A person, once asked whether it is incorporated, is now a kind of subject of its own and is not asked this indicator (CHANGES.md, version 4.1.0). Two earlier checks on legal standing were dropped: one because nothing used its answer, one because it repeated a neighbour (CHANGES.md, version 4.0.1). The rebuild gave the claim its type and basis, gave three tests `if_unknown`, said in the notes why a pending petition counts against the claim and who makes the classifications, removed from OBS_LEGAL_001 a sentence on natural persons, who are not asked this indicator, and added a look-again trigger on the documents delivered at signing and before a drawing (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- The note of OBS_LEGAL_001 says what replaces registration for a natural person, but a person is not asked this indicator. A guarantor who is a person is not tested here.
+- A guarantor who is a person is not tested here, and no indicator asked of a person asks directly whether it is bankrupt. [CAS_LITIGATION_001](../claims/CAS_LITIGATION_001.md) searches the insolvency registers, but only for cases the party had not mentioned.
 - A public body does not fit every check on legal standing (CHANGES.md, version 4.0.1, known gaps).
-- Proposal: split OBS_LEGAL_006 into a claim test on proceedings and a risk signal on a pending petition.
-- Proposal: date the claim to signing and to each drawing, and treat a new extract as a [reassessment](../concepts/reassessment.md) (paper, section 5: a claim holds at a given time).
+- Not built: splitting OBS_LEGAL_006 into a test on proceedings and a signal on a pending petition. The question cannot change its meaning, and a lender has no test that would show a pending petition leaves the claim true.
+- Not built: dating the claim to signing and each drawing. Each answer carries its date, and the new look-again trigger reopens the claim on the documents delivered at signing and before a drawing.
+- To confirm: that a pending petition should count against the claim, as the note of OBS_LEGAL_006 now says, including a creditor's petition that the party disputes.
+- To confirm: that the conditions precedent checklist is the right document to reopen the claim at signing and before a drawing.
 
 ## Sources
 
-- Paper, section 5, section 6 ("What a test can establish"), Annex A.3.
+- Paper, section 5, section 6 ("What a test can establish"), Annex A.1, Annex A.3.
 - CHANGES.md, versions 4.0.1 and 4.1.0.
