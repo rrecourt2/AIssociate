@@ -2,6 +2,8 @@ id: CAS_REVENUE_001
 title: Revenue and customers
 pillar: business
 claim: No single customer, contract or product, if lost or left unpaid, would stop the party from servicing its debt.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -81,6 +83,9 @@ checks:
   answer: yes_no
   assumption: The party would keep most of its revenue if it lost its three largest customers
   disproved_by: 'yes'
+  tested_by: [OBS_REV_009]
+  why: Three customers that carry half the revenue show where the party is exposed. They do not by themselves stop debt
+    service. OBS_REV_009 tests whether the loss of any one of them would.
   due_by: concept
   when:
   - {check: OBS_REV_001, is: true}
@@ -92,7 +97,8 @@ checks:
   ask: What share of last year's sales came from your three largest customers? A list of sales by customer would answer
     this.
   if_unknown: Without sales by customer, nobody can say how much revenue one lost account would take with it.
-  note: Half is a guide. Count customers under common control as one.
+  note: 'Half is a guide. Count customers under common control as one. Where the three together bring in half or less, the
+    answer is no: record their share and the year''s revenue it was measured against.'
 - id: OBS_REV_007
   question: Does one product, or one market (a country or a kind of customer), bring in more than half of the party's gross
     profit?
@@ -107,6 +113,8 @@ checks:
     supporting: [management_accounts, company_record, annual_report, prospectus]
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Which product, and which market, earns you the most gross profit, and what share of the total is it?
+  if_unknown: Without gross profit by product and by market, nobody can say whether the loss of one product or one market
+    would take most of the party's profit with it.
   note: 'Half is a guide. Measure gross profit, not revenue: a product can be a small part of sales and most of the profit.'
   leads_to:
   - {indicator: CAS_SECTOR_MARKET_001, is: true, reason: The outlook for that one product or market then decides the party's
@@ -127,10 +135,11 @@ checks:
     supporting: [management_accounts, interim_financial_statements, annual_report, prospectus]
     stated: [call, analyst_note, management_presentation]
   ask: What were your sales in each of the last three financial years?
-  note: 'Three years of revenue give two changes: take the yearly rate from the first of the three years to the last.
-    Record each year as well as the average, since one bad year can hide in it. Where inflation is high, measure in
-    volume or in a stable currency: growth below inflation is a fall. With fewer than three full years, use the years there
-    are and say so.'
+  if_unknown: Without three years of revenue, nobody can say whether customers, volume or price are already being lost.
+  note: 'Three years of revenue give two changes: take the yearly rate from the first of the three years to the last. Record
+    each year as well as the average, since one bad year can hide in it. Where inflation is high, measure in volume or in
+    a stable currency: growth below inflation is a fall. With fewer than three full years, use the years there are and say
+    so.'
 - id: OBS_REV_005
   question: Is revenue in the party's strongest quarter of the year regularly at least one and a half times revenue in its
     weakest quarter?
@@ -156,6 +165,7 @@ checks:
   unit: percent
   assumption: The party does not wait on government bodies for a large part of what it is owed
   flag_when: above 20
+  tested_by: [OBS_REV_009]
   why: In many countries government bodies pay late when their budgets are tight, and enforcing a claim against them can
     be slow. At about a fifth of receivables, a delay of some months takes a large part of the party's working capital.
     A fifth is a guide.
@@ -168,8 +178,51 @@ checks:
     stated: [call, analyst_note, correspondence]
   ask: 'How much of what you are owed is owed by government bodies: unpaid sales to state bodies, subsidies, tax or duty
     refunds? How old are those balances?'
+  if_unknown: Without knowing what government bodies owe, nobody can say how much of the party's working capital a late
+    state payer could hold back.
   note: 'Count all receivables, not only trade receivables: tax and subsidy claims often sit under other receivables. Record
-    how long the balances have been outstanding.'
+    how long the balances have been outstanding. Record the amount owed and the total receivables it was measured against,
+    whatever the share. A share above the guide does not by itself stop debt service: OBS_REV_009 tests whether the party
+    could do without that money for a year.'
+- id: OBS_REV_009
+  question: Taking one at a time each of the three largest customers and each other customer that brings in about a tenth
+    or more of revenue or owes about a tenth or more of receivables, if it stopped buying for twelve months and never paid
+    what it already owes, what is the party's lowest cash balance in the worst case?
+  answer: number
+  unit: currency
+  assumption: The party's cash stays above zero for a year after any one large customer stops buying and paying
+  flag_when: below 0
+  why: 'The claim speaks of a customer lost or left unpaid. OBS_REV_008 takes out the sales of the largest customer over
+    a year. This test follows each large customer month by month and counts what it already owes as lost, since the largest
+    by revenue need not do the most harm. The lowest balance, above or below zero, is the headroom, or the shortfall that
+    a mitigant would have to cover. Zero is where the party runs out of cash. Twelve months without replacement, and the
+    loss of all that is owed, are a guide: an institution can set its own.'
+  when:
+  - {check: OBS_BUYER_CONC_001, is: true}
+  - {check: OBS_REV_003, against: true}
+  - {check: OBS_REC_GOV_001, against: true}
+  look_in: [03.02.b, 03.01.a, 06.01.a]
+  evidence:
+    best: [financial_model]
+    supporting: [management_accounts, audited_annual_report, offtake_agreement, internal_memo]
+    stated: [management_presentation, call, analyst_note]
+  ask: For each of your largest customers, how much do you sell to it in a year, how much does it owe you today, and which
+    costs would stop if it stopped buying?
+  if_unknown: Until this is worked out, nobody knows whether the loss of one large customer, with what it owes, would leave
+    the party unable to pay its debt.
+  note: 'Use the lender''s base case, month by month, over the first full year of repayment, this loan included. Start from
+    the forecast of OBS_LIQ_007 where it covers that year, with the same exclusions. Take out, one at a time, each customer
+    of about a tenth or more of revenue or of receivables and each of the three largest, from the start of that year: its
+    sales, only the costs that would fall with them within the year, and every invoice it owes at that date, counted as
+    never paid. A tenth is a guide: a customer on long payment terms can owe much more than its share of sales. Count customers
+    under common control as one. Count the government bodies of one state as one customer, and where OBS_REC_GOV_001 opened
+    the test, run them as a case whatever their share of revenue, with the subsidies, tax and duty refunds they owe counted
+    as unpaid. Count only cash the party is free to use and committed funding it can draw in the month it is needed. Give
+    a shortfall as a negative figure. Record which customer gives the worst case, the month, its share of revenue and of
+    contribution, its unpaid invoices, the model or spreadsheet with its version, and the date. A favourable answer needs
+    every such customer run: name them in the reason. Where sales have not started, take the first twelve months of sales
+    in the base case. If the terms of the loan are not yet known, run it on today''s debt, say so, and answer again when
+    they are.'
 - id: OBS_PREPAY_001
   question: What share of a year's revenue has the party collected from customers before delivery (advances received, contract
     liabilities)?
@@ -201,6 +254,7 @@ checks:
   when:
   - {check: OBS_REV_008, against: true}
   - {check: OBS_REV_003, against: true}
+  - {check: OBS_REV_009, against: true}
   look_in: [03.01.a, 03.01.b, 08.03.a]
   evidence:
     best: [audited_annual_report, insurance_policy]
@@ -208,4 +262,7 @@ checks:
     stated: [call, analyst_note, correspondence]
   ask: Of the money customers owe you, what share is covered by a letter of credit, a bank guarantee, credit insurance or
     collateral?
-  note: This protects what customers already owe. It does not replace the sales that a lost customer would have brought.
+  note: 'This protects what customers already owe. It does not replace the sales that a lost customer would have brought.
+    It is a transfer: the bank, insurer or holder of collateral then carries that part of the loss. Where it holds, answer
+    OBS_REV_009 again with the backed invoices of that customer counted as collected when, and as far as, the cover would
+    pay (after any waiting period, deductible or uninsured share), keep the earlier answer, and count nothing twice.'
