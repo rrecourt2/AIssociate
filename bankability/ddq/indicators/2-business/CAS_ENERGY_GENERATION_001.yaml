@@ -9,6 +9,7 @@ due_by: concept
 applies_to: [financed_project]
 applies_when:
 - {check: OBS_SECTOR_002, is: power}
+- {check: OBS_ACTIVITY_001, is: power_for_sale}
 matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: 'Repayment rests on the purchase agreement, so its terms on output
     and curtailment decide the cash flow'}
@@ -157,6 +158,24 @@ checks:
   if_unknown: A plant that cannot deliver its power earns nothing, whatever it can generate.
   note: An application, a connection offer not yet accepted or a study by the grid operator is a no. Say who builds the
     line and the substation, and whether that work is inside the construction budget and schedule.
+- id: OBS_EREG_005
+  question: Has the grid operator or an independent engineer confirmed that the plant meets, or as designed will meet, the
+    technical rules for connection and operation (the grid code)?
+  answer: yes_no
+  assumption: The plant meets the grid code
+  disproved_by: 'no'
+  why: A connection agreement gives the plant a place on the grid, but the grid operator lets it deliver only while it meets
+    the grid code. A plant that does not meet it cannot deliver the energy the projections count on.
+  due_by: diligence
+  look_in: [07.01.a, 05.01.a]
+  evidence:
+    best: [regulatory_document, technical_feasibility]
+    supporting: [material_contract, company_record]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: A plant that does not meet the grid code can be refused connection or be disconnected.
+  note: Before the plant is built, a confirmation for the design counts. Once it runs, what counts is the grid operator's
+    acceptance for operation and any later test it has required. Name who confirmed it, against which version of the code,
+    and when. OBS_EGEN_003 asks about the connection itself.
 - id: OBS_EGEN_005
   question: Does a grid study, or the grid operator's record for this area, show that more of the plant's output is likely
     to be curtailed (held back because the grid cannot take it) than the projections allow for?

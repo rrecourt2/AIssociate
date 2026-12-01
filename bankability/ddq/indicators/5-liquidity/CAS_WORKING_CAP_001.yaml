@@ -13,8 +13,7 @@ applies_when:
 matters_more_when:
 - {check: OBS_VALUE_CHAIN_001, is: trader, reason: 'A trader''s assets are almost all stock and receivables, financed with
     short-term debt'}
-- {check: OBS_SECTOR_002, is: agribusiness, reason: Stock and advances build up over a season and are repaid from a single
-    harvest}
+- {check: OBS_SECTOR_002, is: agribusiness, reason: Stock builds up over a season and turns into cash from a single harvest}
 - {check: OBS_LIFECYCLE_001, is: expanding, reason: Growth ties up cash in stock and receivables before the sales are collected}
 look_again_when:
 - {new_source: audited_annual_report, reason: 'New accounts show stock, receivables and the provisions against them at a
@@ -154,29 +153,6 @@ checks:
   note: A tenth is a guide. Ask for the stock list by age. For a commodity, set the value per tonne in the accounts against
     the market price on the balance sheet date and today. Where the answer is no, record the share that is old or unsupported
     and the date of the stock list it was measured against.
-- id: OBS_WC_009
-  question: Does the party's balance sheet carry advances paid to suppliers, farmers or contractors that are still outstanding
-    more than one season, or one normal delivery cycle, after they were paid, with neither the goods delivered nor the money
-    returned?
-  answer: yes_no
-  assumption: Advances to suppliers and farmers come back as goods or as cash within the season
-  disproved_by: 'yes'
-  look_in: [03.01.a, 10.03.a, 03.01.b]
-  evidence:
-    best: [audited_annual_report]
-    supporting: [company_record, management_accounts, annual_report, prospectus]
-    stated: [call, analyst_note]
-  ask: Do you pay suppliers or farmers in advance? How much is outstanding today, and how much of it was paid more than
-    a season ago?
-  if_unknown: Without a list of advances by recipient and date paid, money that will come back as goods cannot be told from
-    money that will not.
-  note: Advances are read here as receivables that are owed in goods. The accounts often carry them within trade and other
-    receivables. Ask for the advances by recipient and by date paid. Record the amount that is overdue and set it against
-    the party's equity. An advance that is rolled into the next season has not come back. For an agribusiness, look at each
-    of the last three seasons. Unrecovered advances above about a tenth of those given are a pattern.
-  leads_to:
-  - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: A supplier that holds the party's money and has not delivered is
-      a credit risk of its own}
 - id: OBS_WC_008
   question: Do the credit lines that finance the party's seasonal stock and receivables fall due, or come up for the bank's
     review, before that stock and those receivables have turned into cash?

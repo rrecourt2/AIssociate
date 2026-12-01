@@ -109,6 +109,42 @@ checks:
   note: Name a few things, each with the figure it shows in. Examples are an unusual mix of activities, an owner who is
     also a customer or a supplier, a location, a season, the way stock is financed, or a rule that applies to this business
     alone. Leave out what is true of every business of its kind. If nothing sets it apart, say so.
+- id: OBS_ACTIVITY_001
+  question: Besides what the business is described as, which of these does it do at a scale that matters for repayment,
+    or does the loan pay for?
+  answer: choice
+  options: [finances_customers_or_suppliers, power_for_sale, farm_produce, none]
+  many: true
+  why: The sector names the one activity that earns most of the profit (OBS_SECTOR_002). Lending to customers or suppliers,
+    power sold to the grid, or farm produce bought from growers carries risks of its own inside a business that is described
+    as something else. Each opens the checks that belong to it, whatever the sector.
+  look_in: [01.01.b, 03.01.a, 01.02.a]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [management_accounts, investment_plan, term_sheet, annual_report, prospectus]
+    stated: [business_plan, executive_summary, call, analyst_note]
+  ask: Besides your main business, do you lend to or pay in advance your customers, farmers, dealers or suppliers? Do you
+    sell electricity, or grow, buy, process or trade farm produce? Does the loan pay for any of these?
+  if_unknown: Until it is answered, the checks on financing given to customers and suppliers are not asked, and neither
+    are the power and farm-produce checks for a business whose sector is another.
+  note: 'Choose each option that holds. finances_customers_or_suppliers: the party lends to, or pays in advance, its customers,
+    farmers, dealers or suppliers as a regular practice, whatever the amount. That covers loans, inputs supplied on credit
+    to be repaid from a harvest, sales on instalment or on terms longer than the ordinary trade credit of the sector, and
+    advances for more than about one month of deliveries, the guide of OBS_SUPPLIER_005. Ordinary trade credit does not
+    count. OBS_CLIENTFIN_001 then measures the book. For a financial institution lending is its business, examined under
+    CAS_FI_PORTFOLIO_001, so this option is not for it. power_for_sale: the party generates electricity and sells it to
+    the grid or to another buyer, or the loan pays for a plant that will. Power the party uses itself does not count. farm_produce:
+    the party grows, buys, processes or trades crops, livestock, fish or timber. Count power or farm produce where it brings
+    more than about a tenth of revenue or of profit, where produce bought is more than about a tenth of the cost of inputs,
+    or where the loan pays for it. A tenth is a guide to what matters, as in OBS_FX_008 and OBS_WC_005, and an institution
+    can set its own. An activity already recorded as the sector in OBS_SECTOR_002 may be chosen here too; it opens nothing
+    more. The power checks are asked of the project that the loan finances, whatever it is. So where the loan finances a
+    project other than the plant that sells power, such as a new processing line, do not choose power_for_sale: the power
+    checks would be asked of that project. Say instead in the reason which plant sells power and how much, since the list
+    has no power checks for a plant the loan does not finance. none is recorded only once the documents have been read for
+    each option: the description of OBS_BUSINESS_MODEL_001, the notes of the latest audited accounts on revenue by segment,
+    on trade and other receivables, on advances and prepayments and on loans given, and the use of the proceeds of the loan.
+    The reason names what was read and its date.'
 - id: OBS_SECTOR_CONFIRM_003
   question: Is the largest revenue line in the latest audited accounts the activity that the business is described as?
   answer: yes_no

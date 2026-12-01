@@ -105,7 +105,12 @@ checks:
     is any of it covered by a bank guarantee?
   if_unknown: Not knowing what the buyer has paid ahead leaves open how much of its money would be lost with the supplier.
   note: One month of deliveries is a guide. Advances to growers, deposits for equipment and goods of the buyer held at the
-    supplier's site all count. Give the amount at its highest point in the year.
+    supplier's site all count. Give the amount at its highest point in the year. A yes means that the buyer finances a supplier,
+    so record it in OBS_ACTIVITY_001 as well. CAS_CLIENT_FINANCE_001 then tests these advances with all the buyer's other
+    loans and advances together.
+  leads_to:
+  - {indicator: CAS_CLIENT_FINANCE_001, is: true, reason: 'Money paid ahead to suppliers is financing the buyer gives, and
+      is tested there with the rest of its loans and advances'}
 - id: OBS_SUPPLIER_MIT_001
   question: 'What would keep the buyer supplied if this supplier stopped: stock of the input that lasts until a new supplier
     delivers, a second supplier that already delivers part of the need and is bound by contract to raise its deliveries,

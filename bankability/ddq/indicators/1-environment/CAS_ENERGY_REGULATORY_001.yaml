@@ -9,6 +9,7 @@ due_by: concept
 applies_to: [financed_project]
 applies_when:
 - {check: OBS_SECTOR_002, is: power}
+- {check: OBS_ACTIVITY_001, is: power_for_sale}
 matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: Repayment rests on a tariff or a contract that the state granted
     and can change}
@@ -146,19 +147,6 @@ checks:
     before the loan is repaid.
   leads_to:
   - {indicator: CAS_PROJECTIONS_001, is: true, reason: The downside case should show the project without the support}
-- id: OBS_EREG_005
-  question: Has the grid operator or an independent engineer confirmed that the plant meets, or as designed will meet, the
-    technical rules for connection and operation (the grid code)?
-  answer: yes_no
-  assumption: The plant meets the grid code
-  disproved_by: 'no'
-  due_by: diligence
-  look_in: [07.01.a, 05.01.a]
-  evidence:
-    best: [regulatory_document, technical_feasibility]
-    supporting: [material_contract, company_record]
-    stated: [correspondence, call, analyst_note]
-  if_unknown: A plant that does not meet the grid code can be refused connection or be disconnected.
 - id: OBS_EREG_007
   question: Does a signed agreement or a law protect the project if the tariff or the rules change, through a clause that
     makes good the loss from a change in law, a stabilisation clause, or a government undertaking?

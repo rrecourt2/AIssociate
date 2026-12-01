@@ -1,0 +1,210 @@
+id: CAS_CLIENT_FINANCE_001
+title: Financing given to customers and suppliers
+pillar: liquidity
+claim: The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came
+  back as late and short as in its worst recent year, and the one owing most paid nothing.
+type: robustness
+basis: modelled
+due_by: diligence
+applies_to: [borrower, repayment_source]
+applies_when:
+- {check: OBS_ACTIVITY_001, is: finances_customers_or_suppliers}
+matters_more_when:
+- {check: OBS_SECTOR_002, is: agribusiness, reason: 'Advances to farmers come back from a single harvest, and a bad season
+    stops many of them at once'}
+- {check: OBS_LIFECYCLE_001, is: expanding, reason: 'A book that grows fast is young, and its bad loans have not yet shown'}
+look_again_when:
+- {new_source: audited_annual_report, reason: 'New accounts show the loans and advances, what is overdue and the provisions
+    at a new date'}
+- {new_source: management_accounts, reason: 'Monthly figures show the book at its seasonal peak, which a year-end balance
+    sheet hides'}
+checks:
+- id: OBS_CLIENTFIN_001
+  question: At its highest point in the last twelve months, how large was the amount the party had lent or advanced to customers,
+    farmers, dealers and suppliers, as a share of its tangible equity?
+  answer: number
+  unit: percent
+  assumption: The loans and advances are small against the party's own equity
+  flag_when: above 25
+  tested_by: [OBS_CLIENTFIN_005]
+  why: The size of the book against the party's own equity says how much of what the party owns rests on others repaying
+    it, and how much of its cash is tied up there. A large book is not a finding, since it may be repaid in full. A quarter
+    is a guide set for this list, not taken from a standard. An institution can set its own figure.
+  due_by: concept
+  look_in: [03.01.a, 03.01.b]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [management_accounts, company_record, annual_report, prospectus]
+    stated: [call, analyst_note]
+  ask: How much have you lent or paid in advance to your customers, farmers, dealers and suppliers, at the highest point
+    of the last twelve months? A list by borrower, with the amount and the date each is due, would answer this and the next
+    questions.
+  if_unknown: Without the size of the book at its highest point, nobody knows how much of the party's cash rests on its
+    own borrowers repaying.
+  note: Count loans, advances and prepayments for goods not yet delivered, inputs supplied on credit to be repaid from a
+    harvest, and sales on instalment or on terms longer than the ordinary trade credit of the sector, before provisions.
+    Leave out ordinary trade receivables on usual terms, which OBS_WC_005 reads. Loans to owners, directors or companies
+    of the group are read under CAS_RELATED_PARTY_001; a related party that is also a customer or a supplier counts here
+    as well. Take the highest month-end from the monthly figures, not the year-end balance, which in a seasonal business
+    can be near its lowest, and say which month it was. Tangible equity is equity less goodwill and other intangible assets,
+    at the latest balance sheet date. Where it is nil or below nil, any book is large against it, so answer 100 and say
+    why in the reason. A quarter is a guide. Where the share stays below it, record the amount, the month and the equity
+    it was measured against.
+- id: OBS_WC_009
+  question: Does the party's balance sheet carry advances paid to suppliers, farmers or contractors that are still outstanding
+    more than one season, or one normal delivery cycle, after they were paid, with neither the goods delivered nor the money
+    returned?
+  answer: yes_no
+  assumption: Advances to suppliers and farmers come back as goods or as cash within the season
+  disproved_by: 'yes'
+  tested_by: [OBS_CLIENTFIN_005]
+  why: An advance that has not come back as goods or as cash after a season is a loan that has gone bad, or is going bad.
+    It shows an exposure, not yet a finding, because the party may still pay its own debts without that money. OBS_CLIENTFIN_005
+    tests whether it can.
+  look_in: [03.01.a, 10.03.a, 03.01.b]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [company_record, management_accounts, annual_report, prospectus]
+    stated: [call, analyst_note]
+  ask: Do you pay suppliers or farmers in advance? How much is outstanding today, and how much of it was paid more than
+    a season ago?
+  if_unknown: Without a list of advances by recipient and date paid, money that will come back as goods cannot be told from
+    money that will not.
+  note: Advances are read here as receivables that are owed in goods. The accounts often carry them within trade and other
+    receivables. Ask for the advances by recipient and by date paid. Record the amount that is overdue and set it against
+    the party's equity. An advance that is rolled into the next season has not come back. For an agribusiness, look at each
+    of the last three seasons. Unrecovered advances above about a tenth of those given are a pattern. A yes calls for OBS_CLIENTFIN_005,
+    which takes the worst of those seasons into its case.
+  leads_to:
+  - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: A supplier that holds the party's money and has not delivered is
+      a credit risk of its own}
+- id: OBS_CLIENTFIN_002
+  question: What share of the loans and advances, by value, is more than ninety days past its due date, or was rescheduled
+    or rolled into a new loan or advance because the borrower could not pay as agreed?
+  answer: number
+  unit: percent
+  assumption: Only a small part of the loans and advances is long overdue or rescheduled
+  flag_when: above 10
+  tested_by: [OBS_CLIENTFIN_005]
+  why: Ninety days overdue is where the accounting standards presume a debt to be in default, and a loan rescheduled or
+    rolled over because the borrower could not pay is a bad loan counted as a good one. Once about a tenth of the book is
+    in that state, late payment is a pattern rather than a few disputes. The tenth is the guide OBS_WC_005 uses for trade
+    receivables. An institution can set its own figure.
+  look_in: [03.01.a, 03.01.b, 10.03.a]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [company_record, management_accounts, annual_report, prospectus]
+    stated: [call, analyst_note]
+  ask: Of what you have lent or advanced, how much is more than ninety days late? How much have you rescheduled, or replaced
+    with a new loan or advance, because the borrower could not pay?
+  if_unknown: Without an ageing of the book, nobody knows how much of it is already not coming back on time.
+  note: Take the list of loans and advances by borrower at the latest month-end and, for a seasonal book, at the end of
+    the last season of collection. Count the whole balance of a loan that is overdue, not only the instalment. An advance
+    for goods is due at the end of the delivery season agreed, so an advance that OBS_WC_009 finds outstanding after a season
+    counts here too. Count as rescheduled a loan given a new date, a grace period or a new loan to repay the old one after
+    it fell behind. Record how much of the share is provided for. Record the share for each of the last three years or seasons
+    where the records allow, since OBS_CLIENTFIN_005 takes the worst. A tenth is a guide. Where the share stays below it,
+    record the amount and the book it was measured against.
+- id: OBS_CLIENTFIN_003
+  question: Does any one borrower, or group of linked borrowers (such as the members of one cooperative or the companies
+    of one group), owe the party more than about a tenth of its tangible equity in loans and advances?
+  answer: yes_no
+  assumption: No one borrower or linked group owes the party a large part of its equity
+  disproved_by: 'yes'
+  tested_by: [OBS_CLIENTFIN_005]
+  why: Where one borrower owes that much, its default alone takes a part of the party's equity that matters, whatever the
+    rest of the book is like. The Basel Committee's framework for large exposures calls a bank's exposure to one counterparty,
+    or to a group of connected counterparties, large at a tenth of its capital. The party is not a bank and is not bound
+    by it. A tenth is a guide, and an institution can set its own figure.
+  look_in: [03.01.a, 03.01.b, 10.03.a]
+  evidence:
+    best: [audited_annual_report, company_record]
+    supporting: [management_accounts, supply_agreement, material_contract]
+    stated: [call, analyst_note]
+  ask: Who are your largest borrowers among your customers, farmers, dealers and suppliers, and how much does each owe at
+    the highest point in the year? Are any of them linked to each other?
+  if_unknown: Without the largest borrowers, nobody knows whether the default of one would take a large part of the party's
+    equity.
+  note: Take the amount at its highest point in the last twelve months, before provisions, and the tangible equity of OBS_CLIENTFIN_001.
+    Treat as one borrower those that would fail together, such as the members of a cooperative or a farmers' group that
+    are jointly liable or sell through one channel, the companies of one group, and dealers that one person owns. Where
+    farmers borrow through a cooperative or an aggregator that repays the party, that cooperative or aggregator is the borrower.
+    A no needs the whole list by borrower read, and the reason names the list and its date. Whatever the answer, record
+    the largest amount and the borrower it is owed by, since OBS_CLIENTFIN_005 takes the largest as paying nothing.
+- id: OBS_CLIENTFIN_005
+  question: If, over the next twelve months, the party's loans and advances came back no faster and no fuller than in its
+    worst year or season of the last three, and its largest borrower or linked group paid nothing, would the party still
+    pay all its debts in every month as they fall due, the proposed loan included?
+  answer: yes_no
+  assumption: The party pays its debts when due even if its own borrowers repay as badly as in its worst recent year
+  disproved_by: 'no'
+  why: A large book, advances that have not come back, loans long overdue or one large borrower show that the party's cash
+    depends on its own borrowers. The test is whether its debts are still paid when they repay as badly as they already
+    have once, and the largest of them defaults.
+  when:
+  - {check: OBS_CLIENTFIN_001, against: true}
+  - {check: OBS_WC_009, against: true}
+  - {check: OBS_CLIENTFIN_002, against: true}
+  - {check: OBS_CLIENTFIN_003, against: true}
+  look_in: [03.02.b, 04.03.a, 03.01.b]
+  evidence:
+    best: [internal_memo, consultant_report]
+    supporting: [financial_model, management_accounts, debt_schedule, audited_annual_report]
+    stated: [call, analyst_note]
+  ask: If your borrowers repaid you as slowly as in your worst recent year, and the largest of them did not repay at all,
+    how would you pay your own suppliers, staff and lenders that year?
+  if_unknown: Nobody knows whether the party could pay its debts if its own borrowers repaid as badly as they already have.
+  note: Start from the month-by-month forecast of OBS_LIQ_007, on the lender's base case. Collect the loans and advances
+    only at the rate of the worst year or season of the last three, as the share collected, or delivered as goods, by its
+    due date and in the months after; take it from the ageing of OBS_CLIENTFIN_002 and the advances of OBS_WC_009, and say
+    which year it is. Take the largest borrower or linked group of OBS_CLIENTFIN_003 as paying nothing over the twelve months,
+    counting it once. Where the party lends again each season to keep its business, carry the new loans and advances as
+    payments at the level of the base case. Count a loan of the party that falls due as a payment unless its renewal is
+    signed, as OBS_LIQ_007 does, so that a book funded by borrowing that falls due before the book comes back shows in the
+    case. Count no guarantee, insurance or security here. OBS_CLIENTFIN_MIT_001 asks about them, and the case is then run
+    again with them. Where the party has lent for less than three years, use the years there are and say so. Where it has
+    no record, the rate taken and its source are a judgement of the lender, and the reason says so. The worst of three years
+    and the largest borrower paying nothing are guides, and an institution can set its own case. Record the case, its rate
+    of collection, the amount of the largest borrower, the month in which cash is lowest and its balance, the model or spreadsheet
+    with its version, and the date. If no such case has been run, the check stays open. The test does not wait for the terms
+    of the loan. If the answer already goes against the assumption on the debt the party owes today, record it now and say
+    that it is before the new loan. Answer again when the terms are known.
+  leads_to:
+  - {indicator: CAS_TERM_SHEET_001, is: false, reason: 'The amount, the repayment profile and the dates of the loan can
+      still be set to when the book comes back'}
+- id: OBS_CLIENTFIN_MIT_001
+  question: 'What would recover the loans and advances if the borrowers did not repay: deduction from what the party pays
+    the same borrowers for their deliveries, security the party holds, a guarantee from a third party, credit insurance,
+    or none of these?'
+  answer: choice
+  options: [deduction_from_payments, security, guarantee, credit_insurance, none]
+  many: true
+  mitigant: true
+  assumption: What the borrowers owe can be recovered from what the party pays them, from security, or from a third party
+  flag_when: is none
+  why: Advances to farmers are often recovered by deducting them from the price of the crop they deliver, and loans to dealers
+    are often backed by security, a guarantee or credit insurance. Each limits what a borrower that does not pay costs the
+    party, but only as far as it would work in the bad year of the case.
+  when:
+  - {check: OBS_CLIENTFIN_001, against: true}
+  - {check: OBS_WC_009, against: true}
+  - {check: OBS_CLIENTFIN_002, against: true}
+  - {check: OBS_CLIENTFIN_003, against: true}
+  - {check: OBS_CLIENTFIN_005, against: true}
+  look_in: [06.04.a, 04.02.b, 08.03.a, 03.01.a]
+  evidence:
+    best: [supply_agreement, security_agreement, insurance_policy, guarantee_agreement]
+    supporting: [material_contract, company_record, management_accounts, audited_annual_report]
+    stated: [call, analyst_note, correspondence]
+  ask: If a farmer, dealer or supplier did not repay you, how would you get the money back? Do you deduct it from what you
+    pay them, hold security, or have a guarantee or credit insurance?
+  if_unknown: Not knowing what would recover the book leaves the whole loss of the case of OBS_CLIENTFIN_005 on the party.
+  note: 'Say which borrowers each protection covers. A deduction from payments works only where the same borrower goes on
+    delivering: a farmer who sells elsewhere, or whose crop failed, delivers nothing to deduct from, so count only what
+    the records of the bad year of the case show was recovered that way. Security counts at what it would fetch in a forced
+    sale, after the cost and the time of enforcing it, and only where the party''s charge is registered. A guarantee or
+    credit insurance is a transfer: the guarantor or the insurer then carries that part of the loss, within its limit, after
+    any deductible or waiting period, and only for the borrowers and the events it names. Once a protection holds, run the
+    case of OBS_CLIENTFIN_005 again with what it would recover and when, counting nothing twice, and keep the earlier answer.'
+  leads_to:
+  - {indicator: CAS_COVERAGE_001, is: credit_insurance, reason: The party now relies on the insurer to pay}

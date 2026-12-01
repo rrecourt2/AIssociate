@@ -9,6 +9,7 @@ due_by: diligence
 applies_to: [financed_project]
 applies_when:
 - {check: OBS_SECTOR_002, is: power}
+- {check: OBS_ACTIVITY_001, is: power_for_sale}
 matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: 'There is no operating record, so the yield estimate is the only measure
     of the resource'}

@@ -1,0 +1,43 @@
+---
+title: Financing given to customers and suppliers
+about: CAS_CLIENT_FINANCE_001
+---
+
+# Financing given to customers and suppliers
+
+## What it is
+
+The lender relies on a business that lends to its customers or pays its suppliers and farmers in advance still paying its own debts when those borrowers repay as badly as they already have once, and the one owing most pays nothing. A month-by-month case in which the party then misses a payment shows it wrong.
+
+## At a glance
+
+<!-- build:begin glance -->
+<!-- build:end -->
+
+## What we know
+
+**How it is tested today.** The indicator opens when OBS_ACTIVITY_001 in [CAS_DISCOVERY_SECTOR_001](CAS_DISCOVERY_SECTOR_001.md) records `finances_customers_or_suppliers`, and is asked of the borrower and of a party that repays. Four signals look at the book: its size at its highest point against tangible equity (OBS_CLIENTFIN_001, about a quarter), advances not returned within a season (OBS_WC_009), the share more than ninety days overdue or rescheduled (OBS_CLIENTFIN_002, about a tenth), and one borrower or linked group owing more than about a tenth of tangible equity (OBS_CLIENTFIN_003). Any of them opens OBS_CLIENTFIN_005: the month-by-month forecast of OBS_LIQ_007 in [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md), with collections at the worst rate of the last three years or seasons and the largest borrower paying nothing. It counts a loan of the party that falls due as a payment unless its renewal is signed, so a book funded by borrowing that falls due before the book comes back shows in the case. An adverse signal or test opens the mitigant OBS_CLIENTFIN_MIT_001: deduction from what the party pays the same borrowers, security, a guarantee or credit insurance; once one holds, the case is run again with it. Credit insurance leads to [CAS_COVERAGE_001](CAS_COVERAGE_001.md). OBS_SUPPLIER_005 in [CAS_SUPPLIER_LINK_001](CAS_SUPPLIER_LINK_001.md) leads here for advances to one supplier.
+
+**In the paper's terms.** A [robustness claim](../concepts/claim.md), modelled, with the lender's repayment at stake: it says what a shock to collections would do, and OBS_CLIENTFIN_005, a case run on the forecast, decides it. OBS_CLIENTFIN_001, OBS_WC_009, OBS_CLIENTFIN_002 and OBS_CLIENTFIN_003 are [risk signals](../concepts/risk-signal.md): with each adverse the party may still pay, and they show exposures to one driver, borrowers who do not repay, which one [claim test](../concepts/claim-test.md) takes together (paper, section 4). The paper names this ground: financing provided to customers or suppliers calls for loan quality, funding, liquidity and concentration, even within a non-financial company (paper, section 3). Loan quality is OBS_WC_009 and OBS_CLIENTFIN_002, concentration OBS_CLIENTFIN_003, and funding and liquidity are the case of OBS_CLIENTFIN_005. OBS_CLIENTFIN_MIT_001 is a [mitigant](../concepts/mitigant.md): a deduction from payments and security reduce the loss, a guarantee and credit insurance transfer it.
+
+**What its tests can and cannot establish.** OBS_CLIENTFIN_005 shows whether the party pays through a year as bad as one in its own record of three years with its largest borrower lost, not through a worse one; a party with a short record or none rests on a rate the lender chose, and the note says so. It runs on the lender's base case of OBS_LIQ_007, so a weakness of that forecast is a weakness of this case. The signals measure the book at its highest point, so a book measured only at the year-end can look smaller than it is. Below the guides no test is asked, and the answers record the amounts. OBS_CLIENTFIN_MIT_001 records that a protection exists; the case run again shows what it would recover in the bad year, and a deduction from payments recovers nothing from a borrower who delivers nothing. A guarantor that backs the book is not checked here: the list has no role for whoever provides protection.
+
+**History.** Created by the rebuild for the whole list, from paper section 3. OBS_WC_009 moved here from [CAS_WORKING_CAP_001](CAS_WORKING_CAP_001.md) with its ID and became a signal of OBS_CLIENTFIN_005; the discovery question OBS_ACTIVITY_001 opens the indicator, and OBS_SUPPLIER_005 leads here (CHANGES.md, version 5.0.0).
+
+## Assumptions and open points
+
+- Not built: a signal on how the book is funded, proposed by the design of the list. The case of OBS_CLIENTFIN_005 already counts each loan of the party that falls due as a payment unless its renewal is signed, OBS_WC_008 asks whether the lines that finance the season fall due before it turns to cash, and OBS_LIQ_007 tests the twelve months on every company.
+- OBS_CLIENTFIN_003 measures one borrower against tangible equity, not against the book as the design proposed: the default of one borrower matters by what it takes from the party, and the guide of a tenth of capital has a published source.
+- An agribusiness that finances its farmers is asked this indicator only once OBS_ACTIVITY_001 records it. Before the move, OBS_WC_009 was asked of every company and project; the note of OBS_ACTIVITY_001 now sends the reader to the notes of the accounts on advances and loans given, and asks that `none` be recorded only once they are read. OBS_AGRI_011 in [CAS_AGRI_SUPPLY_001](CAS_AGRI_SUPPLY_001.md) takes its advances from the records asked under OBS_WC_009, and its note asks for them directly where OBS_WC_009 is not asked.
+- A financial institution's lending is examined in [CAS_FI_PORTFOLIO_001](CAS_FI_PORTFOLIO_001.md), and the note of OBS_ACTIVITY_001 keeps this option for other businesses; `applies_when` cannot also require a company or a project.
+- To confirm: the claim, and OBS_CLIENTFIN_005 as its test, with its case: collections at the worst rate of three years or seasons, the largest borrower paying nothing, new lending of the base case carried as payments, and no protection counted until the mitigant.
+- To confirm: the four signals, and their guides: a quarter of tangible equity (OBS_CLIENTFIN_001, set for this list and taken from no standard), a tenth overdue or rescheduled (OBS_CLIENTFIN_002, the guide of OBS_WC_005), and a tenth of tangible equity for one borrower (OBS_CLIENTFIN_003, after the Basel Committee's framework for large exposures).
+- To confirm: OBS_WC_009, a claim test of working capital before, as a signal here.
+- To confirm: OBS_CLIENTFIN_MIT_001, and that a deduction from payments counts only as far as the bad year of the record shows it recovered.
+
+## Sources
+
+- Paper, section 3 ("What is discovered"), section 4 (common drivers, mitigants), section 5 (claim types), Annex A.1.
+- [Basel Committee, Supervisory framework for measuring and controlling large exposures (2014)](https://www.bis.org/publ/bcbs283.htm).
+- [A check opens on what is discovered](../decisions/activation-by-feature.md).
+- CHANGES.md, version 5.0.0.
