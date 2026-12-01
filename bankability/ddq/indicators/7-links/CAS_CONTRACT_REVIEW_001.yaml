@@ -3,6 +3,8 @@ title: Material contract
 pillar: links
 claim: The contract gives the party that the lender counts on what the projections assume, and it stays in force until the
   loan is repaid.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [contract]
 matters_more_when:
@@ -68,12 +70,30 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: When does this contract end? Is there a right to extend it, and whose right is it?
   if_unknown: The projections may count on the contract in years in which it no longer exists.
-  note: This check does not hang on OBS_CONT_001, so that the review cannot close on one answer. An option to extend that
-    only the other side can use does not lengthen the term. Record how much time lies between the final maturity and the
-    end of the contract (the tail).
+  note: An option to extend that only the other side can use does not lengthen the term. Read the signed contract with its
+    amendments, and the latest draft where it is not yet signed. Record how much time lies between the final maturity and
+    the end of the contract (the tail) in OBS_CONT_009.
   leads_to:
   - {indicator: CAS_PROJECTIONS_001, is: true, reason: 'The years after the contract ends should be projected at market
       terms, not at contract terms'}
+- id: OBS_CONT_009
+  question: How many months lie between the final repayment date of the loan and the end of the contract term?
+  answer: number
+  unit: months
+  why: A yes or a no to OBS_CONT_005 hides how close the two dates are. A contract that ends a few months after the final
+    repayment leaves no room to reschedule the loan if repayment falls behind, and one that ends before it shows by how
+    much it falls short.
+  when:
+  - {check: OBS_CONT_005, answered: true}
+  look_in: [06.01.a, 06.04.a, 06.05.a]
+  evidence:
+    best: [material_contract, offtake_agreement, supply_agreement]
+    supporting: [term_sheet, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: On what date does this contract end, counting only the extensions that your company can choose to use?
+  note: Count from the final repayment date in the latest term sheet or loan agreement to the end of the term, with only
+    the extensions that the party can use on its own. A negative number means the contract ends before the loan is repaid.
+    Record both dates and where each was found.
 - id: OBS_CONT_008
   question: Do the volume, the price and the term that the financial model takes from this contract match the signed contract,
     or the latest draft where it is not yet signed?
@@ -87,6 +107,8 @@ checks:
     best: [material_contract, offtake_agreement, consultant_report]
     supporting: [financial_model, term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the model has been set against the contract, the projections may count on volume, price or term that
+    the contract does not give.
   note: Check the price formula, the indexation, the minimum and maximum volumes, the start date and any ramp-up. Where
     only a draft exists, say so. The answer is then looked at again when the contract is signed.
 - id: OBS_CONT_006
@@ -102,8 +124,13 @@ checks:
     best: [material_contract, offtake_agreement, supply_agreement]
     supporting: [legal_opinion, term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the termination and pricing clauses have been read, the term, the price and the volume may hold only
+    as long as the other side wishes.
   note: Look for a right to end for convenience or on notice, price review and benchmarking clauses, most-favoured-customer
-    clauses, volume flexibility, and wide rights on force majeure or change in law.
+    clauses, volume flexibility, and wide rights on force majeure or change in law. A no needs the whole contract read,
+    signed or in its latest draft, with its schedules, amendments and side letters, and the reason says what was read. Whether
+    a clause has this effect is a judgement for counsel; record who made it. What leaving would cost a customer is asked
+    on the link to it (OBS_OFFTAKER_005).
 - id: OBS_CONT_003
   question: Can the other side end or change the contract if the ownership of the party changes, or if the lender enforces
     its security over the party's shares or assets?
@@ -119,8 +146,12 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Does this contract let the other side end or renegotiate it if the ownership or control of your company changes,
     or if a lender takes over the company or its assets?
+  if_unknown: Until these clauses have been read, the contract may end at the moment the lender enforces, when it is needed
+    most.
   note: Read the clauses on change of control, on assignment and on insolvency. A ban on assignment without consent has
-    the same effect when the lender sells the business.
+    the same effect when the lender sells the business. A no needs the whole contract read, signed or in its latest draft,
+    with its schedules, amendments and side letters, and the reason says what was read. Whether a clause has this effect
+    is a judgement for counsel; record who made it.
 - id: OBS_CONT_007
   question: Does the contract name a governing law, and a court or arbitral tribunal, whose decision could be enforced against
     the other side where the other side has its assets?
@@ -134,6 +165,8 @@ checks:
     best: [legal_opinion]
     supporting: [material_contract, offtake_agreement, consultant_report]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until counsel has looked at it, the party may hold rights under the contract that it cannot enforce against
+    the other side.
   note: The contract shows the law and the forum. Whether a decision can be enforced is for a lawyer to say. Where the other
     side is a state or a state-owned body, ask whether it has waived immunity.
 - id: OBS_CONT_MIT_001
@@ -152,4 +185,7 @@ checks:
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
   note: An assignment needs the other side's consent where the contract forbids assignment. Say whether the consent has
-    been given.
+    been given. Once this holds, keep the answer to OBS_CONT_003 and record what keeps the contract alive when the lender
+    enforces. An assignment alone passes the party's rights with the other side's right to end still attached; only a direct
+    agreement, or a consent that waives that right, keeps the contract in force. A change of ownership that the lender does
+    not lead is left to the limits that the loan agreement puts on a change of control (OBS_COV_010).
