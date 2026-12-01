@@ -29,11 +29,11 @@ The lender relies on any politically exposed person behind the party having weal
 
 ## What we know
 
-**How it is tested today.** OBS_PEP_001 opens the topic. A no is checked against a screening by OBS_PEP_006, which hangs on nothing. A yes opens OBS_PEP_002 (the tie), OBS_PEP_005 (something the office can grant or influence), OBS_PEP_003 (the lender's closer look at the person's wealth) and OBS_PEP_004 (a look again each year, due at monitoring). Once OBS_PEP_005 has gone against the claim, the mitigant OBS_PEP_007 asks whether the award was open and its record seen. A yes to OBS_PEP_001 leads to [CAS_SOURCE_OF_FUNDS_001](CAS_SOURCE_OF_FUNDS_001.md).
+**How it is tested today.** OBS_PEP_006 hangs on nothing and checks a no to OBS_PEP_001 against a screening. A yes to OBS_PEP_001 leads to [CAS_SOURCE_OF_FUNDS_001](CAS_SOURCE_OF_FUNDS_001.md) and opens OBS_PEP_002 (the tie), OBS_PEP_005 (something the office can grant or influence), OBS_PEP_003 (the lender's closer look at the person's wealth) and OBS_PEP_004 (a look again each year, due at monitoring). Once OBS_PEP_005 has gone against its assumption, the mitigant OBS_PEP_007 asks whether the award was open and its record seen.
 
-**In the paper's terms.** Our reading: a necessary condition, observed, made only where such a person is found. At stake are repayment and the lender's own obligations on such persons. OBS_PEP_001 and OBS_PEP_002 are [discovery](../concepts/discovery.md). OBS_PEP_005 is the [claim test](../concepts/claim-test.md) of the second half. OBS_PEP_006 is a [risk signal](../concepts/risk-signal.md): an undeclared tie leaves the claim possibly true. We read OBS_PEP_003 as a risk signal too: it asks whether the lender has looked, and adds its senior management's approval, a [requirement](../concepts/requirement.md) of the lender. A no leaves the wealth possibly explained. OBS_PEP_004 asks whether the lender's monitoring exists, not whether anything has changed, so it is not a [reassessment](../concepts/reassessment.md); we read it as a risk signal. Today an adverse answer to any of the three marks the claim challenged. OBS_PEP_007 is a [mitigant](../concepts/mitigant.md) test, closest to a remedy.
+**In the paper's terms.** Our reading: a necessary condition, observed, made only where such a person is found. At stake are repayment and the lender's own duties on such persons. OBS_PEP_001 and OBS_PEP_002 are [discovery](../concepts/discovery.md). OBS_PEP_005 is the [claim test](../concepts/claim-test.md) of the second half. OBS_PEP_003 tests the first half, since wealth the lender has not examined is not explained, but its no can also mean only a missing approval by senior management, a [requirement](../concepts/requirement.md) of the lender. OBS_PEP_006 is a [risk signal](../concepts/risk-signal.md): an undeclared tie leaves the claim possibly true. OBS_PEP_004 asks whether the lender's monitoring exists, not whether anything changed, so we read it as a risk signal, not a [reassessment](../concepts/reassessment.md). Today an adverse answer to any of these four marks the claim challenged. OBS_PEP_007 is a [mitigant](../concepts/mitigant.md) test, closest to a remedy.
 
-**What its tests can and cannot establish.** The set is the party, its directors and its senior managers. Full [coverage](../concepts/coverage.md) needs each of them screened (OBS_PEP_006). No check tests the first half: only OBS_PEP_003 touches the wealth, and its yes says that a file exists, not what it found. A yes to OBS_PEP_007 shows how a licence was won, not who decides its renewal, which the note of OBS_PEP_005 asks about.
+**What its tests can and cannot establish.** The set is the party, its directors and its senior managers, each screened (OBS_PEP_006). A yes to OBS_PEP_003 says that a file exists, not what it found.
 
 **History.** The claim was rewritten to say what a lender relies on (CHANGES.md, version 4.0.1). A person has been asked this indicator since version 4.1.0 (CHANGES.md, version 4.1.0).
 
@@ -41,8 +41,8 @@ The lender relies on any politically exposed person behind the party having weal
 
 - Proposal: split OBS_PEP_003 into a test of where the person's wealth comes from and a requirement of the lender for its senior management's approval (paper, section 5).
 - Proposal: make OBS_PEP_004 a reason to look again rather than a test, since it asks about the lender's own monitoring.
-- The claim names owners and controllers, but OBS_PEP_001 asks about the party, its directors and its senior managers. An owner is examined on its own subject (note of OBS_PEP_001).
-- To confirm by someone who does credit work: whether an open award under OBS_PEP_007 is enough while the office still decides the renewal.
+- The claim names owners and controllers, but OBS_PEP_001 asks about the party, its directors and its senior managers: an owner is examined on its own subject (note of OBS_PEP_001).
+- To confirm by someone who does credit work: whether an open award under OBS_PEP_007 is enough, since it does not show who decides the renewal (note of OBS_PEP_005).
 
 ## Sources
 

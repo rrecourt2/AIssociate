@@ -15,7 +15,7 @@ An inference that must not be drawn is a conclusion that the record seems to inv
 
 **In the list and the tool today.** Each inference, with its guard:
 
-- A shared name is not a shared identity (paper, Annex A.3). The tool keys subjects by ID. The note of OBS_SANC_002 checks a name match against birth date, nationality and address.
+- A shared name is not a shared identity (paper, Annex A.3). The tool keys subjects by ID. Where two subjects that have not ended share a name, it prints each with its ID, as in "Cedar Foods Ltd (P-001)" (`name_of` in `aissociate/pages.py`; CHANGES.md, tool 0.11.0). The note of OBS_SANC_002 checks a name match against birth date, nationality and address.
 - Missing facilities leave coverage incomplete (paper, Annex A.3). OBS_DEBT_007 looks for unmentioned borrowings. The guide asks for the whole before a favourable answer.
 - Group cash is not the borrower's (paper, Annex A.2, A.3). OBS_GROUP_006 tests what stops cash moving up. See [Perimeter](perimeter.md).
 - Owning shares is not control or access to cash (paper, Annex A.2, A.3). `owns` and `controls` are separate kinds of link.

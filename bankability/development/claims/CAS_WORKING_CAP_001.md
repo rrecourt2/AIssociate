@@ -30,20 +30,20 @@ The lender relies on the party's stock and receivables being real, worth their v
 
 ## What we know
 
-**How it is tested today.** OBS_WC_001 opens the topic with the length of the cash cycle. Four tests are asked of every such party, none waiting for another: payment within terms (OBS_WC_002), receivables more than ninety days overdue (OBS_WC_005), advances not returned within a season (OBS_WC_009) and lines that end before the season turns to cash (OBS_WC_008). The two tests on stock, its count and value (OBS_WC_006) and its age (OBS_WC_007), are asked once OBS_VALUE_CHAIN_001 shows a business that holds stock.
+**How it is tested today.** OBS_WC_001 measures the cash cycle. Four tests wait for nothing: payment within terms (OBS_WC_002), receivables more than ninety days overdue (OBS_WC_005), advances not returned within a season (OBS_WC_009) and lines that end before the season turns to cash (OBS_WC_008). The two tests on stock, its count and value (OBS_WC_006) and its age (OBS_WC_007), are asked once OBS_VALUE_CHAIN_001 names one of six places in the value chain, such as manufacturer or trader.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, on the lender's repayment. OBS_WC_001 is [discovery](../concepts/discovery.md). OBS_WC_002, OBS_WC_005, OBS_WC_007 and OBS_WC_008 are [claim tests](../concepts/claim-test.md) of one part of the wording each. OBS_WC_006 is a [risk signal](../concepts/risk-signal.md): a count by the party's own staff alone is a no, yet the stock may exist. OBS_WC_009 is a risk signal too, because the claim does not name advances. Today an adverse answer to either marks the claim challenged.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, on the lender's repayment. OBS_WC_001 is [discovery](../concepts/discovery.md). OBS_WC_002, OBS_WC_005 and OBS_WC_007 are [claim tests](../concepts/claim-test.md) of one part of the wording each. OBS_WC_006 is a [risk signal](../concepts/risk-signal.md): a count by the party's own staff alone is a no, yet the stock may exist. OBS_WC_009 is a risk signal too, because the claim does not name advances. So is OBS_WC_008: its note makes a line that only comes up for review mid-season a yes, and the bank may keep it. Today an adverse answer to any of the three marks the claim challenged.
 
-**What its tests can and cannot establish.** The claim speaks of every item of stock and every receivable. Full coverage needs the ageing list and the stock list reconciled to the accounts at the seasonal peak, which the year-end hides. OBS_WC_002 takes an average, so a yes can hide large customers who pay late. OBS_WC_005 and OBS_WC_007 allow up to a tenth, so a favourable answer does not verify the whole set (paper, section 6).
+**What its tests can and cannot establish.** The claim speaks of all stock and receivables: full coverage needs the ageing list and the stock list reconciled to the accounts at the seasonal peak. OBS_WC_002 takes an average, which can hide a large customer who pays late. OBS_WC_005 and OBS_WC_007 allow up to a tenth, so a favourable answer does not verify the whole set (paper, section 6).
 
-**History.** OBS_WC_006 replaced a check on whether stock management is documented, which could not fail in a way that matters, and a check on growing receivables and stock moved to OBS_CHG_003 (CHANGES.md, version 4.0.1).
+**History.** OBS_WC_006 replaced a check on whether stock management is documented, which could not fail in a way that matters, and another check moved to OBS_CHG_003 in [CAS_CHANGES_001](CAS_CHANGES_001.md) (CHANGES.md, version 4.0.1).
 
 ## Assumptions and open points
 
 - Proposal: name advances to suppliers and farmers in the claim, or move OBS_WC_009 to [CAS_SUPPLIER_LINK_001](CAS_SUPPLIER_LINK_001.md).
 - Proposal: split OBS_WC_006, so that a missing independent count is a gap in [evidence quality](../concepts/evidence-quality.md) and a value above the price it can be sold for is the test.
-- The indicator has no mitigant: it does not ask about insurance of receivables, security over stock or a borrowing base.
-- A party that holds no stock and gives no credit still answers four tests.
+- Proposal: split OBS_WC_008, so that a line that falls due before the season turns to cash is a test and a line that only comes up for review is a signal.
+- No mitigant asks about insurance of receivables, security over stock or a borrowing base.
 - To confirm: the guides of a tenth overdue (OBS_WC_005) and a tenth of old stock (OBS_WC_007).
 
 ## Sources

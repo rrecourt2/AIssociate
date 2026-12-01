@@ -33,18 +33,17 @@ The lender relies on no one customer, contract or product carrying so much of th
 
 ## What we know
 
-**How it is tested today.** OBS_REV_001 asks whether the party sells today. A no leads to [CAS_FEASIBILITY_001](CAS_FEASIBILITY_001.md). Most checks wait for a yes. Asked either way, OBS_BUYER_CONC_001 finds a customer of about a tenth and calls for a `sells_to` link and leads to [CAS_OFFTAKER_CREDIT_001](CAS_OFFTAKER_CREDIT_001.md). OBS_REV_008 is asked either way too: it takes out the largest customer for twelve months and asks whether cash flow still covers debt service in the first full repayment year. A no to OBS_REV_008 or a yes to OBS_REV_003 opens one mitigant, OBS_REC_SECURITY_001, on backed receivables.
+**How it is tested today.** OBS_REV_001 asks whether the party sells today. A no leads to [CAS_FEASIBILITY_001](CAS_FEASIBILITY_001.md), and most checks wait for a yes. Two are asked either way. OBS_BUYER_CONC_001 finds a customer of about a tenth, calls for a `sells_to` link and leads to [CAS_OFFTAKER_CREDIT_001](CAS_OFFTAKER_CREDIT_001.md). OBS_REV_008 takes out the largest customer for twelve months and asks whether cash flow still covers the debt service of the first full repayment year. A no to OBS_REV_008 or a yes to OBS_REV_003 opens the one mitigant, OBS_REC_SECURITY_001, on backed receivables.
 
-**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), modelled, as in the paper's Example A. The shock is the loss of one customer, contract or product, or its failure to pay. The lender's repayment is at stake. OBS_REV_001, OBS_BUYER_CONC_001, OBS_REV_005 and OBS_PREPAY_001 are [discovery](../concepts/discovery.md). OBS_REV_008 is the [claim test](../concepts/claim-test.md). OBS_REV_003, OBS_REV_007, OBS_REV_004 and OBS_REC_GOV_001 are [risk signals](../concepts/risk-signal.md): concentration, a falling trend and slow state debtors leave the claim open. Today each marks it challenged. OBS_REC_SECURITY_001 is a [mitigant](../concepts/mitigant.md) test, a transfer.
+**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), modelled, as in the paper's Example A, with the lender's repayment at stake. The shock is the loss of one customer, contract or product, or its failure to pay. OBS_REV_001, OBS_REV_005 and OBS_PREPAY_001 are [discovery](../concepts/discovery.md). OBS_REV_008 is the [claim test](../concepts/claim-test.md). OBS_REV_003, OBS_REV_007, OBS_REV_004 and OBS_REC_GOV_001 are [risk signals](../concepts/risk-signal.md): concentration, a falling trend and slow state debtors leave the claim open. Today an adverse answer to each marks the claim challenged. OBS_BUYER_CONC_001 reads as a risk signal too, like the currency example (paper, section 6): its reason names OBS_REV_008 as the test. It is a question in the list and marks nothing. OBS_REC_SECURITY_001 is a [mitigant](../concepts/mitigant.md) test, a transfer.
 
-**What its tests can and cannot establish.** The claim speaks of a set: every customer, contract and product. OBS_REV_008 tests one member, the largest, which need not be the worst case. Example A tests each customer, largest exposures first. Nothing tests the loss of a product or a contract. The claim names a customer left unpaid, yet OBS_REV_008 does not count invoices already owed. Its yes/no hides the lowest cash balance. OBS_REC_SECURITY_001 protects what is owed, not lost sales.
+**What its tests can and cannot establish.** The claim speaks of a set. OBS_REV_008 tests one member, the largest, which need not be the worst case. Example A tests each customer, largest exposures first. No claim test covers the loss of a product or a contract. The claim names a customer left unpaid, yet OBS_REV_008 does not count invoices already owed, and its yes/no hides the lowest cash balance.
 
-**History.** OBS_BUYER_CONC_001 was a test that challenged almost every sound deal, and became a question. OBS_REV_008 tests instead whether the party could lose its largest customer for a year (CHANGES.md, version 4.0.1). An answer to OBS_REV_008 against the claim on today's debt is recorded at once (CHANGES.md, version 4.1.0).
+**History.** OBS_BUYER_CONC_001 was a test that challenged almost every sound deal, and became a question, with OBS_REV_008 as the test (CHANGES.md, version 4.0.1). An answer to OBS_REV_008 against the claim on today's debt is recorded at once (CHANGES.md, version 4.1.0).
 
 ## Assumptions and open points
 
-- Proposal: run OBS_REV_008 for each customer of about a tenth or more, as in Example A.
-- Proposal: count the customer's unpaid invoices as lost in OBS_REV_008, as in Example A.
+- Proposal: run OBS_REV_008 for each customer of about a tenth or more, and count its unpaid invoices as lost, as in Example A.
 - Proposal: a mitigant test for lost volume, such as funding drawable when needed (paper, Example A).
 - By its note, a party that sells all its output to one buyer fails OBS_REV_008, however sound the buyer.
 - To confirm: twelve months without replacement as the shock, a severity the paper leaves to the institution (paper, Annex A.1).
@@ -53,4 +52,3 @@ The lender relies on no one customer, contract or product carrying so much of th
 
 - Paper, section 5 (claim types), section 6 ("What a test can establish", Example A), Annex A.1 (rule 3).
 - CHANGES.md, versions 4.0.1 and 4.1.0.
-

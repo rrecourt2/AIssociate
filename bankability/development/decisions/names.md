@@ -23,6 +23,7 @@ The product is the AIssociate plugin. Bankability is the whole of the first part
 
 - Whether "DDQ" should replace "standard" in the tool's messages is for the owner to decide.
 - Plain English that reads generic: "analyst", not "officer"; "AI assistant", not "assistant".
+- Wordings on the pages of the claims that read as a development lender's: treatment as a preferred creditor ([Country](../claims/CAS_COUNTRY_RISK_001.md)), the lists of debarred firms of development banks ([Integrity record](../claims/CAS_KYC_AML_001.md)), the lender's risk category A, B, C or FI ([E&S screening](../claims/CAS_ES_SCREENING_001.md)), and climate finance under the lender's method ([Impact and additionality](../claims/CAS_IMPACT_001.md)). Whether they stay is for the owner to decide.
 - The stage title "Concept note" in the list, and the stage names "CIP" and "FP" in the guide and in the example institution, read as one institution's words. Whether they stay is for the owner to decide.
 
 ## Sources

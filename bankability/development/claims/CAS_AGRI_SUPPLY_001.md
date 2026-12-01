@@ -43,7 +43,7 @@ The lender relies on an agribusiness still paying its debt through a poor harves
 ## Assumptions and open points
 
 - Proposal: name OBS_PROJ_006, run on the season OBS_AGRI_004 finds, as this claim's test. OBS_PROJ_006 looks back five years and OBS_AGRI_004 ten.
-- Proposal: treat the five tests as risk signals that point to that test, without marking the claim challenged.
+- Proposal: treat the five tests as risk signals that point to that test, without marking the claim challenged. `tested_by` names only tests of the signal's own indicator, and the build refuses any other (CHANGES.md, standard 4.5.0), so OBS_PROJ_006 cannot be named from here.
 - Proposal: a mitigant after OBS_AGRI_002, OBS_AGRI_007 or OBS_AGRI_008 goes against the claim. Today they open none.
 - The claim names a rejected shipment, but rejection by a customer is asked in OBS_OPS_006 of [CAS_OPERATIONS_001](CAS_OPERATIONS_001.md).
 - To confirm: whether four fifths is the right guide in OBS_AGRI_002 and OBS_AGRI_005.

@@ -42,7 +42,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Litigation and disputes](claims/CAS_LITIGATION_001.md): The lender relies on no court case, claim or inquiry being able to take the cash or the assets that repay it.
 - [Shareholders](claims/CAS_OWNERSHIP_001.md): The lender relies on the party's shareholders staying in control for the life of the loan, deciding together, and leaving in the business what it earns.
 - [Political exposure](claims/CAS_PEP_001.md): The lender relies on any politically exposed person behind the party having wealth that can be explained, and on the business not living on what that person's office can give or take away.
-- [Sanctions](claims/CAS_SANCTIONS_001.md): The lender relies on not lending to anyone under sanctions, nor being repaid from business that sanctions touch.
+- [Sanctions](claims/CAS_SANCTIONS_001.md): The lender relies on not lending to anyone under sanctions, nor being repaid from business with anyone under sanctions.
 - [Source of the owners' funds](claims/CAS_SOURCE_OF_FUNDS_001.md): The lender relies on the owners' money in the business being theirs, from a named and lawful source that could have produced it.
 - [Management](claims/CAS_SUCCESSION_001.md): The lender relies on managers who have led a business like this one before, and on the business carrying on if any one of them leaves.
 
@@ -78,14 +78,14 @@ What is understood about each claim of the Bankability DDQ and about the concept
 ### Links
 
 - [Builder and operator](claims/CAS_BUILDER_OPERATOR_001.md): The lender relies on the firm that builds or runs the project to have done such work before, to be bound to do it here, and to pay or be replaced if it fails.
-- [Completion support](claims/CAS_COMPLETION_SUPPORT_001.md): The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until the project is proved complete.
+- [Completion support](claims/CAS_COMPLETION_SUPPORT_001.md): The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until it is proved complete.
 - [Material contract](claims/CAS_CONTRACT_REVIEW_001.md): The lender relies on a contract that the business cannot do without giving the party what the projections count on, for as long as the loan runs.
-- [Owner and group](claims/CAS_GROUP_LINK_001.md): The lender relies on the tie between an owner and the company it owns or sponsors to work for repayment: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained.
-- [The guarantee](claims/CAS_GUARANTEE_001.md): The lender relies on a guarantee it can call for the whole debt as soon as the borrower fails to pay.
+- [Owner and group](claims/CAS_GROUP_LINK_001.md): The lender relies on the tie between an owner and the company it owns or sponsors: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained.
+- [The guarantee](claims/CAS_GUARANTEE_001.md): The lender relies on being able to claim the guaranteed amount from the guarantor, in full, as soon as the borrower fails to pay.
 - [The guarantor's capacity](claims/CAS_GUARANTOR_CAPACITY_001.md): The lender relies on the guarantor having means of its own to pay the guaranteed amount in time once the borrower has failed.
 - [Key customer](claims/CAS_OFFTAKER_CREDIT_001.md): The lender relies on a large customer buying and paying until the loan is repaid, or on the seller finding other buyers if it stops.
 - [Other lenders](claims/CAS_OTHER_LENDERS_001.md): The lender relies on no other creditor of a party it counts on being able to take that party's cash or assets first, or force it into default, without the lender having a voice.
-- [Support between projects](claims/CAS_PORTFOLIO_SUPPORT_001.md): The lender to one project relies on cash from a second project of the same sponsor to cover a shortfall, paid before the owners take any.
+- [Support between projects](claims/CAS_PORTFOLIO_SUPPORT_001.md): The lender to one project relies on cash from a second project to cover a shortfall, paid before the owners take any.
 - [Related parties](claims/CAS_RELATED_PARTY_001.md): The lender relies on the party it counts on not to lose cash or value to its owners, its managers and the companies they control.
 - [Key supplier](claims/CAS_SUPPLIER_LINK_001.md): The buyer's production, and so its cash for repayment, relies on a supplier that keeps delivering, or on another source that takes over before production stops.
 - [Support undertaking](claims/CAS_SUPPORT_UNDERTAKING_001.md): A support undertaking that is not a guarantee counts as a second way out only when it binds its giver to a definite act that the lender can enforce in its own name until the loan is repaid.
@@ -96,10 +96,10 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Conditions and follow-up](claims/CAS_CONDITIONS_001.md): The lender relies on every point left open at approval being tied to a condition, a covenant or a dated action, and on each being met before the money moves or by its date.
 - [Covenants](claims/CAS_COVENANT_DESIGN_001.md): The lender relies on its covenants to warn it before cash runs short, to let it stop drawings and call the loan, and to keep cash and assets inside the borrower until then.
 - [Legal standing](claims/CAS_LEGAL_CAPACITY_001.md): The lender relies on each borrower and guarantor being a legal person that exists, is kept in order at its registry, is not in insolvency and has the power to take on what it signs.
-- [Asset given as security](claims/CAS_SECURITY_ASSET_001.md): *not written yet*
-- [Security in law](claims/CAS_SECURITY_LEGAL_001.md): *not written yet*
-- [Security package](claims/CAS_SECURITY_PACKAGE_001.md): *not written yet*
-- [Terms](claims/CAS_TERM_SHEET_001.md): *not written yet*
+- [Asset given as security](claims/CAS_SECURITY_ASSET_001.md): The lender relies on each asset given as security being the giver's to give, worth in a forced sale what the lender counts on, and open to the lender to take and sell.
+- [Security in law](claims/CAS_SECURITY_LEGAL_001.md): The lender relies on the law letting each kind of security in the package be created, made to hold against other creditors and enforced, and on lenders having in fact enforced such security there.
+- [Security package](claims/CAS_SECURITY_PACKAGE_001.md): The lender relies on the security, sold under pressure, bringing in enough to repay all it can be owed under the loan under review if the borrower's own cash flow fails.
+- [Terms](claims/CAS_TERM_SHEET_001.md): The lender relies on each instalment of the loan falling due after the cash to pay it has come in, and on the loan being paid off from that cash by its final maturity.
 
 ## Concepts
 
@@ -118,7 +118,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Evidence quality](concepts/evidence-quality.md): Evidence quality says how strong and how recent the evidence behind an answer is, against what is ideal at the stage of the deal.
 - [Fact and interpretation](concepts/fact-and-interpretation.md): The record keeps what a source says apart from what someone concludes from it.
 - [Falsification](concepts/falsification.md): Falsification is testing a claim about this business by looking for the evidence that would show it to be false, instead of inferring the truth from the category the business belongs to.
-- [Headline state](concepts/headline-state.md): A headline state is the one word that says where a check stands for a subject, with the details behind it a step away.
+- [Headline state](concepts/headline-state.md): A headline state is the one state that says where a check stands for a subject, with the details behind it a step away.
 - [Human review](concepts/human-review.md): Human review is the record of who checked an answer, when and on what scope, kept apart from who wrote it.
 - [Index and mapping](concepts/index-and-mapping.md): An index is a way into the record from where a reader starts, and not another assessment.
 - [Kinds of check](concepts/kinds-of-check.md): The kind of a check is the part it plays in testing a claim.
@@ -126,7 +126,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Layers](concepts/layers.md): Every indicator belongs to one of four layers that are kept apart: the deal, each party on its own, the links, and the facility.
 - [Materiality](concepts/materiality.md): Materiality says whether a risk matters for this deal: material, immaterial or uncertain.
 - [Measurement](concepts/measurement.md): A measurement is a value with its subject, definition, unit, date or period and reporting boundary.
-- [Mitigant](concepts/mitigant.md): A mitigant changes what happens if things go wrong.
+- [Mitigant](concepts/mitigant.md): A mitigant limits the damage if a risk comes true.
 - [Objective](concepts/objective.md): The objective of a claim is the aim or the obligation the claim is about, and whose it is.
 - [Own word](concepts/own-word.md): Own word is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated.
 - [Perimeter](concepts/perimeter.md): The perimeter is the party or group whose cash repays the loan, and the business and its money are examined once, there.
@@ -147,15 +147,21 @@ What is understood about each claim of the Bankability DDQ and about the concept
 
 ## Decisions
 
+- [A contradicted source reopens what else rests on it](decisions/a-contradicted-source.md): When a fact gives way to a fact from another source that answers a check differently, each claim with a test that rests on the first source is to look at again.
+- [A risk signal names the test that settles it](decisions/a-risk-signal-names-its-test.md): A test of the list can be marked as a risk signal.
 - [A small tool](decisions/a-small-tool.md): The tool never passes 3,000 lines of Python, and ideally stays well under.
+- [A check opens on what is discovered, not on the kind of credit](decisions/activation-by-feature.md): The list opens 19 of its 70 claims on one answer: the kind of credit.
+- [Coverage of a set is not built yet](decisions/coverage-is-not-built-yet.md): An answer carries no coverage.
 - [A wiki of the development, with a page for every claim](decisions/development-wiki.md): The development of Bankability has a wiki of its own, with a page for every indicator and for many of the concepts.
 - [Earlier choices that stand](decisions/earlier-choices.md): Four choices from earlier rounds stand, and are not reopened unless the owner asks.
 - [The work feeds back into the paper](decisions/feedback-on-the-paper.md): After each change to the Bankability DDQ, the owner gets feedback on the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper should say differently.
+- [Human review waits for three answers](decisions/human-review-waits-for-three-answers.md): Human review as a state of its own is designed and not built.
 - [An index and a mapping are the same kind of thing, in one folder](decisions/indexes-and-mappings-in-one-folder.md): A mapping is an index: a way into the same claims and tests from somewhere else, such as a data room, a memo template or an outside framework.
 - [A limit on unconditional checks](decisions/limit-on-unconditional-checks.md): At most 220 checks of the common list carry no condition, so that the list grows by conditional checks only.
 - [Limits on the list](decisions/limits-on-the-list.md): The common list holds at most 1,200 checks in at most 100 claims.
 - [Most checks are conditional](decisions/most-checks-are-conditional.md): Most checks of the list are conditional: a check is not put in front of the AI assistant until something calls for it.
 - [Names](decisions/names.md): The product is the AIssociate plugin.
+- [No check waits merely for another check](decisions/no-check-waits-for-another.md): The list uses no `after`, and a check that waits can always be answered.
 - [No wholesale regeneration](decisions/no-wholesale-regeneration.md): The list is changed in place, one idea at a time.
 - [One repository with two parts](decisions/one-repository-two-parts.md): Bankability and AIssociate live in one repository, as two visible parts: `bankability/` on one side, and the tool, the guide and the examples on the other.
 - [The ontology stays small, in one flat folder](decisions/ontology-one-flat-folder.md): `bankability/ontology/` holds the part of the ontology that is written down as data, which today is three lists: the kinds of subject, the types of link between subjects, and the kinds of source.
@@ -166,12 +172,15 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [The methodology leads](decisions/the-methodology-leads.md): The methodology paper guides the list, and the list does not narrow the paper.
 - [The methodology develops the ontology](decisions/the-ontology-follows-the-methodology.md): The ontology is not a project of its own, and it must not be overdone.
 - [The parts stay tied](decisions/the-parts-stay-tied.md): Some fields in the three lists of the ontology point at checks and at the data room, and they stay as they are.
+- [The type of a claim stays a reading](decisions/the-type-of-a-claim-stays-a-reading.md): The list does not record whether a claim is a necessary condition, a robustness claim or an outcome target.
 - [The trials stay private](decisions/trials-stay-private.md): The trials on real companies are never committed.
+- [Who is asked stays with the pillar](decisions/who-is-asked-stays-with-the-pillar.md): `asked_of` stays on the pillar: the business and its money are asked once, of the perimeter, and governance of each legal entity.
 
 ## Research
 
+- [What the pages propose](research/proposals-by-theme.md): This page counts the proposals on the pages of the claims and the concepts by theme.
 - [Reference standards](research/reference-standards.md): The reference standards are the outside standards that the paper names as possible sources of definitions for the common model.
 
-## Other pages
+## Feedback on the paper
 
 - [Feedback on the methodology paper](paper-feedback.md): What the work on the list and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently.

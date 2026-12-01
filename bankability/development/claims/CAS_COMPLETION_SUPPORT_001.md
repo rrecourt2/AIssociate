@@ -7,7 +7,7 @@ about: CAS_COMPLETION_SUPPORT_001
 
 ## What it is
 
-The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until the project is proved complete. A trigger the giver can argue about, a cap below a plausible overrun, a release on the word of the supported party, or a promise the lender cannot enforce shows it wrong.
+The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until it is proved complete. A trigger the giver can argue about, a cap below a plausible overrun, a release on the word of the supported party, or a promise the lender cannot enforce shows it wrong.
 
 ## At a glance
 
@@ -27,19 +27,19 @@ The lender relies on a sponsor or another giver who has promised to pay or to ac
 
 ## What we know
 
-**How it is tested today.** The claim is asked of each `completion_support` link. A yes to OBS_ECON_008 in CAS_ENERGY_CONSTRUCTION_001 calls for such a link, and a yes to OBS_GROUP_002 calls for it or for a guarantee or support link. All five checks are tests, with no condition and no mitigant. "Unclear" goes against the claim for the triggers (OBS_COMPSUPPORT_002) and for the end (OBS_COMPSUPPORT_003). A release that needs neither an independent engineer's certificate nor the lender's approval goes against it in OBS_COMPSUPPORT_004. OBS_COMPSUPPORT_006 sets the cap against the engineer's downside case. A yes to OBS_COMPSUPPORT_005 leads to CAS_GUARANTOR_CAPACITY_001.
+**How it is tested today.** It is asked of each `completion_support` link, which a yes to OBS_ECON_008 calls for, and a yes to OBS_GROUP_002 can call for. All five checks are tests, with no condition and no mitigant. "Unclear" goes against the claim for the triggers (OBS_COMPSUPPORT_002) and for the end (OBS_COMPSUPPORT_003). A release that needs neither an independent engineer's certificate nor the lender's approval goes against it in OBS_COMPSUPPORT_004. OBS_COMPSUPPORT_006 sets the cap against the engineer's downside case. A yes to OBS_COMPSUPPORT_005 leads to CAS_GUARANTOR_CAPACITY_001.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed for the terms and modelled for the overrun. The lender's repayment before completion is at stake. OBS_COMPSUPPORT_005 and OBS_COMPSUPPORT_006 are [claim tests](../concepts/claim-test.md), and OBS_COMPSUPPORT_004 is one if "proved complete" means proved to someone other than the supported party. OBS_COMPSUPPORT_002 and OBS_COMPSUPPORT_003 are [discovery](../concepts/discovery.md) with a [risk signal](../concepts/risk-signal.md): an unclear trigger or end leaves the giver bound, but open to argument. Today both mark the claim challenged.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed for the terms and modelled for the overrun. The lender's repayment before completion is at stake. OBS_COMPSUPPORT_005 and OBS_COMPSUPPORT_006 are [claim tests](../concepts/claim-test.md). OBS_COMPSUPPORT_002, OBS_COMPSUPPORT_003 and OBS_COMPSUPPORT_004 are [risk signals](../concepts/risk-signal.md) that also record the terms: a giver with an unclear trigger or end, or released on the project's own certificate, can still be bound until completion is proved. Today each marks the claim challenged.
 
-**What its tests can and cannot establish.** None asks whether the giver can pay: CAS_GUARANTOR_CAPACITY_001 does. OBS_COMPSUPPORT_006 holds against one engineer's downside case, or the budget's contingency where there is none, a severity the paper leaves to the institution (paper, Annex A.1 rule 3). A choice of many hides whether the proofs in OBS_COMPSUPPORT_004 are all required or alternatives. A no to OBS_COMPSUPPORT_005 hides which of its three conditions failed.
+**What its tests can and cannot establish.** None asks whether the giver can pay: CAS_GUARANTOR_CAPACITY_001 does. OBS_COMPSUPPORT_006 holds against one engineer's downside case, or the budget's contingency where there is none, a severity the paper leaves to the institution (paper, Annex A.1 rule 3). OBS_COMPSUPPORT_004 records each proof that is required, and cannot say that two are alternatives. A no to OBS_COMPSUPPORT_005 hides which of its three conditions failed.
 
 **History.** A check of version 3 was dropped in version 4.0.1, because the kind of link says what it asked. Since 4.1.0 the link gives its role, and is asked these checks, only where it points at a facility or a project (CHANGES.md, versions 4.0.1 and 4.1.0).
 
 ## Assumptions and open points
 
-- Proposal: let OBS_COMPSUPPORT_003 go against the claim on release at the start of commercial operation, which its own note says is too early.
+- Proposal: let OBS_COMPSUPPORT_003 also flag `commercial_operation_date`, a release that its own note says comes too early.
 - Proposal: record alternative proofs in OBS_COMPSUPPORT_004 as the weakest of them.
-- Several sponsors that each support a share: the cap of one link is set against the whole overrun. To confirm how this is answered.
+- Our reading: where several sponsors each support a share, OBS_COMPSUPPORT_006 sets the cap of one link against the whole overrun. To confirm.
 - To confirm: the engineer's downside case as the measure of a plausible overrun.
 
 ## Sources

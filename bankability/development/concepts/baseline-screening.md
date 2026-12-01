@@ -17,7 +17,7 @@ Baseline screening is the set of checks that carry no condition and are asked of
 
 | Pillar | Checks | Without a condition |
 |---|---|---|
-| The deal | 42 | 32 |
+| The opportunity | 42 | 32 |
 | Environment | 32 | 9 |
 | Business | 81 | 8 |
 | People and governance | 74 | 38 |
@@ -27,7 +27,7 @@ Baseline screening is the set of checks that carry no condition and are asked of
 | Links | 100 | 57 |
 | The facility | 61 | 20 |
 
-Of the 205, 51 are asked of the deal itself, 92 of whoever holds a role, 56 of each link of a kind, and 6 of each subject of a kind. The checks of CAS_GUARANTEE_001 carry no condition, and are asked only where a `guarantees` link points at the loan under review. In the invented Cedar Foods deal, 154 of the 205 are asked, in 183 rows. 29 rows wait for the guarantor, P-002, to be named, and OBS_WAYOUT_006 waits for the answers it names in `after`.
+Of the 205, 51 are asked of the deal itself, 92 of whoever holds a role, 56 of each link of a kind, and 6 of each subject of a kind. Eight of the nine checks of CAS_GUARANTEE_001 carry no condition, and are asked only where a `guarantees` link points at the loan under review. In the invented Cedar Foods deal, 154 of the 205 are asked, in 183 rows. 29 rows wait for the guarantor, P-002, to be named. None waits for an earlier answer.
 
 The limit of 220 is proposed: see [A limit on unconditional checks](../decisions/limit-on-unconditional-checks.md) and [Most checks are conditional](../decisions/most-checks-are-conditional.md).
 
@@ -40,5 +40,5 @@ The limit of 220 is proposed: see [A limit on unconditional checks](../decisions
 
 - Paper, section 3 and Annex A.1 (rule 4)
 - `bankability/README.md`, "Limits"
-- `aissociate/standard.json`, counted on 30 November 2026
+- `aissociate/standard.json`, standard 4.5.0, counted on 1 December 2026
 - `aissociate/assess.py`: `targets`, `assess`

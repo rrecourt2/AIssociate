@@ -15,7 +15,7 @@ A measurement is a value with its subject, definition, unit, date or period and 
 
 **In the list and the tool today.** A fact can carry `label`, `value`, `unit` and `as_of`, and its subject is `about` (`aissociate/store.py`, `TABLES`). `as_of` is one date, and `unit` is free text. No field holds the definition, period, boundary or precision, or says whether a value is actual, forecast, scenario or target.
 
-Where several facts answer one check for one subject, those with the latest `as_of` answer it. Different values at the same date, or a disputed fact, make the check contested (`aissociate/assess.py`, `answered_row`). A figure at a later date replaces nothing: both stay current (`docs/design.md`, section 5.2).
+Where several facts answer one check for one subject, those with the latest `as_of` answer it, and a condition on that check goes by them too (`answers` in `aissociate/assess.py`; CHANGES.md, tool 0.11.0). Different values at the same date, or a disputed fact, make the check contested (`aissociate/assess.py`, `answered_row`). A figure at a later date replaces nothing: both stay current (`docs/design.md`, section 5.2).
 
 All 53 checks that take a number have a `unit`: 35 in percent, 11 in currency.
 

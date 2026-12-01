@@ -35,21 +35,21 @@ The lender relies on a bank or other lending institution having enough liquid mo
 
 **How it is tested today.** OBS_FIL_001, due at screening, and OBS_FIL_005 describe the cushion and the share owed to other banks. Six tests follow, none waiting for another: the regulator's ratios at every reporting date (OBS_FIL_006), depositor concentration (OBS_FIL_002), loans against funding that stays (OBS_FIL_003), wholesale funding due within the year against unpledged liquid assets (OBS_FIL_007), the open currency position (OBS_FIL_008) and the record with its own lenders (OBS_FIL_009). An adverse answer to one of the first four opens access to the central bank (OBS_FIL_004). A breach under OBS_FIL_009 opens the lenders' written cure or waiver (OBS_FIL_010).
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), to be tested by a model, for the lender's repayment. OBS_FIL_001 and OBS_FIL_005 are [discovery](../concepts/discovery.md). All six tests are [risk signals](../concepts/risk-signal.md): each leaves the claim possibly true. Today their adverse answer marks the claim challenged. OBS_FIL_007 comes nearest, but leaves out the loan repayments that come in. The paper says a shortfall is shown only by setting scheduled loan receipts against funding payments under stated assumptions (paper, section 5), and no check does that. OBS_FIL_004 tests a buffer and OBS_FIL_010 a remedy, as [mitigants](../concepts/mitigant.md).
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), to be tested by a model, for the lender's repayment. OBS_FIL_001 and OBS_FIL_005 are [discovery](../concepts/discovery.md). All six tests are [risk signals](../concepts/risk-signal.md): each leaves the claim possibly true. Today their adverse answer marks the claim challenged. OBS_FIL_007 comes nearest, but leaves out the loan repayments that come in. A shortfall needs scheduled loan receipts set against funding payments under stated assumptions (paper, section 5), and no check does that. OBS_FIL_004 tests a buffer and OBS_FIL_010 a remedy, as [mitigants](../concepts/mitigant.md).
 
-**What its tests can and cannot establish.** Every favourable answer is a ratio at a date, and most rest on the same prudential returns, which are not independent confirmations (paper, section 6). The claim speaks of each currency it owes, a set: only the note of OBS_FIL_007 asks to record foreign-currency funding and liquid assets apart. OBS_FIL_004 answers no shortage of foreign currency, as its note says.
+**What its tests can and cannot establish.** Most favourable answers rest on figures at reporting dates, and several can rest on the same prudential return, so they are not independent confirmations (paper, section 6). The claim speaks of each currency it owes, a set: only the note of OBS_FIL_007 asks to record foreign-currency funding and liquid assets apart. OBS_FIL_004 answers no shortage of foreign currency, as its note says.
 
 **History.** OBS_FIL_009 was added by the two reviews of version 4 (CHANGES.md, version 4.0.1).
 
 ## Assumptions and open points
 
 - Proposal: add a claim test that sets maturing assets against maturing funding, month by month, for each main currency, under a run-off the institution chooses.
-- Proposal: let the six risk signals open that test and OBS_FIL_004 without marking the claim challenged.
+- Proposal: once that test exists, mark the six as signals with `tested_by` naming it, as OBS_FX_008 is marked (CHANGES.md, version 4.5.0). None can be marked today: the build refuses a signal with no test of its own indicator.
 - OBS_FIL_008 measures a loss of capital ([CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md)), and its note overlaps OBS_FIP_009 in [CAS_FI_PORTFOLIO_001](CAS_FI_PORTFOLIO_001.md).
 - To confirm: the guides of twenty depositors and a quarter (OBS_FIL_002) and a fifth of capital (OBS_FIL_008).
 
 ## Sources
 
 - Paper, section 5 (claim types, the liquidity shortfall), section 6 ("What a test can establish").
-- CHANGES.md, version 4.0.1.
+- CHANGES.md, versions 4.0.1 and 4.5.0.
 

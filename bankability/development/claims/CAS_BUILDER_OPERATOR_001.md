@@ -7,7 +7,7 @@ about: CAS_BUILDER_OPERATOR_001
 
 ## What it is
 
-The lender relies on the firm that builds or runs the project to have done such work before, to be bound to do it here, and to pay or be replaced if it fails. A firm without a record of comparable work, an operator free to leave before the loan is repaid, or a contract under which a failing firm cannot be removed shows it wrong.
+The lender relies on the firm that builds or runs the project to have done such work before, to be bound to do it here, and to pay or be replaced if it fails. A firm without a record of comparable work, an operator free to leave before the loan is repaid, or a failing firm that can neither be made to pay nor be replaced shows it wrong.
 
 ## At a glance
 
@@ -30,23 +30,23 @@ The lender relies on the firm that builds or runs the project to have done such 
 
 ## What we know
 
-**How it is tested today.** The claim is asked of each `builds` and `operates` link (FRAMEWORK.md, section 4). No question opens it: the six tests are open at once, OBS_BUILDOP_003 for a builder only and OBS_BUILDOP_004 for an operator only. A no to OBS_BUILDOP_001 or OBS_BUILDOP_002 opens OBS_BUILDOP_007, on callable security, which leads to CAS_GUARANTOR_CAPACITY_001 for a parent's guarantee. A yes to OBS_BUILDOP_006, a firm in the sponsor's group, calls for the ownership link, leads to CAS_RELATED_PARTY_001 and opens OBS_BUILDOP_008. A test lost on OBS_BUILDOP_003, OBS_BUILDOP_004 or OBS_BUILDOP_005 opens no mitigant.
+**How it is tested today.** It is asked of each `builds` and `operates` link (FRAMEWORK.md, section 4). No question opens it: the six tests are open at once, OBS_BUILDOP_003 for a builder only and OBS_BUILDOP_004 for an operator only. A no to OBS_BUILDOP_001 or OBS_BUILDOP_002 opens OBS_BUILDOP_007, on callable security, and a yes to it leads to CAS_GUARANTOR_CAPACITY_001. A yes to OBS_BUILDOP_006, a firm in the sponsor's group, calls for an `owns`, `controls` or `member_of` link, leads to CAS_RELATED_PARTY_001 and opens OBS_BUILDOP_008. A test lost on OBS_BUILDOP_003, OBS_BUILDOP_004 or OBS_BUILDOP_005 opens no mitigant.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's repayment is at stake, and before completion it rests on the builder. OBS_BUILDOP_001, OBS_BUILDOP_004 and OBS_BUILDOP_005 are [claim tests](../concepts/claim-test.md): each answers one part of the claim. OBS_BUILDOP_002, OBS_BUILDOP_003 and OBS_BUILDOP_006 are [risk signals](../concepts/risk-signal.md): each leaves the claim possibly true. Today each marks the claim challenged. OBS_BUILDOP_007 and OBS_BUILDOP_008 are [mitigant](../concepts/mitigant.md) tests.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's repayment is at stake. OBS_BUILDOP_001 and OBS_BUILDOP_004 are [claim tests](../concepts/claim-test.md). OBS_BUILDOP_002, OBS_BUILDOP_003, OBS_BUILDOP_005 and OBS_BUILDOP_006 are [risk signals](../concepts/risk-signal.md). The claim says "pay or be replaced", so a firm that cannot be removed can still be made to pay. Today each marks the claim challenged. OBS_BUILDOP_007 and OBS_BUILDOP_008 are [mitigant](../concepts/mitigant.md) tests.
 
-**What its tests can and cannot establish.** OBS_BUILDOP_001 speaks of a set: the firm's comparable jobs in five years. One called bond or unfinished job is a no, so a yes needs every such job found. The firm's reference list is its [own word](../concepts/own-word.md) until a client, a lender or an engineer confirms it, and a search that finds nothing counts only within its scope (paper, section 6). OBS_BUILDOP_002 sets net worth against the liability cap, not against the lender's loss. A yes to OBS_BUILDOP_005 does not show that another firm could take over.
+**What its tests can and cannot establish.** OBS_BUILDOP_001 speaks of a set: the firm's comparable jobs in five years. One called bond or unfinished job is a no, so a yes needs every such job found. Its own list of references is its [own word](../concepts/own-word.md), and a search that finds nothing counts only within its scope (paper, section 6). OBS_BUILDOP_002 sets net worth against the liability cap, not against the lender's loss. A yes to OBS_BUILDOP_005 does not show that another firm could take over.
 
-**History.** A check of version 3 is asked here, as OBS_BUILDOP_001, since version 4.0.1. In version 4.2.0 the two links were limited to a firm that works for the owner under a contract (CHANGES.md, versions 4.0.1 and 4.2.0).
+**History.** Since version 4.2.0 the descriptions of the two links say that they are for a firm that works for the owner under a contract (CHANGES.md, version 4.2.0).
 
 ## Assumptions and open points
 
-- Proposal: treat OBS_BUILDOP_002, OBS_BUILDOP_003 and OBS_BUILDOP_006 as risk signals that open a test.
+- Our reading: no claim test asks whether a failing firm can be made to pay or be replaced.
+- Proposal: add such a test, and name it in `tested_by` of the four risk signals to mark them (CHANGES.md, standard 4.5.0).
 - Delay damages against debt service are asked only in CAS_ENERGY_CONSTRUCTION_001 (OBS_ECON_004).
-- Disbursement against an independent engineer's certificates is not asked (CHANGES.md, version 4.0.1, known gaps).
 - To confirm: five years, "about the same size" and three times the liability cap as guides.
 
 ## Sources
 
 - Paper, sections 5 and 6.
 - FRAMEWORK.md, section 4.
-- CHANGES.md, versions 4.0.1 and 4.2.0.
+- CHANGES.md, versions 4.2.0 and 4.5.0.

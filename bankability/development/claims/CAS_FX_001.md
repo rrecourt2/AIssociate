@@ -36,19 +36,19 @@ The lender relies on the party still servicing its debt after the currency it ea
 
 ## What we know
 
-**How it is tested today.** OBS_FX_001 opens the revenue side and OBS_FX_007 the cost side. OBS_FX_008 and OBS_FX_CAPEX_001 are asked whatever these say (FRAMEWORK.md, section 6). A yes to OBS_FX_008 opens OBS_FX_009, a fall as deep as the worst twelve months of the last ten years. An adverse answer to OBS_FX_INPUT_001, OBS_FX_008 or OBS_FX_CAPEX_001 opens the four hedging checks; pass-through (OBS_FX_PASSTHROUGH_001) follows the first two only. No mitigant waits for OBS_FX_009.
+**How it is tested today.** OBS_FX_001 opens the revenue side, OBS_FX_007 the cost side. OBS_FX_008 and OBS_FX_CAPEX_001 are asked whatever these say, so the topic does not close on one answer (FRAMEWORK.md, section 6). A yes to OBS_FX_008 opens OBS_FX_009, a fall as deep as the worst of the last ten years. OBS_FX_008 is a signal with OBS_FX_009 in `tested_by`: its yes leaves the claim not tested or standing so far, and `status` prints "Risk signal" until OBS_FX_009 is answered on more than someone's own word (CHANGES.md, version 4.5.0). An adverse answer to OBS_FX_INPUT_001, OBS_FX_008 or OBS_FX_CAPEX_001 opens the four hedging checks; pass-through (OBS_FX_PASSTHROUGH_001) follows the first two only. No mitigant waits for OBS_FX_009.
 
-**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), modelled, on the lender's repayment. OBS_FX_001, OBS_FX_002, OBS_FX_003 and OBS_FX_007 are [discovery](../concepts/discovery.md). OBS_FX_008, OBS_FX_INPUT_001 and OBS_FX_CAPEX_001 are [risk signals](../concepts/risk-signal.md): the claim can hold with a mismatch. Today their adverse answer marks the claim challenged, for OBS_FX_008 by design, so that the mitigants are asked (CHANGES.md, version 4.0.1). OBS_FX_009 is the one [claim test](../concepts/claim-test.md). The hedging checks and pass-through are [mitigant](../concepts/mitigant.md) tests.
+**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), modelled, on repayment. OBS_FX_001, OBS_FX_002, OBS_FX_003 and OBS_FX_007 are [discovery](../concepts/discovery.md). OBS_FX_008, OBS_FX_INPUT_001 and OBS_FX_CAPEX_001 are [risk signals](../concepts/risk-signal.md): the claim can hold with a mismatch. Only OBS_FX_008 is marked one; an adverse answer to the other two still marks the claim challenged. OBS_FX_009 is the one [claim test](../concepts/claim-test.md). The other five are [mitigant](../concepts/mitigant.md) tests.
 
-**What its tests can and cannot establish.** A yes to OBS_FX_009 holds for one shock. It says nothing of a deeper fall, and the yes/no hides the headroom and the point of failure. OBS_FX_008 takes all debt together; only OBS_HEDGE_004 asks currency by currency. No check reruns OBS_FX_009 with the hedges counted, as the paper's mitigant test does (paper, section 6).
+**What its tests can and cannot establish.** A yes to OBS_FX_009 holds for one shock, and hides the headroom and the point of failure. OBS_FX_008 takes all debt together; only OBS_HEDGE_004 goes currency by currency. No check reruns OBS_FX_009 with hedges counted, as the paper's mitigant test does (paper, section 6).
 
-**History.** OBS_FX_009 was added, and OBS_FX_002 became a question because it challenged almost every sound deal (CHANGES.md, version 4.0.1). After a trial challenged the claim on one very small foreign loan, OBS_FX_008 asks about "about a tenth" of the debt (CHANGES.md, version 4.1.0).
+**History.** OBS_FX_009 was added, and OBS_FX_002 became a question because it challenged almost every sound deal (CHANGES.md, version 4.0.1). After a trial challenged the claim on one very small loan, OBS_FX_008 asks about "about a tenth" of the debt (CHANGES.md, version 4.1.0). Its yes marked the claim challenged by design until it became a signal (CHANGES.md, version 4.5.0).
 
 ## Assumptions and open points
 
-- The paper lets the size of a mismatch guide priority, not exclusion (paper, section 6). Below a tenth, OBS_FX_008 is a no and OBS_FX_009 is not asked.
-- An exporter with debt in the currency it earns has no test of what a rise of the local currency does to its margin. The list names this gap (CHANGES.md, version 4.0.1).
-- Proposal: let the three risk signals open OBS_FX_009 and the mitigants without marking the claim challenged.
+- Size should guide priority, not exclusion (paper, section 6), yet below a tenth OBS_FX_008 is a no and OBS_FX_009 is not asked.
+- A rise of the local currency against revenue earned in a foreign currency is not tested. The list names this gap (CHANGES.md, version 4, "Known gaps").
+- Proposal: mark OBS_FX_INPUT_001 and OBS_FX_CAPEX_001 as signals too. Each first needs a test of its own: OBS_FX_009 does not move input costs or committed purchases.
 - Proposal: open the mitigants on an adverse OBS_FX_009, rerun it with hedges and pass-through counted, and record the fall at which cover fails.
 - To confirm: the guides in OBS_FX_008, OBS_FX_INPUT_001, OBS_HEDGE_004 and OBS_HEDGE_003.
 
@@ -56,5 +56,5 @@ The lender relies on the party still servicing its debt after the currency it ea
 
 - Paper, section 5 (claim types), section 6 (the currency table, "What a test can establish").
 - FRAMEWORK.md, section 6.
-- CHANGES.md, versions 4.0.1 and 4.1.0.
+- CHANGES.md, versions 4.0.1, 4.1.0 and 4.5.0, and the version 4 section "Known gaps".
 

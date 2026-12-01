@@ -41,12 +41,12 @@ The lender relies on the party still servicing its debt if interest rates rise o
 
 ## Assumptions and open points
 
-- Proposal: add a claim test of debt service after the price move used in OBS_PRICE_002, and let OBS_PRICE_002 open it without marking the claim challenged.
+- Proposal: add a claim test of debt service after the price move used in OBS_PRICE_002, and mark OBS_PRICE_002 as a signal with `tested_by` naming it, as OBS_FX_008 is marked (CHANGES.md, version 4.5.0).
 - Proposal: for a party whose stock is financed with floating-rate or short-term debt, test a rise in rates and a fall in the price together.
 - To confirm: the guides of three percentage points (OBS_RATE_002) and a move of a fifth (OBS_PRICE_002).
 
 ## Sources
 
 - Paper, section 5 (claim types), section 6 (the five kinds, "What a test can establish"), Annex A.1 (rule 3).
-- CHANGES.md, version 4.1.0.
+- CHANGES.md, versions 4.1.0 and 4.5.0.
 

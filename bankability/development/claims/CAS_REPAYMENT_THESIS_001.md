@@ -32,13 +32,13 @@ The lender relies on knowing whose cash flow repays the loan, on a second source
 
 ## What we know
 
-**How it is tested today.** OBS_WAYOUT_001 names the first way out and calls for a `borrows` or `relies_on` link to whoever earns the cash. OBS_WAYOUT_002, OBS_WAYOUT_004 and OBS_WAYOUT_005 ask how such businesses fail, what the first way out assumes, and what the second is. Three tests wait for no other answer: OBS_WAYOUT_003, OBS_CASHFLOW_BASIS_001 on `projected` and OBS_COLLATERAL_001 on `unsecured`. OBS_WAYOUT_006 waits for OBS_WAYOUT_001 and OBS_WAYOUT_005, and asks whether the second way out still repays if the first fails for its most likely reason. An adverse answer to OBS_WAYOUT_003 opens OBS_WAYOUT_MIT_002, and one to any of the other three tests opens OBS_WAYOUT_MIT_001.
+**How it is tested today.** OBS_WAYOUT_001 names the first way out and calls for a `borrows` or `relies_on` link to whoever earns the cash. OBS_WAYOUT_002, OBS_WAYOUT_004 and OBS_WAYOUT_005 ask how such businesses fail, what the first way out assumes, and what the second is. The four tests wait for no other answer: OBS_WAYOUT_003, OBS_CASHFLOW_BASIS_001 on `projected`, OBS_COLLATERAL_001 on `unsecured`, and OBS_WAYOUT_006, which asks whether the second way out still repays if the first fails for its most likely reason. An adverse answer to OBS_WAYOUT_003 opens OBS_WAYOUT_MIT_002, and one to any of the other three tests opens OBS_WAYOUT_MIT_001.
 
 **In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md) about the lender's repayment, observed and modelled. The four questions are [discovery](../concepts/discovery.md). OBS_WAYOUT_006 is the [claim test](../concepts/claim-test.md). OBS_WAYOUT_003, OBS_CASHFLOW_BASIS_001 and OBS_COLLATERAL_001 are [risk signals](../concepts/risk-signal.md): cash earned in a subsidiary, a projected first way out or an unsecured loan with a sound guarantor can each leave the claim true. Today an adverse answer to any of them marks the claim challenged. OBS_WAYOUT_MIT_001 tests a transfer, and OBS_WAYOUT_MIT_002 a remedy.
 
 **What its tests can and cannot establish.** OBS_WAYOUT_006 tests one cause of failure, as the analyst names it. The claim speaks of every cause, so a yes leaves the others untested (paper, section 6). The yes or no also hides the margin (paper, Annex A.1, rule 6).
 
-**History.** In the first trial, the reviewer judged the challenge to this claim justified (CHANGES.md, version 4.1.0). OBS_COLLATERAL_001 goes against the claim in many sound deals by design (CHANGES.md, version 4.0.1).
+**History.** In the first trial, the reviewer judged the challenge to this claim justified (CHANGES.md, version 4.1.0). OBS_COLLATERAL_001 goes against the claim in many sound deals by design (CHANGES.md, version 4.0.1). Until version 4.5.0, OBS_WAYOUT_006 waited for OBS_WAYOUT_001 and OBS_WAYOUT_005 through `after`, the only use of that field in the list. It is now open from the start, and its note still says to name the most likely reason first (CHANGES.md, standard 4.5.0).
 
 ## Assumptions and open points
 
@@ -51,4 +51,4 @@ The lender relies on knowing whose cash flow repays the loan, on a second source
 ## Sources
 
 - Paper, section 6 ("What a test can establish"), worked example A, Annex A.1 (rules 1 and 6).
-- CHANGES.md, versions 4.0.1 and 4.1.0.
+- CHANGES.md, versions 4.0.1, 4.1.0 and 4.5.0.

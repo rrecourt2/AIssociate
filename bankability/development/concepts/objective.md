@@ -17,9 +17,9 @@ The objective of a claim is the aim or the obligation the claim is about, and wh
 
 ## Assumptions and open points
 
-- Harm to workers or neighbours counts in CAS_SOCIAL_001 only through its effect on the party or the lender. The paper treats worker safety as mattering whatever its effect on returns (paper, section 6, the worker safety example).
+- A reading: CAS_SOCIAL_001 says that workers are employed lawfully and safely, and gives as the reason that a strike, protest or sanction could stop operations or discredit the lenders. The paper treats worker safety as mattering whatever its effect on returns (paper, section 6, worked example B).
 - `bankability/indexes/` holds no index of objectives, only the data room. See [Index and mapping](index-and-mapping.md).
-- Proposal: tag the five `es_impact` claims with their objective, and see whether CAS_SOCIAL_001 needs a second claim written from the workers' side.
+- Proposal: tag the five `es_impact` claims with their objective, and see on Cedar Foods whether the AI assistant reads a challenge on them differently.
 
 ## Sources
 

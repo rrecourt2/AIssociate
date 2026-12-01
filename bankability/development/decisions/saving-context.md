@@ -15,7 +15,7 @@ What the AI assistant has to read depends on what the deal needs now, not on how
 
 **Decided by the owner.** Recorded on 29 November 2026.
 
-**Why.** The paper points the same way: the wiki exists so that earlier work is reused, which "may reduce token costs by avoiding repeated reading" (paper, section 1), and indexes let an agent retrieve the right context (paper, Annex A.5).
+**Why.** The paper points the same way: the wiki exists so that earlier work is reused, which "may reduce token costs by avoiding repeated reading" (paper, section 1), and indexes let an AI assistant retrieve the right context (paper, Annex A.5).
 
 **What already serves it.** The AI assistant never reads the list whole: the tool shows what applies, and one check or claim in full on request. Checks open as the deal is discovered. The guide is split into a short main file and references that are read when needed.
 

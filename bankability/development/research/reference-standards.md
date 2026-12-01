@@ -7,7 +7,7 @@ about: research
 
 ## What it is
 
-The reference standards are the outside standards that the paper names as possible sources of definitions for the common model. A definition is worth adopting when it resolves a concrete ambiguity or supports a useful test (paper, Annex B). See [the ontology stays small, in one flat folder](../decisions/ontology-one-flat-folder.md).
+The reference standards are the outside standards that the paper names as possible sources of definitions for the common model. The paper would take a definition from one of them only where it settles a concrete ambiguity or makes a useful test possible (paper, Annex B). See [the ontology stays small, in one flat folder](../decisions/ontology-one-flat-folder.md).
 
 ## What we know
 

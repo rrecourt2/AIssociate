@@ -159,7 +159,7 @@ def write_site(std, out):
 # ---------------------------------------------------------------- the development wiki
 
 WIKI = os.path.join(HERE, "development")
-SHELVES = {"claims": "Claims", "concepts": "Concepts", "decisions": "Decisions", "research": "Research", "": "Other pages"}
+SHELVES = {"claims": "Claims", "concepts": "Concepts", "decisions": "Decisions", "research": "Research", "": "Feedback on the paper"}
 BEGIN, END = "<!-- build:begin glance -->", "<!-- build:end -->"
 PART = re.compile(BEGIN + ".*?" + END, re.S)
 NAMED = re.compile(r"\b(?:CAS|OBS)_[A-Z0-9_]+\b")  # the ID of an indicator or of a check

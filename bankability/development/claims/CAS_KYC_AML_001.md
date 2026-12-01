@@ -30,23 +30,22 @@ The lender relies on the party and the people who run it having no record of fin
 
 ## What we know
 
-**How it is tested today.** Five tests wait for no other answer. OBS_KYC_006 asks whether the lender has searched the press, the courts and the debarment lists, and OBS_KYC_007 asks whether that search found an allegation. OBS_KYC_003 (a penalty on the party) and OBS_KYC_008 (a director convicted, charged or investigated) do not hang on the search. Once one of these three has gone against the claim, the mitigant OBS_KYC_005 asks how far the matter is dealt with: anything short of `full_remediation` goes against it. OBS_KYC_009, OBS_KYC_004 and OBS_KYC_002 are asked only of a borrower or a repayment source, the last two only where it is or is supervised as a financial institution (OBS_SECTOR_001, OBS_SECTOR_003).
+**How it is tested today.** Five tests wait for no other answer: OBS_KYC_003 (a penalty or debarment), OBS_KYC_008 (a director or senior manager convicted, charged or investigated), OBS_KYC_006 (the lender's search), OBS_KYC_007 (an allegation the search found) and OBS_KYC_009 (rules against bribery). OBS_KYC_009, OBS_KYC_004 and OBS_KYC_002 are asked only of a borrower or a repayment source, the last two only where OBS_SECTOR_001 is `financial_institution` or OBS_SECTOR_003 is yes. Once OBS_KYC_003, OBS_KYC_008 or OBS_KYC_007 has gone against its assumption, the mitigant OBS_KYC_005 is asked, and anything short of `full_remediation` fails it.
 
-**In the paper's terms.** Our reading: a necessary condition, observed. At stake is the lender's own obligation not to finance financial crime. OBS_KYC_003, OBS_KYC_008 and OBS_KYC_007 are [claim tests](../concepts/claim-test.md), and OBS_KYC_009 tests the second half. OBS_KYC_004 and OBS_KYC_002 are [risk signals](../concepts/risk-signal.md): the claim does not name rules against money laundering. OBS_KYC_006 is a risk signal too: a no leaves the record unknown, not unclean. Today a no to any of these three marks the claim challenged. OBS_KYC_005 is a [mitigant](../concepts/mitigant.md) test of a remedy.
+**In the paper's terms.** Our reading: a necessary condition, observed. At stake are the lender's own obligations against financial crime, and repayment. OBS_KYC_003, OBS_KYC_008 and OBS_KYC_007 are [claim tests](../concepts/claim-test.md) of the first half, and OBS_KYC_009 of the second. OBS_KYC_004 and OBS_KYC_002 are [risk signals](../concepts/risk-signal.md): the claim names no rules against money laundering. So is OBS_KYC_006: a no leaves the record unknown, not unclean. Today a no to any of these three marks the claim challenged. OBS_KYC_005 is a [mitigant](../concepts/mitigant.md) test of a remedy.
 
-**What its tests can and cannot establish.** The set is the party, its directors and its senior managers, in each country and language where they are active. A clean answer counts only as far as the search could have found a matter (paper, section 6), so four notes ask to record what was searched, where and when. A yes to OBS_KYC_009 shows three parts on paper, not that a report has ever reached anyone.
+**What its tests can and cannot establish.** The set is the party, its directors and its senior managers, searched in each country and language where they are active. A clean answer counts only as far as the search could have found a matter (paper, section 6). A yes to OBS_KYC_009 shows three parts on paper, not that a report has ever reached anyone.
 
-**History.** OBS_KYC_009 replaced a check that asked every company for a compliance officer. OBS_KYC_003 took over part of a dropped check of version 3, and the options of OBS_KYC_005 changed (CHANGES.md, version 4.0.1). A person has been asked this indicator since version 4.1.0 (CHANGES.md, version 4.1.0).
+**History.** OBS_KYC_009 replaced a check that asked every company for a compliance officer, and the options of OBS_KYC_005 changed (CHANGES.md, version 4.0.1). A person has been asked this indicator since version 4.1.0 (CHANGES.md, version 4.1.0).
 
 ## Assumptions and open points
 
-- "Points to" makes an allegation under OBS_KYC_007 contradict the claim before anyone has ruled on it. Proposal: treat OBS_KYC_007 as a risk signal.
+- Proposal: mark OBS_KYC_007 a risk signal, since "points to" makes an unruled allegation contradict the claim. It would need a test of this claim in `tested_by` (CHANGES.md, version 4.5.0), and none here settles an allegation.
 - Proposal: record OBS_KYC_006 as the scope of the search behind OBS_KYC_003, OBS_KYC_007 and OBS_KYC_008, so that a no leaves them open.
-- Proposal: for a financial institution, name in the claim the rules that OBS_KYC_004 and OBS_KYC_002 test.
 - The claim names the owners, but an owner gets these checks on its own subject (note of OBS_KYC_008), so the claim at the party can stand while an owner's record is adverse.
 - To confirm by someone who does credit work: the ten years in OBS_KYC_003, and a settlement without admission counting.
 
 ## Sources
 
 - Paper, sections 5 and 6.
-- CHANGES.md, versions 4.0.1 and 4.1.0.
+- CHANGES.md, versions 4.0.1, 4.1.0 and 4.5.0.

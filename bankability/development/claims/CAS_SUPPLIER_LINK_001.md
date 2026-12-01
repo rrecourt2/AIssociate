@@ -28,18 +28,18 @@ The buyer's production, and so its cash for repayment, relies on a supplier that
 
 ## What we know
 
-**How it is tested today.** It is asked of each `supplies_to` link, which a yes to OBS_INPUT_001 calls for. OBS_SUPPLIER_001 measures the supplier's share. Two tests with no condition carry the route: OBS_SUPPLIER_002, whether the buyer could replace the supplier within about three months at about a tenth more cost, and OBS_SUPPLIER_003, signs of distress at the supplier. A no to OBS_SUPPLIER_002 opens OBS_SUPPLIER_004, a contract that binds the supplier until final repayment; a yes there leads to CAS_CONTRACT_REVIEW_001. An adverse answer to either opens the [mitigant](../concepts/mitigant.md) OBS_SUPPLIER_MIT_001. OBS_SUPPLIER_005, unsecured advances to the supplier, stands apart.
+**How it is tested today.** It is asked of each `supplies_to` link, which a yes to OBS_INPUT_001, among other checks, calls for. OBS_SUPPLIER_001 measures the supplier's share. Two tests with no condition carry the route: OBS_SUPPLIER_002, whether the buyer could replace the supplier within about three months at no more than about a tenth more cost, and OBS_SUPPLIER_003, signs of distress at the supplier. A no to OBS_SUPPLIER_002 opens OBS_SUPPLIER_004, a contract that binds the supplier until final repayment; a yes there leads to CAS_CONTRACT_REVIEW_001. An adverse answer to either opens the [mitigant](../concepts/mitigant.md) OBS_SUPPLIER_MIT_001. OBS_SUPPLIER_005, unsecured advances to the supplier, stands apart.
 
 **In the paper's terms.** Our reading: a robustness claim, observed: production goes on if the supplier stops. Repayment by the buyer is at stake. OBS_SUPPLIER_001 is [discovery](../concepts/discovery.md). The claim is an either-or, so no single test contradicts it. OBS_SUPPLIER_002, OBS_SUPPLIER_003 and OBS_SUPPLIER_004 are [risk signals](../concepts/risk-signal.md): the supplier may still deliver. Today each marks the claim challenged. OBS_SUPPLIER_005 signals a loss outside the claim: advances lost while production goes on. OBS_SUPPLIER_MIT_001 tests a buffer. With an adverse OBS_SUPPLIER_002, its answer neither is the nearest the list comes to a [claim test](../concepts/claim-test.md) of the second branch.
 
 **What its tests can and cannot establish.** The second branch sets two times against each other: how long the buyer can produce without the supplier, and how long a replacement takes to qualify and deliver. No test compares them. A contract under OBS_SUPPLIER_004 gives a right to delivery, not the means to deliver, as the paper says of a right to payment (paper, section 4). Suppliers are taken one at a time, so two that rely on the same scarce input are not tested together (paper, section 4).
 
-**History.** OBS_SUPPLIER_004 replaced a version 3 check on a remaining tenor below five years, which meant nothing without the loan. The new check asks about the loan's final repayment date (CHANGES.md, version 4.0.1).
+**History.** OBS_SUPPLIER_004 replaced a version 3 check on a remaining tenor below five years, which meant nothing without the loan (CHANGES.md, version 4.0.1).
 
 ## Assumptions and open points
 
 - Proposal: a modelled claim test: days of production from stock and other sources, against the time to qualify a replacement and receive its first deliveries.
-- Proposal: OBS_SUPPLIER_002 and OBS_SUPPLIER_003 open OBS_SUPPLIER_004 and OBS_SUPPLIER_MIT_001, and the claim is challenged only when those fail too.
+- Proposal: an adverse answer to OBS_SUPPLIER_002 or OBS_SUPPLIER_003 challenges the claim only when OBS_SUPPLIER_MIT_001 is neither too.
 - To confirm whether OBS_SUPPLIER_005 belongs here or with the buyer's working capital.
 - To confirm: the guides of three months and a tenth (OBS_SUPPLIER_002) and one month (OBS_SUPPLIER_005).
 

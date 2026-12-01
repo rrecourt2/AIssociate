@@ -7,7 +7,7 @@ about: CAS_GUARANTEE_001
 
 ## What it is
 
-The lender relies on a guarantee it can call for the whole debt as soon as the borrower fails to pay. A promise that pays late or only in part, ends early, or can be resisted or not enforced shows it wrong.
+The lender relies on being able to claim the guaranteed amount from the guarantor, in full, as soon as the borrower fails to pay. A promise that pays late or only in part, ends early, or can be resisted or not enforced shows it wrong.
 
 ## At a glance
 
@@ -31,13 +31,13 @@ The lender relies on a guarantee it can call for the whole debt as soon as the b
 
 ## What we know
 
-**How it is tested today.** The claim is asked of each `guarantees` link that points at a facility ([role and link](../concepts/role-and-link.md)). It matters more where OBS_COLLATERAL_001 says the loan is unsecured. OBS_GUARANTEE_KIND_001 opens it and is already a test: any promise other than payment on first demand goes against the claim. The cap, OBS_GUARANTEE_CAP_001, is read on [the guarantor's capacity](../claims/CAS_GUARANTOR_CAPACITY_001.md). Six tests follow without a condition, on the terms, the law and the signature. OBS_GUARANTEE_MIT_001 is asked only after the kind, the defences (OBS_GUARANTEE_DEFENCES_001) or enforcement (OBS_GUARANTEE_ENFORCE_001) has gone against the claim. An adverse answer on scope, release, benefit or signature has no mitigant.
+**How it is tested today.** The claim is asked of each `guarantees` link that points at a facility ([role and link](../concepts/role-and-link.md)). It matters more where OBS_COLLATERAL_001 says the loan is unsecured. OBS_GUARANTEE_KIND_001 opens it and is already a test: only payment on first demand meets the claim. The cap, OBS_GUARANTEE_CAP_001, is read on [the guarantor's capacity](../claims/CAS_GUARANTOR_CAPACITY_001.md). The other six tests have no condition. OBS_GUARANTEE_MIT_001 is asked only after the kind, OBS_GUARANTEE_DEFENCES_001 or OBS_GUARANTEE_ENFORCE_001 has gone against the claim.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's recovery when the borrower defaults is at stake. OBS_GUARANTEE_CAP_001 is [discovery](../concepts/discovery.md). The kind, scope, defences, release, enforcement and signature checks are [claim tests](../concepts/claim-test.md). OBS_GUARANTEE_POWER_001 is a [risk signal](../concepts/risk-signal.md): a guarantee that brings its giver no benefit may be set aside, and may also hold. Today its no marks the claim challenged. OBS_GUARANTEE_MIT_001 is a [mitigant](../concepts/mitigant.md) test.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's recovery is at stake. OBS_GUARANTEE_CAP_001 is [discovery](../concepts/discovery.md). The kind, defences, release, enforcement and signature checks are [claim tests](../concepts/claim-test.md). Two are [risk signals](../concepts/risk-signal.md): a guarantee that leaves out default interest or costs can still pay the guaranteed amount in full (OBS_GUARANTEE_SCOPE_001), and one that brings its giver no benefit may be set aside, or may hold (OBS_GUARANTEE_POWER_001). Today a no to either marks the claim challenged. OBS_GUARANTEE_MIT_001 is a [mitigant](../concepts/mitigant.md) test.
 
-**What its tests can and cannot establish.** Most answers are counsel's [interpretation](../concepts/fact-and-interpretation.md) of a clause. A yes to OBS_GUARANTEE_SCOPE_001 speaks of a set of five kinds of amount over the life of the loan, and needs each found in the clause. No test sets the cap against the debt, so a cap well below it leaves the claim, as worded, true. A yes to OBS_GUARANTEE_ENFORCE_001 hides how long collection would take.
+**What its tests can and cannot establish.** OBS_GUARANTEE_POWER_001 and OBS_GUARANTEE_ENFORCE_001 rest at best on counsel's [interpretation](../concepts/fact-and-interpretation.md), not an observation. A yes to OBS_GUARANTEE_SCOPE_001 needs each of five kinds of amount found in the clause. No test sets the cap against the debt, so a cap well below it leaves the claim, as worded, true. A yes to OBS_GUARANTEE_ENFORCE_001 allows collection to take about two years, which is not "at once".
 
-**History.** A trial made an owner who had guaranteed existing bank loans a guarantor of the deal, so the link now counts only for a facility (CHANGES.md, version 4.1.0). A guarantee of existing debt has no record of its own (CHANGES.md, "Known gaps"). The options of OBS_GUARANTEE_KIND_001 changed from version 3 (CHANGES.md, version 4.0.1, "Answers that no longer fit").
+**History.** A trial made an owner who had guaranteed existing bank loans a guarantor of the deal, so the link now counts only for a facility (CHANGES.md, version 4.1.0). A guarantee of existing debt has no record of its own (CHANGES.md, "Known gaps"). OBS_GUARANTEE_KIND_001 has had new options since version 3 (CHANGES.md, version 4.0.1).
 
 ## Assumptions and open points
 

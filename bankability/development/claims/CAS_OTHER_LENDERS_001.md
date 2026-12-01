@@ -30,23 +30,22 @@ The lender relies on no other creditor of a party it counts on being able to tak
 
 ## What we know
 
-**How it is tested today.** The claim is asked of each `lends_to` and `ranks_behind` link. All six tests are asked at once, with no opening question: ranking (OBS_LENDER_001, the worst of agreement, law and place in the group), security or control (OBS_LENDER_002), a promise the new loan breaks (OBS_LENDER_003), and three ways the other loan can end: a lump sum (OBS_LENDER_004, leading to [debt service](../claims/CAS_DEBT_SERVICE_001.md)), a call at will (OBS_LENDER_005, leading to [liquidity](../claims/CAS_LIQUIDITY_001.md)) and tighter covenants (OBS_LENDER_006, leading to [covenant design](../claims/CAS_COVENANT_DESIGN_001.md)). A standstill and a vote (OBS_LENDER_MIT_001) follow an adverse answer to any but OBS_LENDER_003 and OBS_LENDER_004; subordination of payment (OBS_LENDER_MIT_002) follows a lump sum or a call.
+**How it is tested today.** The claim is asked of each `lends_to` and `ranks_behind` link. The six tests have no condition: ranking (OBS_LENDER_001), security or control (OBS_LENDER_002), a promise the new loan breaks (OBS_LENDER_003), a lump sum due (OBS_LENDER_004, leading to [debt service](../claims/CAS_DEBT_SERVICE_001.md)), a call at will (OBS_LENDER_005, leading to [liquidity](../claims/CAS_LIQUIDITY_001.md)) and tighter covenants (OBS_LENDER_006, leading to [covenant design](../claims/CAS_COVENANT_DESIGN_001.md)). A standstill and a vote (OBS_LENDER_MIT_001) follow an adverse answer to any but OBS_LENDER_003 and OBS_LENDER_004. Subordination of payment (OBS_LENDER_MIT_002) follows OBS_LENDER_004 or OBS_LENDER_005.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, on the lender's repayment and recovery. The words "without the lender having a say" make an agreement between the lenders part of the claim. So the six tests are [risk signals](../concepts/risk-signal.md): each shows a power the claim allows where the lender has a say over its use. OBS_LENDER_MIT_001 is in effect the [claim test](../concepts/claim-test.md). OBS_LENDER_MIT_002 is a [mitigant](../concepts/mitigant.md) test. Today any adverse answer marks the claim challenged.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, on the lender's repayment and recovery. The words "without the lender having a say" make an agreement between the lenders part of the claim. So the six tests are [risk signals](../concepts/risk-signal.md): each shows a way the other lender could get ahead or bring the party down, and the claim holds where the lender has a say. OBS_LENDER_MIT_001 is in effect the [claim test](../concepts/claim-test.md): asked once such a way is shown, its no contradicts the claim. OBS_LENDER_MIT_002 is a [mitigant](../concepts/mitigant.md) test. Today any adverse test marks the claim challenged.
 
-**What its tests can and cannot establish.** Each link is tested alone. Saying it of every other lender needs a debt schedule that reconciles to reported debt (paper, section 5) and a registry search with its scope ([coverage](../concepts/coverage.md)). A no to OBS_LENDER_002 is bounded by that search. A yes to OBS_LENDER_MIT_001 hides the lender's share of the vote. OBS_LENDER_006 needs the lender's own terms.
+**What its tests can and cannot establish.** Each link is tested alone. Saying it of every other lender needs a debt schedule that reconciles to reported debt (paper, section 5) and a registry search with its scope ([coverage](../concepts/coverage.md)). A no to OBS_LENDER_002 is bounded by that search. A vote the other lender can always outvote is not a yes to OBS_LENDER_MIT_001, and the lender's share is kept only in the reason.
 
 **History.** OBS_LENDER_004 was reworded because it challenged almost every sound deal (CHANGES.md, version 4.0.1). A check asked once per other lender moved to the facility; the rest stay on every lender link on purpose (CHANGES.md, version 4.2.0). Lines renewed in the same year are taken together in OBS_LENDER_004 (CHANGES.md, version 4.3.1).
 
 ## Assumptions and open points
 
-- Proposal: an opening question on whether the other loan is large enough to matter. CHANGES.md, version 4.2.0, leaves this to recording only lenders that matter.
+- Proposal: an opening question on whether the other loan is large enough to matter. Today only a lender that matters is to be given a link (CHANGES.md, version 4.2.0).
 - Proposal: reword the claim without "having a say", and keep OBS_LENDER_MIT_001 as a mitigant test.
-- A `lends_to` link also stands for a loan the party gave, which the note of OBS_LENDER_001 sends to [related parties](../claims/CAS_RELATED_PARTY_001.md); no condition stops the checks.
-- To confirm: a bank seldom agrees to OBS_LENDER_MIT_002, as its note says.
+- A `lends_to` link also stands for a loan the party gave, which the note of OBS_LENDER_001 sends to [related parties](../claims/CAS_RELATED_PARTY_001.md); no condition stops the checks (CHANGES.md, "Known gaps").
 
 ## Sources
 
 - Paper, sections 5 and 6.
-- CHANGES.md, versions 4.0.1, 4.2.0 and 4.3.1.
+- CHANGES.md, versions 4.0.1, 4.2.0 and 4.3.1, and "Known gaps".
 

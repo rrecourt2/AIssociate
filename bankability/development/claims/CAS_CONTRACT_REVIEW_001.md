@@ -30,22 +30,22 @@ The lender relies on a contract that the business cannot do without giving the p
 
 ## What we know
 
-**How it is tested today.** The claim is asked of each contract in the structure. OBS_CONT_001, due at screening, opens it: would the party fail to service the loan without this contract? A yes leads to CAS_OFFTAKER_CREDIT_001 and CAS_SUPPLIER_LINK_001. Every other check waits for that yes, and a no makes them not relevant. OBS_CONT_002 describes the terms. The tests ask about the term (OBS_CONT_005, which leads to CAS_PROJECTIONS_001), the model against the contract (OBS_CONT_008), the other side's rights to end or reprice (OBS_CONT_006), change of owner and enforcement (OBS_CONT_003), and law and forum (OBS_CONT_007). Only a yes to OBS_CONT_003 opens a mitigant, OBS_CONT_MIT_001.
+**How it is tested today.** It is asked of each `contract` subject. OBS_CONT_001, due at screening, opens it: does repayment depend on this contract? A yes leads to CAS_OFFTAKER_CREDIT_001 and CAS_SUPPLIER_LINK_001. Every other check waits for that yes, and a no makes them not relevant. OBS_CONT_002 describes the terms. The tests ask about the term (OBS_CONT_005), the model (OBS_CONT_008), the other side's rights (OBS_CONT_006), change of owner and enforcement (OBS_CONT_003), and law and forum (OBS_CONT_007). Only a yes to OBS_CONT_003 opens a mitigant, OBS_CONT_MIT_001.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's first way out is at stake. OBS_CONT_001 and OBS_CONT_002 are [discovery](../concepts/discovery.md). OBS_CONT_005 and OBS_CONT_008 are [claim tests](../concepts/claim-test.md) of the two halves of the claim. OBS_CONT_006, OBS_CONT_003 and OBS_CONT_007 are [risk signals](../concepts/risk-signal.md): a right the other side has not used leaves the contract in force. Today each marks the claim challenged. OBS_CONT_MIT_001 is a [mitigant](../concepts/mitigant.md) test.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's first way out is at stake. OBS_CONT_001 and OBS_CONT_002 are [discovery](../concepts/discovery.md). OBS_CONT_005 and OBS_CONT_008 are [claim tests](../concepts/claim-test.md) of the two halves of the claim. OBS_CONT_006, OBS_CONT_003 and OBS_CONT_007 are [risk signals](../concepts/risk-signal.md): a right the other side has not used, or a forum that is hard to enforce in, leaves the contract in force. Today each marks the claim challenged. OBS_CONT_MIT_001 is a [mitigant](../concepts/mitigant.md) test.
 
-**What its tests can and cannot establish.** A yes to OBS_CONT_008 shows that the model takes no more than the contract gives, not that the other side will perform (paper, section 4). The claim speaks of each contract the party cannot do without, and only a recorded contract is asked. Full [coverage](../concepts/coverage.md) needs those contracts reconciled to an independent list where one exists (paper, Annex A.1 rule 2). OBS_CONT_006 and OBS_CONT_003 each join two questions in one yes.
+**What its tests can and cannot establish.** A yes to OBS_CONT_008 shows that the model takes no more than the contract gives, not that the other side will perform (paper, section 4). Only a recorded contract is asked, so [coverage](../concepts/coverage.md) of the contracts the party cannot do without needs a reconciliation to an independent list where one exists (paper, Annex A.1 rule 2). OBS_CONT_006 and OBS_CONT_003 each join two questions in one yes.
 
-**History.** OBS_CONT_005 replaced a check on expiry within twelve months in version 4.0.1, and since 4.2.0 it waits for OBS_CONT_001. In version 3.0.1 OBS_CONT_003 lost its `disproved_by`, because its answer only cast doubt or it asked two things; today it has one again (CHANGES.md, versions 3.0.1, 4.0.1 and 4.2.0).
+**History.** OBS_CONT_005 replaced a check on expiry within twelve months in version 4.0.1, and since 4.2.0 it waits for OBS_CONT_001 (CHANGES.md, versions 4.0.1 and 4.2.0).
 
 ## Assumptions and open points
 
 - The note of OBS_CONT_005 says it does not hang on OBS_CONT_001, but since 4.2.0 it does, so a no to OBS_CONT_001 closes the review on one answer (FRAMEWORK.md, section 6). Proposal: drop that condition, or correct the note.
-- Proposal: treat OBS_CONT_006, OBS_CONT_003 and OBS_CONT_007 as risk signals that open a test.
+- Proposal: mark OBS_CONT_006, OBS_CONT_003 and OBS_CONT_007 as risk signals. Our reading: no present test settles what they show, so `tested_by` would need a new test of this claim (CHANGES.md, standard 4.5.0).
 - To confirm: whether a contract that ends before the loan should challenge the claim where the projections already use market terms after it.
 
 ## Sources
 
 - Paper, sections 4, 5 and 6, and Annex A.1.
 - FRAMEWORK.md, section 6.
-- CHANGES.md, versions 3.0.1, 4.0.1 and 4.2.0.
+- CHANGES.md, versions 4.0.1, 4.2.0 and 4.5.0.

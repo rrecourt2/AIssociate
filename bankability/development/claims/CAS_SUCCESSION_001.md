@@ -7,7 +7,7 @@ about: CAS_SUCCESSION_001
 
 ## What it is
 
-The lender relies on managers who have led a business like this one before, and on the business carrying on if any one of them leaves. Managers new to such a business, or a person nobody could replace within months, would show it wrong.
+The lender relies on managers who have led a business like this one before, and on the business carrying on if any one of them leaves. Managers new to such a business, or a business that could not carry on without one of them, would show it wrong.
 
 ## At a glance
 
@@ -29,9 +29,9 @@ The lender relies on managers who have led a business like this one before, and 
 
 ## What we know
 
-**How it is tested today.** Nothing opens the topic, which matters more for a new business or a turnaround. Three tests look at the record of those in charge: OBS_MGMT_001, a bad year handled in a business of this kind and size; OBS_MGMT_002, how the chief executive or head of finance changed in two years; OBS_MGMT_003, an insolvency or default led in ten. OBS_MGMT_002 goes against the claim on an unplanned departure, a dismissal or dispute, or a reason not known. A yes to OBS_SUCC_001, one or two people nobody could replace within about six months, opens three mitigants: a second line of managers (OBS_SUCC_004), a succession plan (OBS_SUCC_002) and insurance on key people (OBS_SUCC_003). The checks on the record have none.
+**How it is tested today.** Nothing opens the topic. Three tests look at the record of those in charge: OBS_MGMT_001, a bad year handled in a business of this kind and size; OBS_MGMT_002, how the chief executive or head of finance changed in two years; OBS_MGMT_003, an insolvency or default led in ten. A yes to OBS_SUCC_001, one or two people nobody could replace within about six months, opens three mitigants: a second line of managers (OBS_SUCC_004), a succession plan (OBS_SUCC_002) and insurance on key people (OBS_SUCC_003). The checks on the record have none.
 
-**In the paper's terms.** Our reading: two claims about repayment. The managers' record is a [necessary condition](../concepts/claim.md), observed. Surviving the loss of anyone is a robustness claim that nothing models. OBS_MGMT_001 is the [claim test](../concepts/claim-test.md) of the first half where the managers never ran such a business; where they ran one without a bad year, it asks more than the claim. OBS_MGMT_002, OBS_MGMT_003 and OBS_SUCC_001 are [risk signals](../concepts/risk-signal.md), yet today each adverse answer marks the claim challenged. OBS_SUCC_004 and OBS_SUCC_002 test a remedy, OBS_SUCC_003 a transfer (paper, section 4). The second half has no claim test.
+**In the paper's terms.** Our reading: two claims about repayment. The managers' record is a [necessary condition](../concepts/claim.md), observed. Surviving the loss of anyone is a robustness claim that nothing models. OBS_MGMT_001 is the [claim test](../concepts/claim-test.md) of the first half where the managers never ran such a business; where they ran a smaller one, or one without a bad year, it asks more than the claim. OBS_MGMT_002, OBS_MGMT_003 and OBS_SUCC_001 are [risk signals](../concepts/risk-signal.md), yet today each adverse answer marks the claim challenged. OBS_SUCC_004 and OBS_SUCC_002 test a remedy, OBS_SUCC_003 a transfer: [mitigant](../concepts/mitigant.md) tests (paper, section 4). The second half has no claim test.
 
 **What its tests can and cannot establish.** "Any one of them" is a set the list does not define: OBS_MGMT_002 names two posts, OBS_MGMT_003 three people, OBS_SUCC_001 one or two. Full [coverage](../concepts/coverage.md) needs the people who run the party, reconciled to the chart and to the names on contracts, licences, guarantees and bank mandates (paper, Annex A.1, rule 2). A no to OBS_SUCC_001 does not show debt serviced in those six months. A yes to OBS_MGMT_003 is believed as an admission (FRAMEWORK.md, section 8). A yes to OBS_MGMT_001 hides whose record it is.
 
@@ -40,7 +40,7 @@ The lender relies on managers who have led a business like this one before, and 
 - Proposal: split the claim into the managers' record and the loss of one person.
 - Proposal: a claim test of the second half: would cash flow cover debt service for six months without the key person.
 - Proposal: word the first half "through a bad year", so that OBS_MGMT_001 tests it exactly.
-- OBS_MGMT_002 counts a reason not known as adverse. To confirm.
+- OBS_MGMT_002 goes against its assumption on a reason not known, as on an unplanned departure. To confirm.
 - The six months of OBS_SUCC_001 and the ten years of OBS_MGMT_003 are guides. To confirm.
 
 ## Sources

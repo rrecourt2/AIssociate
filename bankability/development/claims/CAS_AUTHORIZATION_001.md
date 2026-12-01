@@ -28,25 +28,23 @@ The lender relies on the party having given every approval that its own rules an
 
 ## What we know
 
-**How it is tested today.** No question opens the topic. The indicator is asked of each borrower and guarantor, and all six checks are tests. OBS_AUTH_001 asks for the board's resolution, OBS_AUTH_004 whether the articles cap what the directors may commit, OBS_AUTH_008 for the shareholders' approval and OBS_AUTH_007 for an authority's approval or registration. OBS_AUTH_006 matches the signers to their power. Only OBS_AUTH_002, counsel's opinion, has a condition: it waits for a yes to OBS_AUTH_001. There is no mitigant. A new board or shareholders' resolution, new articles or a legal opinion makes the tool look at the claim again. OBS_AUTH_007 is due by disbursement, the rest by legal documentation.
+**How it is tested today.** The indicator is asked of each borrower and guarantor, and has six tests, no question and no mitigant. OBS_AUTH_001, OBS_AUTH_008 and OBS_AUTH_007 ask for the approvals of the board, of the shareholders where required, and of any authority. OBS_AUTH_004 asks whether the articles let the directors commit the party at this amount, and OBS_AUTH_006 whether the signers have the power. Counsel's opinion, OBS_AUTH_002, waits for a yes to OBS_AUTH_001. OBS_AUTH_004 is due by due diligence, OBS_AUTH_007 by disbursement, the rest by legal documentation.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed (paper, section 5). At stake is the lender's power to hold the party to what it signs, on which repayment and recovery rest. OBS_AUTH_001, OBS_AUTH_004, OBS_AUTH_008, OBS_AUTH_007 and OBS_AUTH_006 are [claim tests](../concepts/claim-test.md). OBS_AUTH_002 is in the paper's terms a [risk signal](../concepts/risk-signal.md), and is closer to [evidence quality](../concepts/evidence-quality.md): without an opinion every approval can still be in place. Today its no marks the claim challenged. No check is [discovery](../concepts/discovery.md), though the approvals that apply are a [requirement](../concepts/requirement.md) to be found (paper, Annex A.1, rule 4).
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed (paper, section 5). At stake is the lender's repayment and recovery. OBS_AUTH_001, OBS_AUTH_004, OBS_AUTH_008, OBS_AUTH_007 and OBS_AUTH_006 are [claim tests](../concepts/claim-test.md). OBS_AUTH_002 is a [risk signal](../concepts/risk-signal.md), closer to [evidence quality](../concepts/evidence-quality.md): without an opinion every approval can still be in place. Today its no marks the claim challenged.
 
-**What its tests can and cannot establish.** The claim speaks of a set: every approval the party needs, from three kinds of body, and every person who signs. Full coverage needs the list of what is required, which counsel draws from the articles, any shareholders' agreement and the law of the party's country. The notes of OBS_AUTH_008 and OBS_AUTH_007 ask that an answer of not_required rest on that advice. Taken on the party's word, it leaves the set undefined. A yes to OBS_AUTH_001 says nothing unless the resolution was compared with this lender, this amount and these documents, as its note asks. An opinion that assumes the resolutions are valid has not confirmed them (paper, section 6, "What a test can establish").
+**What its tests can and cannot establish.** The claim speaks of a set: every approval the party needs and every person who signs. Full coverage needs the list of what is required, drawn from the articles, any shareholders' agreement and the law (paper, Annex A.1, rule 2). The notes of OBS_AUTH_008 and OBS_AUTH_007 ask that an answer of not_required rest on counsel's advice, not on the party's word. The note of OBS_AUTH_002 warns that an opinion which assumes the resolutions are valid has not confirmed them.
 
-**History.** The check whether the articles permit the transaction was asked only when the deal was within signing limits; as OBS_AUTH_004 it is now always asked (CHANGES.md, version 3.0.1). Two earlier checks on authorisation were dropped because nothing used their answers (CHANGES.md, version 4.0.1).
+**History.** OBS_AUTH_004 was asked only when the deal was within signing limits, and is always asked since version 3.0.1 (CHANGES.md). Two earlier checks on authorisation were dropped because nothing used their answers (CHANGES.md, version 4.0.1).
 
 ## Assumptions and open points
 
-- Before the board meets, a no to OBS_AUTH_001 means "not yet", and today it marks the claim challenged. Proposal: record a planned resolution as an agreed action with a date, the way the list records a condition precedent (FRAMEWORK.md, section 9).
+- Our reading: before the board meets, OBS_AUTH_001 is better left open with an agreed action, an owner and a date (FRAMEWORK.md, section 9). A no marks the claim challenged.
 - The note of OBS_AUTH_001 speaks of a natural person, but a person is not asked this indicator. A person who guarantees is not tested here.
-- A public body does not fit every check here (CHANGES.md, version 4.0.1, known gaps).
-- Proposal: a discovery check that lists the approvals required and who determined each, so that the set is recorded before it is tested (paper, Annex A.1, rule 2).
+- Proposal: a [discovery](../concepts/discovery.md) check that lists the approvals required and who determined each (paper, Annex A.1, rules 2 and 4).
 - Proposal: count OBS_AUTH_002 as evidence for the other five tests, not as a test of its own.
 
 ## Sources
 
-- Paper, section 5 (claim types), section 6 ("What a test can establish"), Annex A.1 (rules 2 and 4).
+- Paper, section 5 (claim types), Annex A.1 (rules 2 and 4).
 - FRAMEWORK.md, section 9 (an agreed action).
 - CHANGES.md, versions 3.0.1 and 4.0.1.
-

@@ -11,7 +11,7 @@ Every indicator belongs to one of four layers that are kept apart: the deal, eac
 
 ## What we know
 
-**In the paper.** The paper does not name the four layers. It says that the right boundary depends on the claim: a consolidated group, a legal obligor and an emissions perimeter can differ, and joint effects and feedback are best investigated at the level of the system they arise in (paper, Annex A.2). Each risk is examined where it arises, and its consequences are traced (paper, section 3).
+**In the paper.** The paper does not name the four layers. It says that the boundary to use follows from the claim, since the consolidated group, the company that legally owes the debt and an emissions perimeter need not be the same, and that joint effects and feedback are looked at where the system as a whole shows them (paper, Annex A.2). Each risk is examined where it arises, and its consequences are traced (paper, section 3).
 
 **In the list and the tool today.** The layer is a field of the [pillar](pillar.md) in `bankability/ddq/pillars.yaml`, not of the indicator. One pillar is in `deal`, six in `party`, one in `link` and one in `facility`. By the layer of their pillar, 5 indicators are in the deal, 45 in a party, 12 in the links and 8 in the facility. `FRAMEWORK.md` section 2 gives the question of each layer.
 

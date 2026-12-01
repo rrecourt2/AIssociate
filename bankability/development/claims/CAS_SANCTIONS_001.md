@@ -7,7 +7,7 @@ about: CAS_SANCTIONS_001
 
 ## What it is
 
-The lender relies on not lending to anyone under sanctions, nor being repaid from business that sanctions touch. A listed party, owner, controller or director, or a dealing with a listed person, would show it wrong.
+The lender relies on not lending to anyone under sanctions, nor being repaid from business with anyone under sanctions. A listed party, owner, controller or director, or a dealing with a listed person, would show it wrong.
 
 ## At a glance
 
@@ -27,11 +27,11 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 
 ## What we know
 
-**How it is tested today.** Nothing opens the topic. It is due at screening, for a party or person in any of six roles. OBS_SANC_001 asks whether the lender has screened the party and those who direct it, and OBS_SANC_002 whether a list names them. Owners and controllers are screened as parties of their own, so the first half depends on [CAS_OWNERSHIP_001](CAS_OWNERSHIP_001.md) finding them. OBS_SANC_003 asks the borrower and the repayment source about dealings over three years. A yes opens OBS_SANC_006, whether a lawyer or the authority confirms every dealing was allowed, and OBS_SANC_004, whether the party screens its own counterparties.
+**How it is tested today.** Nothing opens the topic. It is due at screening, for a party or person in any of six roles. OBS_SANC_001 asks whether the lender has screened the party and those who direct it, and OBS_SANC_002 whether a list names them or their owners. Owners and controllers are screened as parties of their own, once [CAS_BENEFICIAL_OWNERSHIP_001](CAS_BENEFICIAL_OWNERSHIP_001.md) has put them in the structure. OBS_SANC_003 asks the borrower and the repayment source about dealings over three years. A yes opens two mitigants: OBS_SANC_006, a lawyer or the authority confirms every dealing was allowed, and OBS_SANC_004, the party screens its own counterparties.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, about the lender's obligations under sanctions. It is a [requirement](../concepts/requirement.md) that applies before any exposure is found (paper, section 3). OBS_SANC_002 is the [claim test](../concepts/claim-test.md) of the first half. A no to OBS_SANC_001 leaves the claim untested, not false, yet today it marks the claim challenged. OBS_SANC_003 is a [risk signal](../concepts/risk-signal.md): a dealing with an embargoed country but no listed person, or one that has ended, leaves the claim true. Today a yes marks it challenged. OBS_SANC_006 and OBS_SANC_004 are [mitigant](../concepts/mitigant.md) tests.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, about the lender's obligations under sanctions: a [requirement](../concepts/requirement.md) that applies before any exposure is found (paper, section 3). OBS_SANC_002 is the [claim test](../concepts/claim-test.md) of the first half. OBS_SANC_001 reads as a [risk signal](../concepts/risk-signal.md) that OBS_SANC_002 settles: a no leaves the claim untested, not false. OBS_SANC_003 is a risk signal too: a dealing with an embargoed country but no listed person, or one that has ended, leaves the claim true. Today a no to the first and a yes to the second each mark the claim challenged. OBS_SANC_006 and OBS_SANC_004 are [mitigant](../concepts/mitigant.md) tests.
 
-**What its tests can and cannot establish.** The first half speaks of a finite set: the party, its directors and senior managers, and its owners and controllers up the chain. A no to OBS_SANC_002 establishes it only with full [coverage](../concepts/coverage.md): every member, every list the lender must follow, as each stood on the date searched (paper, section 6). The second half speaks of every counterparty over three years, through agents, judged by where the goods end up. That set is open: a no rests on what the party discloses (paper, Annex A.3). A yes to OBS_SANC_003 hides whether the dealing goes on today.
+**What its tests can and cannot establish.** The first half speaks of a finite set: the party, its directors and senior managers, and its owners and controllers up the chain. A no to OBS_SANC_002 establishes it only with full [coverage](../concepts/coverage.md) of every member and every list the lender must follow (paper, section 6). Lists change, so a new screening reopens the claim. OBS_SANC_003 reaches every counterparty, through agents, by where the goods end up. That set is open: a no rests on what the party discloses (paper, Annex A.3). A yes hides whether the dealing goes on today.
 
 **History.** A natural person, a subject of its own since version 4.1.0, is asked this indicator (CHANGES.md, version 4.1.0).
 
@@ -39,8 +39,8 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 
 - Proposal: word the second half as dealings that the sanctions binding the party or the lender forbid. OBS_SANC_006 becomes its claim test.
 - A no to OBS_SANC_006 joins a forbidden dealing with an unconfirmed one. Proposal: record the second as unknown.
-- Proposal: treat a no to OBS_SANC_001 as a gap in coverage, not a challenge.
-- OBS_SANC_002 does not say what share of ownership by a listed person counts. To confirm with someone who does credit work.
+- Proposal: mark OBS_SANC_001 as a signal with OBS_SANC_002 in `tested_by`.
+- OBS_SANC_002 does not say what share of ownership by a listed person counts. To confirm.
 
 ## Sources
 

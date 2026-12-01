@@ -7,7 +7,7 @@ about: CAS_GROUP_LINK_001
 
 ## What it is
 
-The lender relies on the tie between an owner and the company it owns or sponsors to work for repayment: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained. An owner that would not or could not put money in, cash that cannot come up, or cash taken out of a weak company shows it wrong.
+The lender relies on the tie between an owner and the company it owns or sponsors: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained. An owner that would not or could not put money in, cash that cannot come up, or cash taken out of a weak company shows it wrong.
 
 ## At a glance
 
@@ -36,23 +36,22 @@ The lender relies on the tie between an owner and the company it owns or sponsor
 
 ## What we know
 
-**How it is tested today.** It is asked of each `owns` link to a party or a group, and each `sponsors` link (FRAMEWORK.md, section 4). OBS_GROUP_001 says which way the lender relies on the tie, and opens the rest. For support coming down, OBS_GROUP_002 to OBS_GROUP_005 ask whether the owner is bound, has a reason, a record and the means. For cash coming up, OBS_GROUP_006 and OBS_GROUP_007 ask what stands in the way, and a yes opens OBS_GROUP_MIT_002. Either way OBS_GROUP_008 and OBS_GROUP_009 ask whether cash has left or is pooled. OBS_GROUP_010 is asked of every tie. A yes to OBS_GROUP_008, OBS_GROUP_009 or OBS_GROUP_010 opens OBS_GROUP_MIT_001.
+**How it is tested today.** It is asked of each `owns` link to a party or a group, and each `sponsors` link (FRAMEWORK.md, section 4; CHANGES.md, version 4.1.1). OBS_GROUP_001, on which way the lender relies on the tie, opens the rest. For support coming down, OBS_GROUP_002 to OBS_GROUP_005 ask whether the owner is bound, has a reason, a record and the means. For cash coming up, OBS_GROUP_006 and OBS_GROUP_007 ask what stands in the way, and a yes opens OBS_GROUP_MIT_002. Unless the answer is neither, OBS_GROUP_008 and OBS_GROUP_009 ask whether cash has left or is pooled. OBS_GROUP_010 is asked of every tie. A yes to OBS_GROUP_008, OBS_GROUP_009 or OBS_GROUP_010 opens OBS_GROUP_MIT_001.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, though the support part reads as a robustness claim. Repayment to a lender of the company or of the owner is at stake. OBS_GROUP_001, OBS_GROUP_011 and OBS_GROUP_012 are [discovery](../concepts/discovery.md). OBS_GROUP_004 and OBS_GROUP_008 are [claim tests](../concepts/claim-test.md): a past refusal or drain is an observed counterexample. The other seven tests are [risk signals](../concepts/risk-signal.md): the tie can still work despite them. Today each marks the claim challenged. OBS_GROUP_MIT_001 and OBS_GROUP_MIT_002 are [mitigant](../concepts/mitigant.md) tests.
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed, though the support part reads as a robustness claim. Repayment to a lender of the company or of the owner is at stake. OBS_GROUP_001, OBS_GROUP_011 and OBS_GROUP_012 are [discovery](../concepts/discovery.md). OBS_GROUP_004 and OBS_GROUP_008 are [claim tests](../concepts/claim-test.md): a past refusal or drain is a counterexample. The other seven tests are [risk signals](../concepts/risk-signal.md). Today each marks the claim challenged. OBS_GROUP_MIT_001 and OBS_GROUP_MIT_002 are [mitigant](../concepts/mitigant.md) tests.
 
-**What its tests can and cannot establish.** Owning shares does not establish access to cash (paper, Annex A.3; see [inferences that must not be drawn](../concepts/prohibited-inferences.md)). OBS_GROUP_008 speaks of a set, the weak years of the last five, and a no needs each covered. "Never short" in OBS_GROUP_004 counts for nothing.
+**What its tests can and cannot establish.** Owning shares does not establish access to cash (paper, Annex A.3; see [inferences that must not be drawn](../concepts/prohibited-inferences.md)). OBS_GROUP_008 speaks of a set, the weak years of the last five, and a no needs each covered. A `never_short` answer to OBS_GROUP_004 shows nothing, yet counts as a test answered in the claim's favour.
 
-**History.** OBS_GROUP_010 was new in version 4.0.1, and OBS_GROUP_011 and OBS_GROUP_012 in 4.1.0. In 4.1.1 an `owns` link to a plant stopped bringing these checks, and OBS_GROUP_011 was asked in either direction. In 4.2.0 OBS_GROUP_010 was kept on every tie on purpose (CHANGES.md, versions 4.0.1 to 4.2.0).
+**History.** OBS_GROUP_010 was new in version 4.0.1, and OBS_GROUP_011 and OBS_GROUP_012 in 4.1.0. Since 4.1.1 OBS_GROUP_011 is asked in either direction (CHANGES.md, versions 4.0.1 to 4.1.1).
 
 ## Assumptions and open points
 
-- Where the lender lends to the owner against cash from the company, a yes to OBS_GROUP_010 may be the structure itself. To confirm whether it counts the loan under review.
-- Proposal: treat the seven risk signals as checks that open a test.
-- No mitigant follows a lost test on support coming down.
+- Where the loan is to the owner against cash from the company, a yes to OBS_GROUP_010 may be the structure itself. To confirm whether it counts the loan under review.
+- Proposal: mark the seven risk signals with `tested_by`, each naming the test of this claim that settles it (CHANGES.md, standard 4.5.0).
 - To confirm: "about a fifth" in OBS_GROUP_003 and one year of debt service in OBS_GROUP_005 as guides.
 
 ## Sources
 
 - Paper, sections 5 and 6, and Annex A.3.
 - FRAMEWORK.md, section 4.
-- CHANGES.md, versions 4.0.1, 4.1.0, 4.1.1 and 4.2.0.
+- CHANGES.md, versions 4.0.1, 4.1.0, 4.1.1 and 4.5.0.

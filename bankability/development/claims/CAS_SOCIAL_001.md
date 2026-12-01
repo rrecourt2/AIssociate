@@ -32,19 +32,19 @@ The lender relies on the party treating its workers lawfully and safely and bein
 
 **How it is tested today.** Seven tests are asked at once, on labour law, deaths at work, workers who are not permanent staff, disputes, neighbours, guards and complaints. An adverse answer to any asks OBS_SOC_008, an action plan agreed with the lender. A financed project is asked only OBS_SOC_002, OBS_SOC_007 and OBS_SOC_008.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. At stake are repayment, the lender's standing, and the obligation to workers and neighbours in its own right (paper, section 3; worked example B). OBS_SOC_001 and OBS_SOC_002 are [claim tests](../concepts/claim-test.md): a breach of labour law, or an unresolved complaint, contradicts the claim as worded. OBS_SOC_006 is a claim test where workers pay for their job or lose their papers, which its note calls signs of forced labour. OBS_SOC_005, OBS_SOC_004, OBS_SOC_007 and OBS_SOC_003 are [risk signals](../concepts/risk-signal.md): each leaves the claim possibly true today, yet today marks it challenged. OBS_SOC_008 tests a remedy ([mitigant](../concepts/mitigant.md)). No check is [discovery](../concepts/discovery.md).
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. At stake are repayment, the lender's standing, and the obligation to workers and neighbours in its own right (paper, section 3; worked example B). OBS_SOC_001 and OBS_SOC_002 are [claim tests](../concepts/claim-test.md). OBS_SOC_006, OBS_SOC_005, OBS_SOC_004, OBS_SOC_007 and OBS_SOC_003 are [risk signals](../concepts/risk-signal.md): each adverse answer leaves the claim possibly true, yet today marks it challenged. For OBS_SOC_006 a yes may be unequal terms that the law allows, and its note calls job fees and held papers signs of forced labour, not proof. OBS_SOC_008 tests a remedy ([mitigant](../concepts/mitigant.md)). No check is [discovery](../concepts/discovery.md).
 
 **What its tests can and cannot establish.** The claim speaks of two sets: the workers, including contractors' workers and those who build what the loan pays for, and the people around each site. A yes to OBS_SOC_001 covers every worker only with an inspection report or labour audit that reaches the contractors, not with the party's [own word](../concepts/own-word.md). A no to OBS_SOC_002 counts only if someone asked the neighbours (paper, section 6, "What a test can establish"). A yes to OBS_SOC_005 hides how many were hurt.
 
-**History.** OBS_SOC_004 took over a dropped check on authorities, for the labour authority (CHANGES.md, version 4.0.1). After the first trial five checks left the financed project, and three notes count the workers who build what the loan pays for (CHANGES.md, version 4.1.1).
+**History.** Version 4.0.1 replaced a check on authorities in general by a check for each authority, here OBS_SOC_004. Version 4.1.1 took five checks off the financed project, and the notes of three count the workers who build what the loan pays for (CHANGES.md, versions 4.0.1 and 4.1.1).
 
 ## Assumptions and open points
 
 - OBS_SOC_005 looks back three years, while the claim speaks of today. Someone who does credit work should confirm whether a death at work contradicts "safely".
 - Proposal: split OBS_SOC_006 into a claim test on fees and held papers and a risk signal on unequal terms.
-- Proposal: let OBS_SOC_005, OBS_SOC_004, OBS_SOC_007 and OBS_SOC_003 call for OBS_SOC_008 without marking the claim challenged.
+- Proposal: let the five risk signals call for OBS_SOC_008 without marking the claim challenged.
 - Proposal: a discovery question on the workforce by kind of contract and by site.
-- A project under construction is not asked OBS_SOC_001 or OBS_SOC_005 itself. Its builders' workers are counted at the borrower, by note only.
+- A financed project is not asked OBS_SOC_001, OBS_SOC_005 or OBS_SOC_006 itself. Its builders' workers are counted at the borrower, by note only.
 
 ## Sources
 
