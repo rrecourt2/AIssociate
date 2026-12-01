@@ -3,6 +3,8 @@ title: Working capital
 pillar: liquidity
 claim: The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working
   capital is financed through the peak of the season.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -69,14 +71,19 @@ checks:
     best: [audited_annual_report]
     supporting: [company_record, management_accounts, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Without an ageing list at a recent month-end, how much of the receivables will be collected is not known,
+    and the claim is untested for them.
   note: Take the figure from the ageing list at the latest month-end and, where possible, at the seasonal peak. Count the
     days from the due date, not from the invoice date. Record how much of the overdue amount is provided for.
 - id: OBS_WC_006
   question: Was the stock in the latest annual accounts counted with the auditor or another independent party present, and
     valued at the lower of its cost and the price it can be sold for?
   answer: yes_no
-  assumption: The stock exists and is worth what the accounts say, and someone independent has checked both
+  assumption: Someone independent of the party has counted the stock, and it is valued at no more than it can be sold for
   disproved_by: 'no'
+  tested_by: [OBS_WC_010]
+  why: Stock that nobody independent has counted rests on the party's own records. That is a reason to go and see it, not
+    yet a finding that it is missing.
   when:
   - {check: OBS_VALUE_CHAIN_001, is: primary_producer}
   - {check: OBS_VALUE_CHAIN_001, is: manufacturer}
@@ -91,8 +98,39 @@ checks:
     stated: [call, analyst_note]
   ask: Who was present at your last year-end stock count besides your own staff? Is any of your stock held by someone else,
     such as a warehouse keeper or a processor?
+  if_unknown: Not knowing who counted the stock leaves its existence and its value resting on the party's own word.
   note: A count by the party's own staff alone is a no. Stock held by others (in a public warehouse, at a processor, in
-    transit) counts only where the holder has confirmed it in writing or an inspector has seen it.
+    transit) counts only where the holder has confirmed it in writing or an inspector has seen it. A no calls for OBS_WC_010,
+    a check of the stock during due diligence. Where the no comes from the basis of valuation alone, OBS_WC_007 sets the
+    value against prices.
+- id: OBS_WC_010
+  question: When the lender, or an inspector independent of the party, checked the stock during due diligence, was it present
+    in the quantity and condition that the party's stock list shows?
+  answer: yes_no
+  assumption: The stock on the party's stock list is there, in the quantity and condition the list shows
+  disproved_by: 'no'
+  why: Where no independent count backs the accounts, a check of the stock is the ordinary way for a lender to find out
+    whether it exists before relying on it.
+  when:
+  - {check: OBS_WC_006, against: true}
+  look_in: [10.03.a, 05.02.a]
+  evidence:
+    best: [consultant_report]
+    supporting: [valuation_report, company_record, correspondence]
+    stated: [analyst_note, call]
+  ask: Could we, or an inspector we appoint, see your stock and check it against your latest stock list? Where is it held,
+    and who holds it?
+  if_unknown: Until someone independent has seen the stock, its existence rests on the party's own records, and the claim
+    is untested for it.
+  note: The set is every line of the stock list at the date of the check, at every place the stock is held, including stock
+    held by others. The stock list must reconcile to the stock in the party's latest accounts, brought forward to the date
+    of the check by purchases and sales. Record any difference, and leave out stock that the party holds for others. A check
+    against a list that does not reconcile does not show that the stock in the accounts exists. A favourable answer needs
+    each place examined, or a count of each material line. Where the inspector counted a sample, record which places and
+    what share of the value were examined, and say that coverage is partial. A shortfall beyond the normal losses of storage
+    and handling at any place examined is a no. Record the date, who made the check and the stock list it was set against.
+    A written confirmation by a warehouse keeper counts for the stock it holds. What the analyst saw on a site visit counts
+    as stated.
 - id: OBS_WC_007
   question: Is more than about a tenth of the stock, by value, older than one normal selling season or production cycle,
     or carried at a value that no sale contract and no current market price supports?
@@ -111,8 +149,11 @@ checks:
     best: [audited_annual_report, consultant_report, valuation_report]
     supporting: [company_record, management_accounts, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Without a stock list by age and a price to set it against, nobody has shown that the stock is worth its value
+    in the accounts, and the claim is untested for its value.
   note: A tenth is a guide. Ask for the stock list by age. For a commodity, set the value per tonne in the accounts against
-    the market price on the balance sheet date and today.
+    the market price on the balance sheet date and today. Where the answer is no, record the share that is old or unsupported
+    and the date of the stock list it was measured against.
 - id: OBS_WC_009
   question: Does the party's balance sheet carry advances paid to suppliers, farmers or contractors that are still outstanding
     more than one season, or one normal delivery cycle, after they were paid, with neither the goods delivered nor the money
@@ -127,9 +168,12 @@ checks:
     stated: [call, analyst_note]
   ask: Do you pay suppliers or farmers in advance? How much is outstanding today, and how much of it was paid more than
     a season ago?
-  note: Ask for the advances by recipient and by date paid. Record the amount that is overdue and set it against the party's
-    equity. An advance that is rolled into the next season has not come back. For an agribusiness, look at each of the last
-    three seasons. Unrecovered advances above about a tenth of those given are a pattern.
+  if_unknown: Without a list of advances by recipient and date paid, money that will come back as goods cannot be told from
+    money that will not.
+  note: Advances are read here as receivables that are owed in goods. The accounts often carry them within trade and other
+    receivables. Ask for the advances by recipient and by date paid. Record the amount that is overdue and set it against
+    the party's equity. An advance that is rolled into the next season has not come back. For an agribusiness, look at each
+    of the last three seasons. Unrecovered advances above about a tenth of those given are a pattern.
   leads_to:
   - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: A supplier that holds the party's money and has not delivered is
       a credit risk of its own}
@@ -146,6 +190,9 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In which month do you need the most money for stock and receivables, and how much? Which credit lines pay for it,
     and when does each of them fall due?
+  if_unknown: Without the peak month and the dates of the lines that finance it, nobody has shown that the season is financed
+    to its end.
   note: Take the peak from the monthly figures of the last two years, not from the year-end balance sheet. A line that falls
     due, or comes up for the bank's review, in the middle of the season is a yes. A party that finances its season from
-    its own cash alone is a no. Liquidity asks whether a line is committed (OBS_LIQ_003).
+    its own cash alone is a no. Liquidity asks whether a line is committed (OBS_LIQ_003), and OBS_LIQ_007 whether the party
+    could pay through its weakest month without a line whose renewal is not signed.
