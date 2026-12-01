@@ -2,6 +2,8 @@ id: CAS_SUCCESSION_001
 title: Management
 pillar: governance
 claim: The people who run the party have run a business like this before, and it would survive the loss of any one of them.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 matters_more_when:
@@ -26,8 +28,10 @@ checks:
     supporting: [management_cv, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: When was the last bad year for this business, who was in charge then, and what did they do?
+  if_unknown: The lender does not know whether those in charge have handled a business like this one when it went badly.
   note: Where the loan pays for a step up in size or for a new line of business, measure against the business as it will
-    be, not as it is. The accounts of the bad year show how it was handled.
+    be, not as it is. The accounts of the bad year show how it was handled. The reason names whose record it is, the business
+    and the year. A record built by someone who has since left does not count for those in charge now.
 - id: OBS_MGMT_002
   question: Has the chief executive or the head of finance changed in the last two years, and if so, how?
   answer: choice
@@ -44,7 +48,16 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has your chief executive or head of finance changed in the last two years? Why did the previous one leave, and where
     is that person now?
-  note: If both changed, give the worse of the two. A change of auditor in the same period is worth noting beside it.
+  if_unknown: The lender does not know whether the record it relies on was built by the people now in charge.
+  note: If both changed, give the worse of the two. A change of auditor in the same period is worth noting beside it. So
+    that a change nobody mentions is found, compare the directors and managers in the registry's record of appointments
+    with those of two years ago, and, since the head of finance is often not registered, the annual reports or organisation
+    charts of the two years.
+  leads_to:
+  - {indicator: CAS_ACCOUNTS_001, is: unplanned_departure, reason: An unplanned change at the top often comes before bad
+      news in the accounts}
+  - {indicator: CAS_ACCOUNTS_001, is: dismissal_or_dispute, reason: A dismissal or a dispute at the top often comes before
+      bad news in the accounts}
 - id: OBS_MGMT_003
   question: In the last ten years, has the chief executive, the head of finance or the controlling owner led a business
     that became insolvent or defaulted on its lenders?
@@ -56,8 +69,12 @@ checks:
     best: [credit_rating_report, adverse_media_screen, registry_extract]
     supporting: [management_cv, kyc_package]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The lender does not know whether those it relies on have already led a business into default.
   note: 'Ten years is a guide. A party that says yes is believed: ask what the lenders of that business recovered. If the
-    search finds nothing, record what was searched, where and when.'
+    search finds nothing, record what was searched, where and when. Search the lender''s own screening and adverse media,
+    a credit bureau report where the country has one, and the company and insolvency registers of each country where these
+    people ran a business. A default that never reached a register or the press may not show. The reason names each person
+    searched.'
 - id: OBS_SUCC_001
   question: 'Does the business depend on one or two people for something nobody else at the party could take over within
     about six months: its main customers, its know-how, its licences or its bank lines?'
@@ -72,8 +89,12 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: If you, or your most important colleague, could not work for six months, who would deal with the main customers,
     the bank and the technical side?
-  note: Six months is a guide. Look at whose name is on the customer contracts, the licences and the personal guarantees,
-    and who signs at the bank.
+  if_unknown: The lender does not know whether the business rests on one person it could lose.
+  note: 'Six months is a guide. An institution can set its own span. Look at whose name is on the customer contracts, the
+    licences and the personal guarantees, and who signs at the bank. The claim is about any one of the people who run the
+    party, so a no needs all of them looked at: the executive directors, the chief executive, the head of finance, the controlling
+    owner, anyone else named on those contracts, licences, guarantees or bank mandates, and anyone who alone holds the main
+    know-how. One such person is enough for a yes. The reason names who was looked at.'
 - id: OBS_SUCC_004
   question: Is there a second line of managers who already run finance, operations and sales day to day, without the key
     person signing off each decision?
@@ -89,7 +110,8 @@ checks:
     supporting: [organizational_chart, management_cv, board_minutes]
     stated: [correspondence, call, analyst_note, management_presentation]
   note: Titles on a chart are not a second line. Ask who decided the last price change, the last hire and the last large
-    purchase.
+    purchase. A second line is a remedy. Once it holds, answer OBS_SUCC_001 again on a new date and keep the earlier answer.
+    It does not replace a name on a customer contract, a licence or a guarantee.
 - id: OBS_SUCC_002
   question: Is there a written succession plan, approved by the board or the owners, that names who would take over from
     each key person?
@@ -106,6 +128,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there a written plan for who would take over from each key person? Has the board approved it, and do the people
     named know?
+  note: A plan is a remedy only where the person it names could take over within about six months. Once it holds, answer
+    OBS_SUCC_001 again on a new date and keep the earlier answer.
 - id: OBS_SUCC_003
   question: Is the life and the ability to work of each key person insured, with the party or the lender as beneficiary?
   answer: yes_no
@@ -120,4 +144,7 @@ checks:
     supporting: [insurance_broker_report, board_minutes]
     stated: [correspondence, call, analyst_note]
   note: 'Insurance pays money: it does not replace the person. Set the sum insured against what the party would lose in
-    the year it takes to find someone else.'
+    the year it takes to find someone else. It is a transfer to the insurer, and it pays only on death or loss of the ability
+    to work, never when a person leaves. OBS_SUCC_001 stays as it was answered.'
+  leads_to:
+  - {indicator: CAS_COVERAGE_001, is: true, reason: Whether the policy is in force and the insurer would pay is tested there}
