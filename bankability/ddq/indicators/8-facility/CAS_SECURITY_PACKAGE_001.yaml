@@ -2,6 +2,8 @@ id: CAS_SECURITY_PACKAGE_001
 title: Security package
 pillar: facility
 claim: If the first way out fails, a forced sale of the security would repay what the lender is then owed under the facility.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [facility]
 matters_more_when:
@@ -82,6 +84,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Could the payments from your main customers be made into an account that we control? Does any of your contracts forbid
     assigning its payments, or need the customer's consent?
+  if_unknown: Whether the revenue can be assigned and collected where the lender controls it is not known, so receivables
+    and contract rights counted in the security are not shown to be the lender's to collect.
   note: Look for a clause that forbids assignment or needs the customer's consent, and ask whether the customers would follow
     a payment instruction.
 - id: OBS_SECPKG_007
@@ -90,6 +94,7 @@ checks:
   answer: yes_no
   assumption: The lender holds the security at first rank and for itself alone
   disproved_by: 'yes'
+  tested_by: [OBS_SECPKG_009]
   due_by: concept
   when:
   - {check: OBS_SECPKG_001, is: real_estate}
@@ -104,7 +109,10 @@ checks:
     best: [security_agreement, intercreditor_agreement, registry_extract]
     supporting: [term_sheet, debt_schedule]
     stated: [correspondence, call, analyst_note]
-  note: Security held by an agent for several lenders is shared. Say with whom, and in what proportion.
+  if_unknown: Nobody knows whether another creditor takes part of what a forced sale of the security would bring in.
+  note: Security held by an agent for several lenders is shared. Say with whom, and in what proportion. A yes does not by
+    itself go against the claim. OBS_SECPKG_009 then asks whether the lender's part still repays it once the other creditors
+    are owed the most they can be.
   leads_to:
   - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: 'Whoever shares the security or ranks ahead on it decides, with
       the lender or before it, when and how it is sold'}
@@ -129,6 +137,8 @@ checks:
     best: [security_agreement, legal_opinion]
     supporting: [term_sheet, company_record]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Whether the lender holds the assets the business runs on is not known, so what a forced sale would bring,
+    and who would decide it, is not shown.
 - id: OBS_SECPKG_006
   question: What would the security fetch in a forced sale, as a percentage of the most the lender can be owed under the
     facility?
@@ -152,9 +162,45 @@ checks:
     best: [valuation_report]
     supporting: [internal_memo, financial_model, company_record]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Nobody knows what a forced sale of the security would repay, so the claim is not shown.
   note: Add up the forced-sale value of each asset (OBS_SECASSET_004), after the costs of sale and after claims that rank
-    ahead. Where security is shared, count only the lender's share. Do not count guarantees. Divide by the figure in OBS_FACILITY_EXPOSURE_001.
-    Where no security is offered, the answer is zero.
+    ahead. Where security is shared, count only the lender's share. Do not count guarantees. Deduct also what ranks ahead
+    of the package as a whole, found under OBS_SECLG_007 and OBS_SECLG_008, once only, and not again where the value of
+    an asset already allows for it. Divide by the figure in OBS_FACILITY_EXPOSURE_001. Record the valuations used with their
+    dates, the discount and the time of sale taken for each asset, and the sum, so that the figure can be worked again.
+    The forced-sale values are estimates under those assumptions. Where nothing is offered as security, the check is not
+    asked, and an unsecured loan is examined under OBS_COLLATERAL_001.
+- id: OBS_SECPKG_009
+  question: What would the lender's part of a forced sale of the security fetch, as a percentage of the most the lender
+    can be owed under the facility, with every creditor that shares the security or ranks ahead on it owed the most it can
+    be?
+  answer: number
+  unit: percent
+  assumption: The lender's part of a forced sale repays it even with the other secured creditors owed the most they can
+    be
+  flag_when: below 100
+  why: A share of shared security, and what is left after a creditor that ranks ahead, are set by what the other creditors
+    are owed when the security is sold, not by what they are owed today. A credit line that is undrawn today is usually
+    drawn by the time a borrower defaults. 100 percent is the reference point of OBS_SECPKG_006, and an institution can
+    set its own level.
+  when:
+  - {check: OBS_SECPKG_007, against: true}
+  look_in: [04.02.c, 04.03.a, 05.02.a]
+  evidence:
+    best: [intercreditor_agreement, valuation_report]
+    supporting: [security_agreement, debt_schedule, facility_agreement, financial_model]
+    stated: [correspondence, call, analyst_note]
+  ask: How much can each of the other lenders that share this security, or rank ahead of us on it, be owed at most? How
+    would the proceeds of a sale be divided between them and us?
+  if_unknown: Whether the lender's part of the security repays it once the other creditors have drawn in full is not known,
+    so the claim is not shown where the security is shared or ranks behind.
+  note: Start from the forced-sale values of OBS_SECPKG_006, before any deduction for the creditors named under OBS_SECPKG_007.
+    Take each such creditor at the most it can be owed, counted as OBS_FACILITY_EXPOSURE_001 counts it for the lender (the
+    full commitment, plus interest that is capitalised or can run unpaid), and add any hedging that the same security secures.
+    Deduct in full what ranks ahead, and divide what is shared in the proportion that the agreement between the creditors
+    sets. Divide the lender's part by the figure in OBS_FACILITY_EXPOSURE_001. Record each creditor, the amount taken for
+    it, the agreement that sets the shares, and the date. Where OBS_SECPKG_006 already took every such creditor at the most
+    it can be owed, give the same figure and say so.
 - id: OBS_SECPKG_MIT_001
   question: Does a guarantee, or another promise to pay by someone other than the borrower (a standby letter of credit,
     credit insurance), cover within its own limit the part of the loan that a forced sale of the security would not repay?
@@ -164,12 +210,16 @@ checks:
   disproved_by: 'no'
   when:
   - {check: OBS_SECPKG_006, against: true}
+  - {check: OBS_SECPKG_009, against: true}
   look_in: [04.02.a, 04.01.a]
   evidence:
     best: [guarantee_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: Compare the cap of the guarantee with the shortfall in money, not in words.
+  note: Compare the cap of the guarantee with the shortfall in money, not in words. Where OBS_SECPKG_009 was answered, take
+    the shortfall it shows. It shifts the shortfall to the guarantor and does not change the answer of the test that failed.
+    Record it beside that answer. The guarantee is tested under CAS_GUARANTEE_001, and whether the guarantor could pay when
+    the borrower cannot under CAS_GUARANTOR_CAPACITY_001.
   leads_to:
   - {indicator: CAS_GUARANTEE_001, is: true, reason: 'That part of the loan then rests on the guarantee, which is tested
       on its own link'}
