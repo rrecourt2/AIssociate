@@ -3,6 +3,8 @@ title: 'Bank: earnings'
 pillar: cash_flow
 claim: The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its
   capital.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -15,6 +17,8 @@ look_again_when:
 - {new_source: audited_annual_report, reason: A new year of earnings and loan-loss charges can be the new worst year}
 - {new_source: interim_financial_statements, reason: Half-year figures show a turn in the margin or in loan losses before
     the annual accounts do}
+- {check: OBS_FIP_002, is: false, reason: 'Short provisions mean the past loan-loss charges understate the cost of a bad
+    year, so a yes to OBS_FIE_002 or OBS_FIE_007 needs another look'}
 checks:
 - id: OBS_FIE_001
   question: What was the institution's return on average assets (profit after tax as a percentage of average total assets)
@@ -45,9 +49,14 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, financial_model, credit_rating_report, internal_memo, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Nobody knows whether a bad year of loan losses would come out of capital.
   note: Take the loan-loss charge of each year as a percentage of average gross loans, and apply the highest to today's
     loan book. With fewer than five years of accounts, use the years there are and say how many. Where the provisions have
-    been short (OBS_FIP_002), the past charges understate the cost. Say so.
+    been short (OBS_FIP_002), the past charges understate the cost. Say so. The worst of the last five years is a default
+    case, and an institution can set a heavier one. Say which case was used. Record in the reason the profit before loan-loss
+    charges, the heaviest charge as a percentage of average gross loans and the charge it gives on today's loan book, so
+    that the margin shows, and keep the calculation with its date. The profit is taken as reported here. OBS_FIE_007 takes
+    out what need not come again.
   leads_to:
   - {indicator: CAS_FI_CAPITAL_001, is: false, reason: A loss comes straight out of capital}
 - id: OBS_FIE_003
@@ -86,19 +95,26 @@ checks:
   answer: yes_no
   assumption: The profit comes from lending and fees, which come again each year
   disproved_by: 'yes'
+  tested_by: [OBS_FIE_007]
+  why: Gains that need not come again do not pay for next year's loan losses. Where they make up much of the profit, the
+    profit that lasts is smaller than the one reported, and OBS_FIE_007 asks whether it still does the job.
   look_in: [03.01.a, 03.01.i]
   evidence:
     best: [audited_annual_report]
     supporting: [management_accounts, interim_financial_statements, credit_rating_report, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Nobody knows how much of the profit will come again.
   note: A third is a guide. Where the institution would have made a loss without such gains, the answer is yes. Look at
     each of the last three years. A one-off that comes back every year under another name is still not income from lending.
+    Where there are such gains but they stay below the guide, the answer is no. Record their amount and the profit before
+    tax it was measured against in the reason.
 - id: OBS_FIE_006
   question: In the last financial year, was more than about a tenth of the institution's interest income booked but not
     received in cash (interest accrued on loans in arrears or under a grace period, or added to the loan balance)?
   answer: yes_no
   assumption: The interest the institution reports as income is paid to it in cash
   disproved_by: 'yes'
+  tested_by: [OBS_FIE_007]
   why: Interest that is booked and not paid is profit on paper. It raises capital in the accounts without adding any, and
     it grows fastest when borrowers are in trouble.
   look_in: [03.01.a, 10.03.a, 03.01.e]
@@ -106,7 +122,38 @@ checks:
     best: [audited_annual_report]
     supporting: [company_record, management_accounts, audit_management_letter, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Nobody knows how much of the reported interest income is cash.
   note: A tenth is a guide. Set the interest income in the profit and loss account against the interest received in the
     cash flow statement, and the growth of accrued interest receivable against the growth of the loan book. Loans with long
     grace periods (to farmers, to projects) accrue interest by design. Say so, and record what happened when earlier grace
-    periods ended.
+    periods ended. Where some interest is booked but not received and it stays below the guide, the answer is no. Record
+    the amount and the interest income it was measured against in the reason.
+- id: OBS_FIE_007
+  question: Leaving out the gains that need not come again and the interest booked but not received in cash, would the institution's
+    profit before loan-loss charges and tax of the last financial year have covered a loan-loss charge as heavy, as a share
+    of the loan book, as in the worst of its last five financial years?
+  answer: yes_no
+  assumption: The earnings that last absorb a bad year of loan losses without a loss
+  disproved_by: 'no'
+  why: OBS_FIE_002 takes the profit as reported. Where much of it is one-off gains or interest not paid in cash, that profit
+    overstates what will be there to meet next year's losses. This test asks the same question of the profit that lasts.
+  when:
+  - {check: OBS_FIE_005, against: true}
+  - {check: OBS_FIE_006, against: true}
+  look_in: [03.01.a, 03.01.i, 03.01.b]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [management_accounts, interim_financial_statements, financial_model, credit_rating_report, internal_memo,
+      annual_report, prospectus]
+    stated: [call, analyst_note]
+  if_unknown: Nobody knows whether the earnings that last would absorb a bad year without a loss.
+  note: Start from the profit before loan-loss charges and tax that OBS_FIE_002 used. Take off both the gains that OBS_FIE_005
+    counts and the interest income less the interest received in the cash flow statement that OBS_FIE_006 measures, even
+    where only one of them went above its guide. Where the accounts net a release of provisions in the loan-loss charge,
+    it is already outside the profit before loan-loss charges, so do not take it off again. Apply the same case as OBS_FIE_002.
+    Where OBS_FIE_005 found that the institution would have made a loss without such gains, the answer is no. Interest on
+    loans under a grace period may be kept in where earlier grace periods show it to be paid. Then say how much was kept
+    in, and whether the answer would differ without it. Record each amount taken off, the profit that is left and the charge
+    it was set against, so that the margin shows, and keep the calculation with its date.
+  leads_to:
+  - {indicator: CAS_FI_CAPITAL_001, is: false, reason: A loss comes straight out of capital}

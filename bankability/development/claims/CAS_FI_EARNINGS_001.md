@@ -29,20 +29,24 @@ The lender relies on a lending institution earning enough, year after year, to p
 
 ## What we know
 
-**How it is tested today.** The indicator applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIE_001 opens it at screening. Three tests can go against the claim. OBS_FIE_002 applies the heaviest loan-loss charge of the last five years to today's book and asks whether last year's profit before that charge would have covered it. OBS_FIE_005 looks for profit from gains that need not recur, and OBS_FIE_006 for interest booked and not received in cash. OBS_FIE_003, on the interest margin, and OBS_FIE_004, on costs, test nothing. A narrowing margin points to [CAS_FI_LIQUIDITY_001](CAS_FI_LIQUIDITY_001.md). A no to OBS_FIE_002 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md). No mitigant follows a challenge.
+**How it is tested today.** The indicator applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIE_001 opens it at screening. OBS_FIE_002, the claim test asked in any case, applies the heaviest loan-loss charge of the last five years to today's book and asks whether last year's profit before that charge, as reported, would have covered it. Two signals look at the quality of that profit: OBS_FIE_005 for gains that need not recur, OBS_FIE_006 for interest booked and not received in cash. Either opens OBS_FIE_007, which asks the same question of the profit that is left once those are taken out. OBS_FIE_003, on the interest margin, and OBS_FIE_004, on costs, test nothing. A narrowing margin points to [CAS_FI_LIQUIDITY_001](CAS_FI_LIQUIDITY_001.md). A no to OBS_FIE_002 or OBS_FIE_007 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md). A no to OBS_FIP_002, on provisions, calls for another look at the claim. No mitigant follows a challenge.
 
-**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), observed and modelled, about the lender's repayment. OBS_FIE_001 and OBS_FIE_004 are [discovery](../concepts/discovery.md). OBS_FIE_002 is the [claim test](../concepts/claim-test.md), modelled, with the institution's own worst year as the shock. OBS_FIE_005 and OBS_FIE_006 are [risk signals](../concepts/risk-signal.md): profit of lower quality says where to look, and the lasting earnings can still cover the losses. Today their adverse answers mark the claim challenged. OBS_FIE_003 is a risk signal in the paper's sense, a trend, but the list holds it as a question, so a narrowing margin challenges nothing.
+**In the paper's terms.** A [robustness claim](../concepts/claim.md), modelled, about the lender's repayment: both claim tests apply the institution's own worst year of the last five as the shock to today's book, a default case that an institution can make heavier (paper, section 5 and Annex A.1, rule 3). The two signals are observed. OBS_FIE_001, OBS_FIE_003 and OBS_FIE_004 are [discovery](../concepts/discovery.md). OBS_FIE_002 and OBS_FIE_007 are [claim tests](../concepts/claim-test.md). OBS_FIE_005 and OBS_FIE_006 are [risk signals](../concepts/risk-signal.md): profit of lower quality leaves the claim possibly true, and OBS_FIE_007 settles whether the profit that lasts still covers a bad year. OBS_FIE_003 reads as a trend in the paper's sense but stays a question: last year's margin is already in the profit both tests use, and a narrowing margin is followed up in [CAS_FI_LIQUIDITY_001](CAS_FI_LIQUIDITY_001.md).
 
-**What its tests can and cannot establish.** OBS_FIE_002 asks for cover without a loss, and does not test the second half of the claim, a profit left to add to capital. It uses last year's profit as reported, which can include the one-off gains that OBS_FIE_005 looks for, so a yes can rest on them. The scenario is the institution's own past, which may not yet hold its worst year, and short provisions (OBS_FIP_002) understate it. A yes or no hides the margin by which the charge was covered (paper, section 6).
+**What its tests can and cannot establish.** Both tests ask for cover without a loss. They show that a bad year leaves the institution without a loss, not that the profit keeps pace with the growth of the book, which [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md) tests. The scenario is the institution's own past, which may not yet hold its worst year, and short provisions (OBS_FIP_002) understate it. Where neither signal goes against its assumption, OBS_FIE_002 rests on profit as reported, with one-off gains and unpaid interest below the guides. Once OBS_FIE_007 opens, it takes out both amounts, and a loss without one-off gains (OBS_FIE_005) answers it no. The margin by which the charge was covered is recorded in the reason of each test, not as a number of its own.
+
+**History.** The rebuild gave the claim its type and basis, made OBS_FIE_005 and OBS_FIE_006 signals that open the new test OBS_FIE_007 on the profit that lasts, asked both tests to record their margin, and added OBS_FIP_002 as a reason to look again (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: take the gains that OBS_FIE_005 counts out of the profit that OBS_FIE_002 uses,.
-- Proposal: a test of the second half of the claim: retained profit raises capital at least as fast as risk-weighted assets grow.
-- Proposal: declare OBS_FIP_002 as an input of OBS_FIE_002, so that a no there marks a yes here for [reassessment](../concepts/reassessment.md) (paper, Annex A.4).
+- Proposal not built: a test that retained profit raises capital at least as fast as risk-weighted assets grow. It asks more than the claim says, and the growth of capital is the ground of [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md) (OBS_FIC_003, OBS_FIC_005).
+- To confirm: OBS_FIE_007, the new test, and that taking out all interest income not received in cash is not too harsh where loans under a grace period accrue interest by design, or where the worst year's charge already wrote off such interest.
+- To confirm: the worst of the last five years as the default case of both tests.
+- To confirm: OBS_FIE_005 and OBS_FIE_006 as signals rather than findings against the claim.
 - To confirm: whether a third of profit and a tenth of interest income are sound guides for a lender to a bank.
 
 ## Sources
 
-- Paper, section 6 and Annex A.4.
+- Paper, sections 5 and 6, and Annex A.4.
+- CHANGES.md, version 5.0.0.
 
