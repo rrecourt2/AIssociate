@@ -3,6 +3,8 @@ title: Impact and additionality
 pillar: es_impact
 claim: The loan makes possible something that would not happen without the lender, the impact claimed for it can be measured,
   and nothing it finances runs against the lender's climate commitment.
+type: necessary
+basis: observed
 due_by: concept
 applies_to: [deal]
 matters_more_when:
@@ -46,6 +48,7 @@ checks:
   answer: yes_no
   assumption: Commercial lenders would not finance this on terms the borrower could work with
   disproved_by: 'yes'
+  tested_by: [OBS_IMPACT_013]
   look_in: [04.01.a, 10.02.a, 01.03.a]
   evidence:
     best: [term_sheet, correspondence, market_study]
@@ -53,10 +56,40 @@ checks:
     stated: [call, analyst_note, management_presentation]
   ask: Which banks or investors have you approached for this financing, and what did each of them offer or say? What tenor
     and which currency can you get from your current banks?
+  if_unknown: Nobody has looked at what commercial lenders offer for this purpose, so whether the lender is needed has not
+    been examined.
   note: A lower price is not the test. A borrower that can borrow from commercial lenders and prefers the lender's price
     does not need the lender. "Close to" is a guide. What counts is whether the investment could go ahead on the commercial
     terms. A written offer or refusal from a bank is best evidence. The borrower's word that no bank would lend is its own
-    word.
+    word. Loans to comparable borrowers show that the money exists in the market, not that this borrower can get it. A yes
+    on them is a reason to look closer, and OBS_IMPACT_013 then asks about the borrower itself. An offer to the borrower
+    itself on such terms is a finding. Answer OBS_IMPACT_013 yes with it at once. An offer on terms on which the investment
+    could not go ahead is not a yes. Record the terms offered and what they were compared with in the reason.
+- id: OBS_IMPACT_013
+  question: Can the borrower itself obtain financing for the same purpose from commercial banks or investors, with a tenor,
+    a currency and an amount on which the investment could go ahead?
+  answer: yes_no
+  assumption: Commercial lenders would not finance this borrower on terms on which the investment could go ahead
+  disproved_by: 'yes'
+  why: Commercial loans to comparable borrowers do not show that this borrower can get one. This test asks about the borrower
+    itself, and an answer of yes means the loan does not make the investment possible.
+  when:
+  - {check: OBS_IMPACT_008, against: true}
+  look_in: [10.02.a, 04.01.a, 04.03.a]
+  evidence:
+    best: [term_sheet, correspondence]
+    supporting: [debt_schedule, internal_memo, market_study]
+    stated: [call, analyst_note, management_presentation]
+  ask: Which of the banks that lend to businesses like yours have you asked for this financing, and what did each of them
+    offer or reply? If you have not asked them, why not?
+  if_unknown: Nobody knows whether the investment could go ahead without the lender, so the lender's need is not shown.
+  note: An offer on such terms, or a bank's written readiness to lend on them, is a yes. A no needs evidence about this
+    borrower, not about the market. It is the replies of the banks it asked among those that lend to comparable borrowers,
+    which OBS_IMPACT_008 found, or the terms its present banks give it. Refusals, and offers on terms on which the investment
+    could not go ahead (a shorter tenor, another currency, a smaller amount), count. Where the borrower has asked none of
+    those banks and its present banks' terms do not show it, the check stays open. The borrower's word that no bank would
+    lend is its own word. A lower price is not the test. Whether the terms on offer would let the investment go ahead is
+    a judgement. The investment team makes it and records why.
 - id: OBS_IMPACT_009
   question: Does every impact claimed have an indicator with a baseline figure, a target, a date and a named source of data
     from which the borrower will report it?
@@ -71,8 +104,12 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: For each benefit you expect, what is the figure today, what figure do you aim for and by when? From which of your
     records would you report it each year?
+  if_unknown: Nobody knows whether the impact claimed can be reported against a baseline, so it cannot be shown.
   note: The baseline is a figure measured before the loan, not an estimate made afterwards. The indicators count as agreed
-    once the reporting is written into the facility agreement.
+    once the reporting is written into the facility agreement. The set is every group and every benefit named in OBS_IMPACT_006.
+    A yes needs each of them examined, and the reason names each with its indicator. One without an indicator, a baseline,
+    a target or a source of data is a no. Where the missing items are set before the loan, answer again on the new date
+    and keep the earlier answer.
 - id: OBS_IMPACT_010
   question: Does the loan finance any activity that the lender treats as not aligned with the Paris Agreement?
   answer: yes_no
@@ -84,9 +121,12 @@ checks:
     best: [internal_memo, consultant_report]
     supporting: [investment_plan, technical_feasibility, esia_report]
     stated: [call, analyst_note]
+  if_unknown: Nobody knows whether the loan pays for something that the lender's climate commitment rules out.
   note: Go by the lender's own method and list. Many development banks treat the mining of thermal coal and power from coal
     or peat as never aligned, and judge other activities case by case against the country's climate plans. For a loan for
-    general purposes, look at the whole business and not only at the stated use.
+    general purposes, look at the whole business and not only at the stated use. A no needs every use of the money examined,
+    and the reason names the method, its version and what was examined. Whether an activity is aligned is a classification,
+    made by the lender's climate or environmental and social specialist.
 - id: OBS_IMPACT_011
   question: What share of the loan amount counts as climate finance, for mitigation or adaptation, under the method the
     lender uses?
