@@ -192,7 +192,7 @@ It is an opportunity until terms are on paper, and a deal from then on. The fold
 Every page has the same parts:
 
 1. **What it is.** One to three plain sentences. The first can stand alone, and is the page's line on the contents page.
-2. **At a glance.** Filled in by the tool, and kept short. The page of the opportunity: the stage, the loan with the parties and the project at its centre, the claims by pillar and one line per claim that is challenged or contested. The page of a subject: its roles, its links that have not ended, and its challenged claims, questions and decisions. Any other page: one line that names what it is about. Names link to their pages.
+2. **At a glance.** Filled in by the tool, and kept short. The page of the opportunity: the stage, the loan with the parties and the project at its centre, the claims by pillar and one line per claim that is challenged, contested or under a risk signal. The page of a subject: its roles, its links that have not ended, and its challenged claims, questions and decisions. Any other page: one line that names what it is about. Names link to their pages.
 3. **What we know.** The description, with the ID of the fact or source each sentence rests on.
 4. **Assumptions and open points.** Each assumption with what it rests on. Then what is unknown, and what was looked for and not found.
 

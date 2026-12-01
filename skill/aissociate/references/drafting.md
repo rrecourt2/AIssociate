@@ -15,7 +15,7 @@
 
 - **A scan** says what the opportunity is and whether it fits. It may rest on what the client said. Say so.
 - **A CIP**, the concept note, describes the opportunity and lists what still needs testing: the claims that `show <deal> claims` gives as not tested, the "Assumptions and open points" of the pages, and the checks that are open or thin.
-- **An FP**, the financial proposal, concludes. It holds what is material for the decision, and leaves the wider context to the wiki. Lead each part with the conclusion, then the two or three facts it rests on. Go through the pillars in the order of `show <deal> claims`. For each claim that matters: what tested it, how strong the evidence is, and for a challenged claim what mitigates it or which action is agreed. Say where a claim stands in the tool's words: "Currency risk is challenged: the loan is in euros and all sales are in shillings [F-007, F-010]. No hedge is in place [D-002]."
+- **An FP**, the financial proposal, concludes. It holds what is material for the decision, and leaves the wider context to the wiki. Lead each part with the conclusion, then the two or three facts it rests on. Go through the pillars in the order of `show <deal> claims`. For each claim that matters: what tested it, how strong the evidence is, for a challenged claim what mitigates it or which action is agreed, and for a risk signal the test it calls for. Say where a claim stands in the tool's words: "Currency risk is not tested, and carries a risk signal: the loan is in euros and all sales are in shillings [F-007, F-010]. The test of a fall of the shilling is open, and no hedge is in place [D-002]."
 
 ## A default outline
 
