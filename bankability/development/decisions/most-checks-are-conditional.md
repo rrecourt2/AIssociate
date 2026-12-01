@@ -15,7 +15,7 @@ Most checks of the list are conditional: a check is not put in front of the AI a
 
 **Decided by the owner.** Recorded on 29 November 2026.
 
-**Why.** The owner's words: "really really ensure most of them are conditional. So it doesnt eat the context."
+**Why.** The owner asked that most checks be conditional, so that the list does not use up the context of the AI assistant.
 
 **Conditional does not mean blocked.** The paper says that no check waits merely for another check, a stage or a sign-off, and that a fact can be recorded in any order, even while it is not yet known whether a check applies (paper, Annex A.4). The tool keeps to that: an answer to a check that is still waiting is recorded and counts.
 

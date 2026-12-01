@@ -17,7 +17,7 @@ When a fact gives way to a fact from another source that answers a check differe
 
 **Why.** Several tests that rely on the same source are not independent confirmations, and findings that rely on a contradicted source are revisited (paper, section 6).
 
-**How.** It reuses "look again" and adds no state. The line names the two facts and the facts to read again. Sending their answers again clears it. See [reassessment](../concepts/reassessment.md).
+**How.** It reuses "look again" and adds no state. Two answers differ, for a test, when one goes against its assumption and the other does not, and for a yes/no or a choice when the values differ. The line names the two facts and the facts to read again. Sending their answers again clears it. See [reassessment](../concepts/reassessment.md).
 
 **Rejected.** Counting every replacement by another source: a figure that is only made more precise would reopen every claim that rests on an early document, as the teaser's revenue against the audited figure would on the Cedar Foods example. Counting a disputed fact: its check already shows as contested, and the record holds no revision for when it was disputed. Comparing with the latest answer of the whole claim: one later answer to another test would hide the fact that nobody read again.
 

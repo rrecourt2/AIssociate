@@ -21,7 +21,7 @@ The feedback is against version 76 of the paper, of 28 November 2026, and comes 
 - "Revisit findings that rely on a contradicted source" (section 6) was built on the existing "look again", once contradicted was given a meaning.
 - "Identity is not a name" (Annex A.3): the printed lines now show the ID of two subjects with one name.
 - Worked example B, "retain the earlier finding", exposed that a later answer replaces an adverse one. The guide now says a remedy is not a new answer to the test.
-- "Keep the program small" (Annex A.3) held back coverage, human review and claim types.
+- The value the paper sees in keeping the program small (Annex A.3) held back coverage, human review and claim types.
 
 **What was unclear or hard to apply.**
 
@@ -46,7 +46,7 @@ Section 6:
 - How does a past event, such as a refusal (`OBS_GROUP_004`), bear on a claim about now or the future? ([Labour and community](claims/CAS_SOCIAL_001.md); 6 notes)
 - A "no" often means not found, not evidence against (`OBS_WC_006`). Checks on whether the lender's search ran (`OBS_KYC_006`, `OBS_SANC_001`) fit none of the five kinds. ([Security in law](claims/CAS_SECURITY_LEGAL_001.md), [claim test](concepts/claim-test.md); 13 notes)
 - "A contradicted source" is not defined, and Annex A.4's reopening triggers omit it. ([decision](decisions/a-contradicted-source.md); 4 notes)
-- Human review: is a fact, an answer or a result reviewed, what is "scope", and which version counts until a person decides? One reviewer reads "preserve reviewed answers" as the reviewed one counting; the attacked design marked the check contested, against "no check waits for sign-off". This blocked the change. ([decision](decisions/human-review-waits-for-three-answers.md); 8 notes)
+- Human review: is a fact, an answer or a result reviewed, what is "scope", and which version counts until a person decides? One reviewer reads "preserve reviewed answers" as the reviewed one counting; the attacked design marked the check contested, against the rule that no check waits for a sign-off (Annex A.4). This blocked the change. ([decision](decisions/human-review-waits-for-three-answers.md); 8 notes)
 - Coverage: does it belong to an answer, a check or a claim, who sets the set, and what is complete for a set with no register, such as related parties? This held back coverage. ([Related parties](claims/CAS_RELATED_PARTY_001.md), [decision](decisions/coverage-is-not-built-yet.md); 15 notes)
 
 Worked examples:
@@ -58,7 +58,7 @@ Section 7:
 Annex A.1:
 - Rule 1 puts basis on the claim, yet most claims mix observed and modelled tests, example A included. ([Agribusiness](claims/CAS_AGRI_SUPPLY_001.md); 5 notes)
 - Rule 3 lets the institution set severity, yet claims fix it: the party's worst year, a reference point of 1.2. Is such a proxy a stated shock? ([Cash flow against debt service](claims/CAS_DEBT_SERVICE_001.md), [driver](concepts/driver.md); 12 notes)
-- "One headline state per check (e.g. contradicted, partial coverage)", yet example B is both. Which wins? ([headline state](concepts/headline-state.md); 7 notes)
+- "One headline state per check is enough (e.g. contradicted, partial coverage)", yet example B is both. Which wins? ([headline state](concepts/headline-state.md); 7 notes)
 
 Annex A.2:
 - Relationships are subjects here but have their own identity in Annex A.3. Are a guarantee's terms facts on it, or a contract? ([The guarantee](claims/CAS_GUARANTEE_001.md))

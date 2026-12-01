@@ -15,7 +15,7 @@ The tool never passes 3,000 lines of Python, and ideally stays well under. Seven
 
 **Decided by the owner.** Recorded on 29 November 2026.
 
-**Why.** The owner's words: "keep the code simple. no slop. no excessive tests." A security reviewer at a bank must be able to read all of it (`docs/design.md`, principle 7). The paper says the same of the program: "There is value in keeping the program small", and "a rule is worth automating when it is stable, repeatable and useful to enforce" (paper, Annex A.3).
+**Why.** The owner asked for simple code, with nothing in it that is not needed, and without excess tests. A security reviewer at a bank must be able to read all of it (`docs/design.md`, principle 7). The paper says the same of the program: "There is value in keeping the program small", and "a rule is worth automating when it is stable, repeatable and useful to enforce" (paper, Annex A.3).
 
 **How it is held.** `tests/test_audit.py` holds the working limit, 2,600 lines today. That number is raised only in the commit that needs the room, and the owner is told. It never passes 3,000 without his word.
 

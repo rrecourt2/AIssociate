@@ -244,12 +244,12 @@ def wiki(std):
     lines = ["# Bankability: the development wiki", "", "What is understood about each claim of the Bankability DDQ and about "
              "the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.", ""]
     for shelf, heading in SHELVES.items():
-        mine = sorted((path for path in texts if os.path.dirname(path) == shelf and path not in ("index.md", "README.md")),
-                      key=lambda path: (order.get(path, 0), path))
+        mine = sorted((path for path in texts if os.path.dirname(path) == shelf and path not in ("index.md", "README.md")
+                       and (shelf != "claims" or path in order)), key=lambda path: (order.get(path, 0), path))
         lines += [f"## {heading}", ""] * bool(mine)
         for place, path in enumerate(mine):
             if pillar.get(path) != pillar.get(mine[place - 1] if place else None):  # the claims stand by pillar
-                lines += [f"### {pillar[path]}", ""] if not place else ["", f"### {pillar[path]}", ""]
+                lines += [""] * bool(place) + [f"### {pillar[path]}", ""]
             named = re.search(r"^title:\s*(.+)$", texts[path], re.M)
             lines.append(f"- [{named.group(1).strip() if named else path}]({path}): {lead(texts[path])}")
         lines += [""] * bool(mine)
@@ -266,7 +266,9 @@ def wiki_problems(std, texts):
         found += [f"{path}: names {rid}, which the list does not hold" for rid in sorted(set(NAMED.findall(text)) - known)]
         found += [f"{path}: links to {link}, which is not there" for link in re.findall(r"\]\((?![a-z]+:)([^)#\s]+\.md)", text)
                   if os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/") not in texts]
-        if path.startswith("claims/") and not PART.search(text):
+        if path.startswith("claims/") and path[7:-3] not in known:
+            found.append(f"{path}: is the page of no indicator of the list")
+        elif path.startswith("claims/") and not PART.search(text):
             found.append(f"{path}: has lost the markers of the part the build writes")
     return found
 

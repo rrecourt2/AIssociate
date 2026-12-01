@@ -15,7 +15,7 @@ The wiki of a deal changes only when a trial shows a problem: its pages, their s
 
 **Decided by the owner.** Recorded on 29 November 2026.
 
-**Why.** The owner's words: "the current wiki works quite well". The paper asks no more of it: "The wiki needs less structure than the record" (paper, Annex A.5).
+**Why.** The owner finds that the wiki of a deal works well as it is. The paper asks no more of it: "The wiki needs less structure than the record" (paper, Annex A.5).
 
 **What follows.** What the paper adds lands in the record and in the list, not in the pages.
 

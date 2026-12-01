@@ -13,17 +13,31 @@ The reference standards are the outside standards that the paper names as possib
 
 **In the paper.** Possible references, not dependencies or claims of compliance. Third-party material is reused only where its rights permit (paper, Annex B). Links are those of the reference lists of Annex A.3 and Annex B.
 
-| Standard | What it is | Possible use |
-|---|---|---|
-| [IFRS](https://ifrs.org/issued-standards/ifrs-taxonomy/) and [XBRL](https://xbrl.org/guidance/adopting-calc1-1/) | Accounting standards; a format for tagged reports | Reporting boundaries, comparable measures; house measures reconciled to reported subtotals |
-| [REA](https://iso.org/standard/67199.html) and [Valueflows](https://valueflo.ws/specification/) | Models of economic exchange | Planned, promised and realised exchanges kept apart; each party's view kept |
-| [FIBO](https://spec.edmcouncil.org/fibo/), [GLEIF](https://gleif.org) and [BODS](https://standard.openownership.org) | A financial ontology; legal entity identifiers; beneficial ownership data | Identifiers, consolidation, ownership and control; patterns borrowed, not whole models |
-| [AnaCredit](https://ecb.europa.eu/stats/ecb_statistics/anacredit/), [ACTUS](https://actusfrf.org/methodology) and [FINOS CDM](https://cdm.finos.org) | Loan-level credit reporting; contract cash flows; capital-market products | Loans, instruments, counterparties and protection kept apart; contractual cash flows; hedges |
-| [ISO 4217 and ISO 8601](https://iso.org), [SDMX](https://sdmx.org/standards-2/) and [UCUM](https://ucum.org) | Codes for currencies, dates and units; statistical series | Consistent codes; an outside series named by provider and key, not by label alone |
-| [ISIC and CPC](https://unstats.un.org/unsd/classifications/Econ/) and [EU 2024/1728](https://eur-lex.europa.eu/eli/reg_del/2024/1728/oj) | Classifications of activities and products; a rule on connected clients | Activities and products indexed, not company types; connected-client criteria as prompts for dependence |
-| [IFC Performance Standards](https://ifc.org/en/insights-reports/2012/ifc-performance-standards), HIPSO and Joint Impact Indicators, [GHG Protocol](https://ghgprotocol.org/standards), [MDB additionality](https://ifc.org) | E&S requirements; impact indicators; emissions accounting; additionality | Tests mapped to requirements and outcomes; targets, attribution, additionality and compliance kept apart |
-| [OWL](https://w3.org/TR/owl2-primer/), [PROV-O](https://w3.org/TR/prov-o/), [SKOS](https://w3.org/TR/skos-reference/), [SHACL](https://w3.org/TR/shacl/), [Web Annotation](https://w3.org/TR/annotation-model/) | W3C standards | Definitions, derivation, indexes, validation, precise source passages |
-| [GraphRAG](https://microsoft.github.io/graphrag/) | Graph-based retrieval | Discovery beside text search, not a replacement for the record |
+The standards and foundations it names, in the order of the alphabet, each with what it is:
+
+- [ACTUS](https://actusfrf.org/methodology): a standard that describes financial contracts by the cash flows they give rise to.
+- [AnaCredit](https://ecb.europa.eu/stats/ecb_statistics/anacredit/): the loan-by-loan credit data that the central banks of the euro area collect.
+- [BODS](https://standard.openownership.org): a data standard for who owns and controls a company.
+- [EU Delegated Regulation 2024/1728](https://eur-lex.europa.eu/eli/reg_del/2024/1728/oj): criteria for when clients count as connected.
+- [FIBO](https://spec.edmcouncil.org/fibo/): an ontology of financial and legal concepts.
+- [FINOS CDM](https://cdm.finos.org): a common model of traded products and their events.
+- [GHG Protocol](https://ghgprotocol.org/standards): standards for counting greenhouse gas emissions.
+- [GLEIF](https://gleif.org): the legal entity identifier, with data on who owns whom.
+- [GraphRAG](https://microsoft.github.io/graphrag/): retrieval over a graph that is built from text.
+- HIPSO and the Joint Impact Indicators: harmonised indicators for reporting impact.
+- [IFC Performance Standards](https://ifc.org/en/insights-reports/2012/ifc-performance-standards): requirements on environmental and social sustainability, in the edition of 2012.
+- [IFRS](https://ifrs.org/issued-standards/ifrs-taxonomy/): accounting standards, with their taxonomy.
+- [ISIC and CPC](https://unstats.un.org/unsd/classifications/Econ/): the classifications of activities and of products of the United Nations.
+- ISO 4217 and ISO 8601, from [ISO](https://iso.org): codes for currencies, and the way to write a date.
+- The MDB Harmonized Framework for Additionality: how development banks describe what their financing adds.
+- [REA](https://iso.org/standard/67199.html): an ontology of economic exchange, in resources, events and agents.
+- [SDMX](https://sdmx.org/standards-2/): a standard for exchanging statistical series.
+- [UCUM](https://ucum.org): codes for units of measure.
+- [Valueflows](https://valueflo.ws/specification/): a vocabulary for economic flows between parties.
+- The W3C standards [OWL](https://w3.org/TR/owl2-primer/), [PROV-O](https://w3.org/TR/prov-o/), [SKOS](https://w3.org/TR/skos-reference/), [SHACL](https://w3.org/TR/shacl/) and [Web Annotation](https://w3.org/TR/annotation-model/): for definitions, provenance, vocabularies, validation and notes on a passage.
+- [XBRL](https://xbrl.org/guidance/adopting-calc1-1/): a format for tagged business reports.
+
+The paper gives a possible use for each group of them (paper, Annex B). The nearest case for the list is a code or a boundary that a check already needs: the tool writes its dates in the ISO form, and the Cedar Foods example gives its currencies by their ISO codes.
 
 The IFC Performance Standards can serve as a reference index: a claim is mapped to a requirement and its edition, and the mapping does not establish compliance (paper, Annex B). See [Index and mapping](../concepts/index-and-mapping.md).
 
