@@ -3,6 +3,8 @@ title: Currency risk
 pillar: liquidity
 claim: A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing
   its debt.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -84,6 +86,7 @@ checks:
   unit: percent
   assumption: A fall in the local currency would raise only a small part of the party's input costs
   flag_when: above 25
+  tested_by: [OBS_FX_010]
   why: Inputs that follow the exchange rate cost more on the day the currency falls, while selling prices follow later or
     not at all. Above about a quarter of input costs, a fall of a fifth in the currency raises total input cost by 5 per
     cent or more, which many margins cannot carry. The figure is a guide carried over from earlier practice, and an institution
@@ -98,7 +101,10 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Roughly what share of your input costs is imported, or priced off international markets even when billed in local
     currency (imported gas, fuel or raw materials, for example)?
-  note: Inputs billed in local currency at a price that follows the import price count as imported.
+  if_unknown: Nobody knows how much of the party's costs a fall in the currency would raise.
+  note: Inputs billed in local currency at a price that follows the import price count as imported. A quarter is a guide
+    to what matters. Where the share is at or below it, record the share in the reason, with the year and the costs it was
+    measured against. A share above it calls for OBS_FX_010, and does not by itself show that the party cannot pay.
 - id: OBS_FX_008
   question: Is more than about a tenth of the party's debt, the proposed loan included, owed in a currency other than the
     one in which the party earns the cash flow that services it?
@@ -155,6 +161,7 @@ checks:
   answer: yes_no
   assumption: Capital expenditure and large purchase commitments are funded in the currency in which they are priced
   disproved_by: 'yes'
+  tested_by: [OBS_FX_010]
   look_in: [06.02.a, 06.04.a, 01.02.a]
   evidence:
     best: [epc_contract, supply_agreement, material_contract]
@@ -163,6 +170,65 @@ checks:
   ask: Are any of your equipment orders, building contracts or other large purchases priced in a foreign currency? In which
     currency is the money that will pay for them?
   if_unknown: A fall in the currency between the order and the payment would leave the investment plan short of funds.
+  note: Count purchases that are committed and not yet paid. A yes records the amount, the currency and the payment dates
+    in the reason. It calls for OBS_FX_010, and does not by itself show that the party cannot pay.
+- id: OBS_FX_010
+  question: If the currency in which the party earns its cash flow fell against the currencies of its imported inputs and
+    committed purchases by as much as in its worst twelve months of the last ten years, and the party raised its prices
+    no faster than it did then, would its cash flow still cover the service of all its debt, the proposed loan included?
+  answer: yes_no
+  assumption: The party can service its debt after a fall of its earning currency raises its input costs and committed purchases
+  disproved_by: 'no'
+  why: A large share of imported inputs, or a purchase priced in another currency, says only that a fall in the currency
+    raises what the party pays. The test is whether its cash flow carries a fall that has already happened once, on the
+    side of costs and purchases as OBS_FX_009 does on the side of debt.
+  when:
+  - {check: OBS_FX_INPUT_001, against: true}
+  - {check: OBS_FX_CAPEX_001, against: true}
+  look_in: [03.02.b, 03.01.a, 06.04.a, 06.02.a]
+  evidence:
+    best: [internal_memo, consultant_report]
+    supporting: [financial_model, audited_annual_report, supply_agreement, epc_contract, public_source]
+    stated: [call, analyst_note]
+  ask: If your currency fell again as far as in its worst year, how much more would your imported inputs and your equipment
+    orders cost you, and how much of that could you pass on in your prices, and how soon?
+  if_unknown: Nobody knows whether the party could still pay its debt once a fall in the currency has raised what it pays
+    for inputs and purchases.
+  note: The worst twelve months of ten years is a guide, and an institution can set its own fall. Take the fall from published
+    exchange rates and name the twelve months. Raise the inputs counted in OBS_FX_INPUT_001 in step with the fall, unless
+    a signed contract fixes their price in the currency the party earns. Take the party's prices and volumes in those months
+    from its own accounts where it was already trading, and otherwise count only what a signed sales contract passes on,
+    with the volumes of the base case. Hold the fallen rate for the years of the loan, and answer on the year in which the
+    cover is lowest. Pay the purchases of OBS_FX_CAPEX_001 at the fallen rate on their payment dates, from the money set
+    aside for them, its contingency and the funding committed. A rise in their cost that none of these pays, before the
+    party has the cash flow to pay it, is a no. Count no hedge here. The mitigants ask about hedges, and the case is then
+    run again with them. Where OBS_FX_008 is also yes, put the debt in other currencies into the same case, so that one
+    case answers this test and OBS_FX_009. Record the case in the reason or in the file it rests on, with the fall, the
+    months, the inputs and purchases raised, the cash flow and the debt service before and after, the spreadsheet or model
+    with its version, and the date. If no such case has been run, the check stays open. The test does not wait for the terms
+    of the loan. If the answer already goes against the assumption on the debt the party owes today, record it now and say
+    that it is before the new loan. Answer again when the terms are known.
+  leads_to:
+  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the currency has fallen}
+- id: OBS_FX_011
+  question: In the case of OBS_FX_009 or OBS_FX_010, how many times would the party's cash flow cover the service of all
+    its debt after the fall of the currency?
+  answer: number
+  unit: times
+  why: A yes or a no hides how close the result is. The cover in the same case shows the headroom, and below 1 how far the
+    cash flow falls short.
+  when:
+  - {check: OBS_FX_009, answered: true}
+  - {check: OBS_FX_010, answered: true}
+  look_in: [03.02.b, 03.01.a]
+  evidence:
+    best: [internal_memo, consultant_report]
+    supporting: [financial_model, audited_annual_report]
+    stated: [call, analyst_note]
+  note: Take the figures of the case used for the test, before any hedge, and divide the cash flow by the debt service after
+    the fall, in the year in which the cover is lowest. Where one case answers both tests, give one figure. Where the model
+    also gives the fall at which the cover reaches 1, record that fall in the reason. Where the case is on the debt owed
+    before the new loan, say so here too.
 - id: OBS_FX_PASSTHROUGH_001
   question: When the local currency falls, can the party raise its selling prices within one quarter to recover the rise
     in its input costs and in its debt service (for example because its prices are set in or linked to the foreign currency)?
@@ -177,6 +243,8 @@ checks:
   when:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
+  - {check: OBS_FX_009, against: true}
+  - {check: OBS_FX_010, against: true}
   look_in: [03.01.a, 06.01.a, 03.01.b]
   evidence:
     best: [audited_annual_report, offtake_agreement, material_contract]
@@ -186,7 +254,9 @@ checks:
     prices to match within a quarter, fully or in part? Are your prices set in or linked to a foreign currency, or are they
     set or capped by the state?
   note: Look at what happened to the gross margin in the last year in which the currency fell sharply. That is better evidence
-    than a price clause that has never been used.
+    than a price clause that has never been used. Recovery through prices shifts the loss to the party's customers. The
+    cases of OBS_FX_009 and OBS_FX_010 already take the party's prices as they moved in the worst months. Where a signed
+    contract shows a faster recovery than that, run the case again with it, counting nothing twice.
 - id: OBS_HEDGE_004
   question: In each foreign currency, is the gap between what the party receives and what it pays in a year (costs, capital
     expenditure and debt service) smaller than about a fifth of its yearly operating cash flow?
@@ -198,6 +268,8 @@ checks:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
   - {check: OBS_FX_CAPEX_001, against: true}
+  - {check: OBS_FX_009, against: true}
+  - {check: OBS_FX_010, against: true}
   look_in: [03.01.a, 03.01.b, 03.02.b]
   evidence:
     best: [audited_annual_report]
@@ -206,7 +278,9 @@ checks:
   ask: Do you have costs or debt in the same foreign currencies as your revenue? For each currency, how much do you receive
     and how much do you pay in a year?
   note: About a fifth is a guide. Take the year of the loan in which the gap is widest. The risk note in the audited accounts
-    usually gives the net position in each currency.
+    usually gives the net position in each currency. The cases of OBS_FX_009 and OBS_FX_010 already count what the party
+    receives in each currency, so an offset found here is not added to them again. Where no case has been run, a small gap
+    in every currency shows that the exposure is smaller than the signals show, and does not answer those tests.
 - id: OBS_HEDGE_003
   question: What share of the party's net foreign-currency exposure of the next twelve months is covered by hedging contracts
     (forwards, swaps or options)?
@@ -221,6 +295,8 @@ checks:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
   - {check: OBS_FX_CAPEX_001, against: true}
+  - {check: OBS_FX_009, against: true}
+  - {check: OBS_FX_010, against: true}
   look_in: [04.03.a, 03.01.a, 02.05.a]
   evidence:
     best: [hedge_document, audited_annual_report]
@@ -229,7 +305,9 @@ checks:
   ask: What part of your foreign-currency exposure for the next twelve months is hedged today, and with which contracts?
     Please share the confirmations or the bank's hedge report.
   note: Count only contracts that are signed. Where there are none, the answer is 0. The party's own figure needs the bank's
-    confirmations behind it. A board-approved hedging policy shows that the cover will be kept up.
+    confirmations behind it. A board-approved hedging policy shows that the cover will be kept up. A hedge shifts the loss
+    to the bank that writes it, which OBS_HEDGE_COUNTERPARTY_001 checks. Where OBS_FX_009 or OBS_FX_010 was answered, run
+    its case again with the signed hedges, for the share and the time they cover, counting nothing twice.
 - id: OBS_HEDGE_TENOR_001
   question: 'Do the hedging contracts run for as long as the exposure they cover: for a loan in a foreign currency, to its
     final maturity?'
@@ -241,13 +319,16 @@ checks:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
   - {check: OBS_FX_CAPEX_001, against: true}
+  - {check: OBS_FX_009, against: true}
+  - {check: OBS_FX_010, against: true}
   look_in: [04.03.a, 03.01.b]
   evidence:
     best: [hedge_document]
     supporting: [management_accounts, debt_schedule]
     stated: [correspondence, call, analyst_note]
   note: Where hedges are rolled over each year, the answer is no. The party then depends on being able to roll them, at
-    a price nobody knows yet. Where there are no hedging contracts, the answer is no.
+    a price nobody knows yet. Where there are no hedging contracts, the answer is no. Where the case of OBS_FX_009 or OBS_FX_010
+    is run again with the hedges, count each hedge only up to its end date.
 - id: OBS_HEDGE_COUNTERPARTY_001
   question: Are the hedging contracts made under a signed master agreement with a supervised bank that is not part of the
     party's own group?
@@ -259,10 +340,13 @@ checks:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
   - {check: OBS_FX_CAPEX_001, against: true}
+  - {check: OBS_FX_009, against: true}
+  - {check: OBS_FX_010, against: true}
   look_in: [04.03.a, 10.03.a]
   evidence:
     best: [hedge_document, credit_rating_report]
     supporting: [company_record, management_accounts]
     stated: [correspondence, call, analyst_note]
   note: Record the bank's rating where it has one. A hedge with a weak bank fails when the currency moves most. Where there
-    are no hedging contracts, the answer is no.
+    are no hedging contracts, the answer is no. Where the answer is no and the case of OBS_FX_009 or OBS_FX_010 is run again
+    with the hedges, count none with a bank that fails this check, or say in the reason why it is counted.
