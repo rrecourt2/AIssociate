@@ -1,0 +1,177 @@
+# Bankability: the development wiki
+
+What is understood about each claim of the Bankability DDQ and about the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.
+
+## Claims
+
+### The opportunity
+
+- [Who is in the deal](claims/CAS_DISCOVERY_BORROWER_001.md): The lender relies on a map of the deal that leaves out no party, asset or contract that repayment depends on, and on a borrower that is the kind of party it is said to be.
+- [The request](claims/CAS_DISCOVERY_INVESTOR_ROLE_001.md): The lender relies on a request it is allowed to meet, on uses it can check that pay out nobody already in the business, and on a fully funded plan.
+- [Stage of the business](claims/CAS_DISCOVERY_LIFECYCLE_001.md): The lender relies on repayment that rests on the business as it runs today, or else on a planned step that is recorded and examined as a project.
+- [Kind of business](claims/CAS_DISCOVERY_SECTOR_001.md): The lender relies on the business being what it is described as, because the description decides which checks apply and how every figure is read.
+- [How the loan is repaid](claims/CAS_REPAYMENT_THESIS_001.md): The lender relies on knowing whose cash flow repays the loan, on a second source if it fails, and on the two not failing together.
+
+### Environment
+
+- [Country](claims/CAS_COUNTRY_RISK_001.md): The lender relies on the country letting a sound business turn its earnings into payments to a lender abroad, and on the country's courts enforcing the lender's claim.
+- [Power: tariff and regulation](claims/CAS_ENERGY_REGULATORY_001.md): The lender relies on a power project keeping the price it was granted for its electricity until the loan is repaid, or on being compensated when the tariff or the rules change.
+- [Licences and regulation](claims/CAS_REGULATORY_001.md): The lender relies on the party having, in its own name, every licence, permit and concession its main business needs, for as long as the loan runs.
+- [Sector and market](claims/CAS_SECTOR_MARKET_001.md): The lender relies on the party's market buying its output, through the life of the loan, at prices that still cover its cash costs and its debt service.
+
+### Business
+
+- [Agribusiness: crop, supply and season](claims/CAS_AGRI_SUPPLY_001.md): The lender relies on an agribusiness still paying its debt through a poor harvest, produce that does not arrive, or a shipment that its market turns away.
+- [Operating assets](claims/CAS_ASSET_CONDITION_001.md): The lender relies on each asset that carries repayment or secures the loan working until the last repayment, with its upkeep and replacement already in the projections.
+- [Insurance](claims/CAS_COVERAGE_001.md): The lender relies on insurance to pay for a loss too large for the party to carry, such as the destruction of its plant or a large claim by others.
+- [Construction](claims/CAS_ENERGY_CONSTRUCTION_001.md): The lender relies on the project that the loan pays for being built and working as designed before the first repayment, within the money already committed.
+- [Power: generation and sale](claims/CAS_ENERGY_GENERATION_001.md): The lender relies on a power plant getting the energy the projections sell onto the grid, and on a buyer that must take that energy or pay for it.
+- [Power: resource](claims/CAS_ENERGY_RESOURCE_001.md): The lender relies on a power project getting the wind, sun, water or fuel that its projections count on, in every year of the loan.
+- [Feasibility](claims/CAS_FEASIBILITY_001.md): The lender relies on the project it pays for being built for its estimated cost and run as planned, with a technology that has already worked at that scale.
+- [Inputs and suppliers](claims/CAS_INPUT_CONC_001.md): The lender relies on the party getting the inputs it cannot work without, at a price it can carry, until the loan is repaid.
+- [Operations](claims/CAS_OPERATIONS_001.md): The lender relies on the party producing and delivering the volume, at the quality, that its projections assume.
+- [Revenue and customers](claims/CAS_REVENUE_001.md): The lender relies on no one customer, contract or product carrying so much of the party's business that losing it, or not being paid by it, would stop debt service.
+
+### People and governance
+
+- [Owners and control](claims/CAS_BENEFICIAL_OWNERSHIP_001.md): The lender relies on knowing the natural persons who ultimately own and control the party, through every step of the chain above it.
+- [Board](claims/CAS_BOARD_001.md): The lender relies on a body other than management that must approve the party's borrowing, large investments and dealings with its owners, has at least one independent member and sees the figures each quarter.
+- [Bank: supervision and governance](claims/CAS_FI_GOVERNANCE_001.md): Where the party is a bank or another lending institution, the lender relies on two things: its supervisor has no unresolved concern about it, and its risk control can stop a loan that the people who make its loans, or its owners, want.
+- [Internal controls](claims/CAS_INTERNAL_CONTROLS_001.md): The lender relies on the party's cash and books being safe from any one person acting alone and unnoticed.
+- [Integrity record](claims/CAS_KYC_AML_001.md): The lender relies on the party and the people who run it having no record of financial crime, and on the party having rules against bribery.
+- [Litigation and disputes](claims/CAS_LITIGATION_001.md): The lender relies on no court case, claim or inquiry being able to take the cash or the assets that repay it.
+- [Shareholders](claims/CAS_OWNERSHIP_001.md): The lender relies on the party's shareholders staying in control for the life of the loan, deciding together, and leaving in the business what it earns.
+- [Political exposure](claims/CAS_PEP_001.md): The lender relies on any politically exposed person behind the party having wealth that can be explained, and on the business not living on what that person's office can give or take away.
+- [Sanctions](claims/CAS_SANCTIONS_001.md): The lender relies on not lending to anyone under sanctions, nor being repaid from business that sanctions touch.
+- [Source of the owners' funds](claims/CAS_SOURCE_OF_FUNDS_001.md): The lender relies on the owners' money in the business being theirs, from a named and lawful source that could have produced it.
+- [Management](claims/CAS_SUCCESSION_001.md): The lender relies on managers who have led a business like this one before, and on the business carrying on if any one of them leaves.
+
+### Cash flow and debt
+
+- [The accounts](claims/CAS_ACCOUNTS_001.md): The lender relies on the party's accounts as the record of its past results: audited by an independent firm without reservation, drawn up for the companies whose cash repays the loan, and showing profit that came in as cash.
+- [Changes that need a cause](claims/CAS_CHANGES_001.md): The lender relies on knowing why the party's figures moved: every large change over the last three years has a cause that a document bears out.
+- [Profitability](claims/CAS_COST_001.md): The lender relies on the party earning its margin from its ordinary business, and on that margin having held through the bad years as well as the good.
+- [Existing debt](claims/CAS_DEBT_001.md): The lender relies on the party having paid its lenders as agreed, and on knowing everything the party already owes.
+- [Cash flow against debt service](claims/CAS_DEBT_SERVICE_001.md): The lender relies on the party's own cash flow to pay the interest and principal on all its debt, this loan included, with room left over in a bad year.
+- [Bank: capital](claims/CAS_FI_CAPITAL_001.md): The lender relies on a lending institution having enough capital to take the losses its loans are likely to bring without falling below what its regulator requires.
+- [Bank: earnings](claims/CAS_FI_EARNINGS_001.md): The lender relies on a lending institution earning enough, year after year, to pay for its loan losses, even in a bad year, and still keep a profit that adds to its capital.
+- [Bank: loan quality](claims/CAS_FI_PORTFOLIO_001.md): The lender relies on a lending institution's accounts showing the full losses in its loan book, and on no single sector or group of borrowers being able to cause a loss larger than its capital.
+- [Projections and downside](claims/CAS_PROJECTIONS_001.md): The lender relies on a forecast whose assumptions can be traced to the party's own past, and on debt service still being paid when revenue, margin and timing turn out as bad as the party has already seen.
+- [Tax](claims/CAS_TAX_STRUCTURE_001.md): The lender relies on the party having no tax bill that it has neither paid nor provided for, and on its cash flow not resting on a tax break that may end or be withdrawn before the loan is repaid.
+
+### Liquidity and financial risks
+
+- [Bank: funding and liquidity](claims/CAS_FI_LIQUIDITY_001.md): The lender relies on a bank or other lending institution having enough liquid money to pay depositors and its own lenders as they leave or fall due, in each currency, without a forced sale of its assets.
+- [Currency risk](claims/CAS_FX_001.md): The lender relies on the party still servicing its debt after the currency it earns falls against the currencies of its debt, its inputs and its committed purchases.
+- [Liquidity](claims/CAS_LIQUIDITY_001.md): The lender relies on the party having the cash to pay all it owes over the next twelve months, month by month, without having to borrow again.
+- [Interest rate and price risk](claims/CAS_RATE_PRICE_RISK_001.md): The lender relies on the party still servicing its debt if interest rates rise or if the price of a commodity it holds or has sold forward moves against it.
+- [Working capital](claims/CAS_WORKING_CAP_001.md): The lender relies on the party's stock and receivables being real, worth their value in the accounts and collected in time, and on the credit lines that finance them lasting through the busiest month.
+
+### Environmental, social and impact
+
+- [Environment](claims/CAS_ENVIRONMENTAL_001.md): The lender relies on the party's environmental record and duties never turning into a closed site, an unfunded clean-up or a liability that reaches the lender.
+- [E&S screening](claims/CAS_ES_SCREENING_001.md): The lender relies on the deal holding no activity that an exclusion list binding on it forbids, and on its environmental and social risk being one the lender may take on.
+- [Impact and additionality](claims/CAS_IMPACT_001.md): The lender relies on the loan adding something that commercial money would not, on its benefits being measurable, and on nothing it pays for breaking the lender's climate commitment.
+- [Land and supply chain](claims/CAS_LAND_SUPPLY_CHAIN_001.md): The lender relies on the party holding its land securely and having taken it fairly, and on neither the land nor what the party buys being tied to forest clearing or to forced or child labour.
+- [Labour and community](claims/CAS_SOCIAL_001.md): The lender relies on the party treating its workers lawfully and safely and being at peace with its neighbours.
+
+### Links
+
+- [Builder and operator](claims/CAS_BUILDER_OPERATOR_001.md): The lender relies on the firm that builds or runs the project to have done such work before, to be bound to do it here, and to pay or be replaced if it fails.
+- [Completion support](claims/CAS_COMPLETION_SUPPORT_001.md): The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until the project is proved complete.
+- [Material contract](claims/CAS_CONTRACT_REVIEW_001.md): The lender relies on a contract that the business cannot do without giving the party what the projections count on, for as long as the loan runs.
+- [Owner and group](claims/CAS_GROUP_LINK_001.md): The lender relies on the tie between an owner and the company it owns or sponsors to work for repayment: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained.
+- [The guarantee](claims/CAS_GUARANTEE_001.md): The lender relies on a guarantee it can call for the whole debt as soon as the borrower fails to pay.
+- [The guarantor's capacity](claims/CAS_GUARANTOR_CAPACITY_001.md): The lender relies on the guarantor having means of its own to pay the guaranteed amount in time once the borrower has failed.
+- [Key customer](claims/CAS_OFFTAKER_CREDIT_001.md): The lender relies on a large customer buying and paying until the loan is repaid, or on the seller finding other buyers if it stops.
+- [Other lenders](claims/CAS_OTHER_LENDERS_001.md): The lender relies on no other creditor of a party it counts on being able to take that party's cash or assets first, or force it into default, without the lender having a voice.
+- [Support between projects](claims/CAS_PORTFOLIO_SUPPORT_001.md): The lender to one project relies on cash from a second project of the same sponsor to cover a shortfall, paid before the owners take any.
+- [Related parties](claims/CAS_RELATED_PARTY_001.md): The lender relies on the party it counts on not to lose cash or value to its owners, its managers and the companies they control.
+- [Key supplier](claims/CAS_SUPPLIER_LINK_001.md): The buyer's production, and so its cash for repayment, relies on a supplier that keeps delivering, or on another source that takes over before production stops.
+- [Support undertaking](claims/CAS_SUPPORT_UNDERTAKING_001.md): A support undertaking that is not a guarantee counts as a second way out only when it binds its giver to a definite act that the lender can enforce in its own name until the loan is repaid.
+
+### The facility
+
+- [Authorisation](claims/CAS_AUTHORIZATION_001.md): The lender relies on the party having given every approval that its own rules and the law call for, so that what it signs binds it.
+- [Conditions and follow-up](claims/CAS_CONDITIONS_001.md): The lender relies on every point left open at approval being tied to a condition, a covenant or a dated action, and on each being met before the money moves or by its date.
+- [Covenants](claims/CAS_COVENANT_DESIGN_001.md): The lender relies on its covenants to warn it before cash runs short, to let it stop drawings and call the loan, and to keep cash and assets inside the borrower until then.
+- [Legal standing](claims/CAS_LEGAL_CAPACITY_001.md): The lender relies on each borrower and guarantor being a legal person that exists, is kept in order at its registry, is not in insolvency and has the power to take on what it signs.
+- [Asset given as security](claims/CAS_SECURITY_ASSET_001.md): *not written yet*
+- [Security in law](claims/CAS_SECURITY_LEGAL_001.md): *not written yet*
+- [Security package](claims/CAS_SECURITY_PACKAGE_001.md): *not written yet*
+- [Terms](claims/CAS_TERM_SHEET_001.md): *not written yet*
+
+## Concepts
+
+- [Applicability](concepts/applicability.md): Applicability says whether a check is relevant to a subject of the deal, excluded, or still open, and why.
+- [Assessment and decision](concepts/assessment-and-decision.md): The assessment says what the evidence shows about a claim, and the decision says what people do about it.
+- [Baseline screening](concepts/baseline-screening.md): Baseline screening is the set of checks that carry no condition and are asked of every deal.
+- [Check](concepts/check.md): A check says what needs to be known to test a claim, and what evidence would establish it.
+- [Claim test](concepts/claim-test.md): A claim test is a check whose answer can show a claim to be false.
+- [Claim](concepts/claim.md): A claim is the one statement an indicator makes about a deal, written so that evidence can show it to be false.
+- [Context budget](concepts/context-budget.md): The context budget is how much an AI assistant has to read to work on a deal.
+- [Coverage of a set](concepts/coverage.md): Coverage says how much of a set a test has seen.
+- [Data room](concepts/data-room.md): The data room is an index that says where a document of the client belongs, by folder, sub-folder and slot.
+- [Dependencies between checks](concepts/dependencies.md): A dependency between checks says how one check bears on another: whether it decides that the other applies, strengthens its evidence, sets its priority, or makes it wait.
+- [Discovery](concepts/discovery.md): A discovery check finds out what is in the deal and which checks apply to it.
+- [Driver](concepts/driver.md): An external driver is a price, a rate, a policy, a hazard or another condition that several exposures share.
+- [Evidence quality](concepts/evidence-quality.md): Evidence quality says how strong and how recent the evidence behind an answer is, against what is ideal at the stage of the deal.
+- [Fact and interpretation](concepts/fact-and-interpretation.md): The record keeps what a source says apart from what someone concludes from it.
+- [Falsification](concepts/falsification.md): Falsification is testing a claim about this business by looking for the evidence that would show it to be false, instead of inferring the truth from the category the business belongs to.
+- [Headline state](concepts/headline-state.md): A headline state is the one word that says where a check stands for a subject, with the details behind it a step away.
+- [Human review](concepts/human-review.md): Human review is the record of who checked an answer, when and on what scope, kept apart from who wrote it.
+- [Index and mapping](concepts/index-and-mapping.md): An index is a way into the record from where a reader starts, and not another assessment.
+- [Kinds of check](concepts/kinds-of-check.md): The kind of a check is the part it plays in testing a claim.
+- [Layers of adjustment](concepts/layers-of-adjustment.md): The list is adjusted in three layers: the base for everyone, an institution's layer for all its deals, and a deal's layer for one deal.
+- [Layers](concepts/layers.md): Every indicator belongs to one of four layers that are kept apart: the deal, each party on its own, the links, and the facility.
+- [Materiality](concepts/materiality.md): Materiality says whether a risk matters for this deal: material, immaterial or uncertain.
+- [Measurement](concepts/measurement.md): A measurement is a value with its subject, definition, unit, date or period and reporting boundary.
+- [Mitigant](concepts/mitigant.md): A mitigant changes what happens if things go wrong.
+- [Objective](concepts/objective.md): The objective of a claim is the aim or the obligation the claim is about, and whose it is.
+- [Own word](concepts/own-word.md): Own word is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated.
+- [Perimeter](concepts/perimeter.md): The perimeter is the party or group whose cash repays the loan, and the business and its money are examined once, there.
+- [Pillar](concepts/pillar.md): A pillar is one of the nine parts into which the list groups its claims, in the order of a credit analysis.
+- [Inferences that must not be drawn](concepts/prohibited-inferences.md): An inference that must not be drawn is a conclusion that the record seems to invite but that its evidence does not support.
+- [Reassessment](concepts/reassessment.md): Reassessment is looking at a result again because something it relies on has changed.
+- [Record and wiki](concepts/record-and-wiki.md): The record holds what is known about a deal, and the wiki explains what is understood and cites the record.
+- [Regression case](concepts/regression-case.md): A regression case is a deal with what the tool must report on it and what must not be inferred from it.
+- [Reliance](concepts/reliance.md): Reliance is what repayment of the loan rests on: a first way out and a second, each pointing at something in the structure of the deal.
+- [Requirement](concepts/requirement.md): A requirement is a law, a policy or a standard that the lender must meet, and it is the second reason for a check to apply.
+- [Risk families](concepts/risk-families.md): The risk families are the eight broad headings under which the paper guides the search for risks.
+- [Risk signal](concepts/risk-signal.md): A risk signal is an observation that gives a reason to look more closely at a claim, such as an exposure, a concentration or a mismatch.
+- [Roadmap](concepts/roadmap.md): The Bankability roadmap is advice on what to investigate or improve next on a deal, drawn from the record and the wiki.
+- [Role and link](concepts/role-and-link.md): A link records how two subjects of a deal relate, and a role is the end of a link.
+- [Source](concepts/source.md): A source is a document, a call, an email or a note that facts come from.
+- [Stage](concepts/stage.md): A stage is a point in the life of a deal, from the first lead to exit, that sets an evidence target.
+- [Subject](concepts/subject.md): A subject is one of the things a deal is made of: a company or public body, a person, a loan under review, a contract, an asset, a project or a group.
+
+## Decisions
+
+- [A small tool](decisions/a-small-tool.md): The tool never passes 3,000 lines of Python, and ideally stays well under.
+- [A wiki of the development, with a page for every claim](decisions/development-wiki.md): The development of Bankability has a wiki of its own, with a page for every indicator and for many of the concepts.
+- [Earlier choices that stand](decisions/earlier-choices.md): Four choices from earlier rounds stand, and are not reopened unless the owner asks.
+- [The work feeds back into the paper](decisions/feedback-on-the-paper.md): After each change to the Bankability DDQ, the owner gets feedback on the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper should say differently.
+- [An index and a mapping are the same kind of thing, in one folder](decisions/indexes-and-mappings-in-one-folder.md): A mapping is an index: a way into the same claims and tests from somewhere else, such as a data room, a memo template or an outside framework.
+- [A limit on unconditional checks](decisions/limit-on-unconditional-checks.md): At most 220 checks of the common list carry no condition, so that the list grows by conditional checks only.
+- [Limits on the list](decisions/limits-on-the-list.md): The common list holds at most 1,200 checks in at most 100 claims.
+- [Most checks are conditional](decisions/most-checks-are-conditional.md): Most checks of the list are conditional: a check is not put in front of the AI assistant until something calls for it.
+- [Names](decisions/names.md): The product is the AIssociate plugin.
+- [No wholesale regeneration](decisions/no-wholesale-regeneration.md): The list is changed in place, one idea at a time.
+- [One repository with two parts](decisions/one-repository-two-parts.md): Bankability and AIssociate live in one repository, as two visible parts: `bankability/` on one side, and the tool, the guide and the examples on the other.
+- [The ontology stays small, in one flat folder](decisions/ontology-one-flat-folder.md): `bankability/ontology/` holds the part of the ontology that is written down as data, which today is three lists: the kinds of subject, the types of link between subjects, and the kinds of source.
+- [Regression cases come in two sets](decisions/regression-cases-in-two-sets.md): The public set is invented deals in `examples/`, each with what the tool must report and what must not be inferred.
+- [Saving the AI assistant's context is a goal of the design](decisions/saving-context.md): What the AI assistant has to read depends on what the deal needs now, not on how large the list or the record has grown.
+- [The stages and the pillars stay with the DDQ](decisions/stages-and-pillars-stay-with-the-ddq.md): `stages.yaml` and `pillars.yaml` stay in `bankability/ddq/`, with the checks.
+- [The wiki of a deal stays as it is](decisions/the-deal-wiki-stays.md): The wiki of a deal changes only when a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
+- [The methodology leads](decisions/the-methodology-leads.md): The methodology paper guides the list, and the list does not narrow the paper.
+- [The methodology develops the ontology](decisions/the-ontology-follows-the-methodology.md): The ontology is not a project of its own, and it must not be overdone.
+- [The parts stay tied](decisions/the-parts-stay-tied.md): Some fields in the three lists of the ontology point at checks and at the data room, and they stay as they are.
+- [The trials stay private](decisions/trials-stay-private.md): The trials on real companies are never committed.
+
+## Research
+
+- [Reference standards](research/reference-standards.md): The reference standards are the outside standards that the paper names as possible sources of definitions for the common model.
+
+## Other pages
+
+- [Feedback on the methodology paper](paper-feedback.md): What the work on the list and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently.

@@ -23,6 +23,14 @@ class Standard(unittest.TestCase):
         with open(build.JSON_PATH, encoding="utf-8") as f:
             self.assertEqual(json.load(f), build.load(), "run: python3 bankability/build.py")
 
+    def test_the_development_wiki_follows_the_list(self):
+        std = build.load()
+        texts = build.wiki(std)  # every page as the build leaves it: a page for each indicator, with what the list holds on it
+        self.assertEqual(build.wiki_problems(std, texts), [])  # no page names a check that is gone, or links to a page that is not there
+        for path, text in texts.items():
+            with open(os.path.join(build.WIKI, path), encoding="utf-8") as f:
+                self.assertEqual(f.read(), text, f"{path}: run python3 bankability/build.py")
+
 
 class Limits(unittest.TestCase):
     def test_the_list_stays_within_its_limits(self):

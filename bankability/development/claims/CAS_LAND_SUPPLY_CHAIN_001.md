@@ -1,0 +1,54 @@
+---
+title: Land and supply chain
+about: CAS_LAND_SUPPLY_CHAIN_001
+---
+
+# Land and supply chain
+
+## What it is
+
+The lender relies on the party holding its land securely and having taken it fairly, and on neither the land nor what the party buys being tied to forest clearing or to forced or child labour. A site held without a lasting registered right, clearing after the cut-off date, or abuse among main suppliers shows it wrong.
+
+## At a glance
+
+<!-- build:begin glance -->
+- **Claim:** The land the party uses is held securely and was acquired fairly, and neither that land nor the party's supply chain involves the clearing of natural forest or forced or child labour.
+- **Pillar:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
+- **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
+- **Checks:** 6 tests, 3 mitigants, 1 question. With a condition of their own: 6 of 10.
+
+| Check | Job | Answer | Asked when | Question |
+|---|---|---|---|---|
+| OBS_LAND_001 | test | yes/no |  | Does the party hold every site that its operations need under a title or a lease that is registered in its ... |
+| OBS_LAND_002 | test | yes/no |  | In the last ten years, was any land that the party now uses, or that the loan would pay for, acquired from ... |
+| OBS_LAND_003 | test | yes/no |  | Does anyone contest the party's right to any of its sites, in a court, before a land authority, or through a ... |
+| OBS_LAND_004 | test | yes/no |  | Do indigenous peoples, or people who farm, graze, fish or gather by custom without a registered right, live ... |
+| OBS_LAND_005 | mitigant | yes/no | OBS_LAND_002 or OBS_LAND_004 goes against its assumption | Were the people concerned consulted and compensated under a written plan or agreement (at replacement cost ... |
+| OBS_SUPPLYCHAIN_001 | question | number | OBS_SECTOR_002 is `agribusiness`; or OBS_ES_003 is yes | What share of the party's main raw materials, by volume, can be traced to the farm, the forest or the mine ... |
+| OBS_SUPPLYCHAIN_002 | test | yes/no | OBS_SECTOR_002 is `agribusiness`; or OBS_ES_003 is yes | Has natural forest, or another habitat that is protected or of high conservation value, been cleared after ... |
+| OBS_SUPPLYCHAIN_003 | test | yes/no | OBS_SECTOR_002 is `agribusiness`; or OBS_ES_003 is yes | In the last three years, has an audit, an authority, a customer, a civil society group or the press found ... |
+| OBS_SUPPLYCHAIN_004 | mitigant | yes/no | OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 goes against its assumption | Are the raw materials concerned covered by a certification scheme that sets rules on forest clearing and on ... |
+| OBS_SUPPLYCHAIN_005 | mitigant | yes/no | OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 goes against its assumption | Does the party run a system that maps the suppliers concerned down to the place of production, checks them at ... |
+<!-- build:end -->
+
+## What we know
+
+**How it is tested today.** The indicator applies when OBS_SECTOR_001 says corporate or project. Four land tests open it: the right to each site (OBS_LAND_001), displacement (OBS_LAND_002), a contest of the right (OBS_LAND_003) and customary or indigenous users (OBS_LAND_004). Displacement or such users ask OBS_LAND_005, on compensation. The supply chain opens only for an agribusiness, or where OBS_ES_003 flags the setting: OBS_SUPPLYCHAIN_001 asks the traced share, and OBS_SUPPLYCHAIN_002 and OBS_SUPPLYCHAIN_003 test for clearing and labour abuse. Either finding asks the two supply mitigants. A financed project is asked only the land checks.
+
+**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. At stake are repayment, recovery where the land is security, and those who lost land or labour (paper, section 3). OBS_SUPPLYCHAIN_001 is [discovery](../concepts/discovery.md). OBS_LAND_001, OBS_SUPPLYCHAIN_002 and OBS_SUPPLYCHAIN_003 are [claim tests](../concepts/claim-test.md). OBS_LAND_002, OBS_LAND_003 and OBS_LAND_004 are [risk signals](../concepts/risk-signal.md): each adverse answer leaves the claim possibly true, yet today marks it challenged. OBS_LAND_005 and the two supply checks are [mitigant](../concepts/mitigant.md) tests. A no to OBS_LAND_005 comes close to a claim test of "acquired fairly".
+**What its tests can and cannot establish.** The claim speaks of the whole supply chain, the checks of main raw materials. A no to OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 covers no more than the share traced in OBS_SUPPLYCHAIN_001, and untraced supply is not known. The tool does not join them: a no counts as favourable whatever the share ([coverage](../concepts/coverage.md); paper, section 6, "What a test can establish"). A no to OBS_LAND_003 or OBS_LAND_004 counts only with the search recorded.
+
+**History.** After the first trial the five supply checks left the financed project (CHANGES.md, version 4.1.1). The traceability checks had been asked of a business outside farming, and now wait for an agribusiness or a flag in OBS_ES_003 (CHANGES.md, version 4.2.0).
+
+## Assumptions and open points
+
+- A manufacturer that buys a farm or forest commodity from an unflagged setting is not asked the traceability checks. Open for a practitioner (CHANGES.md, version 4.2.1).
+- Proposal: count a favourable answer to OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 as partial coverage while OBS_SUPPLYCHAIN_001 is below 100.
+- Proposal: let OBS_LAND_002, OBS_LAND_003 and OBS_LAND_004 call for OBS_LAND_005 without marking the claim challenged.
+- The list has no kind of source for a land title or a scheme's certificate (CHANGES.md, version 4.0.1).
+
+## Sources
+
+- Paper, sections 3, 5 and 6 ("What a test can establish").
+- CHANGES.md, versions 4.0.1, 4.1.1, 4.2.0 and 4.2.1.
+

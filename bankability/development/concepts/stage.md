@@ -1,0 +1,36 @@
+---
+title: Stage
+about: concept
+---
+
+# Stage
+
+## What it is
+
+A stage is a point in the life of a deal, from the first lead to exit, that sets an evidence target. It says how strong and how recent the evidence for an answer ideally is by then. Nothing waits for a stage.
+
+## What we know
+
+**In the paper.** Stages set evidence targets, not the order of work, and no check waits merely for a stage (paper, Annex A.4). Decision points say what needs to be known, not the order of finding it out (paper, section 7). The paper names five uses, from origination to monitoring and restructuring, and lists no stages.
+
+**In the list and the tool today.** `bankability/ddq/stages.yaml` has nine stages: `lead`, `screening`, `concept`, `diligence`, `approval`, `legal`, `disbursement`, `monitoring` and `exit`. Each has an `ideal_evidence` (`stated`, `supporting` or `best`) and an `ideal_max_age_months`, between 6 and 36. Every indicator has a `due_by`, and 231 checks carry their own. By `due_by`, 88 checks are due at screening, 152 at concept, 285 at due diligence, and 26 later.
+
+A set of changes moves the deal with `{"deal": {"stage": "concept"}}`. In `answered_row` in `aissociate/assess.py`, a favourable answer on evidence weaker than the stage's ideal is marked `thin`, and one older than its age is `old`: see [evidence quality](evidence-quality.md). `status` counts open checks by the stage each is due by, and the next list orders checks by `due_by` after the `matters` mark. A `not_now` switch-off lasts until the stage changes or a check it follows gets a new answer. No command refuses an answer for its stage.
+
+An institution names the stages in its own layer. `examples/institution.example.json` calls `stage:concept` "CIP" and `stage:approval` "FP", so Cedar Foods is at "stage CIP". The ID stays.
+
+**In the guide.** Stages are targets, not gates (`skill/aissociate/references/standard.md`).
+
+## Assumptions and open points
+
+- `FRAMEWORK.md`, section 9, has four rows. Lead has none, and the five stages from approval to exit share one.
+- Each stage's `purpose` describes activities more than a target. A reading of ours.
+- An institution's system field names its `gate` in free text, such as "CIP", not by a stage ID.
+- Where the stages live: [the stages and the pillars stay with the DDQ](../decisions/stages-and-pillars-stay-with-the-ddq.md), proposed.
+
+## Sources
+
+- Paper, section 7 and Annex A.4
+- `bankability/ddq/stages.yaml`; `bankability/FRAMEWORK.md`, section 9
+- `aissociate/assess.py`: `answered_row`, `next_list`
+- `examples/institution.example.json`; Cedar Foods, `status`

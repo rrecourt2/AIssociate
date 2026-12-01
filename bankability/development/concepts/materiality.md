@@ -1,0 +1,36 @@
+---
+title: Materiality
+about: concept
+---
+
+# Materiality
+
+## What it is
+
+Materiality says whether a risk matters for this deal: material, immaterial or uncertain. Finding a risk immaterial is a finding of its own and needs evidence, criteria and a scope.
+
+## What we know
+
+**In the paper.** Finding a risk immaterial needs evidence of its own, with criteria and scope recorded (paper, section 3, last paragraph). Materiality is material, immaterial or uncertain, with evidence, scope and criteria. The size of a risk signal guides priority, not exclusion (paper, section 6). In worked example B, worker safety matters whatever its effect on returns.
+
+**In the list and the tool today.** The list has no weights and no scores (`FRAMEWORK.md`, section 6). 68 indicators have `matters_more_when` and two have `matters_less_when` (CAS_BOARD_001 and CAS_COST_001, for an SPV borrower), each with a reason. The tool only checks that they name known checks (`aissociate/standard.py`), and `build.py --site` shows them.
+
+For a deal, `adjust` marks a check as what matters with a sentence in `matters`. The page of checks starts with the marked checks, `status` lists them under "What matters most", and the list of what to do next puts them first (`aissociate/assess.py`, `next_list`). Where the thing a test asks about is too small to matter, the answer is the favourable one and the fact says how small (`FRAMEWORK.md`, section 6). A decision that covers a check for one subject, with no owner and no date, settles it there (section 9).
+
+In the invented Cedar Foods deal, no check is marked. D-001 records that Lakeside, at 14% of revenue, gets no checks, and rests on F-009 and F-015.
+
+**In the guide.** Mark the ten to twenty checks the decision turns on, each with why (`skill/aissociate/references/standard.md`, "What matters for this deal"). Give a small exposure the favourable answer and its size ("Judgement").
+
+## Assumptions and open points
+
+- Nothing is recorded as immaterial or uncertain. A check without a mark has not been judged.
+- A favourable answer given because the exposure is small reads like one with no exposure. Only the statement of the fact tells them apart.
+- `matters_more_when` and `matters_less_when` change nothing in the assessment.
+- Proposal: `status` lists the indicators whose `matters_more_when` holds, for the AI assistant to mark or leave. Try it on Cedar Foods.
+
+## Sources
+
+- Paper, sections 3 and 6, worked example B
+- `bankability/FRAMEWORK.md`, sections 6 and 9
+- `aissociate/assess.py`, `aissociate/standard.py`, `bankability/build.py`
+- `skill/aissociate/references/standard.md`
