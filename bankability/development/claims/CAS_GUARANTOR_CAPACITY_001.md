@@ -31,25 +31,28 @@ The lender relies on the guarantor having means of its own to pay the guaranteed
 
 ## What we know
 
-**How it is tested today.** The claim is asked of each guarantor, the role a `guarantees`, `supports` or `completion_support` link gives, and follows the [perimeter](../concepts/perimeter.md) (FRAMEWORK.md, section 5). OBS_GTOR_001 opens it: the kind of guarantor decides whether OBS_GTOR_006, OBS_GTOR_008 or OBS_GTOR_009 is asked. OBS_GTOR_003, OBS_GTOR_004, OBS_GTOR_005 and OBS_GTOR_007 have no condition. A no to OBS_GTOR_005 leads to [the repayment thesis](../claims/CAS_REPAYMENT_THESIS_001.md). There is no mitigant.
+**How it is tested today.** The claim is asked of each guarantor, the role a `guarantees`, `supports` or `completion_support` link gives, and follows the [perimeter](../concepts/perimeter.md) (FRAMEWORK.md, section 5). OBS_GTOR_001 opens it: the kind of guarantor decides whether OBS_GTOR_006, OBS_GTOR_008 or OBS_GTOR_009 is asked. OBS_GTOR_003, OBS_GTOR_004, OBS_GTOR_005 and OBS_GTOR_007 have no condition. A no to OBS_GTOR_005 opens OBS_GTOR_010, the guarantor's cash flow in the case in which the borrower fails; a no to OBS_GTOR_010 leads to [the repayment thesis](../claims/CAS_REPAYMENT_THESIS_001.md). A no to OBS_GTOR_003 leads to [the guarantee](../claims/CAS_GUARANTEE_001.md), whose OBS_GUARANTEE_MIT_001 asks about cash collateral or a standby letter of credit behind it. There is no mitigant here. A new financial model reopens the claim.
 
-**In the paper's terms.** Our reading: a [robustness claim](../concepts/claim.md), observed and modelled: the guarantor still pays under the shock that made the borrower fail. The lender's second way out is at stake. OBS_GTOR_001, OBS_GTOR_002 and OBS_GTOR_009 are [discovery](../concepts/discovery.md). OBS_GTOR_003 is the one [claim test](../concepts/claim-test.md). The other five tests are [risk signals](../concepts/risk-signal.md). Other guarantees may not all be called at once (OBS_GTOR_004), a past refusal speaks to willingness, not means (OBS_GTOR_007), and with few free assets (OBS_GTOR_006) or assets in another's name (OBS_GTOR_008) cash and credit lines may still pay. For OBS_GTOR_005, in the paper's example of a parent that lives off the borrower, the dependency is not proof of joint failure and calls for a joint cash-flow test (paper, Annex A.5). Today an adverse answer to each marks the claim challenged.
+**In the paper's terms.** A [robustness claim](../concepts/claim.md), observed: the guarantor still pays when it is called, under the shock that made the borrower fail. The lender's second way out is at stake. Its tests read the guarantor's accounts, lists and registers, except OBS_GTOR_010, which is modelled. OBS_GTOR_001, OBS_GTOR_002 and OBS_GTOR_009 are [discovery](../concepts/discovery.md). OBS_GTOR_005 is a [risk signal](../concepts/risk-signal.md): a guarantor that lives on the borrower is exposed, but the dependency is not proof of joint failure (paper, Annex A.5), so it opens the joint cash-flow test OBS_GTOR_010. OBS_GTOR_003, OBS_GTOR_004, OBS_GTOR_006, OBS_GTOR_007, OBS_GTOR_008 and OBS_GTOR_010 are [claim tests](../concepts/claim-test.md). An earlier reading took OBS_GTOR_004, OBS_GTOR_006, OBS_GTOR_007 and OBS_GTOR_008 as risk signals. They stay claim tests: the only test that would settle them, OBS_GTOR_003, is asked of every guarantor anyway and already counts the other guarantees that could be called at once, and no test can show that a guarantor which walked away before (OBS_GTOR_007) will not do so again.
 
-**What its tests can and cannot establish.** OBS_GTOR_003 reads the latest accounts, not the guarantor's position on the day of the call. Full [coverage](../concepts/coverage.md) of OBS_GTOR_004 needs a complete list of guarantees given, and a person's appear in no accounts. A yes to OBS_GTOR_005 hides a guarantor in the borrower's own market.
+**What its tests can and cannot establish.** OBS_GTOR_003 reads the latest accounts, not the guarantor's position on the day of the call; its reason records the amount found and the guaranteed amount, so the margin shows. Full [coverage](../concepts/coverage.md) of OBS_GTOR_004 needs a complete list of guarantees given, and a person's appear in no accounts. OBS_GTOR_010 holds or fails under the case it takes, and stays open where no case has been run. A yes to OBS_GTOR_005 can hide a guarantor in the borrower's own market; OBS_GTOR_010 can then be answered too, but nothing opens it. OBS_GTOR_007 tests willingness, which the claim does not state.
 
-**History.** A person is a subject of its own, asked six indicators, this one among them (CHANGES.md, version 4.1.0). A guarantee of existing debt gives no role, so nothing examines its giver (CHANGES.md, "Known gaps").
+**History.** A person is a subject of its own, asked six indicators, this one among them (CHANGES.md, version 4.1.0). A guarantee of existing debt gives no role, so nothing examines its giver (CHANGES.md, "Known gaps"). The rebuild gave the claim its type and basis, made OBS_GTOR_005 a risk signal that opens the new joint cash-flow test OBS_GTOR_010, and gave the claim tests what not knowing means (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: a claim test that runs the guarantor's cash flow in the borrower's downside case, opened by OBS_GTOR_005.
-- Proposal: give OBS_GTOR_009 a reference point that each institution sets in its own layer.
-- Proposal: mark OBS_GTOR_006 and OBS_GTOR_008 as risk signals with OBS_GTOR_003 in `tested_by`.
-- Proposal: a mitigant, such as cash collateral, asked after OBS_GTOR_003 has gone against the claim.
+- Not built: a reference point for OBS_GTOR_009. The minimum rating a lender accepts is its own policy, which the list keeps apart from the evidence (paper, section 5).
+- Not built: making OBS_GTOR_006 and OBS_GTOR_008 risk signals with OBS_GTOR_003 in `tested_by`. OBS_GTOR_003 is asked of every guarantor anyway, so it is not a test that they open.
+- Not built: a mitigant here, such as cash collateral. OBS_GUARANTEE_MIT_001 asks it under [the guarantee](../claims/CAS_GUARANTEE_001.md); its condition does not yet name OBS_GTOR_003 or OBS_GTOR_010.
 - No check records the most the giver of a `supports` link can be made to pay. To confirm how "the guaranteed amount" is read then.
+- Where the guarantor is the second way out, OBS_GTOR_010 and OBS_WAYOUT_006 can rest on one case; the note of OBS_GTOR_010 lets it take the reason for failure named under OBS_WAYOUT_006. Whether the two should share one case formally is for the whole list.
+- To confirm: OBS_GTOR_010, its case (a shock that makes the borrower miss a payment, with the guarantor's income from it cut to match, and no dividends where the loan then stops payments to the owners), the 90 days and the twelve months, and that a lender can get a guarantor's cash-flow forecast by due diligence, a person's included.
+- To confirm: that OBS_GTOR_005 is a risk signal, and that a no to it no longer by itself marks the claim challenged.
+- To confirm: that OBS_GTOR_004, OBS_GTOR_006, OBS_GTOR_007 and OBS_GTOR_008 stay claim tests although an earlier reading took them as risk signals, and whether OBS_GTOR_007, which tests willingness, belongs with the guarantee instead.
 
 ## Sources
 
-- Paper, sections 5 and 6, and Annex A.5.
+- Paper, sections 4, 5 and 6, Annex A.1 and Annex A.5.
 - FRAMEWORK.md, section 5.
-- CHANGES.md, version 4.1.0 and "Known gaps".
+- CHANGES.md, version 4.1.0, version 5.0.0 and "Known gaps".
 
