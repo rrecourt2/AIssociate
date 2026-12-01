@@ -3,6 +3,8 @@ title: Tax
 pillar: cash_flow
 claim: The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken
   away before the loan is repaid.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 matters_more_when:
@@ -16,6 +18,8 @@ look_again_when:
 - {new_source: tax_clearance, reason: A clearance certificate is good for a short time only}
 - {new_source: regulatory_document, reason: A notice or an assessment from the tax authority changes what is owed}
 - {new_source: audited_annual_report, reason: New accounts show new tax provisions and contingent liabilities}
+- {new_source: tax_returns, reason: A new return shows the tax charged and whether a tax holiday or reduced rate was still
+    claimed}
 checks:
 - id: OBS_TAX_004
   question: 'Has the party filed every tax return that fell due in the last three years: income tax, value added or sales
@@ -48,6 +52,7 @@ checks:
     supporting: [tax_returns, management_accounts, bank_statement, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Is any tax overdue at the moment, or are you paying off older tax in instalments agreed with the tax authority?
+  if_unknown: Tax that may be overdue is a debt of unknown size that the tax authority may collect ahead of the lender.
   note: Look for tax payable in the balance sheet that grows from year to year, and for penalties and interest on tax in
     the income statement. Whether the tax authority ranks ahead of the lender is a question for counsel in the country concerned.
   leads_to:
@@ -60,6 +65,7 @@ checks:
   assumption: The tax authority claims no amount from the party, beyond what the party declared, that would take more than
     about a tenth of a year's profit
   disproved_by: 'yes'
+  tested_by: [OBS_TAX_007]
   look_in: [07.01.a, 03.01.a]
   evidence:
     best: [regulatory_document, audited_annual_report, legal_opinion]
@@ -69,9 +75,10 @@ checks:
     or dispute still open? What amounts are involved?
   if_unknown: An open tax claim of unknown size sits outside every figure in the analysis.
   note: A routine audit with no assessment is a no. Record it in the reason. A tenth is a guide. Say which years an audit
-    covered and whether it is closed. Record the amount of every assessment or dispute, also one below the guide. The notes
-    on contingent liabilities in the audited accounts list open tax claims. If a search of court or tax registers finds
-    nothing, record what was searched, where and when.
+    covered and whether it is closed. Record the amount of every assessment or dispute, also one below the guide, and the
+    profit it was measured against. A yes does not by itself go against the claim. OBS_TAX_007 asks whether what the tax
+    authority claims is paid or provided for. The notes on contingent liabilities in the audited accounts list open tax
+    claims. If a search of court or tax registers finds nothing, record what was searched, where and when.
   leads_to:
   - {indicator: CAS_LITIGATION_001, is: true, reason: An open tax dispute is a claim against the party like any other}
 - id: OBS_TAX_008
@@ -88,6 +95,8 @@ checks:
     best: [tax_clearance, regulatory_document, legal_opinion]
     supporting: [financial_model, tax_returns]
     stated: [correspondence, call, analyst_note]
+  if_unknown: If it is not known whether a tax saving ends or is lost during the loan, the cash flow the loan is sized on
+    may carry tax that nobody has counted.
   note: 'A tenth of a year''s profit before tax is a guide to what matters. A regime that saves less is a no: record what
     it is, what it saves in a year and when it ends. Compare the tax the party pays with the standard rate on its profit.
     A wide gap means that a special regime is at work, whether or not the party has mentioned one. Check that the projections
@@ -120,9 +129,10 @@ checks:
   question: Is the full amount that the tax authority claims, with penalties and interest, either paid or provided for in
     the latest audited accounts?
   answer: yes_no
-  mitigant: true
   assumption: What the tax authority claims is already paid or counted in the accounts
   disproved_by: 'no'
+  why: An assessment that is paid or provided for is already in the figures the loan is sized on. One that is not is a debt
+    that the analysis does not see.
   when:
   - {check: OBS_TAX_005, against: true}
   look_in: [03.01.a, 07.01.a]
@@ -130,4 +140,13 @@ checks:
     best: [audited_annual_report, regulatory_document]
     supporting: [bank_statement, management_accounts, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
-  note: A provision is the party's own estimate. Set it against the amount in the tax authority's notice.
+  ask: For each tax assessment or dispute, how much have you paid, and how much is set aside for it in your latest audited
+    accounts?
+  if_unknown: A tax claim that may be missing from the accounts leaves the party's debts understated by an amount nobody
+    has measured.
+  note: A provision is the party's own estimate. Set it against the amount in the tax authority's notice. Record every assessment
+    and dispute recorded under OBS_TAX_005, also one below the guide. The answer is yes only if each one above the guide
+    is paid or provided for in full. Record for each the amount claimed, the amount paid and the amount provided, so that
+    what is left uncovered shows. A claim that the party contests and only discloses as a contingent liability is not provided
+    for. Whether the party is likely to win is a judgement for counsel in the country concerned. Record it in the reason,
+    but it does not turn a no into a yes. A payment shows in the bank statements or in a receipt from the tax authority.
