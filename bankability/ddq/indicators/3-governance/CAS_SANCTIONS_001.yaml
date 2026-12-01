@@ -3,6 +3,8 @@ title: Sanctions
 pillar: governance
 claim: Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal
   with anyone who is.
+type: necessary
+basis: observed
 due_by: screening
 applies_to: [borrower, repayment_source, guarantor, sponsor, shareholder, controller]
 look_again_when:
@@ -37,7 +39,12 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: A possible match that has not been cleared is not a no.
   note: A match on a name alone is checked against the date of birth, the nationality and the address before it is recorded
-    as a yes or as a no. If the search finds nothing, record what was searched, where and when.
+    as a yes or as a no. If the search finds nothing, record what was searched, where and when. The set is the party, its
+    directors and senior managers, and its owners and controllers up the chain, who are screened as parties of their own.
+    A no needs the whole set screened against every list the lender must follow, and the reason names who and which lists
+    were examined. Where an owner or controller is on a list, record the share it holds, directly and through others. Whether
+    that ownership or control makes the party itself subject to sanctions is a separate classification, made by the lender's
+    compliance function or counsel under the rules of each list; record it and the rule applied.
 - id: OBS_SANC_003
   question: In the last three years, has the party sold to, bought from, shipped through, banked in or been paid from a
     country or territory under an embargo on trade or payments, or dealt with a person or a company on a sanctions list?
@@ -53,8 +60,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, have you sold to, bought from or been paid from a country under embargo, or dealt with anyone
     on a sanctions list? Please include sales through agents and distributors.
+  if_unknown: Not knowing the party's dealings leaves the second half of the claim untested.
   note: 'Dealings that a licence or an exemption allows still count: answer yes and say which. Look at where the goods end
-    up, not only at where the first buyer sits.'
+    up, not only at where the first buyer sits. A no rests on what the party discloses: check it against the countries in
+    its accounts and against the lender''s own screening of the customers, suppliers and banks it names. A yes records each
+    dealing, with whom, where, when, and whether it goes on today.'
 - id: OBS_SANC_006
   question: Were all those dealings allowed under the sanctions that bind the party and the lender (a licence, an exemption,
     a wind-down period), as confirmed in writing by a lawyer or by the authority?
@@ -72,7 +82,10 @@ checks:
     best: [legal_opinion, regulatory_document]
     supporting: [company_record, internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: What the party's own law allows may still be forbidden to the lender. The confirmation has to cover both.
+  note: What the party's own law allows may still be forbidden to the lender. The confirmation has to cover both. Whether
+    a dealing was allowed is a classification made by counsel or the authority. A no does not say whether a dealing was
+    forbidden or only not yet confirmed; the reason says which. Where it holds, the yes to OBS_SANC_003 stands, and the
+    lender records each dealing, what allowed it and until when.
 - id: OBS_SANC_004
   question: Does the party screen its customers, suppliers and banks against sanctions lists before it deals with them,
     under a written policy?
@@ -91,4 +104,6 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Do you have a written sanctions policy? How do you check a new customer, supplier or bank against the lists, and
     how often are existing ones checked again?
-  note: A policy that is not applied is no protection. Ask to see the record of a recent screening.
+  note: A policy that is not applied is no protection. Ask to see the record of a recent screening. Where it holds, it limits
+    new dealings, not those already found. Answer OBS_SANC_003 again at the next review and keep the earlier answer; a dealing
+    already found counts for as long as it falls within the three years.
