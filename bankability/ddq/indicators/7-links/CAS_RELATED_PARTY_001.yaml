@@ -2,6 +2,8 @@ id: CAS_RELATED_PARTY_001
 title: Related parties
 pillar: links
 claim: Dealings with related parties take no cash or value out of the party that the lender counts on.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 matters_more_when:
@@ -95,7 +97,9 @@ checks:
     you show us what unrelated customers and suppliers pay for the same thing?
   if_unknown: Margins and cash flow may be flattered, or drained, by prices that the owners set.
   note: Compare with the party's own dealings with unrelated parties, with market prices, or with a transfer-pricing study.
-    The party's statement that its terms are at arm's length is its own word.
+    The party's statement that its terms are at arm's length is its own word. The set is every kind of dealing chosen in
+    OBS_RP_006. A yes needs each of them compared, the largest first, and the reason names what was compared and with what.
+    One dealing on better terms for the related party is enough for a no.
 - id: OBS_RP_004
   question: Must each dealing with a related party be approved by directors or shareholders who have no interest in it,
     under a written policy, the articles or a shareholder agreement?
@@ -111,6 +115,7 @@ checks:
     stated: [call, analyst_note, correspondence]
   ask: Who approves a transaction with a related party? Is there a written rule that the director or shareholder concerned
     does not vote on it?
+  if_unknown: The lender does not know whether those who gain from a dealing with a related party can approve it themselves.
 - id: OBS_RP_EXPOSURE_001
   question: What do related parties owe the party (loans, advances and trade receivables), as a percentage of its tangible
     equity?
@@ -130,6 +135,7 @@ checks:
     stated: [call, analyst_note]
   ask: Please add up all loans, advances and receivables owed to you by related parties (group companies, associates, shareholders,
     directors). What is the total, and what is your equity?
+  if_unknown: The lender does not know how much of the party's capital is owed by parties that are seldom pressed to pay.
   note: Tangible equity is equity less goodwill and other intangible assets. Give the date of the balance.
 - id: OBS_RP_PEAK_001
   question: What was the highest balance of loans and advances that related parties owed the party during the last financial
@@ -138,6 +144,7 @@ checks:
   unit: ratio
   assumption: The year-end balance shows what related parties owe the party during the year
   flag_when: above 1.5
+  tested_by: [OBS_RP_PEAK_002]
   why: The balance at year-end hides the peak. Loans to related parties are often repaid just before the balance-sheet date
     and drawn again after it. A peak half as high again as the year-end figure is taken as the sign of this. It is a guide,
     and a lender can set its own.
@@ -150,9 +157,33 @@ checks:
     stated: [call, analyst_note]
   ask: What was the highest amount that related parties owed you at any time in the last financial year, and what did they
     owe you at the year-end? Monthly balances would answer this.
+  if_unknown: The lender does not know whether the year-end balance hides what related parties owe the party during the
+    year.
   note: Some accounts disclose the highest balance in the year. Where they do not, ask for the monthly balances. Where nothing
     was owed at the year-end but money was owed during the year, the multiple cannot be worked out. Record 99 and give the
-    peak amount in the reason.
+    peak amount in the reason. Where the multiple is below the guide, record the peak and the year-end balance in the reason.
+- id: OBS_RP_PEAK_002
+  question: At its highest during the last financial year, what did related parties owe the party in loans and advances,
+    as a percentage of its tangible equity?
+  answer: number
+  unit: percent
+  assumption: Even at its highest in the year, what related parties owed the party was a small part of its own capital
+  flag_when: above 10
+  why: A balance brought down for the balance-sheet date hides how much of the party's capital its owners use during the
+    year. Measured at its highest, it shows that amount. A tenth of tangible equity is the reference point of OBS_RP_EXPOSURE_001,
+    from credit practice, not a rule. A lender can set its own.
+  when:
+  - {check: OBS_RP_PEAK_001, against: true}
+  look_in: [03.01.a, 03.01.b]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [management_accounts, bank_statement, company_record]
+    stated: [call, analyst_note]
+  ask: On which day in the last financial year did related parties owe you the most in loans and advances, and how much
+    was it?
+  if_unknown: The lender does not know how much of the party's capital related parties use during the year.
+  note: Take the highest balance found for OBS_RP_PEAK_001 and the tangible equity of OBS_RP_EXPOSURE_001. The reason gives
+    the peak, its date, the equity and the date of the balance sheet it comes from.
 - id: OBS_RP_DEMAND_001
   question: Can the party call back what it has lent to related parties, and could they pay?
   answer: choice
@@ -185,15 +216,19 @@ checks:
     best: [audited_annual_report]
     supporting: [audit_management_letter, shareholder_register, organizational_chart, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: The lender does not know whether the accounts it relies on show every dealing with related parties.
   note: This check does not hang on OBS_RP_001, so that the topic cannot close on one answer. Compare the note with the
     shareholder register, the organisation chart, the list of directors and the bank statements. Where the party said it
-    has no dealings with related parties and the accounts show some, correct the answer to OBS_RP_001.
+    has no dealings with related parties and the accounts show some, correct the answer to OBS_RP_001. The lender's own
+    screening of the owners and directors also counts. A yes means that no difference was found among the sources compared,
+    and the reason names them and their dates. A search cannot rule out a related party beyond its scope.
 - id: OBS_RP_PERIMETER_001
   question: In the last 24 months, has a business, a subsidiary or a plant been moved into or out of the party (through
     a sale to or a purchase from a related party, a merger, a demerger, a carve-out or a scheme of arrangement)?
   answer: yes_no
   assumption: The party is still the business that its past accounts describe, with nothing moved into it or out of it
   disproved_by: 'yes'
+  tested_by: [OBS_RP_PERIMETER_002]
   why: A transfer between related parties can take a business or an asset out of the lender's reach, at a price that the
     owners set. It also breaks the trend, because the figures before and after the transfer describe different businesses.
   look_in: [03.01.a, 02.02.i, 02.01.c]
@@ -207,3 +242,29 @@ checks:
   leads_to:
   - {indicator: CAS_CHANGES_001, is: true, reason: Changes in the figures across the transfer need restated accounts before
       they are read as a trend}
+- id: OBS_RP_PERIMETER_002
+  question: Was each business, subsidiary or plant moved between the party and a related party in the last 24 months transferred
+    at a price that an independent valuation made at the time supports?
+  answer: yes_no
+  assumption: Each business or asset moved between the party and a related party changed hands at a fair price
+  disproved_by: 'no'
+  why: The owners set the price of a transfer between related parties on both sides. A business sold out of the party below
+    its value, or bought into it above its value, takes value out of the party that the lender counts on. A valuation by
+    someone independent of both sides, made at the time, is the usual evidence of a fair price.
+  when:
+  - {check: OBS_RP_PERIMETER_001, against: true}
+  look_in: [02.02.i, 05.02.a, 03.01.a]
+  evidence:
+    best: [valuation_report, scheme_of_arrangement]
+    supporting: [board_minutes, audited_annual_report, registry_extract]
+    stated: [call, analyst_note, correspondence]
+  ask: For each business, subsidiary or plant moved into or out of the company to or from a related party in the last two
+    years, what price was paid, and is there an independent valuation from the time that supports it?
+  if_unknown: A business or an asset may have left the party, or come into it, at a price that the owners set to suit themselves.
+  note: 'The set is every transfer found for OBS_RP_PERIMETER_001 in which the other side is a related party. A transfer
+    with a party that is not related takes nothing out under this claim: where every transfer was of that kind, answer yes
+    and say so in the reason. A yes needs each transfer with a related party set against a valuation. An offer from an unrelated
+    buyer at the time counts as one. Book value alone does not. Where no such valuation or offer exists, or nothing was
+    paid, as in a demerger to the shareholders, the answer is no. Whether the valuation supports the price is a judgement:
+    record who made it. The reason names each transfer, its price, the valuation and its date. A price left owing by the
+    related party is a balance it owes the party, counted under OBS_RP_EXPOSURE_001.'
