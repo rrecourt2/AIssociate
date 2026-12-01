@@ -2,6 +2,8 @@ id: CAS_INPUT_CONC_001
 title: Inputs and suppliers
 pillar: business
 claim: The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -66,8 +68,10 @@ checks:
   answer: yes_no
   assumption: The party has passed on rises in the price of its largest input, so that its margin held
   disproved_by: 'yes'
+  tested_by: [OBS_INPUT_011]
   why: What matters is not how large the input is in the costs but whether the gap between the selling price and the price
-    of the input holds when the input costs more.
+    of the input holds when the input costs more. A margin that fell shows that the price of the input can squeeze the party,
+    not that the party cannot bear it. OBS_INPUT_011 tests whether its cash flow would still carry its debt.
   look_in: [03.01.a, 03.01.b]
   evidence:
     best: [audited_annual_report]
@@ -75,10 +79,63 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In which of the last five years did the price of your main input rise the most? What was your gross margin in that
     year and in the year before?
+  if_unknown: Until it is known whether the margin held, nobody knows whether a rise in the price of the input would reach
+    the party's debt service.
   note: A tenth and a fifth are guides. This check does not hang on OBS_INPUT_001, so that the topic cannot close on one
     answer. Take the price of the input from the party's purchase records or from a published price, and the margin from
     the accounts. Where the price did not rise by about a tenth in any of the five years, the record shows nothing either
-    way. Leave the check open and say so.
+    way. Leave the check open and say so. Where the margin fell in such a year, but by less than about a fifth of its level,
+    the answer is no. Record the year, the rise in the price and the margin before and after in the reason.
+- id: OBS_INPUT_011
+  question: If the price of the party's largest input rose by as much as in its worst twelve months of the last ten years,
+    and the party passed on no more of the rise than it did then, would its cash flow still cover the service of all its
+    debt, the proposed loan included?
+  answer: yes_no
+  assumption: The party can service its debt after a rise in its largest input's price as steep as the worst in ten years
+  disproved_by: 'no'
+  why: A margin that fell once shows that the input can squeeze the party. The test is whether its cash flow carries a rise
+    that has already happened once, so that the price stays one the party can bear.
+  when:
+  - {check: OBS_INPUT_010, against: true}
+  look_in: [03.02.b, 03.01.a, 06.04.a]
+  evidence:
+    best: [internal_memo, audited_annual_report]
+    supporting: [financial_model, management_accounts, supply_agreement, public_source, market_study]
+    stated: [call, analyst_note]
+  ask: If the price of your main input rose again as it did in its worst year, how much of the rise could you pass on to
+    your customers, and how soon?
+  if_unknown: Nobody knows how far the price of the input can rise before a payment is missed.
+  note: The worst twelve months of ten years is a guide, and an institution can set its own rise. Take the rise from the
+    party's purchase records or from a published price, and name the twelve months. Where neither goes back ten years, take
+    the largest rise in the record there is, at least the one found under OBS_INPUT_010, and say so. Take the share passed
+    on from the party's own prices in those months where it was already trading, and otherwise count only what a signed
+    sales contract passes on. Hold volumes and other costs at the last full year, or at the first full year of the base
+    case for a business without a full year of trading. Set the cash flow against the debt service of the first full year
+    of repayment, this loan included. Count no fixed price or hedge here. OBS_INPUT_MIT_001 asks about them, and the case
+    is then run again with them. Record the case in the reason or in the file it rests on, with the rise, the months, the
+    share passed on, the cash flow and the debt service before and after, the spreadsheet or model with its version, and
+    the date. Where OBS_MARKET_004 was answered on a year in which this input rose as far, that case can answer this one.
+    The test does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the
+    party owes today, record it now and say that it is before the new loan. Answer again when the terms are known.
+  leads_to:
+  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the price of the input
+      has risen}
+- id: OBS_INPUT_012
+  question: In the case of OBS_INPUT_011, how many times would the party's cash flow cover the service of all its debt after
+    the rise in the price of its largest input?
+  answer: number
+  unit: times
+  why: A yes or a no hides how close the result is. The cover in the same case shows the headroom, and below 1 how far the
+    cash flow falls short.
+  when:
+  - {check: OBS_INPUT_011, answered: true}
+  look_in: [03.02.b, 03.01.a]
+  evidence:
+    best: [internal_memo, audited_annual_report]
+    supporting: [financial_model, management_accounts]
+    stated: [call, analyst_note]
+  note: Take the figures of the case used for OBS_INPUT_011, before any fixed price or hedge, and divide the cash flow by
+    the debt service after the rise. Where that case is on the debt owed before the new loan, say so here too.
 - id: OBS_INPUT_003
   question: How many suppliers could deliver the critical input in the volume the party needs?
   answer: choice
@@ -115,6 +172,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is the price of this input, or the amount you are allotted, set by a government body? For example a regulated tariff,
     a quota or a levy.
+  if_unknown: Until it is known who sets the price and the allocation, the party's input may be raised or cut by a decision
+    the lender has not seen.
   note: A price set by the state can be low today. The test is whether a decree, a budget or a change of policy can raise
     it or cut the allocation while the loan is outstanding.
   leads_to:
@@ -135,6 +194,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has this input been cut, reduced or suspended at any time in the last two years, even briefly? Please include partial
     cuts.
+  if_unknown: Without the record of the last 24 months, nobody knows whether the supply the claim relies on has already
+    failed.
   note: The party has a reason to understate this. Compare its answer with production volumes against capacity, and with
     what the supplier or the press reported. If the search finds nothing, record what was searched, where and when.
 - id: OBS_INPUT_007
@@ -152,7 +213,10 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there any court case, disputed levy or regulatory proceeding that affects what you pay for this input, or whether
     you receive it?
-  note: If the search finds nothing, record what was searched, where and when.
+  if_unknown: Until the search is done, a case that could raise the price of the input or stop it may be pending unseen.
+  note: Search the notes on contingent liabilities in the accounts, the board minutes, the court and regulatory registers
+    of the countries where the party works and where it buys the input, and the press. If the search finds nothing, record
+    what was searched, where and when.
   leads_to:
   - {indicator: CAS_LITIGATION_001, is: true, reason: The amount at stake and the likely outcome are examined with the party's
       other disputes}
@@ -167,6 +231,8 @@ checks:
   why: With none of these, a rise in the price of the input reaches the party's margin at once and in full.
   when:
   - {check: OBS_INPUT_010, against: true}
+  - {check: OBS_INPUT_011, against: true}
+  - {check: OBS_INPUT_003, against: true}
   - {check: OBS_INPUT_004, against: true}
   look_in: [06.04.a, 06.01.a, 04.03.a]
   evidence:
@@ -178,7 +244,9 @@ checks:
   note: Name only what is in a signed contract or a hedge confirmation, and say until when it runs and what share of the
     party's need it covers. A price fixed in a signed contract counts, also where the supplier is a state body. A tariff
     that an authority can change by its own decision does not. What protects the supply itself is asked in OBS_INPUT_MIT_002
-    and on the link to the supplier.
+    and on the link to the supplier. Each of these shifts the rise to someone else, whether the supplier (checked on its
+    link), the customers or the hedge counterparty. Where OBS_INPUT_011 was answered, run its case again with the protection
+    for the share and the time it covers, counting nothing twice.
 - id: OBS_INPUT_MIT_002
   question: Could the party keep producing within three months of losing the critical input, by switching to another input
     or to another plant?
@@ -188,6 +256,7 @@ checks:
   disproved_by: 'no'
   when:
   - {check: OBS_INPUT_010, against: true}
+  - {check: OBS_INPUT_011, against: true}
   - {check: OBS_INPUT_003, against: true}
   - {check: OBS_INPUT_004, against: true}
   - {check: OBS_INPUT_005, against: true}
@@ -199,7 +268,8 @@ checks:
   ask: If this input stopped tomorrow, could you keep producing within about three months, by switching fuel, feedstock
     or plant? Have you ever done so?
   note: 'Three months is a guide. A switch that has never been made is a plan: ask whether it has been done or tested, and
-    what it costs.'
+    what it costs. Where it holds, record the time and the cost of the switch. Where OBS_INPUT_011 was answered, run its
+    case again with the switch at that cost, counting nothing twice.'
 - id: OBS_INPUT_MIT_003
   question: What share of the party's operating earnings comes from operations that do not need the critical input or its
     supplier?
