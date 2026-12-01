@@ -63,6 +63,39 @@ checks:
     of the party. A no needs the record of each site, and the reason names the sites whose record was examined. A death
     or a permanent injury is harm already done, and contradicts the claim whatever was changed afterwards. What was changed
     is recorded under OBS_SOC_008.
+- id: OBS_SOC_010
+  question: At the latest inspection of each of the party's sites by a safety specialist or by the authority that enforces
+    the safety rules, was every machine guard and other measure that those rules require in place?
+  answer: yes_no
+  assumption: Every machine guard and other measure the safety rules require was in place at each site at its last inspection
+  disproved_by: 'no'
+  why: OBS_SOC_005 sees only harm already done, and OBS_SOC_001 the terms of employment. Whether the party's workplaces
+    are safe today is seen only at the sites, guard by guard and measure by measure, and one that is missing puts workers
+    at risk whether or not anyone has yet been hurt. About twelve months since the inspection is a guide, the interval of
+    a yearly safety audit; an institution can set its own.
+  applies_to: [borrower, repayment_source]
+  when:
+  - {check: OBS_ES_004, is: A}
+  - {check: OBS_ES_004, is: B}
+  look_in: [07.01.a, 10.03.a, 07.02.a]
+  evidence:
+    best: [regulatory_document, consultant_report]
+    supporting: [esia_report, insurance_broker_report, esap, company_record]
+    stated: [correspondence, call, analyst_note]
+  ask: When was each of your sites last inspected for safety, and by whom? Please send the latest inspection report for
+    each site, with what was done about each finding.
+  if_unknown: Nobody has shown that the party's workplaces meet the safety rules today, so the claim that it employs its
+    workers safely rests on its accident record alone.
+  note: The set is every site where the party's workers, or contractors' workers who do its regular work or build what the
+    loan pays for, are at work, and at each site every machine, process and place of work that the safety rules cover. A
+    yes needs every site inspected, by the authority or by a safety specialist who visited it, within about twelve months.
+    Where no such report exists, the lender's own environmental and social specialist or a consultant it appoints can inspect
+    the sites during due diligence. One required guard or measure missing at one site is a no, even where it has been put
+    in place since; the repair is recorded under OBS_SOC_008. The reason names each site, the date and author of its inspection,
+    and how many required guards and measures were confirmed, found missing and not inspected. A site not inspected leaves
+    the answer open, not yes. Which guards and measures the rules require is a judgement, made by a safety engineer or the
+    inspectorate; say who made it and under which rules. The party's own safety policy shows what it intends, not what is
+    in place. A site where nobody works yet has no inspection. Say so instead of answering.
 - id: OBS_SOC_006
   question: Are seasonal, agency, contract or migrant workers who do the party's regular work paid less, housed worse or
     less protected against accidents than permanent staff who do the same work, or do they pay a fee for the job or leave
@@ -204,6 +237,7 @@ checks:
   when:
   - {check: OBS_SOC_001, against: true}
   - {check: OBS_SOC_005, against: true}
+  - {check: OBS_SOC_010, against: true}
   - {check: OBS_SOC_006, against: true}
   - {check: OBS_SOC_009, against: true}
   - {check: OBS_SOC_004, against: true}
@@ -216,6 +250,8 @@ checks:
     supporting: [term_sheet, board_minutes, internal_memo]
     stated: [correspondence, call, analyst_note]
   note: The plan counts once the party has signed it or it is part of the facility agreement. After a death or a permanent
-    injury, the plan should rest on a written finding of the cause. For a dispute or a sanction, the plan should show the
-    settlement or the authority's confirmation that the breach is put right. The plan is a remedy and does not undo a finding.
-    Once an action is done, answer the check it deals with again on a new date, and keep the earlier answer.
+    injury, the plan should rest on a written finding of the cause. After a machine guard or other safety measure found
+    missing, it should also find why the party's own safety system let it be missing, and it should be seen in place on
+    a later inspection. For a dispute or a sanction, the plan should show the settlement or the authority's confirmation
+    that the breach is put right. The plan is a remedy and does not undo a finding. Once an action is done, answer the check
+    it deals with again on a new date, and keep the earlier answer.

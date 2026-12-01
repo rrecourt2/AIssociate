@@ -41,6 +41,7 @@ The lender relies on knowing why the party's figures moved: every large change o
 
 - Not built: recording a yes here as a risk signal for the indicator it leads to. A yes contradicts this claim as worded, so each test stays a claim test here; whether the indicators it leads to should read the same answer as a signal is for those indicators.
 - Not built: a test of slow drift below the guide in OBS_CHG_001 and OBS_CHG_002. Nothing in the deal would call for it, so it would be asked of every deal; the limit stays written above.
+- Checked for the whole list and left as it is: OBS_CHG_002 and OBS_COST_001 or OBS_COST_006 of [CAS_COST_001](CAS_COST_001.md) are not one question asked twice. OBS_CHG_002 asks whether a move of the margin in one year has a cause a document supports; OBS_COST_001 and OBS_COST_006 record the margin of the latest year and of the worst of five. They share figures, not an answer, and OBS_CHG_002 already leads to CAS_COST_001.
 - To confirm: the guides of a fifth, three points, and a fifth of the margin for a trader on thin margins.
 - To confirm: that OBS_CHG_003 should flag both a rise of about a fifth in one year and one built up across the three years, as its note now reads.
 - To confirm: the documents named as support for a cause in OBS_CHG_004 and OBS_CHG_005.

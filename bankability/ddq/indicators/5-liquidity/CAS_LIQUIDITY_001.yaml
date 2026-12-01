@@ -121,6 +121,27 @@ checks:
   note: Read the cancellation and review clauses of each line. An overdraft that is repayable on demand, or a line the bank
     renews each year at its own discretion, is not committed. Nor is a line the party cannot draw today, for example because
     a covenant is breached. A party that counts on no credit line is a yes. Say so, because it then pays from cash alone.
+- id: OBS_DEBT_010
+  question: Is the party's debt that falls due within twelve months larger than its stock and trade receivables together,
+    so that part of it finances fixed assets, losses or loans to others?
+  answer: yes_no
+  assumption: Debt that falls due within a year finances only stock and receivables that turn into cash within the year
+  disproved_by: 'yes'
+  why: Short-term lines that finance stock and receivables are repaid when the goods are sold and the customers pay. Short-term
+    debt that paid for a building or covered a loss has nothing to repay it when it falls due.
+  when:
+  - {check: OBS_DEBT_001, is: true}
+  look_in: [03.01.a, 04.03.a]
+  evidence:
+    best: [audited_annual_report, debt_schedule]
+    supporting: [management_accounts, facility_agreement, annual_report, prospectus]
+    stated: [correspondence, call, analyst_note]
+  ask: How much of your debt falls due within the next twelve months, and what does it finance?
+  if_unknown: Part of the party's short-term debt may have nothing to repay it when it falls due.
+  note: Count overdrafts, lines that come up for renewal within the year and the part of long-term loans that falls due
+    within it. Take debt, stock and receivables at the same date, and at the seasonal peak of borrowing where there is one.
+    Record the three figures. The forecast of OBS_LIQ_007 counts the debt that falls due as a payment unless its renewal
+    is signed, so its answer shows whether this debt can be repaid without new borrowing. A guarantor is not asked OBS_LIQ_007.
 - id: OBS_LIQ_004
   question: In the last two years, has the party paid wages, taxes or suppliers late for lack of cash, or needed money from
     its owners or its bank at short notice to pay them?
@@ -153,6 +174,7 @@ checks:
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_LIQ_007, against: true}
+  - {check: OBS_REV_009, against: true}
   calls_for:
   - is: true
     link: [supports, lends_to]
@@ -164,7 +186,9 @@ checks:
   note: 'The promise must name an amount and say when it can be drawn. A statement that the owner stands behind the party
     is a no. It must be drawable in the month of the shortfall, with its conditions to draw met then. It is a buffer: where
     it holds, run the forecast of OBS_LIQ_007 again with this money and record the new lowest balance in the reason, keeping
-    the earlier answers. Count nothing twice, such as a line already counted under OBS_LIQ_003.'
+    the earlier answers. Count nothing twice, such as a line already counted under OBS_LIQ_003. Where it opens on OBS_REV_009,
+    the shortfall is that of the worst customer case: run that case again with this money in the same way, and keep the
+    earlier answer to OBS_REV_009.'
   leads_to:
   - {indicator: CAS_SUPPORT_UNDERTAKING_001, is: true, reason: An owner's undertaking counts only as far as the lender can
       enforce it and the owner can pay}

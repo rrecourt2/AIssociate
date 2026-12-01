@@ -255,6 +255,7 @@ checks:
   - {check: OBS_REV_008, against: true}
   - {check: OBS_REV_003, against: true}
   - {check: OBS_REV_009, against: true}
+  - {check: OBS_WC_005, against: true}
   look_in: [03.01.a, 03.01.b, 08.03.a]
   evidence:
     best: [audited_annual_report, insurance_policy]
@@ -265,4 +266,7 @@ checks:
   note: 'This protects what customers already owe. It does not replace the sales that a lost customer would have brought.
     It is a transfer: the bank, insurer or holder of collateral then carries that part of the loss. Where it holds, answer
     OBS_REV_009 again with the backed invoices of that customer counted as collected when, and as far as, the cover would
-    pay (after any waiting period, deductible or uninsured share), keep the earlier answer, and count nothing twice.'
+    pay (after any waiting period, deductible or uninsured share), keep the earlier answer, and count nothing twice. Where
+    it opens on OBS_WC_005, record also what share of the receivables more than ninety days overdue is backed, and whether
+    the cover still pays on them, since credit insurance can lapse on an invoice not reported to the insurer within the
+    terms of the policy; the answer to OBS_WC_005 stays as it is.'

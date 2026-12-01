@@ -83,7 +83,12 @@ checks:
     whether this undertaking leaves it the same way out.
   note: Ask other lenders to the giver's group, and search court records and the press. If the search finds nothing, record
     what was searched, where and when. Where the giver refused or withdrew, record the ground it gave, since OBS_SUPPORTLTR_007
-    asks whether this undertaking leaves it the same ground.
+    asks whether this undertaking leaves it the same ground. The giver's record is searched once, for OBS_GTOR_007 of CAS_GUARANTOR_CAPACITY_001,
+    which is asked of the same giver as guarantor. Answer there first, and here from the same search, counting only undertakings
+    of this kind.
+  leads_to:
+  - {indicator: CAS_GUARANTOR_CAPACITY_001, reason: 'The giver''s record with guarantees and with companies it stood behind
+      is searched there, once, for the same giver'}
 - id: OBS_SUPPORTLTR_005
   question: Does a legal opinion confirm that the undertaking binds the giver under the law that governs it, as a duty that
     a court would enforce and not as a statement of intent?

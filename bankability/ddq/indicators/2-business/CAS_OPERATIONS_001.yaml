@@ -244,7 +244,9 @@ checks:
     Set the months of cover for lost profit against the time it would take to rebuild, with the delivery of the machines.
     Insurance pays money. It does not keep the customers who went elsewhere while the plant stood still. Once it holds,
     the cost of the loss passes to the insurer, whose cover and ability to pay are examined in CAS_COVERAGE_001. The answer
-    to OBS_OPS_003 stays as it is.
+    to OBS_OPS_003 stays as it is. The sums insured and the cost of replacing the assets as new are recorded once, for all
+    the party's operating assets, under OBS_INS_003 of CAS_COVERAGE_001. Answer there first, and here from the same figures
+    for the site or line concerned, with the months of cover for lost profit set against the time to rebuild it.
   leads_to:
   - {indicator: CAS_COVERAGE_001, is: true, reason: 'The cover counts only if the policies are in force, the peril is not
       excluded and the insurer can pay'}

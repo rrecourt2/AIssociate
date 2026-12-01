@@ -114,26 +114,6 @@ checks:
     is already counted as the group''s own. A tenth is a guide to what matters. What counts is whether the party could pay
     if the guarantee were called and still service its own debt. Below the guide the answer is no: record for whom, how
     much and what share of the party''s own debt in the reason. Count the full amounts guaranteed, not what is drawn today.'
-- id: OBS_DEBT_010
-  question: Is the party's debt that falls due within twelve months larger than its stock and trade receivables together,
-    so that part of it finances fixed assets, losses or loans to others?
-  answer: yes_no
-  assumption: Debt that falls due within a year finances only stock and receivables that turn into cash within the year
-  disproved_by: 'yes'
-  why: Short-term lines that finance stock and receivables are repaid when the goods are sold and the customers pay. Short-term
-    debt that paid for a building or covered a loss has nothing to repay it when it falls due.
-  when:
-  - {check: OBS_DEBT_001, is: true}
-  look_in: [03.01.a, 04.03.a]
-  evidence:
-    best: [audited_annual_report, debt_schedule]
-    supporting: [management_accounts, facility_agreement, annual_report, prospectus]
-    stated: [correspondence, call, analyst_note]
-  ask: How much of your debt falls due within the next twelve months, and what does it finance?
-  if_unknown: Part of the party's short-term debt may have nothing to repay it when it falls due.
-  note: Count overdrafts, lines that come up for renewal within the year and the part of long-term loans that falls due
-    within it. Take debt, stock and receivables at the same date, and at the seasonal peak of borrowing where there is one.
-    Record the three figures.
 - id: OBS_DEBT_MIT_001
   question: Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived?
   answer: yes_no
