@@ -2,6 +2,8 @@ id: CAS_OFFTAKER_CREDIT_001
 title: Key customer
 pillar: links
 claim: The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [sells_to]
 matters_more_when:
@@ -63,6 +65,7 @@ checks:
   options: [investment_grade, rated_BB, rated_B_or_below, unrated_strong, unrated_weak, unknown]
   assumption: The customer's ability to pay is known, and it is not weak
   flag_when: is rated_B_or_below or unrated_weak or unknown
+  tested_by: [OBS_OFFTAKER_007]
   why: A rating in the single-B range or below says that the agency itself sees a real chance of default within the life
     of a loan. Contracted revenue from such a customer is no more certain than revenue without a contract.
   due_by: concept
@@ -74,12 +77,15 @@ checks:
     supporting: [internal_memo, company_record, public_source, press_article, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Does this customer have a credit rating, or can you share its latest audited accounts or a credit report on it?
+  if_unknown: Until the customer's accounts or rating have been seen, nobody knows whether it can pay for the life of the
+    loan.
   note: investment_grade means a rating of BBB- (or Baa3) or higher. rated_BB means the double-B range just below it. rated_B_or_below
     means single-B or lower. Choose unrated_strong where there is no rating but the customer's audited accounts show profits,
     cash and debt it can carry. Choose unrated_weak where they show losses, heavy debt or late payment. Choose unknown where
     neither a rating nor accounts have been seen. A government body without its own rating takes the rating of its state.
     A rating does not say that the customer pays on time. OBS_OFFTAKER_004 asks that. Give the agency, the rating and its
-    date in the reason.
+    date in the reason. A weak or unknown standing does not by itself show that the customer will stop paying. It opens
+    OBS_OFFTAKER_007, which asks whether the seller could sell the volume to others.
 - id: OBS_OFFTAKER_004
   question: Over the last twelve months, has the customer paid the seller within the agreed payment term or, where it has
     not yet bought from the seller, paid its other suppliers under comparable contracts on time?
@@ -95,32 +101,46 @@ checks:
     supporting: [company_record, bank_statement, management_accounts, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Does this customer pay your invoices when they fall due? Please share the ageing list of what it owes you.
-  note: This check does not hang on OBS_OFFTAKER_001. Read the seller's ageing list of receivables and its bank statements.
-    An invoice paid more than 30 days after it fell due counts as late. That is a guide. A strong rating does not replace
-    a record of payment.
+  if_unknown: Without the ageing list or the bank statements, nobody knows whether the customer pays what it owes when it
+    is due.
+  note: Read the seller's ageing list of receivables and its bank statements. An invoice paid more than 30 days after it
+    fell due counts as late. That is a guide. A strong rating does not replace a record of payment. Twelve months of payment
+    say little about the years to maturity. A no opens OBS_OFFTAKER_007.
 - id: OBS_OFFTAKER_007
   question: If this customer stopped buying, could the seller sell the same volume to other buyers within about six months,
     at a price no more than about a tenth lower?
   answer: yes_no
   assumption: The seller could place this volume with other buyers within a season, without a large cut in price
   disproved_by: 'no'
+  why: Once nothing holds the customer, or its ability or will to keep buying and paying is in doubt, the claim rests on
+    its second half.
   when:
-  - {check: OBS_OFFTAKER_001, is: true}
+  - {check: OBS_OFFTAKER_006, is: false}
+  - {check: OBS_OFFTAKER_009, against: true}
+  - {check: OBS_OFFTAKER_004, against: true}
+  - {check: OBS_OFFTAKER_010, against: true}
+  - {check: OBS_OFFTAKER_005, against: true}
   look_in: [01.03.a, 10.03.a]
   evidence:
     best: [market_study, consultant_report]
     supporting: [company_record, management_accounts]
     stated: [correspondence, call, analyst_note, business_plan]
   ask: If this customer stopped buying tomorrow, who else would take the volume, how soon, and at what price?
-  note: Six months and a tenth are guides. What counts is whether the seller could go on servicing its debt while it finds
-    other buyers. Where there is one possible buyer by law or by geography (a single power buyer, the only processor within
-    reach), the answer is no.
+  if_unknown: Until the market for this volume has been looked at, nobody knows whether the seller could live without this
+    customer.
+  note: Six months and a tenth are guides, and an institution can set its own. What counts is whether the seller could go
+    on servicing its debt while it finds other buyers. Where there is one possible buyer by law or by geography (a single
+    power buyer, the only processor within reach), the answer is no. Where the customer would stop buying because of a shock
+    to its whole market, such as a fall in the price of the product, ask whether other buyers would take the volume under
+    that same shock. This is a judgement on the market. Name in the reason the other buyers, the evidence of their demand
+    and price, who made the judgement, and the date.
 - id: OBS_OFFTAKER_010
   question: In the last three years, has the customer cut the price it pays, lengthened its payment term, charged the seller
     rebates or fees that were not agreed, or dropped a product of the seller, without the seller's consent?
   answer: yes_no
   assumption: The customer has kept to the prices and terms it agreed with the seller
   disproved_by: 'yes'
+  tested_by: [OBS_OFFTAKER_007]
   why: A large customer that buys without a long contract can use its weight through price cuts, rebates, longer payment
     terms and delisting. The checks on the contract do not show that.
   when:
@@ -132,15 +152,21 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, has this customer cut its price, taken longer to pay, charged you rebates or fees you had
     not agreed, or dropped one of your products, without your consent?
+  if_unknown: Until prices and terms have been set beside what was paid, nobody knows whether the customer uses its weight
+    against the seller.
   note: Set the agreed prices and terms beside what the customer in fact paid, and when, over the three years. The seller's
     price lists, credit notes and ageing list of receivables show it. A change that both sides negotiated and signed is
-    not a yes. A seller that says yes is believed.
+    not a yes. A seller that says yes is believed. A yes shows the customer's weight over the seller, not that it will stop
+    buying. It opens OBS_OFFTAKER_007. A seller that could sell to others at about the same price is less exposed to it.
 - id: OBS_OFFTAKER_005
   question: If the customer ends the contract early, takes less than the agreed volume or pays late, does the contract oblige
     it to pay a stated amount (a termination payment, a take-or-pay or minimum payment, interest on late payment)?
   answer: yes_no
   assumption: The contract makes the customer pay if it ends the contract early, takes less or pays late
   disproved_by: 'no'
+  tested_by: [OBS_OFFTAKER_007]
+  why: A contract that costs the customer nothing to leave or to cut does not hold it. What then counts is whether its volume
+    could be sold to others.
   when:
   - {check: OBS_OFFTAKER_006, is: true}
   look_in: [06.01.a, 08.01.a]
@@ -148,8 +174,10 @@ checks:
     best: [offtake_agreement, material_contract, legal_opinion]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the contract has been read, nobody knows what leaving or cutting would cost the customer.
   note: Set the termination payment against the debt that would then be outstanding, and say in the reason whether it covers
-    it. Whether the lender can take over the seller's rights is asked about the contract itself (OBS_CONT_MIT_001).
+    it. Whether the lender can take over the seller's rights is asked about the contract itself (OBS_CONT_MIT_001). A right
+    to be paid does not show that the customer can pay. OBS_OFFTAKER_009 asks that.
 - id: OBS_OFFTAKER_MIT_001
   question: 'Are the customer''s payments backed by something other than its own promise: a letter of credit or a bank guarantee,
     credit insurance, an escrow or collection account that the lender controls, or an assignment of the receivables to the
@@ -167,4 +195,6 @@ checks:
     supporting: [offtake_agreement, term_sheet, company_record]
     stated: [correspondence, call, analyst_note]
   note: Say which of these is in place. An assignment or a collection account sends the money to the lender. It does not
-    make a customer pay that cannot.
+    make a customer pay that cannot. A letter of credit, a bank guarantee or credit insurance moves the risk of non-payment
+    to the bank or the insurer. Name it, and give its rating and the amount and term it covers in the reason. None of these
+    keeps the customer buying.
