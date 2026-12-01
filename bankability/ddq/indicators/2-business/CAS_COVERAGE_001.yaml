@@ -2,6 +2,8 @@ id: CAS_COVERAGE_001
 title: Insurance
 pillar: business
 claim: A loss the party could not absorb is insured, and the insurer would pay.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -58,6 +60,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Are all your policies in force and all premiums paid to date? A confirmation from your broker or insurer would show
     this.
+  if_unknown: Until the policies and the premiums paid are seen, the lender does not know that any loss is insured at all.
   note: 'This check does not hang on OBS_INS_001, so that the topic cannot close on one answer. Answer no where the party
     holds no insurance or cannot show a policy. Policies usually run for a year: record the renewal dates.'
 - id: OBS_INS_003
@@ -66,6 +69,7 @@ checks:
   answer: yes_no
   assumption: The sums insured would pay for replacing the assets and for the profit lost while they are replaced
   disproved_by: 'no'
+  tested_by: [OBS_INS_008]
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.a, 05.02.a, 08.03.b]
@@ -79,13 +83,16 @@ checks:
     cost.
   note: 'Twelve months is a guide: use the time it would take to rebuild and restart where that is longer. Compare the sums
     insured with a valuation at replacement cost, not with book value. Under many policies the insurer may cut every claim
-    in proportion where the sum insured is below the value.'
+    in proportion where the sum insured is below the value. A shortfall shows that part of a loss would fall on the party,
+    not that the party could not carry it: a no opens OBS_INS_008. Record in the reason the sums insured, the replacement
+    cost and the gross profit they were set against, with their dates, whatever the answer.'
 - id: OBS_INS_004
   question: Do the policies exclude, or leave uninsured, a peril that could stop the party's operations at its sites (for
     example fire, flood, earthquake, machinery breakdown, riot or political violence)?
   answer: yes_no
   assumption: The perils that could stop the party's operations at its sites are insured
   disproved_by: 'yes'
+  tested_by: [OBS_INS_008]
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.a, 08.03.b, 10.03.a]
@@ -94,8 +101,62 @@ checks:
     supporting: [insurance_broker_report, company_record]
     stated: [correspondence, call, analyst_note]
   ask: Which risks do your policies exclude? For example flood, earthquake, machinery breakdown, riot or political violence.
+  if_unknown: A peril that could stop work at the party's sites may be left for the party to bear, and the lender does not
+    know which.
   note: Start from the hazards of the sites and of the sector, then read the exclusions and the deductibles. A deductible
-    larger than the cash the party holds works like an exclusion.
+    larger than the cash the party holds works like an exclusion. A yes shows that a loss from that peril would fall on
+    the party, not that the party could not carry it, and opens OBS_INS_008. Name the peril and the sites it threatens in
+    the reason.
+- id: OBS_INS_008
+  question: If the party's largest site, or the sites that one event of a peril left uninsured could strike, suffered a
+    total loss, could the party still pay the interest and the scheduled repayments on its debt of the next twelve months,
+    the proposed loan included, from its operating cash flow of the last full year less the part of the loss its insurance
+    would not pay, its unrestricted cash and the lines it could still draw?
+  answer: yes_no
+  assumption: The party could carry the part of a large loss that its insurance would not pay, and still service its debt
+  disproved_by: 'no'
+  why: Cover below replacement cost, or a peril left uninsured, says only that part of a loss would fall on the party. The
+    claim fails where that part is more than the party could carry, and this test sets it against the cash the party could
+    use.
+  when:
+  - {check: OBS_INS_003, against: true}
+  - {check: OBS_INS_004, against: true}
+  look_in: [08.03.a, 05.02.a, 04.03.a, 03.01.a]
+  evidence:
+    best: [insurance_policy, valuation_report, debt_schedule]
+    supporting: [insurance_broker_report, audited_annual_report, management_accounts, facility_agreement]
+    stated: [call, analyst_note]
+  ask: If your largest site were destroyed, how much of the cost of rebuilding it and of the profit lost meanwhile would
+    your insurance not pay, and how would you pay that part?
+  if_unknown: Nobody knows whether the part of a large loss that insurance leaves to the party would stop it paying its
+    debt.
+  note: 'A total loss of the largest site, and twelve months, are guides, and an institution can set its own case. Where
+    OBS_INS_004 found a peril left uninsured, run the case also for the sites that one event of it could strike at once,
+    such as a flood or unrest across a region, and keep the worse result. Where the shortfall found in OBS_INS_003 is deeper
+    at a site other than the largest, run the case for that site too. Count as uninsured: the replacement cost as new above
+    the sum insured, and the cut on the whole claim where the policy pays in proportion to the shortfall; the whole loss
+    from an excluded peril; the deductibles; and the gross profit lost for the time to rebuild and restart beyond the business
+    interruption cover. Count only cash free of restriction, and only lines that are committed and could still be drawn
+    after the loss. Take the debt service from the debt schedule. Record the case in the reason or in the file it rests
+    on: the site, the peril, each uninsured part, the cash and lines counted, the debt service, the spreadsheet with its
+    version, and the date. The test does not wait for the terms of the loan: where it already fails on the debt the party
+    owes today, record that and answer again when the terms are known.'
+- id: OBS_INS_010
+  question: In the case of OBS_INS_008, what is the largest uninsured loss the party could carry and still pay its debt
+    service of the next twelve months?
+  answer: number
+  unit: currency
+  why: A yes or a no to OBS_INS_008 does not show how close the party runs. This is the point of failure, against which
+    the uninsured part of any loss can be read.
+  when:
+  - {check: OBS_INS_008, answered: true}
+  look_in: [03.01.a, 04.03.a]
+  evidence:
+    best: [audited_annual_report, debt_schedule]
+    supporting: [management_accounts, facility_agreement]
+    stated: [call, analyst_note]
+  note: 'From the same case as OBS_INS_008: the operating cash flow of the last full year, the unrestricted cash and the
+    lines that could still be drawn, less the debt service of the next twelve months. Record the currency and the date.'
 - id: OBS_INS_006
   question: Is the insurer that carries the property and business interruption cover rated investment grade for financial
     strength, or is the risk passed on to reinsurers that are?
@@ -110,6 +171,7 @@ checks:
     supporting: [insurance_broker_report, consultant_report]
     stated: [correspondence, call, analyst_note]
   ask: Which insurer carries your property and business interruption cover? Is it rated, and is the risk reinsured?
+  if_unknown: Nobody knows whether the insurer could pay a large claim.
   note: Investment grade (BBB- or its equal on the scale of an international rating agency) is a guide, and many lenders
     ask for more. A local insurer that keeps the whole risk on its own books may be unable to pay a large claim. Where the
     cover is reinsured, ask whether the insured can claim from the reinsurers directly.
@@ -119,6 +181,7 @@ checks:
   answer: yes_no
   assumption: Insurers have paid the party's claims and kept its cover
   disproved_by: 'yes'
+  tested_by: [OBS_INS_009]
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.b, 03.01.a]
@@ -128,4 +191,33 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last five years, has an insurer refused or reduced a claim of yours, or cancelled or declined to renew a policy?
     May we see the claims record from your broker or insurer?
-  note: Ask for the claims record from the insurer or the broker, not only from the party.
+  if_unknown: A refusal or a cancellation that bears on the party's present cover may be missed.
+  note: Ask for the claims record from the insurer or the broker, not only from the party. Where the party changed insurer
+    or broker in the period, ask for the record of the earlier one too. A yes does not show that the present insurers would
+    refuse, and opens OBS_INS_009.
+- id: OBS_INS_009
+  question: For each refusal, reduction, cancellation or refusal to renew found in OBS_INS_007, do the policies in force
+    today insure that kind of loss, with the cause the insurer gave no longer applying and the history told to the present
+    insurers?
+  answer: yes_no
+  assumption: The present cover would pay the kind of loss that an insurer refused or stopped covering before
+  disproved_by: 'no'
+  why: An earlier refusal or cancellation does not show that the present insurers would refuse. It matters where its cause
+    is still there, or where the present insurers were not told of it.
+  when:
+  - {check: OBS_INS_007, against: true}
+  look_in: [08.03.a, 08.03.b]
+  evidence:
+    best: [insurance_policy, insurance_broker_report]
+    supporting: [correspondence, company_record]
+    stated: [call, analyst_note]
+  ask: Why did the insurer refuse or reduce the claim, or cancel or not renew the policy? What has changed since, and were
+    your present insurers told of it?
+  if_unknown: Nobody knows whether the cause of the earlier refusal or cancellation would stop the present insurers paying.
+  note: 'This is a judgement, made from the insurer''s letters, the claims record and the present policies by the lender''s
+    insurance adviser where there is one, or else by the analyst on a letter from the broker, who acts for the party. The
+    set is every event found in OBS_INS_007: a yes needs each one examined, and the reason names them. A cause in the party''s
+    own conduct, such as a late notice or a condition of the policy not kept, applies until the party shows what it now
+    does differently. In many countries an insurer that was not told of such a history may refuse a claim or cancel the
+    cover: answer no where the history was not disclosed. Where an insurer refused a claim for fraud or a false statement
+    by the party, answer no: the finding bears on the party''s conduct and stays visible.'
