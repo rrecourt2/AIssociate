@@ -69,8 +69,10 @@ checks:
   note: Read the borrower's own accounts, not the consolidated accounts of its group. A holding company's cash is whatever
     its subsidiaries pay up to it.
   leads_to:
-  - {indicator: CAS_GROUP_LINK_001, is: false, reason: Cash earned elsewhere in a group has to be passed up or across before
-      it can repay the loan}
+  - {indicator: CAS_GROUP_CASH_001, is: false, reason: Cash earned in a company the borrower owns has to come up past that
+      company's own lenders and any limit on its payments before it can repay the loan}
+  - {indicator: CAS_GROUP_LINK_001, is: false, reason: Cash earned by a parent or another company of the group reaches the
+      borrower only if the owner puts it in}
 - id: OBS_CASHFLOW_BASIS_001
   question: 'What does the first way out rest on: cash flow the business has already earned, cash flow due under signed
     contracts, both together, or cash flow that is only projected?'
