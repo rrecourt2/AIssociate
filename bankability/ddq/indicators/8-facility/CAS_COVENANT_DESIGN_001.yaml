@@ -3,6 +3,8 @@ title: Covenants
 pillar: facility
 claim: The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets
   from leaving the borrower before it does.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [facility]
 applies_when:
@@ -53,6 +55,39 @@ checks:
   note: Run the lender's downside case with the covenant's own definitions. It shows how far results have to fall before
     the first breach, and how many test periods lie between the breach and the first period in which cash flow no longer
     covers debt service. Record the room between each level and the base case.
+- id: OBS_COV_013
+  question: In the lender's downside case, by what percentage does cash flow available for debt service have to fall below
+    the base case before the first financial covenant is breached?
+  answer: number
+  unit: percent
+  why: The room between the base case and the first breach shows how near the covenant is to a breach on the plan itself,
+    where it would be waived rather than warn. OBS_COV_004 says only that the level lies between the two.
+  when:
+  - {check: OBS_COV_004, is: before_cash_falls_short}
+  look_in: [03.02.b, 04.01.a]
+  evidence:
+    best: [internal_memo, financial_model]
+    supporting: [financial_projections, term_sheet, facility_agreement]
+    stated: [correspondence, call, analyst_note]
+  note: Take it from the same run as OBS_COV_004. Measure the fall in the first test period in which a covenant is breached,
+    against the base case for that period. Name the covenant that is breached first, and record the model or spreadsheet
+    with its version and the date of the run.
+- id: OBS_COV_014
+  question: In the lender's downside case, how many months pass from the first test date at which a financial covenant is
+    breached to the first payment date whose debt service the borrower's cash flow does not cover?
+  answer: number
+  unit: months
+  why: This is the time the lender has to act. OBS_COV_004 says only that the breach comes first, not by how much.
+  when:
+  - {check: OBS_COV_004, is: before_cash_falls_short}
+  look_in: [03.02.b, 04.01.a]
+  evidence:
+    best: [internal_memo, financial_model]
+    supporting: [financial_projections, term_sheet, facility_agreement]
+    stated: [correspondence, call, analyst_note]
+  note: Take it from the same run as OBS_COV_004. The lender learns of a breach only when the compliance certificate arrives
+    (OBS_COV_002), and may have to wait out a cure period (OBS_COV_005). Record both, and the months that remain once they
+    are taken off.
 - id: OBS_COV_006
   question: Are the financial covenants tested on the accounts of every party that repayment relies on (consolidated where
     it relies on a group), and not only on the borrower's own accounts?
@@ -64,6 +99,7 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the definitions are read, nobody knows whether the covenants measure the cash flow that repays the loan.
   note: Read the definitions. A covenant tested on a holding company's own accounts says nothing about the subsidiary that
     earns the cash, and the other way round. Where there is no financial covenant, leave this open. OBS_COV_004 records
     it.
@@ -80,6 +116,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Which accounts and reports would you have to send the lender, how often, and how long after the period ends? Can
     the finance team meet those dates today?
+  if_unknown: Until the reporting terms are known, nobody knows whether the lender will have the figures to test the covenants
+    in time.
 - id: OBS_COV_003
   question: Do the terms of the facility forbid the borrower to give security to anyone else (a negative pledge) and limit
     the new debt it may take on, with every exception capped at a stated amount?
@@ -92,6 +130,8 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the limits and their exceptions are read, nobody knows whether another creditor can take security or
+    add debt ahead of the lender.
   note: Read the exceptions (permitted security, permitted debt). An exception without a cap undoes the rule. Where repayment
     relies on a group, the limits should bind the group's members too.
   leads_to:
@@ -108,6 +148,8 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until these terms are known, nobody knows whether cash and assets can leave the borrower before the lender
+    can act.
   note: All three have to be covered for a yes. Repayments of shareholder loans and fees paid to the owners count as payments
     to the owners.
   leads_to:
@@ -123,6 +165,7 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the events of default are known, nobody knows whether a breach gives the lender any right to act.
   note: A breach that only blocks dividends, or only obliges the borrower to present a plan, does not give this right. Record
     the length of the cure period.
 - id: OBS_COV_009
@@ -136,6 +179,8 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the cure terms are known, nobody knows whether the owners can keep a breach from ever giving the lender
+    the right to act.
   note: Where the facility gives no right to cure with new money, the answer is no. Also read how the new money is counted.
     Money counted as cash flow hides the breach. Money used to repay debt reduces it.
 - id: OBS_COV_010
@@ -149,6 +194,8 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the terms on control are known, nobody knows whether the lender can leave when the owners it lent to
+    go.
   note: Read how control is defined. A sale of shares higher up the chain of ownership should count as a change of control
     too. A clause that only obliges the borrower to tell the lender of the change does not give this right.
 - id: OBS_COV_011
@@ -162,6 +209,7 @@ checks:
     best: [facility_agreement]
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the events of default are read, nobody knows whether the lender can act when another lender can.
   note: A clause that gives the right only once the other lender has in fact called its loan (cross-acceleration) leaves
     the lender one step behind. Answer no and say which clause it is. This check takes the place of OBS_LENDER_007, which
     asked the same of each other loan in turn.
@@ -170,6 +218,9 @@ checks:
   answer: yes_no
   assumption: The borrower is within its financial covenants at the latest test date
   disproved_by: 'no'
+  tested_by: [OBS_COV_012]
+  why: A breach is the warning the covenants are there to give, and a reason to look at the cash-flow claims. By itself
+    it does not show that the warning came too late. OBS_COV_012 tests that.
   due_by: monitoring
   look_in: [10.01.a, 03.01.a, 03.01.i]
   evidence:
@@ -179,3 +230,26 @@ checks:
   if_unknown: A certificate that has not arrived is itself a breach of the information covenant. OBS_COND_007 records it.
   note: Work the ratios out again from the accounts that came with the certificate, using the definitions in the facility
     agreement.
+- id: OBS_COV_012
+  question: At the first test date at which a financial covenant was breached, did the borrower's own cash flow over that
+    test period still cover the debt service due in it?
+  answer: yes_no
+  assumption: The covenant breach came while the borrower's cash flow still covered its debt service
+  disproved_by: 'no'
+  why: A breach that comes while the debt is still being serviced leaves the lender time to act. One that comes only once
+    cash flow falls short warned too late, which is what the claim denies. This is the observed counterpart of OBS_COV_004.
+  due_by: monitoring
+  when:
+  - {check: OBS_COV_008, against: true}
+  look_in: [10.01.a, 03.01.i, 03.01.a]
+  evidence:
+    best: [company_certificate, interim_financial_statements]
+    supporting: [management_accounts, audited_annual_report]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: Nobody knows whether the covenants warned the lender before the borrower fell short of its debt service.
+  note: Use the cash flow available for debt service and the debt service due over the same test period, from the accounts
+    that came with the certificate. Where covenants have been breached at several test dates in a row, answer for the first
+    of them. Debt service met, wholly or in part, from the owners' new money, a drawing on a reserve or new borrowing counts
+    as not covered. Record both figures and the test date.
+  leads_to:
+  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The borrower's cash flow no longer covers its debt service}
