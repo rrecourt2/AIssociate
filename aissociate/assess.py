@@ -76,15 +76,17 @@ def whom(answer, fact, std):
 
 def answers(memory, std):
     """The facts that answer each check, by check and by whom or what the answer is for. Where the facts are of different
-    dates, the latest answers, also for a condition on that check: a balance at a later date does not contest an earlier one."""
+    dates, the latest answers, also for a condition on that check: a balance at a later date does not contest an earlier one.
+    A fact without a date of its own is as of the date of its source."""
     found = {}
     for fid, fact in memory["facts"].items():
         if fact["state"] != "outdated":
             for answer in fact.get("answers", []):
                 found.setdefault((answer["check"], whom(answer, fact, std)), []).append((fid, answer["value"]))
     for key, given in found.items():
-        latest = max(str(memory["facts"][fid].get("as_of", "")) for fid, _ in given)
-        found[key] = [(fid, value) for fid, value in given if str(memory["facts"][fid].get("as_of", "")) == latest]
+        dated = {fid: str(memory["facts"][fid].get("as_of") or memory["sources"][memory["facts"][fid]["source"]].get("date") or "")
+                 for fid, _ in given}
+        found[key] = [(fid, value) for fid, value in given if dated[fid] == max(dated.values())]
     return found
 
 
@@ -105,6 +107,14 @@ def against(check, value):
     if "disproved_by" in check:
         return isinstance(value, bool) and value == (check["disproved_by"] == "yes")
     return "flag_when" in check and bool(meets(check["flag_when"], value))
+
+
+def differs(check, one, other):
+    """Whether two answers to a check say different things. For a test: one goes against its assumption and the other does
+    not. For a yes/no or a choice: the values differ. A figure or a text that is only made more precise differs in nothing."""
+    if "assumption" in check:
+        return against(check, one) != against(check, other)
+    return check["answer"] in ("yes_no", "choice") and one != other
 
 
 def meets(rule, value):
@@ -270,14 +280,15 @@ def claims(rows, memory, std):
         if row.get("action") and row["action"] not in claim["actions"]:
             claim["actions"].append(row["action"])
         claim["asked"] += test and not check.get("mitigant")  # every test of the claim, also one that waits for an answer
+        named = [by_key.get((tid, row["for"]), {}) for tid in as_list(check.get("tested_by"))]  # the tests a signal names, where
+        named = [one for one in named if one.get("state") in ("open", "waiting", "answered", "contested")]  # they are asked
         if check.get("mitigant"):
             if answered or row["state"] == "open":
                 claim["mitigants"][row["check"]] = ("fails" if row["against"] else "holds") if answered else "not known"
         elif row["state"] == "contested":
             claim["contested"].append(row["check"])
-        elif answered and row["against"] and "tested_by" in check:  # a risk signal: it shows an exposure, and its tests settle it
-            settled = any(by_key.get((tid, row["for"]), {}).get("state") == "answered" and not by_key[tid, row["for"]].get("own_word")
-                          for tid in check["tested_by"])
+        elif answered and row["against"] and named:  # a risk signal: it shows an exposure, and the tests it names settle it
+            settled = any(one["state"] == "answered" and not one.get("own_word") for one in named)
             claim["tests"] += settled  # once settled it is answered like any test, and holds the claim back no longer
             claim["signals"] += [] if settled else [row["check"]]
         elif answered and row["against"]:
@@ -290,9 +301,10 @@ def claims(rows, memory, std):
     contradicted = {}  # a source one of whose facts gave way to a fact from another source that answers a check differently
     for fid, old in memory["facts"].items():
         new = memory["facts"].get(old.get("replaced_by") or "", {})
-        said = {(answer["check"], answer.get("for")): answer["value"] for answer in old.get("answers", [])}
+        said, told = ({(answer["check"], whom(answer, fact, std)): answer["value"] for answer in fact.get("answers", [])}
+                      for fact in (old, new))
         if new.get("source", old["source"]) != old["source"] and any(
-                said.get((answer["check"], answer.get("for")), answer["value"]) != answer["value"] for answer in new.get("answers", [])):
+                key in said and key[0] in std["checks"] and differs(std["checks"][key[0]], said[key], value) for key, value in told.items()):
             what = f"{fid} from {old['source']} was contradicted by {old['replaced_by']} from {new['source']}"
             contradicted[old["source"]] = max(contradicted.get(old["source"], (0, "")), (new["rev"], what))  # the latest one counts
     for key, claim in found.items():

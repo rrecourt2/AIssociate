@@ -47,7 +47,7 @@ A check is asked about the opportunity, about whoever holds a role, about a subj
 A check is answered by a fact, in its `answers`. In `status`, a check that stands the same for several subjects has one line that names them all. Each open check ends with its ID and the answer it takes: `[OBS_ACC_001: yes/no]`, `[OBS_OFFTAKER_002: number, percent]`, `[OBS_LIFECYCLE_001: one of greenfield | expanding | established | distressed]`. "any of" in place of "one of" means that a list of options may be given. A check is in one of these states:
 
 - `open`: it can be answered now.
-- `waiting`: it is not yet known to apply. An earlier answer decides that, or nobody holds the role yet, or it is a mitigant and no test has gone against its claim. Waiting is not a block: if you hold the answer, record it, and it counts.
+- `waiting`: it is not yet known to apply. An earlier answer decides that, or nobody holds the role yet, or it is a mitigant and no signal or test has gone against its assumption. Waiting is not a block: if you hold the answer, record it, and it counts.
 - `not relevant`: an earlier answer made it so.
 - `answered`: a fact answers it. `thin`: the evidence is weaker than is ideal at this stage. `old`: it is older than is ideal.
 - `contested`: two facts answer it differently, or the fact is disputed.

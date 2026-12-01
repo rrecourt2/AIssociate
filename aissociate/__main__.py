@@ -152,7 +152,7 @@ def status(args):
         others = [row["for"] for row in waits if not std["checks"][row["check"]].get("mitigant")]
         seats = sum(sid in memory["subjects"] and not memory["subjects"][sid].get("name") for sid in others)
         mitigants = len(waits) - len(others)
-        parts = [(mitigants, f"mitigant{'s' * (mitigants != 1)}, asked only if a test goes against its claim"),
+        parts = [(mitigants, f"mitigant{'s' * (mitigants != 1)}, asked only if a signal or a test goes against its assumption"),
                  (seats, "for a party that is not yet named"), (len(others) - seats, "for an earlier answer")]
         print("Waiting: " + "; ".join(f"{count} {why}" for count, why in parts if count) + ".")
     print("\n## Where the claims stand\n")
@@ -294,7 +294,7 @@ def show_claims(memory, std, rows):
             print(f"## {pillar['title']}\n")
         for claim in mine:
             states = sorted(claim["mitigants"].values())
-            answered = claim["tests"] + len(claim["against"]) + len(claim["contested"]) + len(claim["signals"])
+            answered = claim["tests"] + len(claim["against"]) + len(claim["contested"])
             parts = [claim["stands"], f"tests answered {answered} of {claim['asked']}",
                      claim["against"] and f"against {', '.join(claim['against'])}",
                      claim["signals"] and f"risk signals {', '.join(claim['signals'])}",

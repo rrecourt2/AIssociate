@@ -174,12 +174,15 @@ class Deal(unittest.TestCase):
         memory["subjects"]["P-009"] = {"kind": "party", "name": "Cedar Foods Ltd"}  # another company of the same name is another
         self.assertEqual((pages.name_of("P-001", memory), pages.name_of("P-003", memory)),  # subject, and each shows its ID
                          ("Cedar Foods Ltd (P-001)", "Bluegate Supermarkets"))
+        memory["subjects"]["P-009"]["state"] = "ended"  # also once one of the two has ended
+        self.assertEqual(pages.name_of("P-009", memory), "Cedar Foods Ltd (P-009)")
         del memory["subjects"]["P-009"]
         memory["subjects"]["N-001"]["state"] = "ended"  # a subject that has ended holds no role and is asked nothing
         self.assertNotIn("N-001", assess.roles(memory, std))
         self.assertNotIn("N-001", {target for _, target in self.rows(memory)})
         std["link_types"][0]["counts_for"], std["subject_kinds"][0]["asked_only"] = ["loan"], ["CAS_NOTHING_001"]
-        self.assertEqual(len(standard.problems(std)), 2)  # the build refuses a kind or an indicator that does not exist
+        std["checks"]["OBS_FX_008"]["tested_by"] = ["OBS_REV_001"]  # and a signal that names a test of another indicator
+        self.assertEqual(len(standard.problems(std)), 3)  # the build refuses a kind or an indicator that does not exist
 
     def test_add_says_what_it_made_and_an_answer_can_be_withdrawn(self):
         deal = self.copy()
@@ -354,6 +357,8 @@ class Deal(unittest.TestCase):
         self.assertEqual((margin["value"], later["state"], later["value"]), (True, "answered", False))
         memory["facts"]["F-901"] = dict(memory["facts"]["F-007"], as_of="2027-01-01", answers=[{"check": "OBS_FX_008", "value": False}])
         self.assertEqual(self.rows(memory)["OBS_FX_009", "P-001"]["state"], "not relevant")  # a condition goes by the latest answer too
+        memory["facts"]["F-901"]["as_of"] = "2019-12-31"  # F-007 has no date of its own: it is as of its source, the teaser of 2026
+        self.assertEqual(self.rows(memory)["OBS_FX_008", "P-001"]["value"], True)
         memory = self.memory()  # a check that waits is not blocked: an answer to it counts, in whatever order the facts come
         self.assertEqual(rows["OBS_FX_INPUT_001", "P-001"]["state"], "waiting")
         memory["facts"]["F-900"] = dict(memory["facts"]["F-013"], answers=[{"check": "OBS_FX_INPUT_001", "value": 30}])
@@ -388,6 +393,11 @@ class Deal(unittest.TestCase):
             tested = {(c["indicator"], c["for"]): c for c in assess.claims(assess.assess(memory, std), memory, std)}["CAS_FX_001", "P-001"]
             self.assertEqual((tested["signals"], tested["stands"]), (signals, stands))  # the test it names settles it, not someone's word
         del memory["facts"]["F-900"]
+        off = [dict(row, state="off") if row["check"] == "OBS_FX_009" else row for row in rows]  # where the test it names is not asked,
+        self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(off, memory, std)}["CAS_FX_001", "P-001"]["against"],
+                         ["OBS_FX_008"])  # the answer goes against the claim, as that of any test does
+        lines = pages.claim_lines([currency, found["CAS_COST_001", "P-001"]], memory, std)  # what goes against a claim comes first
+        self.assertEqual([line[4:line.index(":")] for line in lines[:3]], ["Challenged", "Risk signal", "Look again"])
         self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "not tested")  # it rests on the seller's word
         self.assertEqual(assess.view(found.values(), std)["cash_flow"][0], 1)  # one challenged claim in that pillar: the margin fell
         memory["facts"]["F-014"].update(source="S-002", said_by="document")  # borne out by a document, with other tests open
@@ -406,6 +416,8 @@ class Deal(unittest.TestCase):
             return {(c["indicator"], c["for"]): c for c in assess.claims(rows, memory, std)}["CAS_FX_001", "P-001"]["look_again"]
 
         self.assertEqual(len(again()), 1)
+        self.assertEqual((assess.differs(std["checks"]["OBS_DS_002"], 1300, 1296), assess.differs(std["checks"]["OBS_REV_004"], 4, -2)),
+                         (False, True))  # a figure made more precise differs in nothing, unless it crosses the reference point of a test
         memory["facts"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
         self.assertIn("F-005 from S-001 was contradicted by F-008 from S-002. Read again what else rests on S-001: F-007", again())
         memory["facts"]["F-007"]["rev"] = 9  # the claim is to look at again until its fact from the teaser is sent again
@@ -539,6 +551,8 @@ class Deal(unittest.TestCase):
         self.assertIn("until `OBS_FX_007` is answered: Does the party pay any of its costs in a foreign currency", checks)
         self.assertIn("| answered, thin, own word | Over the last twelve months, has the customer paid", checks)  # the CFO's word
         self.assertIn("Open, by the stage each is ideally answered by: Screening ", checks)
+        self.assertIn("| yes (**a risk signal**) [F-007] |", checks)
+        self.assertIn("Answers that go against their claim: 1. Risk signals, which show an exposure and call for a test: 1.", checks)
         self.assertIn("`OBS_ENV_002` | [Cedar Foods Ltd](parties/cedar-foods-ltd.md); [Second UHT line](assets/second-uht-line.md) |",
                       checks)  # one row for a check that stands the same for two subjects
         template, view = files.packaged("wiki.html"), files.read(self.deal, "Internal/wiki/wiki.html")

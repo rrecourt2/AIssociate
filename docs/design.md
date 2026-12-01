@@ -24,7 +24,7 @@ It is built from scratch. It takes its standard and its lessons from the first B
 8. **The standard is adjustable.** Anything in it can be changed or switched off.
 9. **Leave to the host what the host does.** Copilot reads documents, writes Word files, sends mail and remembers the user's preferences. AIssociate does none of that.
 10. **A backbone, not a script.** The standard says where to look and keeps the record honest. It does not replace the analysis. A capable assistant follows the deal, not the list.
-11. **Save the AI assistant's context.** What an AI assistant has to read depends on what the deal needs now, not on how large the standard or the record has grown. It never reads the standard whole, checks open as the deal is discovered, and the guide is split into a short main file and references. Context is not saved by hiding what speaks against the deal, or by thinning the wiki. Two budgets are held in the tests: the words `status` prints on the example, and the words of `SKILL.md`.
+11. **Save the AI assistant's context.** What an AI assistant has to read depends on what the deal needs now, not on how large the standard or the record has grown. It never reads the standard whole, checks open as the deal is discovered, and the guide is split into a short main file and references. Context is not saved by hiding what speaks against the deal, or by thinning the wiki. Three budgets are held in the tests: the words `status` prints on the example, the words of `SKILL.md`, and the words of the whole guide with its references.
 
 ## 3. The pieces
 
@@ -192,7 +192,7 @@ It is an opportunity until terms are on paper, and a deal from then on. The fold
 Every page has the same parts:
 
 1. **What it is.** One to three plain sentences. The first can stand alone, and is the page's line on the contents page.
-2. **At a glance.** Filled in by the tool, and kept short. The page of the opportunity: the stage, the loan with the parties and the project at its centre, the claims by pillar and one line per claim that is challenged, contested or under a risk signal. The page of a subject: its roles, its links that have not ended, and its challenged claims, questions and decisions. Any other page: one line that names what it is about. Names link to their pages.
+2. **At a glance.** Filled in by the tool, and kept short. The page of the opportunity: the stage, the loan with the parties and the project at its centre, the claims by pillar and one line per claim that is challenged, contested or under a risk signal. The page of a subject: its roles, its links that have not ended, and its challenged claims, its claims under a risk signal, its questions and its decisions. Any other page: one line that names what it is about. Names link to their pages.
 3. **What we know.** The description, with the ID of the fact or source each sentence rests on.
 4. **Assumptions and open points.** Each assumption with what it rests on. Then what is unknown, and what was looked for and not found.
 
@@ -257,7 +257,7 @@ The standard says what a deal folder holds and what must be known. It is data on
 - **The loan under review, the perimeter and the entity.** Roles and checks that belong to the loan arise only from links that point at it. The business and its money are examined once, on the perimeter whose cash repays the loan. Each company in it is examined as a legal entity. A person is asked only what fits a person. Checks on a project are asked of the project the loan finances.
 - **Nine pillars**: the deal; environment; business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact; links; the facility.
 - **Claims first.** People and assistants work from the 70 claims. The checks are the detail behind a claim.
-- **Falsification is the backbone.** An indicator is one claim: what the lender relies on, in a sentence that can turn out false. A check is a question, a signal, a test or a mitigant. A signal shows an exposure and names the test that settles it: its answer does not go against the claim. A test states its own assumption and which answer goes against it. A mitigant is asked once a test has gone against the claim.
+- **Falsification is the backbone.** An indicator is one claim: what the lender relies on, in a sentence that can turn out false. A check is a question, a signal, a test or a mitigant. A signal shows an exposure and names the test that settles it: its answer does not go against the claim. A test states its own assumption and which answer goes against it. A mitigant is asked once a signal or a test has gone against its assumption.
 - **The tool says where each claim stands**, for each party or link it is made about: not tested, stands so far (some tests answered, none against, and work left: a test open or waiting, or an answer on someone's own word or on evidence that is thin or old), stands (every test answered and nothing left to strengthen), challenged (with each mitigant holding, failing or not known) or contested (two facts disagree on a test, or on a question behind the claim). There are no scores and no weights.
 - **Checks apply by role and by link.** A role is the end of a link, so the checks follow the role when a party changes. A guarantor is asked whether it can pay and must pay, not how it runs a factory. A link that exists brings its own checks: a guarantee, an owner, a key customer, a key supplier, another lender.
 - **Discovery opens what applies and calls for structure.** The kind of credit and the sector decide which checks apply. Until they are answered, those checks wait. Some answers mean a party or a link must exist. The tool says so until it is added, or until a decision says why not.
@@ -268,7 +268,7 @@ The standard says what a deal folder holds and what must be known. It is data on
 - **Rigour and depth.** The standard gives rigour. A few open questions ask for description: how the business earns its money, what is particular about it, what the project is. Their answers feed the wiki, which gives the understanding.
 - **A gap with an agreed action.** A check can stay open with a condition, a covenant or a task, an owner and a date. That is a decision that covers the check.
 - **A check settled for one subject.** A decision that covers a check for one party, asset or link, with its reason and without an owner or a date, takes the check off there and leaves it asked of the others.
-- **A claim is looked at again** when a source of a kind that bears on it arrives, or an answer elsewhere changes.
+- **A claim is looked at again** when a source of a kind that bears on it arrives, or an answer elsewhere changes, or a source one of its tests rests on is contradicted by another source that answers a check differently.
 - **Looking for disproof is recorded**, also when nothing is found.
 
 ### 6.2 Adjusting the standard
@@ -316,7 +316,7 @@ The tool always outlines what to do and collect next. `status` lists every candi
 
 `status --for <ID>` keeps all of this to one subject or link. Each check in the list ends with its ID and the answer it takes.
 
-Open checks are the work of due diligence, and `status` says so in two lines: by which stage the open checks are ideally answered, and what the waiting ones wait for. Many of those are mitigants, which are asked only if a test goes against its claim. The standard makes a check wait wherever one answer opens it: the checks on terms wait until terms are on paper, the checks on an asset for whether repayment depends on it. A question that opens others is left open while its answer is not known, so that what depends on it waits and does not fall away.
+Open checks are the work of due diligence, and `status` says so in two lines: by which stage the open checks are ideally answered, and what the waiting ones wait for. Many of those are mitigants, which are asked only if a signal or a test goes against its assumption. The standard makes a check wait wherever one answer opens it: the checks on terms wait until terms are on paper, the checks on an asset for whether repayment depends on it. A question that opens others is left open while its answer is not known, so that what depends on it waits and does not fall away.
 
 The AI chooses what to show and how.
 
