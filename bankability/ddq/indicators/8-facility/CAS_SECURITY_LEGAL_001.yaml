@@ -2,6 +2,8 @@ id: CAS_SECURITY_LEGAL_001
 title: Security in law
 pillar: facility
 claim: The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [facility]
 applies_when:
@@ -33,9 +35,13 @@ checks:
     best: [legal_opinion]
     supporting: [internal_memo, consultant_report]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Whether each kind of security can be created is not known, so nothing the lender counts on from the package
+    is shown to exist in law.
   note: 'Go through the package kind by kind: a charge over future assets, over a changing pool of stock or receivables,
     over a bank account, security held by an agent for several lenders, security given by someone other than the borrower.
-    One kind that fails makes the answer no: say which.'
+    One kind that fails makes the answer no: say which. The set is every kind of security proposed, over each kind of asset
+    named under OBS_SECPKG_001. A yes needs every kind examined, and the reason names them. A judgement of counsel in the
+    country whose law governs the security.'
 - id: OBS_SECLG_006
   question: Can the lender or its counsel name cases in the country where the assets are in which a lender enforced security
     of this kind through to a sale and received the proceeds?
@@ -48,14 +54,18 @@ checks:
     best: [legal_opinion, consultant_report]
     supporting: [internal_memo, public_source, press_article]
     stated: [call, analyst_note]
+  if_unknown: Nobody knows whether enforcement there ends in a sale and a payment, or how long it takes.
   note: A law that allows enforcement is not proof that it happens. Record the cases, how long each took and what share
-    of the debt was recovered. If the search finds nothing, record what was searched, where and when.
+    of the debt was recovered. If the search finds nothing, record what was searched, where and when. The lender's own recoveries
+    there, its earlier legal opinions and counsel's notes on the country, and the court records and law reports of the country
+    can be searched by this stage.
 - id: OBS_SECLG_002
   question: Do searches against each one who gives security show a charge over all its assets, a lien that arises by law
     (unpaid taxes or wages) or a court attachment that would rank ahead of the package?
   answer: yes_no
   assumption: No earlier charge, lien or attachment over the giver's assets as a whole ranks ahead of the package
   disproved_by: 'yes'
+  tested_by: [OBS_SECLG_007]
   look_in: [02.01.c, 08.01.a, 03.01.a]
   evidence:
     best: [registry_extract, legal_opinion, tax_clearance]
@@ -63,8 +73,38 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there any charge over all the company's assets, any unpaid tax or wage claim, or any court order against its assets?
     A search of the company's charges register would confirm it.
+  if_unknown: A charge, lien or attachment that nobody has searched for may rank ahead of the package, so the claim is not
+    shown until the search is made.
   note: This check is about the package as a whole and is searched against the giver. Claims on one asset are searched for
-    under CAS_SECURITY_ASSET_001. If the search finds nothing, record what was searched, where and when.
+    under CAS_SECURITY_ASSET_001. If the search finds nothing, record what was searched, where and when. A yes does not
+    by itself go against the claim. OBS_SECLG_007 then asks whether what was found will be discharged, or else leaves the
+    lender free to enforce.
+- id: OBS_SECLG_007
+  question: Will each charge, lien or attachment found under OBS_SECLG_002 be discharged before the first drawing, or else
+    leave the lender free to enforce the security?
+  answer: yes_no
+  assumption: What ranks ahead of the package will be discharged before the first drawing, or cannot stop enforcement
+  disproved_by: 'no'
+  why: An earlier general charge, lien or attachment goes against the claim only if it stays and can stop the lender from
+    enforcing. Many are paid off from the loan when it is first drawn. What one that stays takes from the proceeds is a
+    matter of value, deducted under OBS_SECPKG_006. This test settles whether the one found stops enforcement.
+  when:
+  - {check: OBS_SECLG_002, against: true}
+  look_in: [08.01.a, 02.01.c, 04.03.a]
+  evidence:
+    best: [legal_opinion, registry_extract, conditions_precedent_checklist]
+    supporting: [facility_agreement, intercreditor_agreement, debt_schedule]
+    stated: [correspondence, call, analyst_note]
+  ask: Will the charges, unpaid taxes or court orders against the company's assets be paid off and released before the loan
+    is drawn? How?
+  if_unknown: Whether what ranks ahead of the package will stay, and whether it could stop enforcement, is not known, so
+    the claim is not shown.
+  note: A judgement of counsel on rank and effect, read with the conditions of the loan. The set is every charge, lien and
+    attachment found under OBS_SECLG_002. For each, record what it is, who holds it, what it secures, and whether a condition
+    of the first drawing requires its release. A promise to release that no condition of the drawing requires does not count.
+    Record the condition, and search again under OBS_SECLG_002 once the release is registered. A yes needs every one examined,
+    and the reason names them. Where one stays, the forced-sale value of OBS_SECPKG_006 must allow for it. Where its holder
+    is another lender, its rights are examined under CAS_OTHER_LENDERS_001.
 - id: OBS_SECLG_003
   question: Can each kind of security in the package be registered, or otherwise made to hold against other creditors and
     against a liquidator?
@@ -76,8 +116,13 @@ checks:
     best: [legal_opinion, regulatory_document]
     supporting: [internal_memo, consultant_report]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Security not shown to hold against other creditors and a liquidator may be lost in an insolvency, when it
+    is needed.
   note: Record the register, the time limit for filing and the cost. Stamp duty and registry fees can be a real share of
-    the loan, and a filing made late can lose its rank. Say which kind fails if the answer is no.
+    the loan, and a filing made late can lose its rank. Say which kind fails if the answer is no. The set is every kind
+    of security proposed, over each kind of asset named under OBS_SECPKG_001. A yes needs every kind examined, and the reason
+    names them. A judgement of counsel in each country whose law decides whether the security holds against other creditors,
+    usually where the assets are and where the one who gives the security is incorporated.
 - id: OBS_SECLG_004
   question: If the borrower defaults or becomes insolvent, does the law put other claims ahead of the lender's security
     (unpaid wages, taxes, the costs of the insolvency), suspend enforcement with no fixed end, or stop a foreign lender
@@ -85,6 +130,7 @@ checks:
   answer: yes_no
   assumption: On default the lender can enforce the security and take the proceeds, with no claim put ahead of it by law
   disproved_by: 'yes'
+  tested_by: [OBS_SECLG_008]
   look_in: [08.01.a]
   evidence:
     best: [legal_opinion]
@@ -92,10 +138,31 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: The forced-sale values assume an enforcement that nobody has checked can happen.
   note: Say which obstacle it is and which assets it touches. What stands in the way of one asset only is asked about under
-    CAS_SECURITY_ASSET_001.
+    CAS_SECURITY_ASSET_001. A yes does not by itself go against the claim. Claims put ahead by law reduce what the lender
+    receives but do not stop it from enforcing. OBS_SECLG_008 then asks whether the obstacle found stops enforcement.
   leads_to:
   - {indicator: CAS_COUNTRY_RISK_001, is: true, reason: 'Where the obstacle is a limit on taking money out of the country,
       it is a transfer risk and is examined there'}
+- id: OBS_SECLG_008
+  question: Does the obstacle found under OBS_SECLG_004 suspend the lender's enforcement with no fixed end, or stop a foreign
+    lender from enforcing or from taking the proceeds out of the country?
+  answer: yes_no
+  assumption: Nothing in the law stops the lender from enforcing and taking the proceeds, or suspends it without end
+  disproved_by: 'yes'
+  why: Wages, taxes and the costs of an insolvency ranked ahead reduce what the lender receives. A suspension without end
+    or a bar on a foreign lender means the security cannot be enforced at all.
+  when:
+  - {check: OBS_SECLG_004, against: true}
+  look_in: [08.01.a]
+  evidence:
+    best: [legal_opinion]
+    supporting: [internal_memo, consultant_report]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: Whether the security can be enforced at all is not known, so the claim is not shown.
+  note: A judgement of counsel in the country where the assets are. A suspension with a fixed end, or a limit that the central
+    bank lifts as a matter of course, is recorded with its length and terms and does not go against the assumption. Where
+    only claims put ahead by law were found, the answer is no. Record what they are and, where counsel or the accounts give
+    it, their likely size, so that the forced-sale value of OBS_SECPKG_006 can allow for them.
 - id: OBS_SECLG_005
   question: Has counsel signed a legal opinion which confirms that the security is validly created, holds against other
     creditors and can be enforced, and which leaves out none of the assets the lender counts on?
@@ -108,6 +175,7 @@ checks:
     best: [legal_opinion]
     supporting: [conditions_precedent_checklist]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The other answers rest on counsel's drafts or on the lender's own reading until a signed opinion is seen.
   note: 'Read the assumptions and the qualifications, not only the opinion paragraph. An opinion still in draft has not
     been given: answer no until it is signed.'
 - id: OBS_SECLG_MIT_001
@@ -121,6 +189,7 @@ checks:
   - {check: OBS_SECLG_001, against: true}
   - {check: OBS_SECLG_003, against: true}
   - {check: OBS_SECLG_004, against: true}
+  - {check: OBS_SECLG_008, against: true}
   - {check: OBS_SECLG_006, against: true}
   look_in: [04.02.b, 08.01.a, 02.03.a]
   evidence:
@@ -128,4 +197,6 @@ checks:
     supporting: [term_sheet, organizational_chart]
     stated: [correspondence, call, analyst_note]
   note: A pledge over shares abroad gives control of the company, not of its assets. Say what the lender could in fact do
-    with it.
+    with it. It does not change the answer of the test that failed. Record it beside that answer. Where it holds, the recovery
+    counted under CAS_SECURITY_PACKAGE_001 may include what it would bring, without counting the same assets twice through
+    the shares and through the assets.
