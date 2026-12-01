@@ -3,6 +3,8 @@ title: 'Bank: capital'
 pillar: cash_flow
 claim: The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory
   minimum.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -53,6 +55,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: What minimum capital ratio does your regulator require of you, with all buffers? What was your ratio at each quarter-end
     of the last year?
+  if_unknown: Without the ratio at each quarter-end and the minimum set for this institution, nobody knows how much of a
+    bad year its capital can take.
   note: Take the lowest quarter-end of the last twelve months, not the year-end alone. A negative answer means the institution
     is below the minimum.
 - id: OBS_FIC_006
@@ -67,12 +71,32 @@ checks:
     best: [audited_annual_report, regulatory_document]
     supporting: [management_accounts, company_record, credit_rating_report, internal_memo, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Without the bad loans and the provisions held against them, nobody knows whether the losses already in the
+    book take the institution below the minimum.
   note: Take the non-performing loans less the provisions held against them, and take that amount off both capital and risk-weighted
     assets. Collateral is left out on purpose, because it is realised late and for less than its book value. Where restructured
-    loans are counted as performing (OBS_FIP_004), work the answer out a second time with them added, and record both.
+    loans are counted as performing (OBS_FIP_004), work the answer out a second time with them added, and record both. OBS_FIC_007
+    records how close the result is.
   leads_to:
   - {indicator: CAS_FI_PORTFOLIO_001, is: false, reason: The size of the hole depends on how the loans are classified and
       provided for}
+- id: OBS_FIC_007
+  question: After the write-off of OBS_FIC_006, by how many percentage points does the capital adequacy ratio stand above
+    the regulatory minimum?
+  answer: number
+  unit: percent
+  why: The yes or no of OBS_FIC_006 hides how close the result is. The same calculation gives the ratio after the write-off,
+    so the margin costs nothing more to record.
+  due_by: concept
+  when:
+  - {check: OBS_FIC_006, answered: true}
+  look_in: [03.01.a, 07.01.a, 03.01.b]
+  evidence:
+    best: [audited_annual_report, regulatory_document]
+    supporting: [management_accounts, company_record, credit_rating_report, internal_memo, annual_report, prospectus]
+    stated: [call, analyst_note]
+  note: Use the minimum of OBS_FIC_002, with all buffers and any add-on. Give a negative figure where the ratio falls below
+    it. Where a second count with restructured loans was made, give the lower of the two figures and the other in the reason.
 - id: OBS_FIC_003
   question: Set against its profit and its capital headroom, how much has the institution paid out to its shareholders over
     the last three financial years?
@@ -80,6 +104,7 @@ checks:
   options: [no_dividends, conservative, moderate, aggressive]
   assumption: The institution keeps most of its profit as capital
   flag_when: is aggressive
+  tested_by: [OBS_FIC_008]
   why: Retained profit is the main source of new capital for most banks. An institution that pays out most of its profit,
     or pays out while its headroom is thin, cannot carry its own growth or absorb a bad year. It also shows that its owners
     take cash out before they build the cushion.
@@ -90,10 +115,35 @@ checks:
     stated: [call, analyst_note]
   ask: What dividends have you paid in each of the last three years? Do you have a rule that ties dividends to your capital
     ratio?
+  if_unknown: Without the payouts nobody knows how much of the profit stays in the institution as capital.
   note: 'The options: no_dividends is nothing paid out in the three years. conservative is less than about a third of profit.
     moderate is between a third and two thirds. aggressive is more than about two thirds of profit, or any payout in a year
     in which the institution made a loss or its capital ratio was within two percentage points of the minimum. The fractions
-    are a guide. Count share buy-backs as payouts.'
+    are a guide. Count share buy-backs as payouts. Where the payouts stay below the guide, record the amounts and the profit
+    and headroom they were measured against.'
+- id: OBS_FIC_008
+  question: If the institution kept paying out to its shareholders at the rate of the last three years, would its capital
+    adequacy ratio stay above the regulatory minimum in every year of its business plan?
+  answer: yes_no
+  assumption: The institution stays above the minimum even if it keeps paying out as it has done
+  disproved_by: 'no'
+  why: A high payout says only that less profit stays as capital. The test is whether the capital plan still holds once
+    the payouts of the last three years carry on.
+  due_by: diligence
+  when:
+  - {check: OBS_FIC_003, against: true}
+  look_in: [03.02.a, 03.02.b, 07.01.a]
+  evidence:
+    best: [internal_memo, regulatory_document]
+    supporting: [financial_model, financial_projections, business_plan, audited_annual_report]
+    stated: [call, analyst_note]
+  if_unknown: Nobody knows whether the payouts leave enough profit in the institution to carry its plan.
+  note: Take the capital plan of OBS_FIC_005, or the lender's own case where there is none, and replace the planned payouts
+    with the share of profit paid out over the last three years taken together, buy-backs included. Where that profit was
+    nil or a loss, carry on the amounts paid out each year instead. Count only new capital already committed in writing.
+    Where a limit on payouts binds the institution for the years of the plan, in a loan agreement or set by the regulator,
+    apply that limit instead and say where it is. The rate of the last three years is a guide, and an institution can set
+    its own. Record the case, its inputs, the model or spreadsheet with its version, and the date.
 - id: OBS_FIC_005
   question: Does the institution's business plan keep its capital adequacy ratio above the regulatory minimum in every year
     of the plan, counting only retained profit and new capital that is already committed in writing?
@@ -110,7 +160,8 @@ checks:
   if_unknown: Without a capital plan nobody has shown that growth will not take the institution to the minimum.
   note: Set the profit the plan expects against the profit of the last three years (see Bank, earnings). A plan that needs
     new capital from shareholders who have not committed to it is a no. A capital plan filed with the supervisor counts
-    as best evidence. The institution's own plan does not.
+    as best evidence. The institution's own plan does not. Record the version and date of the plan and the ratio in its
+    weakest year.
 - id: OBS_FIC_004
   question: Does part of the institution's regulatory capital consist of subordinated debt (tier 2 capital)?
   answer: yes_no
@@ -126,6 +177,32 @@ checks:
     loan fall due?
   note: Record the amounts, the lenders and the maturity dates. Where the loan under review is itself meant to count as
     tier 2 capital, say so.
+- id: OBS_FIC_009
+  question: By how many percentage points does the institution's tier 1 ratio exceed the tier 1 minimum the regulator requires
+    of it, with all buffers and any add-on set for it alone?
+  answer: number
+  unit: percent
+  assumption: The tier 1 ratio stands further above its own minimum than one bad year of loan losses would take away
+  flag_when: below 2
+  why: Losses fall on tier 1 capital first, and tier 2 takes them only once the institution has failed. Where part of the
+    capital is tier 2, the total ratio can clear its minimum while tier 1 is close to its own, and a breach of either minimum
+    lets the supervisor act. The two points are those of OBS_FIC_002, for the same reason. Two points is a guide, not a
+    rule. An institution can set its own figure.
+  due_by: concept
+  when:
+  - {check: OBS_FIC_004, is: true}
+  look_in: [07.01.a, 03.01.a]
+  evidence:
+    best: [regulatory_document, audited_annual_report]
+    supporting: [management_accounts, credit_rating_report, annual_report, prospectus]
+    stated: [correspondence, call, analyst_note]
+  ask: What tier 1 ratio does your regulator require of you, with all buffers? What was your tier 1 ratio at each quarter-end
+    of the last year?
+  if_unknown: Without the tier 1 ratio and its minimum, nobody knows how close the capital that takes losses first stands
+    to the minimum.
+  note: Take the lowest quarter-end of the last twelve months. Where the regulator sets a minimum for common equity tier
+    1, as well as or instead of one for tier 1, give the smaller of the margins and say which ratio it is. A negative answer
+    means the institution is below the minimum.
 - id: OBS_FIC_MIT_001
   question: Have the shareholders bound themselves in writing to pay in new capital of a stated amount by a stated date
     (a signed subscription, a rights issue that is approved and underwritten, or a support undertaking)?
@@ -137,6 +214,8 @@ checks:
   - {check: OBS_FIC_002, against: true}
   - {check: OBS_FIC_006, against: true}
   - {check: OBS_FIC_005, against: true}
+  - {check: OBS_FIC_008, against: true}
+  - {check: OBS_FIC_009, against: true}
   calls_for:
   - is: true
     link: [owns, sponsors, supports]
@@ -146,6 +225,8 @@ checks:
     supporting: [board_minutes, business_plan]
     stated: [correspondence, call, analyst_note]
   note: A letter of comfort, or a statement that the shareholders stand behind the institution, is a no. Whether the shareholders
-    can pay is asked in Owner and group.
+    can pay is asked in Owner and group. It is a buffer. Once it holds, work out again the test that went against the claim
+    with the new capital added, and keep the earlier answer. Count nothing twice. Capital that OBS_FIC_005 or OBS_FIC_008
+    already counted as committed does not count again in a rerun of that test.
   leads_to:
   - {indicator: CAS_GROUP_LINK_001, is: true, reason: A promise of capital is worth what the shareholder can pay}
