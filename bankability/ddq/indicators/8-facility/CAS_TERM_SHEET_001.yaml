@@ -2,6 +2,8 @@ id: CAS_TERM_SHEET_001
 title: Terms
 pillar: facility
 claim: The loan's tenor and repayment schedule fit the cash flow that repays it.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [facility]
 matters_more_when:
@@ -18,8 +20,8 @@ checks:
     of terms, or signed?'
   answer: choice
   options: [proposed, agreed, signed]
-  why: Opens the topic. The tests below are tests of terms that are written down. While none are, leave this question
-    open, and the tests wait for it.
+  why: Opens the topic. The tests below are tests of terms that are written down. While none are, leave this question open,
+    and the tests wait for it.
   due_by: concept
   look_in: [04.01.a]
   evidence:
@@ -28,14 +30,16 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there a term sheet or heads of terms that you and the lender have both accepted? Please share the latest version
     and say whether it is signed.
-  note: There is no answer for "none yet". An open question says that, and it is listed as the thing to do. Where the
-    terms are only proposed, the answers to the tests below should say so.
+  note: There is no answer for "none yet". An open question says that, and it is listed as the thing to do. Where the terms
+    are only proposed, the answers to the tests below should say so.
 - id: OBS_TS_002
   question: Does the term sheet state the amount, the currency, the tenor, the grace period, the repayment schedule, the
     interest rate and the fees, with none of them left open?
   answer: yes_no
   assumption: The main terms are written down and none is still to be agreed
   disproved_by: 'no'
+  why: The fit of the schedule to the cash flow can be tested only on terms that are fixed. While one is open, the lender
+    cannot say that the terms it will lend on fit.
   when:
   - {check: OBS_TS_011, answered: true}
   look_in: [04.01.a, 04.01.b]
@@ -43,7 +47,11 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: A term marked "to be agreed", or a range in place of a figure, counts as left open.
+  if_unknown: It is not known whether the terms that the tests below are answered on are final, so their answers may not
+    hold for the loan that is signed.
+  note: A term marked "to be agreed", or a range in place of a figure, counts as left open. Answer the tests below on the
+    terms as they stand, taking a range at its least favourable end, say which term is open, and answer them again once
+    it is fixed.
 - id: OBS_TS_007
   question: Set against a month-by-month cash flow, does any repayment fall due before the cash to pay it has come in (during
     a ramp-up, or ahead of the season's sales)?
@@ -59,8 +67,31 @@ checks:
     stated: [business_plan, correspondence, call, analyst_note]
   ask: In which months does your cash come in, and when would the first repayment fall? If the loan pays for an investment,
     when will that investment start to earn?
+  if_unknown: It is not known whether a repayment falls due before the cash to pay it, so a missed payment early in the
+    loan, or in a lean season, cannot be ruled out.
   note: A yearly cash flow hides this. Use a monthly or quarterly one for the grace period, the ramp-up and one full season.
-    For a project under construction, the first repayment is set against completion under OBS_ECON_007.
+    For a project under construction, the first repayment is set against completion under OBS_ECON_007. The cash flow is
+    usually a projection, the lender's base case where there is one, so the answer holds under its assumptions. Record the
+    case used, the model or spreadsheet with its version, and the date.
+- id: OBS_TS_012
+  question: In the cash flow used for OBS_TS_007, what is the lowest cash balance once the repayments that fall due are
+    paid?
+  answer: number
+  unit: currency
+  why: A yes to OBS_TS_007 does not show how far the cash is short. The lowest balance shows whether a reserve, a longer
+    grace period or a new schedule would close the gap.
+  when:
+  - {check: OBS_TS_007, against: true}
+  look_in: [04.01.a, 03.02.b, 03.01.b]
+  evidence:
+    best: [financial_model, term_sheet, facility_agreement]
+    supporting: [financial_projections, management_accounts]
+    stated: [business_plan, correspondence, call, analyst_note]
+  ask: In your month-by-month cash flow, what is the lowest cash balance once the loan repayments are paid, and in which
+    month?
+  note: Read it from the same cash flow, case and months as OBS_TS_007. Nothing new is modelled. Carry each month's balance
+    forward, so that an earlier shortfall adds to a later one. Count a reserve only where it is already funded in that case.
+    Give a shortfall as a negative figure in the currency of the loan, and record the month in the reason.
 - id: OBS_TS_008
   question: 'Does repayment in full depend on a refinancing or a sale at maturity: a bullet, or a final instalment larger
     than the cash flow of its year can pay?'
@@ -75,8 +106,10 @@ checks:
     best: [term_sheet, facility_agreement]
     supporting: [financial_model, financial_projections, internal_memo]
     stated: [business_plan, correspondence, call, analyst_note]
+  if_unknown: It is not known whether the loan can be repaid from cash flow, or only by a new lender or a buyer at maturity.
   note: A working-capital line that is repaid in full from each trading cycle does not depend on a refinancing. One that
-    is only ever rolled over does.
+    is only ever rolled over does. Set the final instalment against the cash flow of its year in the case used, the lender's
+    base case where there is one, and record the case, its version and the date.
   leads_to:
   - {indicator: CAS_PROJECTIONS_001, is: true, reason: The cash flow and the value at maturity have to be strong enough
       for another lender to take the loan over}
@@ -122,4 +155,7 @@ checks:
     best: [facility_agreement]
     supporting: [term_sheet, financial_model]
     stated: [correspondence, call, analyst_note]
-  note: Check what counts as surplus cash, and whether dividends are paid before the sweep or after it.
+  note: Check what counts as surplus cash, and whether dividends are paid before the sweep or after it. A sweep is a remedy
+    that shrinks the final payment only in the years the business does well. Once it holds, answer OBS_TS_008 again on a
+    new date with the sweep in the base case, counting surplus cash once, and keep the earlier answer. A final payment still
+    larger than the cash flow of its year leaves the loan depending on a refinancing.
