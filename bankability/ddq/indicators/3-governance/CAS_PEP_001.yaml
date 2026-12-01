@@ -3,6 +3,8 @@ title: Political exposure
 pillar: governance
 claim: Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is
   explained and the business does not depend on that person's office.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor, sponsor, shareholder, controller]
 matters_more_when:
@@ -11,6 +13,8 @@ matters_more_when:
 look_again_when:
 - {new_source: aml_screening, reason: A new screening can show a person who has taken or left office}
 - {check: OBS_PEP_001, is: true, reason: A political tie that is newly found has not been examined}
+- {new_source: operational_license, reason: 'A new licence, permit or concession from the state can make the business depend
+    on the person''s office'}
 checks:
 - id: OBS_PEP_001
   question: 'Is the party, or any of its directors or senior managers, a politically exposed person: someone who holds or
@@ -59,8 +63,11 @@ checks:
     supporting: [kyc_package, internal_memo]
     stated: [call, analyst_note]
   if_unknown: Without a screening, the answer to OBS_PEP_001 rests on the party's word alone.
-  note: This check does not hang on OBS_PEP_001, so that the topic cannot close on what the party says. If the search finds
-    nothing, record what was searched, where and when.
+  note: This check does not hang on OBS_PEP_001, so that the topic cannot close on what the party says. The set is the party,
+    its directors and its senior managers. A no needs each of them screened, and the reason names who was screened. One
+    tie found that was not declared, once confirmed to be the same person and not a match of name only, is enough for a
+    yes. If the search finds nothing, record what was searched, where and when. A yes also means OBS_PEP_001 is answered
+    yes, so that the closer look begins.
 - id: OBS_PEP_005
   question: Does the business that the lender finances hold a licence, a concession, a public contract, a subsidy or a loan
     from a state bank that the person's office grants, renews or can influence?
@@ -75,6 +82,8 @@ checks:
     best: [operational_license, material_contract, lease_agreement, regulatory_document]
     supporting: [adverse_media_screen, consultant_report, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without knowing what the business holds from the state and who grants or renews it, the lender cannot rely
+    on the business standing apart from the person's office.
   note: Look at who signed the licence or the contract, and who decides on its renewal. An office that the person left counts
     while the people the person appointed still decide.
   leads_to:
@@ -92,7 +101,36 @@ checks:
     best: [adverse_media_screen, consultant_report, internal_memo]
     supporting: [kyc_package]
     stated: [call, analyst_note]
-  note: This closer look is often called enhanced due diligence. The file has to show all three parts.
+  if_unknown: Without the lender's closer look on file, the wealth behind the person's stake is not explained to the lender.
+  note: This closer look is often called enhanced due diligence. The file has to show all three parts. The approval of senior
+    management is the lender's own requirement, not a finding about the person. A no that rests only on a missing approval
+    says so in the reason. OBS_PEP_008 asks what the look found.
+- id: OBS_PEP_008
+  question: 'Does the lender''s closer look show where the person''s wealth comes from: sources that are known, lawful and
+    large enough to account for the person''s stake?'
+  answer: yes_no
+  assumption: The person's wealth behind the stake is accounted for by sources that are known and lawful
+  disproved_by: 'no'
+  why: OBS_PEP_003 asks whether the lender has looked. This asks what it found. A stake that the person's known income and
+    assets cannot account for may have been paid for with the proceeds of the office.
+  when:
+  - {check: OBS_PEP_001, is: true}
+  look_in: [02.06.d, 02.06.a, 03.01.d]
+  evidence:
+    best: [kyc_package, tax_returns]
+    supporting: [internal_memo, consultant_report, public_source, company_certificate, bank_statement]
+    stated: [correspondence, call, analyst_note]
+  ask: Where does the wealth of the person in public office come from (a salary, a business, the sale of an asset, an inheritance),
+    and which records show it?
+  if_unknown: Without the result of the closer look, the wealth behind the person's stake is not explained, and the first
+    half of the claim cannot be relied on.
+  note: 'Whether the wealth is explained is a judgement, made by the lender''s compliance function from the records. The
+    reason names who made it and what was compared. Set the value of the stake, and what the person paid for it, against
+    the person''s income in office and before it, the assets the person has declared, and sales or inheritances that records
+    show. Where the country publishes the asset declarations of public officials, compare them. A search that finds nothing
+    explains nothing. The stake is what the person holds in the party, or, where the party is the person, in the business
+    that the lender finances. Where the person holds no stake, there is no wealth behind a stake to explain: answer yes
+    and say so in the reason. Money that the person puts into this financing is tested by CAS_SOURCE_OF_FUNDS_001.'
 - id: OBS_PEP_004
   question: While the loan is outstanding, does the lender look again at least once a year at the person's office and at
     the party's dealings with it?
@@ -107,6 +145,8 @@ checks:
     best: [aml_screening, adverse_media_screen]
     supporting: [internal_memo]
     stated: [call, analyst_note]
+  if_unknown: Without a yearly look, a change in the person's office or in the party's dealings with it can go unseen while
+    the loan is outstanding.
   note: Once a year is a guide. An election, a change of government or a new public contract is a reason to look at once.
 - id: OBS_PEP_007
   question: Was that licence, contract, subsidy or loan won in an open procedure (a public tender, or a published rule that
@@ -123,4 +163,5 @@ checks:
     supporting: [public_source, press_article, consultant_report]
     stated: [correspondence, call, analyst_note]
   note: The record is the tender notice, the list of bidders and the decision. A direct award, or a tender with one bidder,
-    is not an open procedure.
+    is not an open procedure. Where it holds, the record gives no sign that the award came through the tie, but the answer
+    to OBS_PEP_005 stands and is kept, since who decides on the renewal does not change.

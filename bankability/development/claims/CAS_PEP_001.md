@@ -29,22 +29,27 @@ The lender relies on any politically exposed person behind the party having weal
 
 ## What we know
 
-**How it is tested today.** OBS_PEP_006 hangs on nothing and checks a no to OBS_PEP_001 against a screening. A yes to OBS_PEP_001 leads to [CAS_SOURCE_OF_FUNDS_001](CAS_SOURCE_OF_FUNDS_001.md) and opens OBS_PEP_002 (the tie), OBS_PEP_005 (something the office can grant or influence), OBS_PEP_003 (the lender's closer look at the person's wealth) and OBS_PEP_004 (a look again each year, due at monitoring). Once OBS_PEP_005 has gone against its assumption, the mitigant OBS_PEP_007 asks whether the award was open and its record seen.
+**How it is tested today.** OBS_PEP_006 hangs on nothing and checks a no to OBS_PEP_001 against a screening of the party, its directors and its senior managers. A yes to OBS_PEP_001 leads to [CAS_SOURCE_OF_FUNDS_001](CAS_SOURCE_OF_FUNDS_001.md) and opens OBS_PEP_002 (the tie), OBS_PEP_005 (something the office can grant or influence), OBS_PEP_003 (whether the lender has made its closer look and its senior management has approved), OBS_PEP_008 (whether that look explains the wealth behind the person's stake) and OBS_PEP_004 (a look again each year, due at monitoring). Once OBS_PEP_005 has gone against its assumption, the mitigant OBS_PEP_007 asks whether the award was open and its record seen. A new licence, permit or concession, or a newly found tie, is a reason to look at the claim again.
 
-**In the paper's terms.** Our reading: a necessary condition, observed, made only where such a person is found. At stake are repayment and the lender's own duties on such persons. OBS_PEP_001 and OBS_PEP_002 are [discovery](../concepts/discovery.md). OBS_PEP_005 is the [claim test](../concepts/claim-test.md) of the second half. OBS_PEP_003 tests the first half, since wealth the lender has not examined is not explained, but its no can also mean only a missing approval by senior management, a [requirement](../concepts/requirement.md) of the lender. OBS_PEP_006 is a [risk signal](../concepts/risk-signal.md): an undeclared tie leaves the claim possibly true. OBS_PEP_004 asks whether the lender's monitoring exists, not whether anything changed, so we read it as a risk signal, not a [reassessment](../concepts/reassessment.md). Today an adverse answer to any of these four marks the claim challenged. OBS_PEP_007 is a [mitigant](../concepts/mitigant.md) test, closest to a remedy.
+**In the paper's terms.** A [necessary condition](../concepts/claim.md), observed, made only where such a person is found. At stake are repayment and the lender's own duties on such persons. OBS_PEP_001 and OBS_PEP_002 are [discovery](../concepts/discovery.md). OBS_PEP_008 is the [claim test](../concepts/claim-test.md) of the first half, the wealth; whether the wealth is explained is a judgement of the lender's compliance function. OBS_PEP_005 is the claim test of the second half. OBS_PEP_003 stays a claim test: wealth the lender has not examined is not explained, though a no that rests only on a missing approval is a gap in the lender's own [requirement](../concepts/requirement.md), and its note says to record it so. OBS_PEP_006 and OBS_PEP_004 were read here as [risk signals](../concepts/risk-signal.md); both stay claim tests. An undeclared tie bears on both halves and on the party's word, and no one test settles it. A missing yearly look has no test that could show it harmless. OBS_PEP_007 is a [mitigant](../concepts/mitigant.md): its record gives no sign that the award came through the tie, and it leaves the answer to OBS_PEP_005 as it is.
 
-**What its tests can and cannot establish.** The set is the party, its directors and its senior managers, each screened (OBS_PEP_006). A yes to OBS_PEP_003 says that a file exists, not what it found.
+**What its tests can and cannot establish.** The set is the party, its directors and its senior managers, each screened (OBS_PEP_006); one undeclared tie, confirmed to be the same person, is enough. A yes to OBS_PEP_003 says that a file exists; OBS_PEP_008 says what it found, within the records the lender could compare. An open award (OBS_PEP_007) does not prove that the tie played no part, and does not show who decides the renewal.
 
-**History.** The claim was rewritten to say what a lender relies on (CHANGES.md, version 4.0.1). A person has been asked this indicator since version 4.1.0 (CHANGES.md, version 4.1.0).
+**History.** The claim was rewritten to say what a lender relies on (CHANGES.md, version 4.0.1). A person has been asked this indicator since version 4.1.0 (CHANGES.md, version 4.1.0). The rebuild gave the claim its type and basis, added OBS_PEP_008 on what the closer look found, a reason to look again on a new licence, and what not knowing means to each test (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: split OBS_PEP_003 into a test of where the person's wealth comes from and a requirement of the lender for its senior management's approval (paper, section 5).
-- Proposal: make OBS_PEP_004 a reason to look again rather than a test, since it asks about the lender's own monitoring.
+- Not built: moving the approval of senior management out of OBS_PEP_003 into a requirement of the lender. A check keeps its meaning; OBS_PEP_008 now tests the wealth, and the owner decides whether OBS_PEP_003 should stop marking the claim.
+- Not built: replacing OBS_PEP_004 by a reason to look again. A check is not removed; a reason to look again on a new licence, permit or concession was added beside it.
+- The claim joins two claims, the person's wealth and the business's independence from the office. Whether to split it is decided for the whole list.
 - The claim names owners and controllers, but OBS_PEP_001 asks about the party, its directors and its senior managers: an owner is examined on its own subject (note of OBS_PEP_001).
-- To confirm by someone who does credit work: whether an open award under OBS_PEP_007 is enough, since it does not show who decides the renewal (note of OBS_PEP_005).
+- To confirm by someone who does credit work:
+  - OBS_PEP_008, the new claim test: the records it compares, and that a person with no stake answers yes.
+  - The new reason to look again on a new licence, permit or concession: it reopens the claim for every party, with or without a political tie.
+  - Whether an open award under OBS_PEP_007 is enough, since it does not show who decides the renewal (note of OBS_PEP_005).
+  - That OBS_PEP_006 and OBS_PEP_004, read here as risk signals, rightly stay claim tests.
 
 ## Sources
 
-- Paper, sections 5 and 6.
-- CHANGES.md, versions 4.0.1 and 4.1.0.
+- Paper, sections 5 and 6, Annex A.1 and Annex A.4.
+- CHANGES.md, versions 4.0.1, 4.1.0 and 5.0.0.
