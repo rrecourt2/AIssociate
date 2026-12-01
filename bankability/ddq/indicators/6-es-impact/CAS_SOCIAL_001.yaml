@@ -3,6 +3,8 @@ title: Labour and community
 pillar: es_impact
 claim: The party employs its workers lawfully and safely and has no unresolved conflict with the people around its sites,
   so that no strike, protest or sanction over either could stop its operations or discredit its lenders.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, financed_project]
 matters_more_when:
@@ -32,8 +34,13 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Does every worker have a written contract? Do you pay at least the minimum wage, overtime, and social security contributions
     in full? When did the labour inspector last visit, and what did the report say?
-  note: Count the workers of labour contractors who do the party's regular work, and the workers who build what the
-    loan pays for, the builder's included. A labour inspection report or an independent labour audit is best evidence. The party's own personnel policy shows what it intends, not what it does.
+  if_unknown: Nobody knows whether the party employs its workers lawfully, so the claim is not verified.
+  note: Count the workers of labour contractors who do the party's regular work, and the workers who build what the loan
+    pays for, the builder's included. A labour inspection report or an independent labour audit is best evidence. The party's
+    own personnel policy shows what it intends, not what it does. The set is every worker so counted, at every site and
+    in every country. A yes needs every site and every labour contractor covered, by an inspection report or an audit that
+    reaches the contractors, and the reason names the sites, countries and contractors examined and how the workers were
+    sampled. Whether the party meets the law is a judgement, made by counsel or a labour auditor.
 - id: OBS_SOC_005
   question: In the last three years, has a worker of the party, or of a contractor on its sites, died or been permanently
     disabled in an accident at work?
@@ -49,10 +56,13 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, has anyone died or been permanently injured at work on your sites, including contractors'
     workers? What happened, and what did you change afterwards?
-  note: Count contractors' workers and drivers on the party's business, and the workers who build what the loan pays
-    for. A party that says yes is believed. A party that
-    says no is believed once its accident register, the authority or the insurer bears it out. A site that is not yet built
-    has no record. Say so instead of answering no.
+  if_unknown: A death or a disabling accident may have gone unrecorded, and nobody knows whether the party's work is safe.
+  note: Count contractors' workers and drivers on the party's business, and the workers who build what the loan pays for.
+    A party that says yes is believed. A party that says no is believed once its accident register, the authority or the
+    insurer bears it out. A site that is not yet built has no record. Say so instead of answering no. The set is every site
+    of the party. A no needs the record of each site, and the reason names the sites whose record was examined. A death
+    or a permanent injury is harm already done, and contradicts the claim whatever was changed afterwards. What was changed
+    is recorded under OBS_SOC_008.
 - id: OBS_SOC_006
   question: Are seasonal, agency, contract or migrant workers who do the party's regular work paid less, housed worse or
     less protected against accidents than permanent staff who do the same work, or do they pay a fee for the job or leave
@@ -61,6 +71,7 @@ checks:
   assumption: Workers who are not permanent staff get the same pay and protection for the same work, pay no fee for the
     job and keep their own papers
   disproved_by: 'yes'
+  tested_by: [OBS_SOC_009]
   applies_to: [borrower, repayment_source]
   look_in: [10.03.a, 07.02.a]
   evidence:
@@ -69,10 +80,43 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: How many seasonal, agency, contract or migrant workers do you use at the busiest time of the year? Who recruits them,
     who pays them, and where do they live? Do they pay anything to get the job?
+  if_unknown: Nobody knows how the workers who are not permanent staff are treated, and they are the ones most often treated
+    unlawfully.
   note: Where the party uses no such workers, answer no and say so. Count the workers who build what the loan pays for,
-    the builder's included. Fees paid for a job and papers held by someone else
-    are signs of forced labour under IFC Performance Standard 2. Look at the contract with the labour contractor and, where
-    workers are housed, at the housing.
+    the builder's included. Fees paid for a job and papers held by someone else are signs of forced labour under IFC Performance
+    Standard 2. Look at the contract with the labour contractor and, where workers are housed, at the housing. A yes does
+    not by itself show that the party breaks the law or puts these workers at risk, since a lower rate for seasonal work
+    can be lawful. OBS_SOC_009 tests whether what was found is lawful and safe. Where the yes is a fee for the job or papers
+    held by someone else, answer OBS_SOC_009 yes from the same evidence.
+- id: OBS_SOC_009
+  question: Has any seasonal, agency, contract or migrant worker who does the party's regular work paid a fee for the job,
+    left identity papers with the employer or a recruiter, or been given pay, hours, housing or protection against accidents
+    below what the law or the safety rules require?
+  answer: yes_no
+  assumption: None of these workers paid for the job or gave up papers, and none gets less than the law and safety rules
+    require
+  disproved_by: 'yes'
+  why: A difference from permanent staff found under OBS_SOC_006 can be lawful. A fee for the job, papers held by someone
+    else, or terms below what the law requires are not, and contradict the claim that the party employs its workers lawfully
+    and safely.
+  applies_to: [borrower, repayment_source]
+  when:
+  - {check: OBS_SOC_006, against: true}
+  look_in: [10.03.a, 07.02.a]
+  evidence:
+    best: [consultant_report, regulatory_document]
+    supporting: [material_contract, company_record, esia_report]
+    stated: [correspondence, call, analyst_note]
+  ask: For the seasonal, agency, contract or migrant workers you use, what did they pay to get the job, who holds their
+    identity papers, and how do their pay, hours, housing and safety equipment compare with what the law requires?
+  if_unknown: Nobody knows whether the workers found under OBS_SOC_006 are employed lawfully and safely.
+  note: The set is every group of such workers found under OBS_SOC_006, at every site, the workers of labour contractors
+    and of the builder included. A no needs each group examined, from the contract with the labour contractor, the payroll,
+    the housing where workers are housed, and interviews with workers held away from their supervisors. The reason names
+    the groups and sites examined. The party's word that no fee is charged is not enough. Whether a term falls below what
+    the law requires, and whether a fee or held papers amount to forced labour, is a judgement, made by an environmental
+    and social specialist or counsel. Under IFC Performance Standard 2 a fee for the job and papers held by someone else
+    are signs of forced labour. Pay or hours below the law for these workers are also a no to OBS_SOC_001.
 - id: OBS_SOC_004
   question: In the last three years, has the party had a strike, a lock-out, a collective dismissal, a claim brought by
     a group of workers before a court or a labour authority, or a fine or an order from the labour authority?
@@ -87,7 +131,10 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, have you had a strike, a mass dismissal, a court case brought by a group of workers, or
     a fine or an order from the labour authority? What was it about, and how did it end?
-  note: Accidents at work are asked in OBS_SOC_005. If the search finds nothing, record what was searched, where and when.
+  if_unknown: A dispute or a sanction may still be open, and nobody knows whether it could stop the party's operations.
+  note: Accidents at work are asked in OBS_SOC_005. Search the lender's own adverse media screen and the court and labour
+    authority records that can be searched in each country where the party employs people. If the search finds nothing,
+    record what was searched, where and when.
   leads_to:
   - {indicator: CAS_LITIGATION_001, is: true, reason: A claim by workers or a sanction can turn into proceedings and a cost}
 - id: OBS_SOC_002
@@ -124,6 +171,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Who guards your sites, and are they armed? Do police or soldiers ever protect them? What written rules do the guards
     follow on the use of force, and has anyone been hurt or held by them in the last three years?
+  if_unknown: Nobody knows whether those who guard the party's sites have harmed, or could harm, its workers or neighbours.
   note: Where no site has armed guards, police or soldiers, answer no and say so. IFC Performance Standard 4 is the usual
     reference. If the search finds nothing, record what was searched, where and when.
 - id: OBS_SOC_003
@@ -140,6 +188,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: How can a worker or a neighbour complain to you? Please share the procedure and the log of complaints received in
     the last twelve months, with what was done about each.
+  if_unknown: Nobody knows whether complaints from workers or neighbours reach the party, so its records cannot show that
+    none is unresolved.
   note: Look at the log, not only at the procedure. An empty log at a large site more often means that the channel is not
     known or not trusted than that nobody has a complaint.
 - id: OBS_SOC_008
@@ -155,6 +205,7 @@ checks:
   - {check: OBS_SOC_001, against: true}
   - {check: OBS_SOC_005, against: true}
   - {check: OBS_SOC_006, against: true}
+  - {check: OBS_SOC_009, against: true}
   - {check: OBS_SOC_004, against: true}
   - {check: OBS_SOC_002, against: true}
   - {check: OBS_SOC_007, against: true}
@@ -166,4 +217,5 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: The plan counts once the party has signed it or it is part of the facility agreement. After a death or a permanent
     injury, the plan should rest on a written finding of the cause. For a dispute or a sanction, the plan should show the
-    settlement or the authority's confirmation that the breach is put right.
+    settlement or the authority's confirmation that the breach is put right. The plan is a remedy and does not undo a finding.
+    Once an action is done, answer the check it deals with again on a new date, and keep the earlier answer.
