@@ -3,6 +3,8 @@ title: Authorisation
 pillar: facility
 claim: Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has
   been given as its own rules and the law require, and those who sign have the power to bind it.
+type: necessary
+basis: observed
 due_by: legal
 applies_to: [borrower, guarantor]
 matters_more_when:
@@ -30,9 +32,12 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has the board passed a resolution for this financing? Please share a certified copy, or say when the board will meet
     to pass it.
+  if_unknown: Without the resolution the transaction is not shown to be approved, and the claim cannot be verified for this
+    party.
   note: The resolution has to fit this transaction (the lender, the amount, the documents). A general approval "to raise
-    finance", or one for another amount, is not this resolution. For a party without a board (a natural person, a public
-    body), ask for whatever approval takes its place and say what it is.
+    finance", or one for another amount, is not this resolution. For a party without a board (such as a public body), ask
+    for whatever approval takes its place and say what it is. Before the board has met, leave the check open and record
+    the date of the meeting as an agreed action with an owner, rather than answer no.
 - id: OBS_AUTH_004
   question: Do the party's articles, as they stand today, allow its directors to commit it to this transaction at this amount,
     without exceeding any cap on borrowing, guarantees or security?
@@ -47,6 +52,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Do the articles or a shareholders' agreement cap what the directors may borrow, guarantee or pledge without going
     to the shareholders? If so, what is the cap and how much of it is used?
+  if_unknown: Until the articles have been read against this transaction, a cap that it exceeds cannot be ruled out, and
+    the claim stays undetermined.
   note: Where a cap is a multiple of capital and reserves, work it out on the latest accounts and count all the party's
     other borrowings. Where the shareholders have lifted a cap by resolution, answer yes and record the resolution under
     OBS_AUTH_008. Whether the party itself has the power to borrow or guarantee is asked under OBS_LEGAL_003.
@@ -64,9 +71,13 @@ checks:
     best: [shareholder_resolution, legal_opinion]
     supporting: [memorandum_and_articles, shareholder_agreement, board_minutes]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until someone has established whether the shareholders must approve, a missing approval cannot be ruled out,
+    and the claim stays undetermined.
   note: An answer of not_required should rest on counsel's reading of the articles, any shareholders' agreement and the
     law, not on the party's say-so. Typical cases that need approval are reserved matters, a transaction large against the
-    party's assets, and a guarantee or security given for a shareholder or a related party.
+    party's assets, and a guarantee or security given for a shareholder or a related party. The set is every approval by
+    the shareholders that these sources require for this transaction. Given means all of them, and the reason names the
+    resolutions relied on.
 - id: OBS_AUTH_007
   question: Does this transaction need an approval from, or a registration with, an authority (for example the central bank
     or an exchange-control or investment authority for a loan from abroad), and if so, is it in place?
@@ -85,7 +96,9 @@ checks:
   if_unknown: Ask counsel in the party's country early. An approval of this kind can take months and may have to be in place
     before the first drawing.
   note: An answer of not_required should rest on the advice of counsel in the party's country. This check is about approvals
-    for the financing itself. Licences to run the business are looked at under licences and regulation.
+    for the financing itself. Licences to run the business are looked at under licences and regulation. The set is every
+    approval or registration that any law applying to the party or to the financing requires for it. Obtained means all
+    of them, and the reason names those that counsel considered.
 - id: OBS_AUTH_006
   question: Are the persons who sign the documents authorised to bind the party for this amount, by the board resolution
     or a power of attorney, and within any signing limit?
@@ -97,9 +110,13 @@ checks:
     best: [board_resolution, legal_opinion, registry_extract]
     supporting: [memorandum_and_articles, corporate_governance_policy, company_certificate]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until each signer has been matched to a resolution or a power of attorney, the documents may not bind the
+    party, and the claim stays undetermined.
   note: Match the names and the signatures on the documents to the resolution or the power of attorney, and to the specimen
     signatures. Check that a power of attorney is still in force and covers this transaction. Ask for the party's signing
-    rules (limits, joint signatures, list of signatories) and check against them.
+    rules (limits, joint signatures, list of signatories) and check against them. The set is every person who signs a finance
+    document for the party. One signer without the power is enough for a no; a yes needs each of them checked, and the reason
+    names who was checked against what.
 - id: OBS_AUTH_002
   question: Has counsel given a legal opinion, on which the lender may rely, that the party has taken every corporate action
     needed to authorise the documents and that they are validly signed?
@@ -113,5 +130,8 @@ checks:
     best: [legal_opinion]
     supporting: [conditions_precedent_checklist, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the opinion is seen, the other tests rest on the lender's own reading of the documents and of the party's
+    law. The approvals may all be in place, but no counsel on whom the lender may rely has confirmed it.
   note: Read the assumptions and the qualifications. An opinion that assumes the resolutions are valid has not confirmed
-    them.
+    them. Counsel usually gives the opinion at signing or as a condition of the first drawing. Before then, leave the check
+    open or record the opinion as an agreed action, rather than answer no.
