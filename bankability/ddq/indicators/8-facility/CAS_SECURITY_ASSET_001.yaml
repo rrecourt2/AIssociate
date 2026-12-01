@@ -3,6 +3,8 @@ title: Asset given as security
 pillar: facility
 claim: The asset belongs to the one who gives it as security, would fetch the value counted on in a forced sale, and can
   be taken and sold by the lender.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [secures]
 matters_more_when:
@@ -43,9 +45,12 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In whose name is this asset held? Could you send the title deed, the register extract or the other document that
     shows it?
+  if_unknown: Whether the giver has the asset to give is not shown, so the claim is not shown.
   note: 'For shares, the share register. For cash, an account in the giver''s own name. For receivables, invoices issued
     by the giver. Land held under a lease, a concession or a right of use is not owned: answer no and say what the giver
-    holds. Whatever the answer, the owner belongs in the structure.'
+    holds. Whatever the answer, the owner belongs in the structure. Where the asset is a pool of receivables or stock, the
+    set is the pool as listed on a date: a yes needs the list reconciled to the giver''s books, and the reason names the
+    list and its date.'
 - id: OBS_SECASSET_003
   question: Has someone independent of the borrower and of the one who gives the security valued the asset within the last
     twelve months?
@@ -58,6 +63,7 @@ checks:
     supporting: [company_record, audited_annual_report]
     stated: [correspondence, call, analyst_note]
   ask: When was this asset last valued, by whom, and who asked for the valuation?
+  if_unknown: The value counted on rests on no figure that someone independent has checked, so it is not shown.
   note: Twelve months is a guide. Stock, receivables and listed shares change faster and need a fresher figure. For cash,
     the bank's own confirmation of the balance counts. For stock and receivables, a count or an ageing list checked by someone
     independent counts. A book value is not a valuation.
@@ -86,6 +92,8 @@ checks:
     best: [valuation_report, consultant_report]
     supporting: [company_record, internal_memo]
     stated: [call, analyst_note]
+  if_unknown: Nothing outside the valuation shows that the asset can be sold at the value counted on, so that part of the
+    claim is not shown.
   note: 'Three years is a guide. Record the sales relied on: what was sold, when, and at what price. Typical cases for a
     no: a plant built for one purpose or in a remote place, stock that only this business can use, receivables that customers
     stop paying once supply ends, shares in the borrower itself. Cash on deposit is not sold: leave the check unanswered
@@ -96,6 +104,7 @@ checks:
   answer: yes_no
   assumption: The asset is free of any claim but the lender's
   disproved_by: 'yes'
+  tested_by: [OBS_SECASSET_011]
   look_in: [02.01.c, 04.02.b, 08.01.a]
   evidence:
     best: [registry_extract, legal_opinion, security_agreement]
@@ -103,11 +112,38 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has anyone else a charge, a lien or a lease on this asset, or a claim to it in court? Is any part of its purchase
     price still owed to the seller?
+  if_unknown: A claim on the asset that nobody has searched for may take part of its value or stop the sale, so the claim
+    is not shown until the search is made.
   note: Search the register that belongs to the kind of asset (land, vehicles, movable assets, company charges) and the
-    courts. If the search finds nothing, record what was searched, where and when.
+    courts. If the search finds nothing, record what was searched, where and when. A yes does not by itself go against the
+    claim. OBS_SECASSET_011 then asks whether what was found ranks ahead of the lender, binds a buyer or can stop the sale.
   leads_to:
   - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: 'Where the holder of the claim is another lender, its rights are
       examined there'}
+- id: OBS_SECASSET_011
+  question: Do the other claims found on the asset leave the lender free to take and sell it, with every one that ranks
+    ahead of the lender or binds a buyer deducted in the forced-sale value of OBS_SECASSET_004?
+  answer: yes_no
+  assumption: The other claims on the asset neither stop the lender's sale nor take value the lender counts on
+  disproved_by: 'no'
+  why: A charge, lien, lease or attachment matters to the lender only if it ranks ahead, passes to a buyer or can stop the
+    sale. This test settles whether the one found does.
+  when:
+  - {check: OBS_SECASSET_006, against: true}
+  look_in: [08.01.a, 02.01.c, 05.02.a]
+  evidence:
+    best: [legal_opinion, registry_extract, valuation_report]
+    supporting: [security_agreement, intercreditor_agreement]
+    stated: [correspondence, call, analyst_note]
+  ask: Will any charge, lien or lease on this asset be paid off and released before the loan is drawn? How?
+  if_unknown: Whether the claims found take part of the value counted on, or can stop the sale, is not known, so the claim
+    is not shown.
+  note: A judgement of counsel on rank and effect, read with the valuer's figure. The set is every claim found under OBS_SECASSET_006.
+    For each, record what it is, who holds it, how it ranks against the lender and whether it passes to a buyer. A yes needs
+    every one examined, and the reason names them. A seller still owed part of the price, who kept title or holds a lien,
+    ranks ahead. A claim whose release before the first drawing is a condition of drawing counts as gone. Record the condition,
+    and search again under OBS_SECASSET_006 once it is released. Where the holder is another lender, its rights are examined
+    under CAS_OTHER_LENDERS_001.
 - id: OBS_SECASSET_007
   question: Does a rule or a contract stop the lender or its security agent from holding security over the asset, or from
     selling it to a buyer of its choice (a limit on foreign ownership of land, a licence or concession that does not pass
@@ -120,21 +156,52 @@ checks:
     best: [legal_opinion, regulatory_document]
     supporting: [lease_agreement, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: A rule or a contract that nobody has looked at may stop the lender from holding or selling the asset, so the
+    claim is not shown.
   note: The question is about this asset and this lender. Obstacles that hold for every kind of security in the country
-    are asked about in CAS_SECURITY_LEGAL_001.
+    are asked about in CAS_SECURITY_LEGAL_001. Whether a rule or a contract stands in the way is a judgement of counsel.
+    A no rests on counsel's review of the rules for this kind of asset and of the contracts that bind it (leases, licences,
+    concessions, financing terms); record what was reviewed and when.
 - id: OBS_SECASSET_008
   question: Can the lender take and sell the asset without first obtaining a court judgment (a private sale, taking the
     asset in payment, or a power of sale given in the security agreement)?
   answer: yes_no
   assumption: The lender can sell the asset without waiting for a court
   disproved_by: 'no'
+  tested_by: [OBS_SECASSET_012]
   look_in: [08.01.a, 04.02.b]
   evidence:
     best: [legal_opinion, security_agreement]
     supporting: [internal_memo, consultant_report]
     stated: [correspondence, call, analyst_note]
+  if_unknown: How the lender would sell the asset, and how long it would take, is not known, so the time that the forced-sale
+    value assumes is not shown.
   note: Record also how long a sale would take from the day of default, with or without a court. The forced-sale value in
-    OBS_SECASSET_004 assumes that time.
+    OBS_SECASSET_004 assumes that time. Whether a sale out of court is allowed is a judgement of counsel. A no does not
+    by itself go against the claim. OBS_SECASSET_012 then asks whether the value counted on allows for a sale through the
+    courts.
+- id: OBS_SECASSET_012
+  question: Does the forced-sale value in OBS_SECASSET_004 allow for the time and the costs that counsel expects a sale
+    through the courts to take?
+  answer: yes_no
+  assumption: The value counted on holds for a sale made through the courts
+  disproved_by: 'no'
+  why: Where the lender must go to court, the sale comes later and costs more, and the asset can lose value while it waits.
+    The value counted on has to assume that route.
+  when:
+  - {check: OBS_SECASSET_008, against: true}
+  look_in: [05.02.a, 08.01.a]
+  evidence:
+    best: [valuation_report, legal_opinion]
+    supporting: [internal_memo, consultant_report]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: The value counted on may assume a sale faster or cheaper than the courts allow, so the claim is not shown.
+  note: Compare the time of sale that the valuer assumed with counsel's estimate of a sale through the courts from the day
+    of default (OBS_SECASSET_008), and check that court and sale costs are deducted. Where a court auction sells below the
+    market, as when the reserve price falls at each round, the discount allows for that too. Where cases are recorded under
+    OBS_SECLG_006, use the time they took. Counsel's estimate is a judgement, and the reason says whose it is. A forced-sale
+    value worked out again with the longer time and recorded in OBS_SECASSET_004 counts; record the time, the discount and
+    the date.
 - id: OBS_SECASSET_009
   question: Is the lender's security over the asset registered, or otherwise made effective against other creditors, at
     first rank?
@@ -147,9 +214,12 @@ checks:
     best: [registry_extract, legal_opinion]
     supporting: [conditions_precedent_checklist, security_agreement]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The security may not hold against other creditors, so the lender's power to take and sell the asset is not
+    shown.
   note: A filing receipt shows that registration was asked for. The extract shows that it was made, and at what rank. Where
     there is no register (a notice to the debtor, control of an account), counsel's confirmation takes the place of the
-    extract.
+    extract. A no covers both security that does not hold against other creditors and security at a lower rank, and the
+    reason says which.
 - id: OBS_SECASSET_010
   question: Is the asset insured against loss and damage for at least its replacement value, and is the lender named on
     the policy as the one to whom a claim is paid (loss payee)?
@@ -166,6 +236,8 @@ checks:
     best: [insurance_policy, insurance_broker_report]
     supporting: [conditions_precedent_checklist]
     stated: [correspondence, call, analyst_note]
+  if_unknown: A loss of the asset might leave the lender with neither the asset nor the money, so the value counted on is
+    not shown to last for the life of the loan.
   note: 'If only one of the two holds, answer no and say which. An endorsement on the policy, or a notice that the insurer
     has acknowledged, shows that the lender is loss payee: a clause in the loan agreement that asks for it does not. Bare
     land has nothing to insure: leave the check unanswered and record that decision with its reason.'
