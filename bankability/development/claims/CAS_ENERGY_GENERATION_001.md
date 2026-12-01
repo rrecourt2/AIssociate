@@ -30,23 +30,27 @@ The lender relies on a power plant getting the energy the projections sell onto 
 
 ## What we know
 
-**How it is tested today.** The indicator opens when OBS_SECTOR_002 is power, and is asked of the financed project. OBS_EGEN_001 and OBS_EGEN_002 give capacity and capacity factor. OBS_EGEN_004 asks for a signed purchase agreement. A yes leads to [CAS_OFFTAKER_CREDIT_001](CAS_OFFTAKER_CREDIT_001.md) and [CAS_CONTRACT_REVIEW_001](CAS_CONTRACT_REVIEW_001.md), and opens OBS_EGEN_007, on who bears curtailment. A no leads to [CAS_RATE_PRICE_RISK_001](CAS_RATE_PRICE_RISK_001.md). Delivery is tested by the grid connection (OBS_EGEN_003), curtailment beyond what the projections allow (OBS_EGEN_005) and, for a plant that already runs, three years of output (OBS_EGEN_008). No mitigant follows a challenge.
+**How it is tested today.** The indicator opens when OBS_SECTOR_002 is power, and is asked of the financed project. OBS_EGEN_001 and OBS_EGEN_002 give capacity and capacity factor. Where an independent yield assessment exists (OBS_ERES_002), OBS_EGEN_010 asks whether the projections count on no more than its P50 in any year of the loan. OBS_EGEN_004 asks for a signed purchase agreement. A yes leads to [CAS_OFFTAKER_CREDIT_001](CAS_OFFTAKER_CREDIT_001.md) and [CAS_CONTRACT_REVIEW_001](CAS_CONTRACT_REVIEW_001.md), and opens OBS_EGEN_009, the share of the projected energy the buyer is bound to take or pay for (flagged below the whole), and OBS_EGEN_007, on who bears curtailment. A no leads to [CAS_RATE_PRICE_RISK_001](CAS_RATE_PRICE_RISK_001.md). Delivery is tested by the grid connection (OBS_EGEN_003) and curtailment beyond what the projections allow (OBS_EGEN_005). For a plant that already runs, OBS_EGEN_008 asks whether each of the last three years reached the projected figure; a no opens OBS_EGEN_011, which takes the years together, corrected for the wind, sun or water of each year. No mitigant follows a challenge.
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md) in two parts, delivery and a bound buyer, observed except for the forecast in OBS_EGEN_005. OBS_EGEN_001 and OBS_EGEN_002 are [discovery](../concepts/discovery.md). OBS_EGEN_004 and OBS_EGEN_005 are [claim tests](../concepts/claim-test.md): no signed agreement contradicts the bound buyer, and more curtailment contradicts the energy counted on. OBS_EGEN_007, OBS_EGEN_003 and OBS_EGEN_008 are [risk signals](../concepts/risk-signal.md): curtailment costs only as far as it happens, a connection can still be signed in time, and a past shortfall can have a one-off cause. Today each marks the claim challenged.
+**In the paper's terms.** The list holds it as a [necessary condition](../concepts/claim.md), basis observed: the tests that decide it most directly, OBS_EGEN_004 and OBS_EGEN_003, read signed contracts. OBS_EGEN_005, OBS_EGEN_010 and OBS_EGEN_011 rest on a study or a calculation (a grid study, a yield assessment, a correction for the resource), so they are modelled. OBS_EGEN_001 and OBS_EGEN_002 are [questions](../concepts/discovery.md). OBS_EGEN_010, OBS_EGEN_004, OBS_EGEN_009, OBS_EGEN_007, OBS_EGEN_003, OBS_EGEN_005 and OBS_EGEN_011 are [claim tests](../concepts/claim-test.md). OBS_EGEN_008 is a [risk signal](../concepts/risk-signal.md) with OBS_EGEN_011 as its test: projections at a central estimate are missed in a poor year of wind, sun or water, so a year below them does not by itself contradict the claim. OBS_EGEN_007 stays a claim test: the test it would open, OBS_EGEN_005, is asked of every power project and cannot wait on it. OBS_EGEN_003 stays a claim test: a missing connection agreement is a missing right, and nothing short of signing it tests further.
 
-**What its tests can and cannot establish.** A yes to OBS_EGEN_004 holds for an agreement that covers part of the output, and the rest is sold at market prices (OBS_EREG_002). Nothing here sets OBS_EGEN_002 against the independent yield study, which [CAS_ENERGY_RESOURCE_001](CAS_ENERGY_RESOURCE_001.md) examines. A no to OBS_EGEN_005 needs a grid study or the operator's record, and counts only as far as they could have shown curtailment (paper, section 6, "What a test can establish").
+**What its tests can and cannot establish.** OBS_EGEN_009 shows whether the agreement covers all the energy counted on; its term is left to OBS_CONT_005. OBS_EGEN_010 sets the projections against the independent P50 only where an independent assessment exists, and a plant that burns fuel has none; whether a poor year can be paid is [CAS_ENERGY_RESOURCE_001](CAS_ENERGY_RESOURCE_001.md). A no to OBS_EGEN_005 needs a grid study or the operator's record, and counts only as far as they could have shown curtailment (paper, section 6, "What a test can establish"). OBS_EGEN_011 corrects only for the resource; outages and curtailment in the record stay counted.
 
-**History.** Since version 3.0.1 the power checks apply only to power, and OBS_EGEN_005 is asked whether or not the plant is connected. Version 4 asks a check of version 3 as OBS_FEAS_002. Since version 4.1.0 a project is checked only once the facility `finances` it (CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.0).
+**History.** Since version 3.0.1 the power checks apply only to power, and OBS_EGEN_005 is asked whether or not the plant is connected. Version 4 asks a check of version 3 as OBS_FEAS_002. Since version 4.1.0 a project is checked only once the facility `finances` it (CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.0). The rebuild gave the claim a type and a basis, added tests of the projections against the independent P50 (OBS_EGEN_010) and of the share the buyer is bound for (OBS_EGEN_009), and made OBS_EGEN_008 a signal settled by OBS_EGEN_011 (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- Proposal: record the share of output that OBS_EGEN_004 covers as a number with a reference point.
-- Proposal: a reference point on OBS_EGEN_002 against the independent P50 yield.
-- Proposal: treat OBS_EGEN_007, OBS_EGEN_003 and OBS_EGEN_008 as risk signals.
-- To confirm: whether `shared` curtailment in OBS_EGEN_007 should count against the claim when its allowance is small.
+- Not built: treating OBS_EGEN_007 and OBS_EGEN_003 as risk signals, for the reasons under "In the paper's terms".
+- The claim joins two claims, delivery and a bound buyer. Whether to split it is decided for the whole list.
+- To confirm: OBS_EGEN_010, the independent P50 as the ceiling of the base case, year by year.
+- To confirm: OBS_EGEN_009, the reference point of the whole of the projected energy, taking the lowest year before the agreement ends, and adding up the shares where several signed agreements sell the output.
+- To confirm: OBS_EGEN_008 as a signal, and OBS_EGEN_011 as its test, with the correction for the resource made by a specialist and outages not set aside.
+- To confirm: OBS_EGEN_007, read by the page before as a signal, stays a claim test; and whether `shared` curtailment should count against the claim when its allowance is small.
+- To confirm: OBS_EGEN_003, read by the page before as a signal, stays a claim test.
+- To confirm: the type necessary with basis observed, given that OBS_EGEN_005, OBS_EGEN_010 and OBS_EGEN_011 rest on a study or a calculation.
 
 ## Sources
 
-- Paper, sections 5 and 6.
-- CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.0.
+- Paper, sections 5 and 6, and Annex A.1.
+- CHANGES.md, versions 3.0.1, 4.0.1, 4.1.0 and 5.0.0.
 

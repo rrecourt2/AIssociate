@@ -3,6 +3,8 @@ title: 'Power: generation and sale'
 pillar: business
 claim: The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for
   it.
+type: necessary
+basis: observed
 due_by: concept
 applies_to: [financed_project]
 applies_when:
@@ -45,6 +47,29 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: Take the figure net of the plant's own use, of losses up to the meter and of planned outages. Say whether it is
     the central estimate (P50) or a more cautious one.
+- id: OBS_EGEN_010
+  question: In every year of the loan, is the energy the projections count on no more than the P50 yield of the independent
+    yield assessment, taken on the same basis?
+  answer: yes_no
+  assumption: The projections count on no more energy than the independent central estimate of the plant's yield
+  disproved_by: 'no'
+  why: The independent P50 is the best estimate of what the plant will produce in an average year. Projections above it
+    count on energy the plant is not expected to deliver, and for a new plant there is no record to show otherwise.
+  due_by: diligence
+  when:
+  - {check: OBS_ERES_002, is: true}
+  look_in: [05.01.a, 03.02.b]
+  evidence:
+    best: [technical_feasibility, consultant_report]
+    supporting: [financial_model, financial_projections, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: Which yield figure does your financial model use, and from which report? Please share the report and the model.
+  if_unknown: Until the projections are set against the independent estimate, they may sell more energy than the plant is
+    expected to produce.
+  note: Compare year by year, on the same basis on both sides, net of the plant's own use, of losses up to the meter, of
+    planned outages and of the yearly loss for wear (OBS_ERES_005). A projection above the P50 in any year is a no. Record
+    the largest gap as a share of the P50, and the year in which it falls. The P50 is a guide to the base case; an institution
+    can require a more cautious one. Whether a poor year can still be paid is asked under OBS_ERES_008.
 - id: OBS_EGEN_004
   question: Has the project signed a power purchase agreement, or another contract of sale, for its output?
   answer: yes_no
@@ -62,13 +87,39 @@ checks:
     talks?
   if_unknown: Without a signed agreement the plant sells at whatever price and volume the market gives it.
   note: An award letter, a term sheet or an agreement that is initialled but not signed is a no. Record the share of the
-    projected output that the agreement covers. What it does not cover is sold at market prices (OBS_EREG_002).
+    projected output that the agreement covers in OBS_EGEN_009. What it does not cover is sold at market prices (OBS_EREG_002).
   leads_to:
   - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: The agreement is worth what the buyer can pay}
   - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: 'The term, the price and the rights to terminate decide what
       the agreement gives the lender'}
   - {indicator: CAS_RATE_PRICE_RISK_001, is: false, reason: Without a contract the project is exposed to the market price
       of power}
+- id: OBS_EGEN_009
+  question: What share of the yearly energy the projections count on does the signed agreement bind the buyer to take or
+    pay for?
+  answer: number
+  unit: percent
+  assumption: The buyer is bound to take or pay for all the energy the projections count on
+  flag_when: below 100
+  why: The claim counts on a bound buyer for all the energy the projections sell, and a yes to OBS_EGEN_004 holds for an
+    agreement that covers only part of it. The reference point is the whole, because the part not covered is sold at whatever
+    price and volume the market gives.
+  due_by: diligence
+  when:
+  - {check: OBS_EGEN_004, is: true}
+  look_in: [06.01.a, 03.02.b]
+  evidence:
+    best: [offtake_agreement]
+    supporting: [financial_model, legal_opinion, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: How much of the plant's output does the buyer have to take or pay for under the agreement, and how much do your projections
+    sell?
+  if_unknown: Until the agreement is set against the projections, part of the energy they sell may have no buyer bound to
+    take it.
+  note: An agreement for all the net output that the plant delivers is 100. Where the bound volume changes over the term,
+    take the lowest share in any year before the agreement ends, and say which year it is. Where more than one signed agreement
+    sells the output, add up what each binds its buyer to take or pay for. The term itself is asked under OBS_CONT_005.
+    The part not covered is sold at market prices (OBS_EREG_002).
 - id: OBS_EGEN_007
   question: Under the purchase agreement, who bears the loss when the grid cannot take the plant's output (curtailment or
     a grid outage)?
@@ -86,6 +137,8 @@ checks:
     best: [offtake_agreement, legal_opinion]
     supporting: [technical_feasibility, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the agreement is read on this point, it is not known whether energy the grid cannot take costs the buyer
+    or the project.
   note: buyer_pays means the buyer pays for energy deemed delivered. For shared, say what allowance of unpaid hours or what
     cap applies, and set it against the curtailment found in OBS_EGEN_005.
 - id: OBS_EGEN_003
@@ -118,6 +171,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has output from this plant, or from plants nearby, been held back by the grid operator? Is there a grid study that
     estimates how much will be?
+  if_unknown: Until a grid study or the operator's record has been read, it is not known whether the grid will take the
+    output the projections count on.
   note: A no needs a grid study or the operator's record behind it. If the search finds nothing, record what was searched,
     where and when. Where nobody has studied it, the answer is not known.
 - id: OBS_EGEN_008
@@ -126,6 +181,7 @@ checks:
   answer: yes_no
   assumption: The plant's own record bears out the output the projections count on
   disproved_by: 'no'
+  tested_by: [OBS_EGEN_011]
   due_by: diligence
   when:
   - {check: OBS_LIFECYCLE_001, is: established}
@@ -137,6 +193,33 @@ checks:
     supporting: [company_record, management_accounts, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Please share the metered energy delivered in each of the last three years, with the buyer's statements or invoices.
+  if_unknown: Until the record is seen, the plant's own operation neither bears out nor contradicts the output the projections
+    count on.
   note: Take metered energy at the delivery point. Where the plant has run for less than three years, use the years there
     are and say so. Where capacity is being added, compare per megawatt installed. A shortfall with a one-off cause is still
-    a no, with the cause named.
+    a no, with the cause named. A no does not by itself go against the claim, since projections at a central estimate are
+    missed in a year of poor wind, sun or water. It calls for OBS_EGEN_011, which takes the years together.
+- id: OBS_EGEN_011
+  question: Over the years asked about in OBS_EGEN_008 taken together, has the plant delivered on average at least the yearly
+    energy the projections count on, once each year is corrected to a year of average wind, sun or water?
+  answer: yes_no
+  assumption: Corrected for the resource of each year, the plant's record bears out the energy the projections count on
+  disproved_by: 'no'
+  why: A year below the projections can be a poor year of wind, sun or water rather than a plant that cannot deliver. Taken
+    together and corrected for the resource, the record shows whether the shortfall in OBS_EGEN_008 is the plant's own.
+  due_by: diligence
+  when:
+  - {check: OBS_EGEN_008, against: true}
+  look_in: [05.01.a, 10.03.a, 03.02.b]
+  evidence:
+    best: [technical_feasibility, consultant_report]
+    supporting: [company_record, management_accounts, financial_model]
+    stated: [correspondence, call, analyst_note]
+  ask: Please share the measured wind, sun or water at the site for the same years, and any report that sets the plant's
+    output against it.
+  if_unknown: Until the record is corrected for the resource, the shortfall in OBS_EGEN_008 stands against the output the
+    projections count on.
+  note: The correction is a calculation by a specialist, such as the lender's technical adviser or the author of the yield
+    assessment. Record who made it, the long-term reference used, the years covered and the date. Correct only for the resource.
+    Outages, faults and curtailment are not set aside, even with a one-off cause. For a plant that burns fuel there is no
+    correction, and the plain average is compared. Record the corrected average as a share of the projected figure.
