@@ -3,6 +3,8 @@ title: The request
 pillar: deal
 claim: The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already
   in the business, and with the other sources it pays for the whole plan.
+type: necessary
+basis: observed
 due_by: screening
 applies_to: [deal]
 matters_more_when:
@@ -109,6 +111,8 @@ checks:
   evidence:
     best: [internal_memo]
     stated: [analyst_note, call]
+  if_unknown: Until it is known, the lender cannot say that it can offer what is asked for, and the rest of the work may
+    be spent on a loan it cannot make.
   note: This is about the lender's own products and limits. For the country limit, ask whoever keeps the limits and record
     the date. Whether the lender is the right source of the money is asked under impact and additionality.
 - id: OBS_USE_001
@@ -124,6 +128,8 @@ checks:
     supporting: [investment_plan, term_sheet, financial_model]
     stated: [business_plan, executive_summary, call, analyst_note]
   ask: Could you give us a list of what the money will pay for, with an amount for each item?
+  if_unknown: Until the list of uses has been seen, nobody can say that the money will go where it can be checked after
+    it is paid out.
   note: A purpose such as "general corporate purposes", "expansion" or "working capital", without a list of what is to be
     paid for, is a no.
 - id: OBS_USE_002
@@ -142,8 +148,13 @@ checks:
     stated: [executive_summary, correspondence, call, analyst_note]
   ask: Will any of the money be used to repay an existing loan or a shareholder loan, to settle an amount owed to a related
     company, to pay a dividend or to buy shares?
+  if_unknown: Until it is known where every part of the money goes, part of it may leave the business to pay out an owner
+    or a lender.
   note: Record with the answer who is paid, how much, and why that party wants its money now. A refinancing is not a fault
-    in itself. The point is to know who leaves, and whether they leave because they know something.
+    in itself. The point is to know who leaves, and whether they leave because they know something. A no needs each item
+    of the list of uses or the term sheet set against the existing debt in the debt schedule or the latest accounts, the
+    owners in the register of shareholders, and the related parties named in the accounts. Once the facility agreement is
+    drafted, its purpose clause should say the same. A purpose that cannot be set against them is unknown, not no.
   leads_to:
   - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: A lender that is repaid may know the business better than the lender
       that replaces it}
@@ -189,7 +200,10 @@ checks:
     stated: [business_plan, correspondence, call, analyst_note]
   ask: How much of the cost of the plan do the owners pay themselves, in cash? When is that money paid in, before our loan
     is drawn or alongside it, and where does it come from?
-  note: A third is a guide. An institution can set its own share.
+  if_unknown: Until the owners' cash is known, the lender cannot say whether the owners' part of the funding is cash they
+    stand to lose, or only promised, in kind or borrowed.
+  note: A third is a guide. An institution can set its own share. Whatever the answer, record the owners' cash as a share
+    of the cost of the plan, and the cost it was measured against.
   leads_to:
   - {indicator: CAS_SOURCE_OF_FUNDS_001, reason: 'Where the owners'' money comes from, and whether it is theirs, is examined
       there'}
@@ -209,4 +223,7 @@ checks:
     best: [audited_annual_report, correspondence]
     supporting: [debt_schedule, bank_statement, management_accounts, annual_report, prospectus]
     stated: [call, analyst_note]
-  note: A letter counts as best evidence only if it comes from the lender that is repaid. Twelve months is a guide.
+  note: A letter counts as best evidence only if it comes from the lender that is repaid. Twelve months is a guide. This
+    mitigant removes, absorbs and shifts nothing. Where it holds, the answer to OBS_USE_002 stands, and the record shows
+    that the loan replaces an outside creditor that was being paid as agreed, which the decision can weigh. Where it fails,
+    the money may rescue a creditor or pay out an owner, and CAS_OTHER_LENDERS_001 and CAS_RELATED_PARTY_001 examine who.
