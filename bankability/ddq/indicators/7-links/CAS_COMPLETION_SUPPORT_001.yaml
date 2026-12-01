@@ -3,6 +3,8 @@ title: Completion support
 pillar: links
 claim: The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers
   a plausible overrun.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [completion_support]
 matters_more_when:
@@ -14,6 +16,8 @@ look_again_when:
 - {new_source: guarantee_agreement, reason: 'A new draft or the signed undertaking can change its triggers, its cap and
     its release'}
 - {new_source: jv_agreement, reason: A sponsor support agreement can change what the giver owes and when}
+- {new_source: technical_feasibility, reason: A new downside case from the independent engineer can change the overrun the
+    cap must cover}
 checks:
 - id: OBS_COMPSUPPORT_002
   question: Which events oblige the giver of the support to pay or to act?
@@ -30,6 +34,8 @@ checks:
     best: [guarantee_agreement, jv_agreement, facility_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the triggers are known, the lender cannot tell whether the giver must pay when the project runs late
+    or over budget.
   note: Choose unclear where the trigger depends on the giver's own judgement, on an event that is not defined, or on a
     document not yet written. Unclear may be chosen together with other options. Where the undertaking covers only the debt,
     it is a guarantee and belongs on a guarantees link (CAS_GUARANTEE_001).
@@ -39,31 +45,62 @@ checks:
   answer: yes_no
   assumption: The amount of the support covers a plausible cost overrun
   disproved_by: 'no'
+  why: A cap below a plausible overrun leaves the rest of the overrun unfunded, and a project that cannot pay to finish
+    earns nothing to repay the loan.
   look_in: [04.02.a, 05.01.a, 03.02.b]
   evidence:
     best: [guarantee_agreement, jv_agreement, technical_feasibility]
     supporting: [term_sheet, financial_model, internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: Record the cap. Where no independent downside case exists, set the cap against the contingency in the budget. A
-    cap smaller than that contingency adds little.
+  if_unknown: Until the cap is set against a downside case, the lender cannot tell how much of a plausible overrun the support
+    would leave unfunded.
+  note: Record the cap, the overrun it was measured against and the date of the case it comes from. Where no independent
+    downside case exists, set the cap against the contingency in the budget. A cap smaller than that contingency adds little.
+    The independent engineer's downside case is a default; an institution can set its own measure of a plausible overrun.
 - id: OBS_COMPSUPPORT_003
   question: Which events end the support?
   answer: choice
   options: [project_completion, financial_completion, commercial_operation_date, completion_certificate, dsra_funded, facility_repaid,
     other, unclear]
   many: true
-  assumption: The undertaking states when the support ends
-  flag_when: is unclear
+  assumption: The undertaking states when the support ends, and it does not end at the start of commercial operation
+  flag_when: is unclear or commercial_operation_date
   why: Where the end of the support is unclear, the giver can claim it has been released when the project runs into trouble,
-    which is when the support is needed.
+    which is when the support is needed. A release at the start of commercial operation comes before the project is proved
+    complete.
   look_in: [04.02.a, 02.02.g, 04.01.b]
   evidence:
     best: [guarantee_agreement, jv_agreement, facility_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: financial_completion means the project has met stated financial tests after it started to operate. dsra_funded means
-    the debt service reserve account is filled. A release at the start of commercial operation ends the support before the
-    plant has shown that it performs. Record any fixed end date.
+  if_unknown: Until the end of the support is known, the lender cannot tell whether it lasts until the project is proved
+    complete.
+  note: Choose each event that ends the support on its own. Where it ends only once several events have all occurred, choose
+    the last of them and say so in the reason. financial_completion means the project has met stated financial tests after
+    it started to operate. dsra_funded means the debt service reserve account is filled. A release at the start of commercial
+    operation ends the support before the plant has shown that it performs. Choose other for a fixed end date, and record
+    the date; other opens OBS_COMPSUPPORT_007.
+- id: OBS_COMPSUPPORT_007
+  question: Does every fixed end date of the support fall after the latest date by which the loan requires the project to
+    be complete?
+  answer: yes_no
+  assumption: No fixed end date releases the support while the loan still allows the project to be incomplete
+  disproved_by: 'no'
+  why: Support that lapses on a date can end while the project is still late or over budget, which is when it is needed.
+  when:
+  - {check: OBS_COMPSUPPORT_003, is: other}
+  look_in: [04.02.a, 04.01.b, 05.01.a]
+  evidence:
+    best: [guarantee_agreement, jv_agreement, facility_agreement]
+    supporting: [technical_feasibility, term_sheet, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  ask: Is every date on which the support ends by itself later than the date by which the loan requires the project to be
+    complete?
+  if_unknown: Support with a fixed end date that has not been compared with the completion date may lapse before the project
+    is complete.
+  note: Compare the date with the completion longstop date in the facility agreement; where there is none, with the latest
+    completion date in the independent engineer's downside case. A date on or before it is a no. Where other records an
+    event and not a date, answer yes. Record both dates.
 - id: OBS_COMPSUPPORT_004
   question: What proof does the undertaking require before the support is released?
   answer: choice
@@ -80,8 +117,11 @@ checks:
     best: [guarantee_agreement, jv_agreement, facility_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
-  note: Choose every proof that is required. completion_certificate means a certificate signed by the project, its builder
-    or its sponsor.
+  if_unknown: Until the proof is known, the lender cannot tell whether the supported party can end the support on its own
+    word.
+  note: Choose every proof that is required. Where the undertaking accepts any one of several proofs, choose only the weakest
+    of them, since that one is enough to release the support. completion_certificate means a certificate signed by the project,
+    its builder or its sponsor.
 - id: OBS_COMPSUPPORT_005
   question: Could the lender itself enforce the undertaking against its giver (it is signed, the lender is a party to it
     or holds it by assignment, and counsel confirms that it binds the giver)?
