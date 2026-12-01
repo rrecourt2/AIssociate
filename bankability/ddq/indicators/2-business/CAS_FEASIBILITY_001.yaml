@@ -3,6 +3,8 @@ title: Feasibility
 pillar: business
 claim: The project can be built on its site for the estimated cost and run as planned, with technology that already works
   at this scale.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [financed_project]
 matters_more_when:
@@ -59,6 +61,8 @@ checks:
     supporting: [company_record, public_source, press_article]
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Where is this technology already running commercially at a similar size? Since when, and who can confirm how it performs?
+  if_unknown: Whether the plant will perform as designed rests on the supplier's word until a plant like it is shown to
+    run commercially at this scale.
   note: 'A pilot plant, a demonstration unit or the first plant of its kind is a no. So is a known technology used at several
     times its largest size so far, or with a feedstock or in a climate it has not run in. The supplier''s own list of references
     is the supplier''s word. For a power plant, answer for the chosen model of the main generating equipment, not for its
@@ -78,9 +82,13 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Are the rights of way to the site and the connections to water and transport signed? Please share the agreements,
     with the date on which each ends.
+  if_unknown: The project may not be able to reach its site, or to run once built, until each right and connection is shown
+    to be signed.
   note: An option, a letter of intent or an application that is still pending is a no until it is signed or granted. Say
-    which right is missing. The land itself is asked under OBS_LAND_001, and the grid connection of a power project under
-    OBS_EGEN_003.
+    which right is missing. The set is every right of way to the site and every connection to water and transport that the
+    design of the project needs to build and run it. A yes needs each of them examined, and the reason names those examined
+    and the date on which each ends. One that is missing or ends before the final maturity is a no. The land itself is asked
+    under OBS_LAND_001, and the grid connection of a power project under OBS_EGEN_003.
   leads_to:
   - {indicator: CAS_LAND_SUPPLY_CHAIN_001, is: false, reason: A right of way that is not yet secured may still have to be
       acquired from people who live on the land or use it}
@@ -95,8 +103,11 @@ checks:
     best: [epc_contract, technical_feasibility]
     supporting: [investment_plan, financial_model, company_record]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the contracts or bids are seen, the estimated cost is the sponsor's own figure, and an overrun has no
+    known limit.
   note: Both parts must hold for a yes. Indicative quotes, price lists and the sponsor's own figures do not fix a cost.
-    "The larger part" is a guide. Record the contingency as a share of the cost that is not fixed.
+    "The larger part" is a guide. Record the share of the cost that is fixed, with the contracts or bids that fix it, and
+    the contingency as a share of the cost that is not fixed.
   leads_to:
   - {indicator: CAS_ENERGY_CONSTRUCTION_001, is: false, reason: A cost that is not fixed has to be met from committed funding
       or from support for overruns}
@@ -129,6 +140,8 @@ checks:
     best: [technical_feasibility, consultant_report]
     supporting: [company_record, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: A technical risk may be left for the project to bear alone, with nothing in the cost or the schedule to absorb
+    it.
   note: Examples are ground that has not been surveyed, equipment with no reference at this size, a resource or a feedstock
     that has not been measured, or a single route for delivery. Name each open risk. A study that names no risk at all has
     not looked.
@@ -147,6 +160,8 @@ checks:
     supporting: [technical_feasibility, company_record]
     stated: [correspondence, call, analyst_note]
   note: A warranty is worth what its giver can pay. A young technology company with little capital does not carry this risk,
-    whatever it signs. Two years is a guide. Performance at handover is asked under OBS_ECON_003.
+    whatever it signs. Two years is a guide. Performance at handover is asked under OBS_ECON_003. Once it holds, the risk
+    of the technology passes to the supplier, and its ability to pay becomes what counts. CAS_BUILDER_OPERATOR_001 examines
+    it where the supplier also builds or runs the plant. The answer to OBS_FEAS_002 stays as it is.
   leads_to:
   - {indicator: CAS_BUILDER_OPERATOR_001, is: true, reason: The warranty is worth what the supplier behind it can pay}
