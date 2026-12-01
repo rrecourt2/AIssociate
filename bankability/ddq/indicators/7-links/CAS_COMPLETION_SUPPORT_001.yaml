@@ -56,7 +56,7 @@ checks:
     would leave unfunded.
   note: Record the cap, the overrun it was measured against and the date of the case it comes from. Where no independent
     downside case exists, set the cap against the contingency in the budget. A cap smaller than that contingency adds little.
-    The independent engineer's downside case is a default; an institution can set its own measure of a plausible overrun.
+    The independent engineer's downside case is a guide; an institution can set its own measure of a plausible overrun.
 - id: OBS_COMPSUPPORT_003
   question: Which events end the support?
   answer: choice

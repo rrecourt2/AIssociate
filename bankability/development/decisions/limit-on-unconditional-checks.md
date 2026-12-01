@@ -15,7 +15,7 @@ At most 220 checks of the common list carry no condition, so that the list grows
 
 **Proposed, for the owner to confirm.** Put forward on 29 November 2026.
 
-**Where it stands.** 205 of the 551 checks are asked of every deal. The paper calls that baseline screening, and gives two reasons for any other check to apply: what is discovered, and what a requirement calls for (paper, section 3 and Annex A.1).
+**Where it stands.** 199 of the 640 checks are asked of every deal, in version 5.0.0. The paper calls that baseline screening, and gives two reasons for any other check to apply: what is discovered, and what a requirement calls for (paper, section 3 and Annex A.1).
 
 **What it gives.** At 1,200 checks, more than four in five would be conditional.
 

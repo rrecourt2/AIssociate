@@ -4,7 +4,7 @@ Bankability says what to investigate on a deal, how what is learned is represent
 
 Its list of checks is the Bankability DDQ, an adjustable list of due diligence checks. The tool, the guide and the files here call it the standard. It says what a deal folder holds and what must be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
 
-Version 5.0.0 holds 73 indicators with 640 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
+Version 5.0.0 holds 72 indicators with 640 checks in nine pillars, a data room of 10 folders with 64 slots, and 82 kinds of source.
 
 - [FRAMEWORK.md](FRAMEWORK.md) explains how the standard is organised, and why. Read it first.
 - [CHANGES.md](CHANGES.md) lists what changed: after trials on three real companies, and from the first Bankability's standard.
@@ -55,7 +55,7 @@ An indicator is one claim: what the lender relies on, in a sentence that can tur
 | `id`, `title` | The ID never changes and is never used again for something else. |
 | `pillar` | The pillar it belongs to. |
 | `claim` | What the lender relies on, in one sentence of at most about 40 words. |
-| `type`, `basis` | The type of the claim: `necessary`, a state of fact or law that must hold; `robustness`, what a shock, a price, a forecast or the loss of something relied on would do; or `outcome`, a dated target that can be measured. And what its tests rest on: `observed`, or `modelled` under assumptions. A topic that only discovers has neither. |
+| `type`, `basis` | The type of the claim: `necessary`, a state of fact or law that must hold; `robustness`, what a shock, a price, a forecast or the loss of something relied on would do; or `outcome`, a dated target that can be measured. And what its tests rest on: `observed`, or `modelled` under assumptions. Every claim in version 5.0.0 has both. |
 | `due_by` | The stage its checks are ideally answered by. A target, not a gate. |
 | `applies_to` | Who or what it is asked about: `deal`, a role such as `borrower` or `financed_project`, a kind of subject such as `facility`, or a kind of link such as `guarantees`. |
 | `applies_when` | Optional. It applies only when discovery has given one of these answers. Until that is known its checks show as waiting. An answer recorded meanwhile still counts. |
@@ -72,7 +72,7 @@ A check has one of four jobs.
 - A **test** can disprove the claim. It has an `assumption`, and `disproved_by` or `flag_when`.
 - A **mitigant** is asked once a signal or a test that it names has gone against its assumption. It has `mitigant: true`.
 
-A check is a signal only where three things hold. With the wrong answer, the claim can still be true. The indicator holds a test that the signal opens, and whose favourable answer shows that this very exposure does not break the claim. And a lender can answer that test: from figures the list asks for, from documents, or from a model that the borrower or the lender usually has by then. Where one of these fails, the check stays a test of the claim: an exposure that nobody can test further is, for the lender, a finding against the claim. Version 5.0.0 holds 87 signals. `OBS_FX_008` with `OBS_FX_009` is the model: debt in a currency the party does not earn calls for the test of a fall of that currency.
+A check is a signal only where three things hold. With the wrong answer, the claim can still be true. The indicator holds a test that the signal opens, and whose favourable answer shows that this very exposure does not break the claim. And a lender can answer that test: from figures the list asks for, from documents, or from a model that the borrower or the lender usually has by then. Where one of these fails, the check stays a test of the claim: an exposure that nobody can test further is, for the lender, a finding against the claim. Version 5.0.0 holds 88 signals. `OBS_FX_008` with `OBS_FX_009` is the model: debt in a currency the party does not earn calls for the test of a fall of that currency.
 
 | Field | Meaning |
 |---|---|
@@ -112,7 +112,7 @@ This checks the standard and writes `aissociate/standard.json`, the one file the
 
 It also keeps [the development wiki](development/README.md) in step: it makes a page for an indicator that has none, writes on each such page what the standard holds, writes the contents page, and reports a page that names an indicator or a check the standard does not hold.
 
-It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a signal names no test of its own indicator or a test that does not open on it, a claim with a type has no test of the claim, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
+It refuses a standard in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a signal names no test of its own indicator or a test that does not open on it, a type comes without a basis, a claim with a type has no test of the claim, a condition names an answer the check cannot have, a link counts for a kind of subject that does not exist, or a kind of subject is asked only an indicator that does not exist.
 
 ```bash
 python3 bankability/build.py --site site
@@ -146,7 +146,7 @@ An institution or a deal does not edit these files. It adjusts the standard in i
 
 ## Limits
 
-The common list holds at most 1,200 checks in at most 100 claims. It holds 640 in 73 today. An institution's own checks and a deal's own checks do not count.
+The common list holds at most 1,200 checks in at most 100 claims. It holds 640 in 72 today. An institution's own checks and a deal's own checks do not count.
 
 It grows by conditional checks: at most 220 checks carry no condition, and 199 do today. A check is conditional when it has a `when` or its indicator has an `applies_when`. The limit of 220 is proposed, and not yet confirmed.
 

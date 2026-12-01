@@ -11,7 +11,7 @@ Every change that the rebuild of version 5.0.0 made to the claims and checks of 
 
 ## What we know
 
-**In numbers.** The list went from 551 checks in 70 claims to 640 in 73: 147 questions, 87 signals, 347 tests and 59 mitigants. 89 checks are new, 83 tests became risk signals, 11 mitigants became tests of their claim, and 7 checks moved to another claim with their ID. 281 more checks kept their question and their job and gained a clearer note, a reason, or what not knowing means. No check was removed. 40 claims are necessary conditions, 32 are robustness claims and 1 is an outcome target. How it was done: [the list is rebuilt from the wiki](../decisions/the-list-is-rebuilt-from-the-wiki.md).
+**In numbers.** The list went from 551 checks in 70 claims to 640 in 72: 147 questions, 88 signals, 346 tests and 59 mitigants. 89 checks are new, 84 tests became risk signals, 11 mitigants became tests of their claim, and 3 checks moved to another claim with their ID. 280 more checks kept their question and their job and gained a clearer note, a reason, or what not knowing means. No check was removed. 40 claims are necessary conditions, 31 are robustness claims and 1 is an outcome target. How it was done: [the list is rebuilt from the wiki](../decisions/the-list-is-rebuilt-from-the-wiki.md).
 
 **How to read it.** Each claim has one paragraph and a line for each check that is new, changed its job, moved, or changed its condition or its question. The reason is the one the AI assistant gave, and the second reader's where the two differed. A check that only gained a clearer note is counted and not listed: the file has it.
 
@@ -360,18 +360,15 @@ Every change that the rebuild of version 5.0.0 made to the claims and checks of 
 
 - OBS_CONT_009: new question. The yes/no of OBS_CONT_005 hides how long the tail is; the contract and the term sheet that answer OBS_CONT_005 give both dates anyway (Annex A.1 rule 6), and no other check asks it.
 
-**[Cash up from the company](../claims/CAS_GROUP_CASH_001.md)** (CAS_GROUP_CASH_001). A new claim. A robustness claim, modelled. 6 checks: 1 question, 2 signals, 2 tests, 1 mitigant.
+**[Owner and group](../claims/CAS_GROUP_LINK_001.md)** (CAS_GROUP_LINK_001). A robustness claim, observed. 16 checks, 14 before: 4 questions, 3 signals, 7 tests, 2 mitigants. 6 other checks with a clearer note, reason or meaning of unknown.
 
-- OBS_GROUP_006: moved here from CAS_GROUP_LINK_001. A block on payments up to the owner is a claim test of cash coming up; ID and all fields kept.
-- OBS_GROUP_007: moved here from CAS_GROUP_LINK_001, from test to signal. Signal of lenders of the company ranking first, moved with OBS_GROUP_013, the test it names; ID and all fields kept.
-- OBS_GROUP_010: moved here from CAS_GROUP_LINK_001, from test to signal. Signal of an owner whose debt needs the company's cash, moved with OBS_GROUP_013, the test it names; still asked of every owner tie as before.
+- OBS_GROUP_006: from test to signal. A block on payments up to the owner is a claim test of cash coming up; ID and all fields kept.
+- OBS_GROUP_007: from test to signal. Signal of lenders of the company ranking first, moved with OBS_GROUP_013, the test it names; ID and all fields kept.
+- OBS_GROUP_010: from test to signal. Signal of an owner whose debt needs the company's cash, moved with OBS_GROUP_013, the test it names; still asked of every owner tie as before.
 - OBS_GROUP_013: new test. The weak-year test that decides the claim; its when still names OBS_GROUP_007 and OBS_GROUP_010, now in the same indicator.
 - OBS_GROUP_014: new question. The margin of OBS_GROUP_013 goes with its test.
-- OBS_GROUP_MIT_002: moved here from CAS_GROUP_LINK_001, its condition changed. A direct claim on the company answers OBS_GROUP_006, OBS_GROUP_007 and OBS_GROUP_013, all now here.
-
-**[Owner and group](../claims/CAS_GROUP_LINK_001.md)** (CAS_GROUP_LINK_001). A robustness claim, observed. 10 checks, 14 before: 3 questions, 6 tests, 1 mitigant. 7 other checks with a clearer note, reason or meaning of unknown.
-
-- The claim is reworded. It read: "The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost."
+- OBS_GROUP_MIT_001: its condition changed. It answers the signal OBS_GROUP_010, so its condition names the test that signal calls for; its note now says for whom it is a remedy.
+- OBS_GROUP_MIT_002: its condition changed. A direct claim on the company answers OBS_GROUP_006, OBS_GROUP_007 and OBS_GROUP_013, all now here.
 
 **[The guarantee](../claims/CAS_GUARANTEE_001.md)** (CAS_GUARANTEE_001). A necessary condition, observed. 9 checks, 9 before: 1 question, 7 tests, 1 mitigant. 9 other checks with a clearer note, reason or meaning of unknown.
 

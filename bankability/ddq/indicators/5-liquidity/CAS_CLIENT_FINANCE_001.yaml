@@ -9,6 +9,8 @@ due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
 - {check: OBS_ACTIVITY_001, is: finances_customers_or_suppliers}
+- {check: OBS_ACTIVITY_001, is: farm_produce}
+- {check: OBS_SECTOR_002, is: agribusiness}
 matters_more_when:
 - {check: OBS_SECTOR_002, is: agribusiness, reason: 'Advances to farmers come back from a single harvest, and a bad season
     stops many of them at once'}
@@ -47,9 +49,10 @@ checks:
     of the group are read under CAS_RELATED_PARTY_001; a related party that is also a customer or a supplier counts here
     as well. Take the highest month-end from the monthly figures, not the year-end balance, which in a seasonal business
     can be near its lowest, and say which month it was. Tangible equity is equity less goodwill and other intangible assets,
-    at the latest balance sheet date. Where it is nil or below nil, any book is large against it, so answer 100 and say
-    why in the reason. A quarter is a guide. Where the share stays below it, record the amount, the month and the equity
-    it was measured against.
+    at the latest balance sheet date. Where the party lent and advanced nothing in the twelve months, answer 0 and name
+    in the reason the notes of the accounts and the monthly figures that were read. Where tangible equity is nil or below
+    nil, any book is large against it, so answer 100 and say why in the reason. A quarter is a guide. Where the share stays
+    below it, record the amount, the month and the equity it was measured against.
 - id: OBS_WC_009
   question: Does the party's balance sheet carry advances paid to suppliers, farmers or contractors that are still outstanding
     more than one season, or one normal delivery cycle, after they were paid, with neither the goods delivered nor the money
@@ -103,8 +106,9 @@ checks:
     for goods is due at the end of the delivery season agreed, so an advance that OBS_WC_009 finds outstanding after a season
     counts here too. Count as rescheduled a loan given a new date, a grace period or a new loan to repay the old one after
     it fell behind. Record how much of the share is provided for. Record the share for each of the last three years or seasons
-    where the records allow, since OBS_CLIENTFIN_005 takes the worst. A tenth is a guide. Where the share stays below it,
-    record the amount and the book it was measured against.
+    where the records allow, since OBS_CLIENTFIN_005 takes the worst. Where OBS_CLIENTFIN_001 found no loans or advances,
+    answer 0 and say so. A tenth is a guide. Where the share stays below it, record the amount and the book it was measured
+    against.
 - id: OBS_CLIENTFIN_003
   question: Does any one borrower, or group of linked borrowers (such as the members of one cooperative or the companies
     of one group), owe the party more than about a tenth of its tangible equity in loans and advances?
@@ -129,8 +133,9 @@ checks:
     Treat as one borrower those that would fail together, such as the members of a cooperative or a farmers' group that
     are jointly liable or sell through one channel, the companies of one group, and dealers that one person owns. Where
     farmers borrow through a cooperative or an aggregator that repays the party, that cooperative or aggregator is the borrower.
-    A no needs the whole list by borrower read, and the reason names the list and its date. Whatever the answer, record
-    the largest amount and the borrower it is owed by, since OBS_CLIENTFIN_005 takes the largest as paying nothing.
+    A no needs the whole list by borrower read, and the reason names the list and its date. Where OBS_CLIENTFIN_001 found
+    no loans or advances, the answer is no and the reason says so. Whatever the answer, record the largest amount and the
+    borrower it is owed by, since OBS_CLIENTFIN_005 takes the largest as paying nothing.
 - id: OBS_CLIENTFIN_005
   question: If, over the next twelve months, the party's loans and advances came back no faster and no fuller than in its
     worst year or season of the last three, and its largest borrower or linked group paid nothing, would the party still

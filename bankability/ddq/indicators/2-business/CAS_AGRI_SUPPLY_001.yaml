@@ -192,19 +192,17 @@ checks:
     the first full year of the base case for a business without a full year of trading. Where contracted or financed farmers
     sold elsewhere (OBS_AGRI_002) and the party now buys a larger share from farmers it does not control (OBS_AGRI_001)
     than it did then, cut the intake by their worst shortfall instead where that is deeper. Take the advances from the records
-    asked under OBS_WC_009, in CAS_CLIENT_FINANCE_001, which is asked where OBS_ACTIVITY_001 records that the party finances
-    its suppliers. Where it is not asked and the party advances money to farmers, ask for the advances by farmer and date
-    paid. Carry the fixed costs in full. Set the cash flow against the debt service of the first full year of repayment,
-    this loan included. Count only cash that is free to use and facilities that are committed and can be drawn in those
-    months. Use the prices and costs of that season where the party's records give them, and otherwise those of the last
-    full year, and say which. Read the cash month by month through the months that OBS_AGRI_009 names, not only for the
-    year. Count no insurance payment here. OBS_AGRI_MIT_001 asks about the protections, and the case is then run again with
-    them. Where the downside case of OBS_PROJ_006 already cuts the intake this far, that case can answer this one. Record
-    the case in the reason or in the file it rests on, with the season, the fall, the cash flow and the debt service, the
-    spreadsheet or model with its version, and the date. If no such case has been run, the check stays open, whatever the
-    party says it would do. The test does not wait for the terms of the loan. If the answer already goes against the assumption
-    on the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms
-    are known.
+    asked under OBS_WC_009, in CAS_CLIENT_FINANCE_001, which is asked of every party this claim is asked of. Carry the fixed
+    costs in full. Set the cash flow against the debt service of the first full year of repayment, this loan included. Count
+    only cash that is free to use and facilities that are committed and can be drawn in those months. Use the prices and
+    costs of that season where the party's records give them, and otherwise those of the last full year, and say which.
+    Read the cash month by month through the months that OBS_AGRI_009 names, not only for the year. Count no insurance payment
+    here. OBS_AGRI_MIT_001 asks about the protections, and the case is then run again with them. Where the downside case
+    of OBS_PROJ_006 already cuts the intake this far, that case can answer this one. Record the case in the reason or in
+    the file it rests on, with the season, the fall, the cash flow and the debt service, the spreadsheet or model with its
+    version, and the date. If no such case has been run, the check stays open, whatever the party says it would do. The
+    test does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party
+    owes today, record it now and say that it is before the new loan. Answer again when the terms are known.
   leads_to:
   - {indicator: CAS_TERM_SHEET_001, is: false, reason: 'The amount, the repayment profile and the dates of the loan can
       still be set to the season'}

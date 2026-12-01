@@ -23,7 +23,7 @@ A check of the list can be a risk signal. An answer against its assumption shows
 
 **Why the conditions.** A trial run of the rebuild made a past default of a manager a signal and pointed it at a test that is asked of every deal. That test had been answered before, so the default no longer showed at all. A test that opens on the signal cannot have been answered without it. And an exposure that nobody can test further is, for the lender, a finding against the claim.
 
-**Where it stands.** Version 5.0.0 holds 87 signals. Before the rebuild, the pages of the claims read 226 of the 365 tests as risk signals. Most of those stay tests of their claim, because no test could be named that meets the conditions. Each page says which, and why.
+**Where it stands.** Version 5.0.0 holds 88 signals. Before the rebuild, the pages of the claims read 226 of the 365 tests as risk signals. Most of those stay tests of their claim, because no test could be named that meets the conditions. Each page says which, and why.
 
 **Rejected.** A sixth state "exposed" for a claim: an analyst reads exposure as the amount lent, and one idea would have had four names. Working out from `when` which test settles a signal: the signal names it. Marking every test that reads as a signal: most have no test that settles them, and their claims could then never be challenged.
 

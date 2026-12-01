@@ -401,11 +401,13 @@ class Deal(unittest.TestCase):
         off = [dict(row, state="off") if row["check"] == "OBS_FX_009" else row for row in rows]  # where the test it names is not asked,
         self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(off, memory, std)}["CAS_FX_001", "P-001"]["against"],
                          ["OBS_FX_008"])  # the answer goes against the claim, as that of any test does
+        parked = [dict(row, state="parked") if row["check"] == "OBS_FX_009" else row for row in rows]  # but a test put off "not now"
+        self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(parked, memory, std)}["CAS_FX_001", "P-001"]["signals"],
+                         ["OBS_FX_008"])  # is still to be asked: the signal stays a signal
         lines = pages.claim_lines([currency, found["CAS_COST_001", "P-001"]], memory, std)  # what goes against a claim comes first
         both = pages.claim_lines([dict(currency, signals=["OBS_FX_008", "OBS_FX_INPUT_001"])], memory, std)  # two signals: one line
         self.assertIn("- **Risk signals:** Currency risk (Cedar Foods Ltd). 2 answers go against their assumptions: [OBS_FX_008], "
                       "[OBS_FX_INPUT_001]. That shows exposures, not that the claim fails. To test: ", both[0])
-        self.assertIn("Under a risk signal: 1.", both[-1])
         self.assertEqual([line[4:line.index(":")] for line in lines[:3]], ["Challenged", "Risk signal", "Look again"])
         self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "not tested")  # it rests on the seller's word
         self.assertEqual(assess.view(found.values(), std)["cash_flow"][0], 1)  # one challenged claim in that pillar: the margin fell
@@ -427,6 +429,8 @@ class Deal(unittest.TestCase):
         self.assertEqual(len(again()), 1)
         self.assertEqual((assess.differs(std["checks"]["OBS_DS_002"], 1300, 1296), assess.differs(std["checks"]["OBS_REV_004"], 4, -2)),
                          (False, True))  # a figure made more precise differs in nothing, unless it crosses the reference point of a test
+        self.assertFalse(assess.differs(std["checks"]["OBS_ACTIVITY_001"], ["none", "farm_produce"], ["farm_produce", "none"]))  # nor
+        # the same options in another order
         memory["facts"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
         self.assertIn("F-005 from S-001 was contradicted by F-008 from S-002. Read again what else rests on S-001: F-007", again())
         memory["facts"]["F-007"]["rev"] = 9  # the claim is to look at again until its fact from the teaser is sent again

@@ -114,7 +114,12 @@ def differs(check, one, other):
     not. For a yes/no or a choice: the values differ. A figure or a text that is only made more precise differs in nothing."""
     if "assumption" in check:
         return against(check, one) != against(check, other)
-    return check["answer"] in ("yes_no", "choice") and one != other
+    return check["answer"] in ("yes_no", "choice") and options(one) != options(other)
+
+
+def options(value):
+    """An answer as it is compared: the options of a choice that takes several, in any order."""
+    return sorted(value, key=str) if isinstance(value, list) else value
 
 
 def meets(rule, value):
@@ -146,7 +151,7 @@ def answered_row(row, check, given, memory, std, today):
     facts = [memory["facts"][fid] for fid, _ in given]
     values = [value for _, value in given]
     row.update(facts=[fid for fid, _ in given], value=values[0])
-    if any(fact["state"] == "disputed" for fact in facts) or any(value != values[0] for value in values):
+    if any(fact["state"] == "disputed" for fact in facts) or any(options(value) != options(values[0]) for value in values):
         row["state"] = "contested"
         return
     row["state"] = "answered"
@@ -281,7 +286,7 @@ def claims(rows, memory, std):
             claim["actions"].append(row["action"])
         claim["asked"] += test and not check.get("mitigant")  # every test of the claim, also one that waits for an answer
         named = [by_key.get((tid, row["for"]), {}) for tid in as_list(check.get("tested_by"))]  # the tests a signal names, where
-        named = [one for one in named if one.get("state") in ("open", "waiting", "answered", "contested")]  # they are asked
+        named = [one for one in named if one.get("state") in ("open", "waiting", "answered", "contested", "parked")]  # they are asked, or later
         if check.get("mitigant"):
             if answered or row["state"] == "open":
                 claim["mitigants"][row["check"]] = ("fails" if row["against"] else "holds") if answered else "not known"

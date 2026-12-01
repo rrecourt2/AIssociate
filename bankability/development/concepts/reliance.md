@@ -31,7 +31,7 @@ Reliance is what repayment of the loan rests on: a first way out and a second, e
 
 - The list starts from repayment of a loan. The paper also names return, recovery and development objectives. See [objective](objective.md).
 - Project checks are asked only of the project the loan `finances`. Another project on the same cash flow is described, not checked (`FRAMEWORK.md`, section 4).
-- A guarantor that lives on the borrower's dividends is tested inside `OBS_GTOR_005`. That reliance is not a [link](role-and-link.md).
+- A guarantor that lives on the borrower's dividends is a risk signal, `OBS_GTOR_005`, settled by `OBS_GTOR_010` (CHANGES.md, version 5.0.0). That reliance is not a [link](role-and-link.md).
 - Proposal: give an invented deal a second project the loan does not pay for, and see which checks reach it.
 
 ## Sources

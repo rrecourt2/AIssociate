@@ -125,26 +125,28 @@ checks:
     stated: [business_plan, executive_summary, call, analyst_note]
   ask: Besides your main business, do you lend to or pay in advance your customers, farmers, dealers or suppliers? Do you
     sell electricity, or grow, buy, process or trade farm produce? Does the loan pay for any of these?
-  if_unknown: Until it is answered, the checks on financing given to customers and suppliers are not asked, and neither
-    are the power and farm-produce checks for a business whose sector is another.
+  if_unknown: Until it is answered, the checks on financing given to customers and suppliers are asked only of an agribusiness,
+    and the power and farm-produce checks are not asked of a business whose sector is another.
   note: 'Choose each option that holds. finances_customers_or_suppliers: the party lends to, or pays in advance, its customers,
     farmers, dealers or suppliers as a regular practice, whatever the amount. That covers loans, inputs supplied on credit
     to be repaid from a harvest, sales on instalment or on terms longer than the ordinary trade credit of the sector, and
     advances for more than about one month of deliveries, the guide of OBS_SUPPLIER_005. Ordinary trade credit does not
-    count. OBS_CLIENTFIN_001 then measures the book. For a financial institution lending is its business, examined under
-    CAS_FI_PORTFOLIO_001, so this option is not for it. power_for_sale: the party generates electricity and sells it to
-    the grid or to another buyer, or the loan pays for a plant that will. Power the party uses itself does not count. farm_produce:
-    the party grows, buys, processes or trades crops, livestock, fish or timber. Count power or farm produce where it brings
-    more than about a tenth of revenue or of profit, where produce bought is more than about a tenth of the cost of inputs,
-    or where the loan pays for it. A tenth is a guide to what matters, as in OBS_FX_008 and OBS_WC_005, and an institution
-    can set its own. An activity already recorded as the sector in OBS_SECTOR_002 may be chosen here too; it opens nothing
-    more. The power checks are asked of the project that the loan finances, whatever it is. So where the loan finances a
-    project other than the plant that sells power, such as a new processing line, do not choose power_for_sale: the power
-    checks would be asked of that project. Say instead in the reason which plant sells power and how much, since the list
-    has no power checks for a plant the loan does not finance. none is recorded only once the documents have been read for
-    each option: the description of OBS_BUSINESS_MODEL_001, the notes of the latest audited accounts on revenue by segment,
-    on trade and other receivables, on advances and prepayments and on loans given, and the use of the proceeds of the loan.
-    The reason names what was read and its date.'
+    count. For this option the scale that matters is not judged here: OBS_CLIENTFIN_001 measures the book against the party''s
+    equity, so choose it for any regular practice. For a financial institution lending is its business, examined under CAS_FI_PORTFOLIO_001,
+    so this option is not for it. power_for_sale: the party generates electricity and sells it to the grid or to another
+    buyer, or the loan pays for a plant that will. Power the party uses itself does not count. farm_produce: the party grows,
+    buys, processes or trades crops, livestock, fish or timber. Count power or farm produce where it brings more than about
+    a tenth of revenue or of profit, where produce bought is more than about a tenth of the cost of inputs, or where the
+    loan pays for it. A tenth is a guide to what matters, as in OBS_FX_008 and OBS_WC_005, and an institution can set its
+    own. An activity already recorded as the sector in OBS_SECTOR_002 may be chosen here too; it opens nothing more. The
+    power checks are asked of the project that the loan finances, whatever it is. So where the loan finances a project other
+    than the plant that sells power, such as a new processing line, do not choose power_for_sale: the power checks would
+    be asked of that project. Say instead in the reason which plant sells power and how much, since the list has no power
+    checks for a plant the loan does not finance. none is recorded only once the documents have been read for each option:
+    the description of OBS_BUSINESS_MODEL_001, the notes of the latest audited accounts on revenue by segment, on trade
+    and other receivables, on advances and prepayments and on loans given, and the use of the proceeds of the loan. The
+    reason names what was read and its date. An option left out means that what was read does not show it: answer again
+    when a later document does.'
 - id: OBS_SECTOR_CONFIRM_003
   question: Is the largest revenue line in the latest audited accounts the activity that the business is described as?
   answer: yes_no

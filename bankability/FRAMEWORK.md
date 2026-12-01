@@ -62,8 +62,8 @@ The order is the order of a credit analysis: the deal, then each party from its 
 | 2 | Business | Party | Customers, inputs, operations and assets |
 | 3 | People and governance | Party | Owners and control, integrity, board and controls, management |
 | 4 | Cash flow and debt | Party | The accounts, profitability, cash flow against debt service, existing debt |
-| 5 | Liquidity and financial risks | Party | Liquidity and working capital, currency, interest rate and price risk |
-| 6 | Environmental, social and impact | Party and deal | E&S risk and its management, land and supply chain, impact and additionality |
+| 5 | Liquidity and financial risks | Party | Liquidity and working capital, credit given to customers and suppliers, currency, interest rate and price risk |
+| 6 | Environmental, social and impact | Party and deal | E&S risk and its management, land and supply chain, impact and additionality, development outcomes |
 | 7 | Links | Link | Guarantee, group, key customer, key supplier, builder and operator, other lenders |
 | 8 | The facility | Facility | Terms, covenants, security, legal standing, conditions |
 
@@ -79,7 +79,7 @@ An indicator is one claim: **what the lender relies on**, in one sentence that c
 
 Because every claim says what the lender relies on, a claim that is disproved is always bad news.
 
-There are 73 claims. People and assistants work from them. The checks are the detail behind a claim.
+There are 72 claims. People and assistants work from them. The checks are the detail behind a claim.
 
 A claim has a type. A **necessary condition** is a state of fact or law that must hold: no party is under sanctions, the borrower may lawfully sign. If it is false, the deal cannot go ahead as specified unless the condition changes. A **robustness claim** says what a shock, a price, a forecast or the loss of something relied on would do. A failure shows how the deal might fail, and does not by itself rule it out. An **outcome target** is a dated target that can be measured. A claim also has a basis: its tests rest on what is observed, or on a model under assumptions.
 
@@ -110,7 +110,7 @@ There are no scores and no weights. What matters is stated with its reason.
 
 Discovery is the first pillar and it never quite ends.
 
-- **It opens what applies.** The first question is what kind of credit this is: an operating business, a single project, a financial institution or a fund. The answer decides which view of a party applies. The sector then switches on what belongs to it, such as the checks for a power project or an agribusiness. Until discovery has answered, those checks wait. If one party is of another kind than the rest of the deal, the answer is recorded for that party alone.
+- **It opens what applies.** The first question is what kind of credit this is: an operating business, a single project, a financial institution or a fund. The answer decides which view of a party applies. The sector then switches on what belongs to it, such as the checks for a power project or an agribusiness, and so does what else the business does at a scale that matters, such as lending to its customers. Until discovery has answered, those checks wait. If one party is of another kind than the rest of the deal, the answer is recorded for that party alone.
 - **It calls for structure.** Some answers mean that a party or a link must exist. "One customer buys a large share of revenue" calls for that customer and a `sells_to` link. If the structure lacks it, the tool says so. The link then brings its own checks. Where the analyst decides that nothing needs to be added, that decision is recorded with its reason, and the tool stops asking.
 - **It is provisional.** A discovery answer that rests on what someone said is marked until a document confirms it. A few checks exist only to cross-check an earlier answer.
 - **It walks the chain.** Each owner that is found is asked the same questions about its own owners, up to natural persons.

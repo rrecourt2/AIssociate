@@ -706,7 +706,7 @@ def upgrade(args):
             for answer in fact.get("answers", []) if answer["check"] not in std["checks"]]
     print("Answers that name a check that no longer exists. They stay in the facts and no longer count:\n- "
           + "\n- ".join(gone) if gone else "Every recorded answer still names a check of the standard.")
-    was, now = was["checks"], std["checks"]
+    older, was, now = was, was["checks"], std["checks"]
 
     def asked(check):  # what an answer depends on: not the evidence a check lists, nor the settled_by of a standard before 4.4.0
         return {key: value for key, value in check.items() if key not in ("settled_by", "ask_whom", "evidence")}
@@ -717,7 +717,8 @@ def upgrade(args):
             print(f"{title}: " + (f"{len(ids)} checks. `show <check>` has each." if len(ids) > 40 else ", ".join(
                 f"{cid} ({(now.get(cid) or was[cid])['indicator']})" for cid in sorted(ids)) + "."))
     counts = [cid for cid in now.keys() & was.keys() if any(now[cid].get(key) != was[cid].get(key) for key in (
-        "question", "answer", "options", "unit", "assumption", "disproved_by", "flag_when", "tested_by", "mitigant", "when", "applies_to", "indicator"))]
+        "question", "answer", "options", "unit", "assumption", "disproved_by", "flag_when", "tested_by", "mitigant", "when", "applies_to", "indicator"))
+        or any(std["by_id"][now[cid]["indicator"]].get(key) != older["by_id"][was[cid]["indicator"]].get(key) for key in ("applies_when", "applies_to"))]
     if counts:  # of the checks that changed, those to read again: the rest changed only in their guidance
         held = sorted({answer["check"] for fact in memory["facts"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])} & set(counts))
         print(f"In {len(counts)} of the checks that changed, what is asked, of whom, when, or what an answer means has changed. "

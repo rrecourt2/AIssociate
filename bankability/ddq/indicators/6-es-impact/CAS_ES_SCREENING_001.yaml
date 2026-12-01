@@ -180,5 +180,7 @@ checks:
     short of the standard. Where OBS_ES_003 flagged a setting, the assessment covers each flagged site and supply region,
     and the reason names them. A flagged site of the business is visited, not only reviewed from documents; the supply from
     a flagged region is traced supplier by supplier in CAS_LAND_SUPPLY_CHAIN_001. Whether the assessment is adequate is
-    a judgement by the lender's environmental and social specialist; record who made it and when. A yes shows that the risk
-    has been assessed against the lender's standard; the gaps it finds are tested in the indicators of each topic.
+    a judgement by the lender's environmental and social specialist; record who made it and when. While an assessment is
+    commissioned and not yet delivered, the check stays open. A no means that none will be made, or that the one delivered
+    leaves out a topic, a flagged site or a flagged region. A yes shows that the risk has been assessed against the lender's
+    standard; the gaps it finds are tested in the indicators of each topic.

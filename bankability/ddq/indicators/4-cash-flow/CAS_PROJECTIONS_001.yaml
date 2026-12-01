@@ -137,10 +137,10 @@ checks:
     use the worst that businesses of the same kind have seen and say which. Run the case with this facility drawn in full
     and with the existing debt. Run it to the final repayment of this loan. A case that stops earlier and misses a payment
     within its years is a no. One that misses none leaves the check open, and the reason names the years it did not reach.
-    The worst of five years is a default; an institution can set a deeper case of its own and say so. Record the case in
-    the reason or in the file it rests on, with the revenue, margin and timing assumed and the years they were taken from,
-    the cash flow and debt service in each year, the model or spreadsheet with its version, and the date. If no such case
-    has been run, the check stays open.
+    The worst of five years is a guide; an institution can set a deeper case of its own and say so. Record the case in the
+    reason or in the file it rests on, with the revenue, margin and timing assumed and the years they were taken from, the
+    cash flow and debt service in each year, the model or spreadsheet with its version, and the date. If no such case has
+    been run, the check stays open.
   leads_to:
   - {indicator: CAS_TERM_SHEET_001, is: false, reason: The amount and the profile of the loan can still be changed}
 - id: OBS_PROJ_007

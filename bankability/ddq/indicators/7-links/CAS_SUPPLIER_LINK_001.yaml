@@ -140,7 +140,7 @@ checks:
     against the time to approve a replacement and receive its first deliveries, as estimated for OBS_SUPPLIER_002. Answer
     stock, second_source or both only where they last at least that long, and neither where they do not. The time to replace
     is a judgement, so say who made it and from what, such as a market study, a consultant or the buyer's own past changes
-    of supplier. The default case is a complete stop from the date of the answer; an institution can set its own. Record
+    of supplier. The case, as a guide, is a complete stop from the date of the answer; an institution can set its own. Record
     the case, the days and the time to replace, their sources and the date.
 - id: OBS_SUPPLIER_006
   question: In the case of OBS_SUPPLIER_MIT_001, by how many days would the buyer's stock and its second supplier carry

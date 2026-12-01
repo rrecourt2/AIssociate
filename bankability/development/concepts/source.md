@@ -15,7 +15,7 @@ A source is a document, a call, an email or a note that facts come from. Its kin
 
 **In the list and the tool today.** `bankability/ontology/source-kinds.yaml` holds 82 kinds of source. 77 have a `slot` in the [data room](data-room.md) and fill all 64 slots. Five are internal and have none: `call`, `analyst_note`, `internal_memo`, `public_source` and `press_article`.
 
-Each check lists kinds under `best`, `supporting` and `stated`, and 549 of the 551 checks name a best kind. The tool gives an answer the strongest tier that holds the kind of a source behind it, or `unlisted`. An answer resting only on inferences drops from best to supporting (`aissociate/assess.py`, `answered_row`). [Evidence quality](evidence-quality.md) covers the rest.
+Each check lists kinds under `best`, `supporting` and `stated`, and 638 of the 640 checks name a best kind. The tool gives an answer the strongest tier that holds the kind of a source behind it, or `unlisted`. An answer resting only on inferences drops from best to supporting (`aissociate/assess.py`, `answered_row`). [Evidence quality](evidence-quality.md) covers the rest.
 
 A fact names one source. A source can name an `extract`, while `where` and the fingerprint stay the original's (`docs/design.md`, section 5.1).
 

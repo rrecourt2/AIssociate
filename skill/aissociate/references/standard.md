@@ -4,7 +4,7 @@
 
 ## Claims
 
-The standard holds 73 claims in nine pillars. An indicator is one claim: what the lender relies on, in a sentence that can turn out false. Its checks try to disprove it. Start from the claims: `show <deal> claims` lists every claim that applies, and `show <deal> <indicator>` prints one with all its checks.
+The standard holds 72 claims in nine pillars. An indicator is one claim: what the lender relies on, in a sentence that can turn out false. Its checks try to disprove it. Start from the claims: `show <deal> claims` lists every claim that applies, or waits on an answer that says whether it does, and `show <deal> <indicator>` prints one with all its checks.
 
 A **question** opens the topic or describes it. A **test** has an assumption, and one answer goes against it. A **signal** is written like a test, but an answer against its assumption shows an exposure and does not go against the claim: `status` lists it as a risk signal, with the test to answer next. A **mitigant** is asked once a signal or a test has gone against its assumption: what limits the damage.
 
@@ -39,7 +39,7 @@ An answer against a claim is believed whatever it rests on. A favourable answer 
 
 A check is asked about the opportunity, about whoever holds a role, about a subject of a kind, or about a link: see [recording](recording.md).
 
-- **The opportunity first.** The checks of the first pillar ask what is asked for, how the loan is repaid, who is in the deal and what kind of business it is. Answer them early: they decide which other checks apply. The kind of credit (`OBS_SECTOR_001`) and the sector (`OBS_SECTOR_002`) decide which checks apply, and go by where the profit comes from. If one party is of another kind than the rest, record the answer for that party with `"for"`.
+- **The opportunity first.** The checks of the first pillar ask what is asked for, how the loan is repaid, who is in the deal and what kind of business it is. Answer them early: they decide which other checks apply. The kind of credit (`OBS_SECTOR_001`) and the sector (`OBS_SECTOR_002`) decide which checks apply, and go by where the profit comes from. So does `OBS_ACTIVITY_001`, what else the business does at a scale that matters, whatever the sector. If one party is of another kind than the rest, record the answer for that party with `"for"`.
 - **Structure.** Some answers call for a party, a link, an asset, a project or a contract. `status` lists these under "Structure still open". Add what is missing, or record a decision that `covers` the check and says why nothing is needed, without an owner or a date. Name in `about` the subject whose answer it is.
 - **Opening questions.** The checks on terms, covenants and conditions wait until terms are on paper (`OBS_TS_011`), and the checks on security until it is known what is offered (`OBS_SECPKG_001`). Leave such a question open while its answer is not known. "None" is an answer only once that is settled, as for a loan that is to be unsecured.
 - **An asset, a contract and a customer** are examined when repayment depends on them. A question asks that first (`OBS_ASSET_007`, `OBS_CONT_001`, `OBS_OFFTAKER_001`).
@@ -69,7 +69,7 @@ In the browser view, buttons choose which states show: to answer, waiting, answe
 
 ```json
 {"do": "change", "target": "OBS_DEBT_008", "by": "assistant",
- "set": {"matters": "The debt schedule decides how much room is left for a new loan."},
+ "set": {"matters": "A waiver or a rescheduling in the last three years would change how the request is read."},
  "reason": "Marked as material for this deal."}
 ```
 
@@ -126,10 +126,10 @@ The tool refuses a `change` or a `switch_off` of what the institution has locked
 
 ## A newer standard, or an older folder
 
-`upgrade` puts the standard that comes with the tool into the deal folder. It moves the pages of an older wiki to the folders this version uses, and takes the records to the names the standard now uses. It prints the answers that name a check which no longer exists, and the checks that are new, gone and changed, and writes the pages again.
+`upgrade` puts the standard that comes with the tool into the deal folder. It moves the pages of an older wiki to the folders this version uses, and takes the records to the names the standard now uses. It prints the answers that name a check which no longer exists, and the checks that are new, gone and changed, or how many where there are more than 40, and writes the pages again.
 
 - Such an answer no longer counts. Look at the new checks of the same indicator. Where the fact decides one, add that answer to the fact. Where none fits, send the fact's `id` with its `answers` without the old one.
-- Read the changed checks that are already answered: an answer may no longer fit its question.
+- Read the changed checks that are already answered, which `upgrade` names where what is asked or what an answer means has changed: an answer may no longer fit its question.
 - A check that the deal's or the institution's own layer added with `settled_by` keeps that field, which nothing reads since standard 4.4.0; to take it out, `adjust` with `{"do": "change", "target": "<the check>", "set": {"settled_by": null}, "reason": "No longer read."}`.
 - Where a folder keeps its record in `Internal/memory/memory.json`, or its standard in `Internal/standard`, every command says so, and `upgrade` moves it to `Internal/record`. Then remove the empty folder yourself.
 

@@ -94,14 +94,14 @@ Annex B:
 
 What held up:
 
-- A type and a basis could be given to all 73 claims: 40 necessary conditions, 32 robustness claims and one outcome target (Annex A.1, rule 1).
-- "The meaning of unknown" (Annex A.1, rule 5) could be written for every test of a claim: all 347 now say it.
+- A type and a basis could be given to all 72 claims: 40 necessary conditions, 31 robustness claims and one outcome target (Annex A.1, rule 1).
+- "The meaning of unknown" (Annex A.1, rule 5) could be written for every test of a claim: all 346 now say it.
 - Example D gave the first outcome claim, [Development outcomes reached](claims/CAS_OUTCOME_TARGET_001.md). Example B gave a test of workplace safety, and Example A the case of a lost customer with its funding step.
 - "Financing provided to customers or suppliers" (section 3) became a claim that a discovery question opens: [Financing given to customers and suppliers](claims/CAS_CLIENT_FINANCE_001.md).
 
 What was unclear or hard to apply:
 
-- **What makes a check a risk signal** (section 6; Annex A.1, rule 5). The pages had read 226 tests as signals. A trial run then showed a signal that pointed at a test asked of every deal: the test had been answered before, and a manager's past default no longer showed. The paper does not say that the test must be one the signal calls for, nor what an exposure means that nobody can test further. With three conditions added, 87 checks are signals ([decision](decisions/a-risk-signal-names-its-test.md)).
+- **What makes a check a risk signal** (section 6; Annex A.1, rule 5). The pages had read 226 tests as signals. A trial run then showed a signal that pointed at a test asked of every deal: the test had been answered before, and a manager's past default no longer showed. The paper does not say that the test must be one the signal calls for, nor what an exposure means that nobody can test further. With three conditions added, 88 checks are signals ([decision](decisions/a-risk-signal-names-its-test.md)).
 - **Necessary or robustness** (section 5). A claim that rests on a forecast, such as liquidity over the next twelve months, read as necessary to some AI assistants, because the lender cannot do without it. The list now takes a necessary condition as a state of fact or law that observation settles ([decision](decisions/the-type-of-a-claim-stays-a-reading.md)).
 - **A mitigant that is part of the claim** (Annex A.1, rule 7). Eleven mitigants became tests of their claim, because the claim itself names what they ask: a tax claim that is provided for, people who were compensated. Remedy, buffer and transfer do not cover that case.
 - **A signal whose test sits in another claim** (Annex A.1, rule 8; Annex A.4). The rebuild asked most often for this, and "avoid duplicate tests" points the same way. The tool lets a signal name a test of its own claim only.

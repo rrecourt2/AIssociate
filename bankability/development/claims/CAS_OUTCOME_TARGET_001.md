@@ -15,19 +15,19 @@ The lender relies on each development outcome agreed for the loan reaching its t
 - **Claim:** Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as its baseline.
 - **Pillar:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Monitoring.
 - **Type:** outcome target, observed.
-- **Applies only when:** OBS_IMPACT_009 is yes.
-- **Checks:** 1 test, 1 question, 1 mitigant. With a condition of their own: 2 of 3.
+- **Applies only when:** OBS_ESG_MANDATE_001 is `dfi_impact`.
+- **Checks:** 1 test, 1 question, 1 mitigant. With a condition of their own: 3 of 3.
 
 | Check | Job | Answer | Asked when | Question |
 |---|---|---|---|---|
-| OBS_OUTCOME_001 | test | yes/no |  | At its target date, measured on the same definition, boundary and method as its baseline, has every ... |
+| OBS_OUTCOME_001 | test | yes/no | OBS_IMPACT_009 is yes | At its target date, measured on the same definition, boundary and method as its baseline, has every ... |
 | OBS_OUTCOME_002 | question | number | OBS_OUTCOME_001 is answered | For the outcome furthest from its target, what share of the change targeted from its baseline did the change ... |
 | OBS_OUTCOME_MIT_001 | mitigant | yes/no | OBS_OUTCOME_001 goes against its assumption | For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the ... |
 <!-- build:end -->
 
 ## What we know
 
-**How it is tested today.** The indicator is asked of the deal, due at monitoring, and applies once OBS_IMPACT_009 in [CAS_IMPACT_001](CAS_IMPACT_001.md) is yes: every impact claimed has an indicator, a baseline, a target, a date and a source of data. OBS_OUTCOME_001 then asks, at each target date, whether every outcome reached its target, measured on the same definition, boundary and method as its baseline. Once it is answered, OBS_OUTCOME_002 records how far the outcome furthest from its target got, as a share of the change targeted. A no opens OBS_OUTCOME_MIT_001: a corrective plan with actions, a party responsible and a new date. A change to the facility agreement is a reason to look at the claim again, since it can change the outcomes, their targets or their dates.
+**How it is tested today.** The indicator is asked of the deal, due at monitoring, and applies where the lender's mandate asks for impact (OBS_ESG_MANDATE_001 is `dfi_impact`), as [CAS_IMPACT_001](CAS_IMPACT_001.md) does. OBS_OUTCOME_001 opens once OBS_IMPACT_009 there is yes: every impact claimed has an indicator, a baseline, a target, a date and a source of data. It asks, at each target date, whether every outcome reached its target, measured on the same definition, boundary and method as its baseline. Once it is answered, OBS_OUTCOME_002 records how far the outcome furthest from its target got, as a share of the change targeted. A no opens OBS_OUTCOME_MIT_001: a corrective plan with actions, a party responsible and a new date. A change to the facility agreement is a reason to look at the claim again, since it can change the outcomes, their targets or their dates.
 
 **In the paper's terms.** An [outcome target](../concepts/claim.md), observed, and the first of this type in the list (paper, section 5 and Annex A.1 rule 1; worked example D). At stake is the lender's development objective and the people the loan is meant to reach, in their own right, not the lender's repayment (paper, section 3). OBS_OUTCOME_001 is its [claim test](../concepts/claim-test.md): it compares what is measured at the target date with the baseline, on the same basis (paper, section 4, "Test development outcomes against dated targets"). OBS_OUTCOME_002 is a question that records the margin of that test (Annex A.1 rule 6). OBS_OUTCOME_MIT_001 is a [mitigant](../concepts/mitigant.md), a remedy: on the new date OBS_OUTCOME_001 is answered again and the earlier answer is kept. There is no risk signal: an interim figure off track does not contradict a target not yet due, and no check asks for one.
 
@@ -39,6 +39,7 @@ The lender relies on each development outcome agreed for the loan reaching its t
 
 - Not built: number questions for the baseline, the target and the result of each outcome (Annex A.1 rule 1; worked example D). A deal can have several outcomes, and the list has no subject for one outcome, so they would hold one figure for many. A subject kind for an outcome is for the owner to decide (bankability/ontology/).
 - Not built: a risk signal on an interim result that falls behind the path to the target. It would open on a figure that is not a test of the claim, and no claim test could settle it before the target date.
+- To confirm: that OBS_OUTCOME_001 opens only on a yes to OBS_IMPACT_009. Where the answer there is no, the test is not relevant and no outcome claim is made, also for outcomes that do have an indicator, a baseline, a target and a date; the gap shows only as a finding against CAS_IMPACT_001 until OBS_IMPACT_009 is answered yes on a later date. Under a mandate other than `dfi_impact` the claim is not asked, also where the facility agreement sets outcome targets, unless an institution's own layer makes it apply.
 - To confirm: OBS_OUTCOME_001 as the claim test, including that a result on another basis leaves the outcome open rather than counting as a miss, and that one miss at its date is a no at once.
 - To confirm: OBS_OUTCOME_002 as the share of the change targeted, rather than a gap in percentage points, so that it also serves targets that are counts, such as people reached, and baselines of zero.
 - To confirm: OBS_OUTCOME_MIT_001 as a remedy, and that a target lowered or a date moved without a plan does not count.

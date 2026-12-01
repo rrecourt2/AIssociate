@@ -264,7 +264,8 @@ checks:
   note: 'The set is every transfer found for OBS_RP_PERIMETER_001 in which the other side is a related party. A transfer
     with a party that is not related takes nothing out under this claim: where every transfer was of that kind, answer yes
     and say so in the reason. A yes needs each transfer with a related party set against a valuation. An offer from an unrelated
-    buyer at the time counts as one. Book value alone does not. Where no such valuation or offer exists, or nothing was
-    paid, as in a demerger to the shareholders, the answer is no. Whether the valuation supports the price is a judgement:
-    record who made it. The reason names each transfer, its price, the valuation and its date. A price left owing by the
-    related party is a balance it owes the party, counted under OBS_RP_EXPOSURE_001.'
+    buyer at the time counts as one. Book value alone does not. Where no such valuation or offer exists, or a business left
+    the party for nothing, as in a demerger to the shareholders, the answer is no. A business put into the party for nothing,
+    as a contribution by its owners, takes nothing out and needs no valuation. Whether the valuation supports the price
+    is a judgement: record who made it. The reason names each transfer, its price, the valuation and its date. A price left
+    owing by the related party is a balance it owes the party, counted under OBS_RP_EXPOSURE_001.'

@@ -15,7 +15,7 @@ A subject is one of the things a deal is made of: a company or public body, a pe
 
 **In the list and the tool today.** `bankability/ontology/subject-kinds.yaml` holds seven kinds, each with the first letter of its IDs: party `P`, person `N`, facility `L`, contract `C`, asset `A`, project `J`, group `G`. A subject has a `kind`, and may have `name`, `short`, `note` and `state`, which is `current` or `ended`.
 
-A person is asked only six indicators (`asked_only`), and an asset that is `part_of` another asset is asked nothing (`aissociate/assess.py`, `targets`). A subject's roles come from its [links](role-and-link.md). A subject without a name is a seat nobody holds yet, and its checks wait. In Cedar Foods, `P-002` is the guarantor not yet named, and 51 checks wait for it. An ended subject keeps its facts and is asked nothing (`tests/test_tool.py`, `test_who_is_asked`). Where two subjects that have not ended share a name, the tool prints each with its ID (`CHANGES.md`, 4.5.0).
+A person is asked only six indicators (`asked_only`), and an asset that is `part_of` another asset is asked nothing (`aissociate/assess.py`, `targets`). A subject's roles come from its [links](role-and-link.md). A subject without a name is a seat nobody holds yet, and its checks wait. In Cedar Foods, `P-002` is the guarantor not yet named, and 55 checks wait for it. An ended subject keeps its facts and is asked nothing (`tests/test_tool.py`, `test_who_is_asked`). Where two subjects that have not ended share a name, the tool prints each with its ID (`CHANGES.md`, 4.5.0).
 
 **In the guide.** Record a person who owns, controls or guarantees. A kind is changed in place, and the ID keeps its letter (`references/recording.md`).
 

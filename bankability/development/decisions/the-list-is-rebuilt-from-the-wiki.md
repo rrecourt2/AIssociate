@@ -19,7 +19,7 @@ Version 5.0.0 rebuilt every claim of the Bankability DDQ from its page in this w
 
 **What a trial run changed.** The first rules were tried on three claims and attacked by three AI assistants. Too many tests became risk signals: a manager who had led a business into default no longer showed, because the signal pointed at a test that is asked anyway. So a check is a signal only where a test opens on it, settles that very exposure, and can be answered by a lender. One claim grew to 92 words to make its checks fit. So a claim is reworded only to repair a defect. See [a risk signal names the test that settles it](a-risk-signal-names-its-test.md).
 
-**What it changed.** The list went from 551 checks in 70 claims to 640 in 73. Every claim has a type and a basis: see [the type of a claim is in the list](the-type-of-a-claim-stays-a-reading.md). 87 checks are risk signals. No check was removed, and no ID changed. `bankability/CHANGES.md`, version 5.0.0, has the rest, and [what the rebuild changed](../research/rebuild-5-0-0.md) has every change with its reason.
+**What it changed.** The list went from 551 checks in 70 claims to 640 in 72. Every claim has a type and a basis: see [the type of a claim is in the list](the-type-of-a-claim-stays-a-reading.md). 88 checks are risk signals. No check was removed, and no ID changed. `bankability/CHANGES.md`, version 5.0.0, has the rest, and [what the rebuild changed](../research/rebuild-5-0-0.md) has every change with its reason.
 
 **Rejected.** Writing the list anew: each wording carries what a trial showed, so the rebuild kept every check and every ID. See [no wholesale regeneration](no-wholesale-regeneration.md). Asking the owner before each change, as first proposed: he asked for the result.
 
@@ -27,7 +27,7 @@ Version 5.0.0 rebuilt every claim of the Bankability DDQ from its page in this w
 
 - Every change is the work of AI assistants, read by a second one. Nobody who does credit work has read it. Each page lists under "To confirm" what such a reader should look at first.
 - The three private trials were not replayed on version 5.0.0. `upgrade` lists the checks that changed.
-- Many claims were reported as joining two claims. One was split: [Cash up from the company](../claims/CAS_GROUP_CASH_001.md). The others are listed in [what the rebuild changed](../research/rebuild-5-0-0.md).
+- Many claims were reported as joining two claims. None is split in this version. A split of [Owner and group](../claims/CAS_GROUP_LINK_001.md) into support coming down and cash coming up was built and taken back after the final review: for a lender to the company, a shortfall then read as the failure of a claim that lender does not rely on. The others are listed in [what the rebuild changed](../research/rebuild-5-0-0.md).
 
 ## Sources
 

@@ -13,7 +13,7 @@ The risk families are the eight broad headings under which the paper guides the 
 
 **In the paper.** The eight families are economic viability, delivery and continuity, reliance on others, funding and liquidity, prices and valuation, rights and obligations, conduct and control, and people and environment (paper, section 4). They guide the search and do not activate checks. One exposure can appear under several headings without being recorded twice, and the index must not become the boundary of the investigation (paper, section 4). A proposed index lets investigators reach claims by family, and a risk may span several (paper, Annex A.4).
 
-**In the list and the tool today.** The list has no families. It orders its 70 claims by nine [pillars](pillar.md) (`bankability/ddq/pillars.yaml`; `FRAMEWORK.md`, section 5). No indicator has a field for a family, and `bankability/indexes/` holds no index by family. Discovery opens claims through answers, such as the kind of credit (OBS_SECTOR_001) and the sector (OBS_SECTOR_002), not through a family.
+**In the list and the tool today.** The list has no families. It orders its 72 claims by nine [pillars](pillar.md) (`bankability/ddq/pillars.yaml`; `FRAMEWORK.md`, section 5). No indicator has a field for a family, and `bankability/indexes/` holds no index by family. Discovery opens claims through answers, such as the kind of credit (OBS_SECTOR_001) and the sector (OBS_SECTOR_002), not through a family.
 
 **A reading of ours.** The list does not carry it. Most families fall in one or two pillars:
 

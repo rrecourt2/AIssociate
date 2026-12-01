@@ -8,7 +8,7 @@ basis: observed
 due_by: monitoring
 applies_to: [deal]
 applies_when:
-- {check: OBS_IMPACT_009, is: true}
+- {check: OBS_ESG_MANDATE_001, is: dfi_impact}
 look_again_when:
 - {new_source: facility_agreement, reason: 'An amendment can change the outcomes agreed, their targets or their dates'}
 checks:
@@ -20,6 +20,8 @@ checks:
   disproved_by: 'no'
   why: This is the outcome the lender set out to reach with the loan. A target is met or missed only when the result is
     measured as the baseline was, so that the change shows what happened and not a change of method.
+  when:
+  - {check: OBS_IMPACT_009, is: true}
   look_in: [10.01.a, 04.01.b, 10.03.a]
   evidence:
     best: [consultant_report]
@@ -52,10 +54,10 @@ checks:
     supporting: [company_record, management_accounts]
     stated: [company_certificate, correspondence, call, analyst_note]
   note: 'Divide the change measured from the baseline by the change targeted from the baseline. A target to cut electricity
-    use from 100 to 80 kilowatt-hours a tonne, with 85 measured, reached 75 percent of the change targeted: a miss by five
-    percentage points of the twenty targeted. Above 100 means the target was passed. Where a target is only to keep a figure
-    at its baseline, there is no change to divide by: leave that outcome out and name it in the reason. Name the outcome
-    in the reason, with its baseline, target and result.'
+    use from 100 to 80 kilowatt-hours a tonne, with 85 measured, reached 75 percent of the change targeted: it fell short
+    by five kilowatt-hours a tonne of the twenty targeted. Above 100 means the target was passed. Where a target is only
+    to keep a figure at its baseline, there is no change to divide by: leave that outcome out and name it in the reason.
+    Name the outcome in the reason, with its baseline, target and result.'
 - id: OBS_OUTCOME_MIT_001
   question: For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the
     actions, the party responsible for each and a new date by which the target is to be reached?

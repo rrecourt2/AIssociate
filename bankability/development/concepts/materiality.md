@@ -13,7 +13,7 @@ Materiality says whether a risk matters for this deal: material, immaterial or u
 
 **In the paper.** Finding a risk immaterial needs evidence of its own, with criteria and scope recorded (paper, section 3), and uncertainty is left open (paper, Annex A.1, rule 4). Materiality is material, immaterial or uncertain, with evidence, scope and criteria. The size of a risk signal guides priority, not exclusion (paper, section 6). In worked example B, worker safety matters whatever its effect on returns.
 
-**In the list and the tool today.** The list has no weights and no scores (`FRAMEWORK.md`, section 6). 68 indicators have `matters_more_when` and two have `matters_less_when` (CAS_BOARD_001 and CAS_COST_001, for an SPV borrower), each with a reason. The tool only checks that they name known checks (`aissociate/standard.py`).
+**In the list and the tool today.** The list has no weights and no scores (`FRAMEWORK.md`, section 6). 69 indicators have `matters_more_when` and two have `matters_less_when` (CAS_BOARD_001 and CAS_COST_001, for an SPV borrower), each with a reason. The tool only checks that they name known checks (`aissociate/standard.py`).
 
 For a deal, `adjust` marks a check as what matters with a sentence in `matters`. The page of checks starts with the marked checks, `status` lists them under "What matters most", and the list of what to do next puts them first (`aissociate/assess.py`, `next_list`). Where the thing a test asks about is too small to matter, the answer is the favourable one and the fact says how small (`FRAMEWORK.md`, section 6). A decision that covers a check for one subject, with no owner and no date, settles it there (section 9).
 

@@ -245,7 +245,7 @@ The standard says what a deal folder holds and what must be known. It is data on
 | Structure | Holds | Size |
 |---|---|---|
 | Data room | Where each document belongs: an index, not folders on disk | 10 folders, 32 sub-folders, 64 slots |
-| Checks | What must be known, as claims in nine pillars | 9 pillars, 73 indicators, 640 checks |
+| Checks | What must be known, as claims in nine pillars | 9 pillars, 72 indicators, 640 checks |
 | Systems | What each of the bank's systems asks for | Private to the institution |
 
 ### 6.1 Claims and checks
@@ -256,11 +256,11 @@ The standard says what a deal folder holds and what must be known. It is data on
 - **Four layers, kept apart**, as a rating agency keeps them: the deal, each party on its own, the links between parties, and the facility. A weak layer is not averaged away by a strong one.
 - **The loan under review, the perimeter and the entity.** Roles and checks that belong to the loan arise only from links that point at it. The business and its money are examined once, on the perimeter whose cash repays the loan. Each company in it is examined as a legal entity. A person is asked only what fits a person. Checks on a project are asked of the project the loan finances.
 - **Nine pillars**: the deal; environment; business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact; links; the facility.
-- **Claims first.** People and assistants work from the 73 claims. The checks are the detail behind a claim.
+- **Claims first.** People and assistants work from the 72 claims. The checks are the detail behind a claim.
 - **Falsification is the backbone.** An indicator is one claim: what the lender relies on, in a sentence that can turn out false. A check is a question, a signal, a test or a mitigant. A signal shows an exposure and names the test that settles it: its answer does not go against the claim. A test states its own assumption and which answer goes against it. A mitigant is asked once a signal or a test has gone against its assumption.
 - **The tool says where each claim stands**, for each party or link it is made about: not tested, stands so far (some tests answered, none against, and work left: a test open or waiting, or an answer on someone's own word or on evidence that is thin or old), stands (every test answered and nothing left to strengthen), challenged (with each mitigant holding, failing or not known) or contested (two facts disagree on a test, or on a question behind the claim). There are no scores and no weights.
 - **Checks apply by role and by link.** A role is the end of a link, so the checks follow the role when a party changes. A guarantor is asked whether it can pay and must pay, not how it runs a factory. A link that exists brings its own checks: a guarantee, an owner, a key customer, a key supplier, another lender.
-- **Discovery opens what applies and calls for structure.** The kind of credit and the sector decide which checks apply. Until they are answered, those checks wait. Some answers mean a party or a link must exist. The tool says so until it is added, or until a decision says why not.
+- **Discovery opens what applies and calls for structure.** The kind of credit, the sector and what else the business does decide which checks apply. Until they are answered, those checks wait. Some answers mean a party or a link must exist. The tool says so until it is added, or until a decision says why not.
 - **Who speaks matters.** An answer that goes against a claim is believed whatever it rests on. A favourable answer that rests only on what a party said is marked as someone's own word, and a claim does not stand on that alone.
 - **Strength of evidence.** Each check says which kinds of source are the best evidence, which support, and which are only what someone said. Each stage names what is ideal by then. The tool shows what each answer rests on. It demands nothing.
 - **Reference points, not thresholds.** A few checks carry a reference point, such as "above 20", each with its reason. An institution or a deal can change it.

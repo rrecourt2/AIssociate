@@ -60,7 +60,7 @@ checks:
   note: Find the month in which cash is lowest, and record that month and the balance. Count a loan that falls due as a
     payment unless its renewal is signed. Count the proceeds of the loan under review only against the spending it is meant
     to pay for. Leave out credit lines that fail OBS_LIQ_003 and cash that fails OBS_LIQ_008. Take the cash from the business
-    at what the lender's own base case expects, not at the party's budget. The base case is a default, and an institution
+    at what the lender's own base case expects, not at the party's budget. The base case is a guide, and an institution
     can run a weaker case of its own and say so. The claim covers everything that falls due, so reconcile the repayments
     in the forecast to the debt schedule and to the debt in the latest accounts, and say what could not be reconciled. A
     yes needs every loan in the forecast. Record whose case it is, its main inputs, the model or spreadsheet with its version,

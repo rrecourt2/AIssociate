@@ -52,7 +52,7 @@ checks:
   if_unknown: Nobody knows whether a bad year of loan losses would come out of capital.
   note: Take the loan-loss charge of each year as a percentage of average gross loans, and apply the highest to today's
     loan book. With fewer than five years of accounts, use the years there are and say how many. Where the provisions have
-    been short (OBS_FIP_002), the past charges understate the cost. Say so. The worst of the last five years is a default
+    been short (OBS_FIP_002), the past charges understate the cost. Say so. The worst of the last five years is a guide
     case, and an institution can set a heavier one. Say which case was used. Record in the reason the profit before loan-loss
     charges, the heaviest charge as a percentage of average gross loans and the charge it gives on today's loan book, so
     that the margin shows, and keep the calculation with its date. The profit is taken as reported here. OBS_FIE_007 takes

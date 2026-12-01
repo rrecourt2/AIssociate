@@ -13,19 +13,19 @@ A pillar is one of the nine parts into which the list groups its claims, in the 
 
 **In the paper.** The paper has no pillars. The nearest thing is an index, a way into the record that decides no check (paper, Annex A.4). See [Index and mapping](index-and-mapping.md).
 
-**In the list and the tool today.** The pillars are in `bankability/ddq/pillars.yaml`, each with an `id`, a `title`, a `layer` and, for seven of them, `asked_of`. Counts from `aissociate/standard.json`, version 4.5.0.
+**In the list and the tool today.** The pillars are in `bankability/ddq/pillars.yaml`, each with an `id`, a `title`, a `layer` and, for seven of them, `asked_of`. Counts from `aissociate/standard.json`, version 5.0.0.
 
 | Pillar (`id`) | Layer | `asked_of` | Claims | Checks |
 |---|---|---|---|---|
-| The opportunity (`deal`) | deal | none | 5 | 42 |
-| Environment (`environment`) | party | perimeter | 4 | 32 |
-| Business (`business`) | party | perimeter | 10 | 81 |
-| People and governance (`governance`) | party | entity | 11 | 74 |
-| Cash flow and debt (`cash_flow`) | party | perimeter | 10 | 75 |
-| Liquidity and financial risks (`liquidity`) | party | perimeter | 5 | 44 |
-| Environmental, social and impact (`es_impact`) | party | perimeter | 5 | 42 |
-| Links (`links`) | link | perimeter | 12 | 100 |
-| The facility (`facility`) | facility | none | 8 | 61 |
+| The opportunity (`deal`) | deal | none | 5 | 45 |
+| Environment (`environment`) | party | perimeter | 4 | 36 |
+| Business (`business`) | party | perimeter | 10 | 98 |
+| People and governance (`governance`) | party | entity | 11 | 88 |
+| Cash flow and debt (`cash_flow`) | party | perimeter | 10 | 84 |
+| Liquidity and financial risks (`liquidity`) | party | perimeter | 6 | 58 |
+| Environmental, social and impact (`es_impact`) | party | perimeter | 6 | 49 |
+| Links (`links`) | link | perimeter | 12 | 112 |
+| The facility (`facility`) | facility | none | 8 | 70 |
 
 A pillar orders `show <deal> claims`, `status` and the page of checks, and `status --for <pillar>` keeps to one. The claims in `status` that need attention come by state instead: challenged, then contested, then under a risk signal, then to look at again (CHANGES.md, tool 0.11.0). A pillar's line in `status` counts each claim once, at its worst (`view` in `aissociate/assess.py`). For Cedar Foods, the line of Cash flow and debt reads "1 challenged, 6 not tested".
 

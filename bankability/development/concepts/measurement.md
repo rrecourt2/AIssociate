@@ -17,7 +17,7 @@ A measurement is a value with its subject, definition, unit, date or period and 
 
 Where several facts answer one check for one subject, those with the latest `as_of` answer it, and a condition on that check goes by them too (`answers` in `aissociate/assess.py`; CHANGES.md, tool 0.11.0). Different values at the same date, or a disputed fact, make the check contested (`aissociate/assess.py`, `answered_row`). A figure at a later date replaces nothing: both stay current (`docs/design.md`, section 5.2).
 
-All 53 checks that take a number have a `unit`: 35 in percent, 11 in currency.
+All 87 checks that take a number have a `unit`: 51 in percent, 20 in currency.
 
 In the invented Cedar Foods deal, F-008, revenue of KES 4,060m at 2025-12-31 from the annual report, replaced F-005 from the teaser.
 

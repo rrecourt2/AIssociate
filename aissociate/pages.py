@@ -211,7 +211,6 @@ def claim_lines(found, memory, std):
     said = sum(claim["own_word"] for claim in found)
     if counts:
         lines.append("- **Claims:** " + ", ".join(f"{counts[name]} {name}" for name in VERDICTS if name in counts)
-                     + (f". Under a risk signal: {sum(bool(claim['signals']) for claim in found)}" if any(claim["signals"] for claim in found) else "")
                      + (f". Answers that rest only on someone's own word: {said}" if said else "") + ".")
     return lines
 

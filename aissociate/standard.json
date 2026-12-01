@@ -2978,8 +2978,8 @@
       ]
      },
      "ask": "Besides your main business, do you lend to or pay in advance your customers, farmers, dealers or suppliers? Do you sell electricity, or grow, buy, process or trade farm produce? Does the loan pay for any of these?",
-     "if_unknown": "Until it is answered, the checks on financing given to customers and suppliers are not asked, and neither are the power and farm-produce checks for a business whose sector is another.",
-     "note": "Choose each option that holds. finances_customers_or_suppliers: the party lends to, or pays in advance, its customers, farmers, dealers or suppliers as a regular practice, whatever the amount. That covers loans, inputs supplied on credit to be repaid from a harvest, sales on instalment or on terms longer than the ordinary trade credit of the sector, and advances for more than about one month of deliveries, the guide of OBS_SUPPLIER_005. Ordinary trade credit does not count. OBS_CLIENTFIN_001 then measures the book. For a financial institution lending is its business, examined under CAS_FI_PORTFOLIO_001, so this option is not for it. power_for_sale: the party generates electricity and sells it to the grid or to another buyer, or the loan pays for a plant that will. Power the party uses itself does not count. farm_produce: the party grows, buys, processes or trades crops, livestock, fish or timber. Count power or farm produce where it brings more than about a tenth of revenue or of profit, where produce bought is more than about a tenth of the cost of inputs, or where the loan pays for it. A tenth is a guide to what matters, as in OBS_FX_008 and OBS_WC_005, and an institution can set its own. An activity already recorded as the sector in OBS_SECTOR_002 may be chosen here too; it opens nothing more. The power checks are asked of the project that the loan finances, whatever it is. So where the loan finances a project other than the plant that sells power, such as a new processing line, do not choose power_for_sale: the power checks would be asked of that project. Say instead in the reason which plant sells power and how much, since the list has no power checks for a plant the loan does not finance. none is recorded only once the documents have been read for each option: the description of OBS_BUSINESS_MODEL_001, the notes of the latest audited accounts on revenue by segment, on trade and other receivables, on advances and prepayments and on loans given, and the use of the proceeds of the loan. The reason names what was read and its date."
+     "if_unknown": "Until it is answered, the checks on financing given to customers and suppliers are asked only of an agribusiness, and the power and farm-produce checks are not asked of a business whose sector is another.",
+     "note": "Choose each option that holds. finances_customers_or_suppliers: the party lends to, or pays in advance, its customers, farmers, dealers or suppliers as a regular practice, whatever the amount. That covers loans, inputs supplied on credit to be repaid from a harvest, sales on instalment or on terms longer than the ordinary trade credit of the sector, and advances for more than about one month of deliveries, the guide of OBS_SUPPLIER_005. Ordinary trade credit does not count. For this option the scale that matters is not judged here: OBS_CLIENTFIN_001 measures the book against the party's equity, so choose it for any regular practice. For a financial institution lending is its business, examined under CAS_FI_PORTFOLIO_001, so this option is not for it. power_for_sale: the party generates electricity and sells it to the grid or to another buyer, or the loan pays for a plant that will. Power the party uses itself does not count. farm_produce: the party grows, buys, processes or trades crops, livestock, fish or timber. Count power or farm produce where it brings more than about a tenth of revenue or of profit, where produce bought is more than about a tenth of the cost of inputs, or where the loan pays for it. A tenth is a guide to what matters, as in OBS_FX_008 and OBS_WC_005, and an institution can set its own. An activity already recorded as the sector in OBS_SECTOR_002 may be chosen here too; it opens nothing more. The power checks are asked of the project that the loan finances, whatever it is. So where the loan finances a project other than the plant that sells power, such as a new processing line, do not choose power_for_sale: the power checks would be asked of that project. Say instead in the reason which plant sells power and how much, since the list has no power checks for a plant the loan does not finance. none is recorded only once the documents have been read for each option: the description of OBS_BUSINESS_MODEL_001, the notes of the latest audited accounts on revenue by segment, on trade and other receivables, on advances and prepayments and on loans given, and the use of the proceeds of the loan. The reason names what was read and its date. An option left out means that what was read does not show it: answer again when a later document does."
     },
     {
      "id": "OBS_SECTOR_CONFIRM_003",
@@ -3278,14 +3278,9 @@
      "note": "Read the borrower's own accounts, not the consolidated accounts of its group. A holding company's cash is whatever its subsidiaries pay up to it.",
      "leads_to": [
       {
-       "indicator": "CAS_GROUP_CASH_001",
-       "is": false,
-       "reason": "Cash earned in a company the borrower owns has to come up past that company's own lenders and any limit on its payments before it can repay the loan"
-      },
-      {
        "indicator": "CAS_GROUP_LINK_001",
        "is": false,
-       "reason": "Cash earned by a parent or another company of the group reaches the borrower only if the owner puts it in"
+       "reason": "Cash earned elsewhere in a group has to be passed up or across before it can repay the loan"
       }
      ]
     },
@@ -5539,7 +5534,7 @@
      },
      "ask": "If your harvest or intake fell again as it did in your worst season, how would you pay your costs and your loan repayments that year?",
      "if_unknown": "Nobody knows whether the party could pay through a season as bad as one it has already had.",
-     "note": "The worst season of ten years is a guide, and an institution can set its own. Take the fall as a share of the average from OBS_AGRI_004, or from OBS_AGRI_005 where that is deeper, and apply it to the intake of the last full year, or of the first full year of the base case for a business without a full year of trading. Where contracted or financed farmers sold elsewhere (OBS_AGRI_002) and the party now buys a larger share from farmers it does not control (OBS_AGRI_001) than it did then, cut the intake by their worst shortfall instead where that is deeper. Take the advances from the records asked under OBS_WC_009, in CAS_CLIENT_FINANCE_001, which is asked where OBS_ACTIVITY_001 records that the party finances its suppliers. Where it is not asked and the party advances money to farmers, ask for the advances by farmer and date paid. Carry the fixed costs in full. Set the cash flow against the debt service of the first full year of repayment, this loan included. Count only cash that is free to use and facilities that are committed and can be drawn in those months. Use the prices and costs of that season where the party's records give them, and otherwise those of the last full year, and say which. Read the cash month by month through the months that OBS_AGRI_009 names, not only for the year. Count no insurance payment here. OBS_AGRI_MIT_001 asks about the protections, and the case is then run again with them. Where the downside case of OBS_PROJ_006 already cuts the intake this far, that case can answer this one. Record the case in the reason or in the file it rests on, with the season, the fall, the cash flow and the debt service, the spreadsheet or model with its version, and the date. If no such case has been run, the check stays open, whatever the party says it would do. The test does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms are known.",
+     "note": "The worst season of ten years is a guide, and an institution can set its own. Take the fall as a share of the average from OBS_AGRI_004, or from OBS_AGRI_005 where that is deeper, and apply it to the intake of the last full year, or of the first full year of the base case for a business without a full year of trading. Where contracted or financed farmers sold elsewhere (OBS_AGRI_002) and the party now buys a larger share from farmers it does not control (OBS_AGRI_001) than it did then, cut the intake by their worst shortfall instead where that is deeper. Take the advances from the records asked under OBS_WC_009, in CAS_CLIENT_FINANCE_001, which is asked of every party this claim is asked of. Carry the fixed costs in full. Set the cash flow against the debt service of the first full year of repayment, this loan included. Count only cash that is free to use and facilities that are committed and can be drawn in those months. Use the prices and costs of that season where the party's records give them, and otherwise those of the last full year, and say which. Read the cash month by month through the months that OBS_AGRI_009 names, not only for the year. Count no insurance payment here. OBS_AGRI_MIT_001 asks about the protections, and the case is then run again with them. Where the downside case of OBS_PROJ_006 already cuts the intake this far, that case can answer this one. Record the case in the reason or in the file it rests on, with the season, the fall, the cash flow and the debt service, the spreadsheet or model with its version, and the date. If no such case has been run, the check stays open, whatever the party says it would do. The test does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms are known.",
      "leads_to": [
       {
        "indicator": "CAS_TERM_SHEET_001",
@@ -11315,7 +11310,7 @@
       ]
      },
      "if_unknown": "It is not known whether the party could bear the loss of its pending cases, so the claim is not tested.",
-     "note": "This is the worst case, and it is meant to be. If the answer is no, OBS_LIT_003 and OBS_LIT_008 show how likely the loss is and who else would bear it. The amount claimed is a default severity: an institution can set its own, such as the loss the lawyers expect, and says so. Count every case known, including any found under OBS_LIT_007 that the party had not mentioned. Where OBS_LIT_003 found a case without a provision, nothing in the accounts has absorbed it: count the whole amount claimed in it, once. Assume the amounts fall due at the date of the answer, unless counsel's advice gives a later date, and say which. Record the cases and amounts counted, what the party could pay with its source, the model or spreadsheet with its version where one is used, and the date. OBS_LIT_010 records the largest amount the party could pay."
+     "note": "This is the worst case, and it is meant to be. If the answer is no, OBS_LIT_003 and OBS_LIT_008 show how likely the loss is and who else would bear it. The amount claimed is a guide to severity: an institution can set its own, such as the loss the lawyers expect, and says so. Count every case known, including any found under OBS_LIT_007 that the party had not mentioned. Where OBS_LIT_003 found a case without a provision, nothing in the accounts has absorbed it: count the whole amount claimed in it, once. Assume the amounts fall due at the date of the answer, unless counsel's advice gives a later date, and say which. Record the cases and amounts counted, what the party could pay with its source, the model or spreadsheet with its version where one is used, and the date. OBS_LIT_010 records the largest amount the party could pay."
     },
     {
      "id": "OBS_LIT_003",
@@ -11448,7 +11443,7 @@
      },
      "ask": "For each inquiry, what is the heaviest fine or sanction your lawyers think the authority could impose, and how would you pay it?",
      "if_unknown": "It is not known whether an open inquiry could leave the party unable to pay its lenders.",
-     "note": "The heaviest penalty or sanction open on the facts known is a judgement by counsel: record the law, the sanction, its amount and the date of the advice. This is a default severity: an institution can set its own, such as the most the law allows, and says so. Assume the amounts fall due at the date of the answer, unless counsel's advice gives a later date, and say which. Where the sanction could include the withdrawal of a licence, or a debarment from contracts, that the business depends on, the answer is no unless the lenders could still be paid without that business. Where no case is pending, count the inquiries alone. Record what the party could pay with its source, the model or spreadsheet with its version where one is used, and the date."
+     "note": "The heaviest penalty or sanction open on the facts known is a judgement by counsel: record the law, the sanction, its amount and the date of the advice. This is a guide to severity: an institution can set its own, such as the most the law allows, and says so. Assume the amounts fall due at the date of the answer, unless counsel's advice gives a later date, and say which. Where the sanction could include the withdrawal of a licence, or a debarment from contracts, that the business depends on, the answer is no unless the lenders could still be paid without that business. Where no case is pending, count the inquiries alone. Record what the party could pay with its source, the model or spreadsheet with its version where one is used, and the date."
     },
     {
      "id": "OBS_LIT_010",
@@ -15567,7 +15562,7 @@
       ]
      },
      "if_unknown": "Nobody knows whether a bad year of loan losses would come out of capital.",
-     "note": "Take the loan-loss charge of each year as a percentage of average gross loans, and apply the highest to today's loan book. With fewer than five years of accounts, use the years there are and say how many. Where the provisions have been short (OBS_FIP_002), the past charges understate the cost. Say so. The worst of the last five years is a default case, and an institution can set a heavier one. Say which case was used. Record in the reason the profit before loan-loss charges, the heaviest charge as a percentage of average gross loans and the charge it gives on today's loan book, so that the margin shows, and keep the calculation with its date. The profit is taken as reported here. OBS_FIE_007 takes out what need not come again.",
+     "note": "Take the loan-loss charge of each year as a percentage of average gross loans, and apply the highest to today's loan book. With fewer than five years of accounts, use the years there are and say how many. Where the provisions have been short (OBS_FIP_002), the past charges understate the cost. Say so. The worst of the last five years is a guide case, and an institution can set a heavier one. Say which case was used. Record in the reason the profit before loan-loss charges, the heaviest charge as a percentage of average gross loans and the charge it gives on today's loan book, so that the margin shows, and keep the calculation with its date. The profit is taken as reported here. OBS_FIE_007 takes out what need not come again.",
      "leads_to": [
       {
        "indicator": "CAS_FI_CAPITAL_001",
@@ -16576,7 +16571,7 @@
       ]
      },
      "if_unknown": "Nobody knows how much can go wrong before a payment is missed.",
-     "note": "A case that trims the base case by a few percent is not a downside. For a business without five years behind it, use the worst that businesses of the same kind have seen and say which. Run the case with this facility drawn in full and with the existing debt. Run it to the final repayment of this loan. A case that stops earlier and misses a payment within its years is a no. One that misses none leaves the check open, and the reason names the years it did not reach. The worst of five years is a default; an institution can set a deeper case of its own and say so. Record the case in the reason or in the file it rests on, with the revenue, margin and timing assumed and the years they were taken from, the cash flow and debt service in each year, the model or spreadsheet with its version, and the date. If no such case has been run, the check stays open.",
+     "note": "A case that trims the base case by a few percent is not a downside. For a business without five years behind it, use the worst that businesses of the same kind have seen and say which. Run the case with this facility drawn in full and with the existing debt. Run it to the final repayment of this loan. A case that stops earlier and misses a payment within its years is a no. One that misses none leaves the check open, and the reason names the years it did not reach. The worst of five years is a guide; an institution can set a deeper case of its own and say so. Record the case in the reason or in the file it rests on, with the revenue, margin and timing assumed and the years they were taken from, the cash flow and debt service in each year, the model or spreadsheet with its version, and the date. If no such case has been run, the check stays open.",
      "leads_to": [
       {
        "indicator": "CAS_TERM_SHEET_001",
@@ -16912,6 +16907,14 @@
     {
      "check": "OBS_ACTIVITY_001",
      "is": "finances_customers_or_suppliers"
+    },
+    {
+     "check": "OBS_ACTIVITY_001",
+     "is": "farm_produce"
+    },
+    {
+     "check": "OBS_SECTOR_002",
+     "is": "agribusiness"
     }
    ],
    "matters_more_when": [
@@ -16970,7 +16973,7 @@
      },
      "ask": "How much have you lent or paid in advance to your customers, farmers, dealers and suppliers, at the highest point of the last twelve months? A list by borrower, with the amount and the date each is due, would answer this and the next questions.",
      "if_unknown": "Without the size of the book at its highest point, nobody knows how much of the party's cash rests on its own borrowers repaying.",
-     "note": "Count loans, advances and prepayments for goods not yet delivered, inputs supplied on credit to be repaid from a harvest, and sales on instalment or on terms longer than the ordinary trade credit of the sector, before provisions. Leave out ordinary trade receivables on usual terms, which OBS_WC_005 reads. Loans to owners, directors or companies of the group are read under CAS_RELATED_PARTY_001; a related party that is also a customer or a supplier counts here as well. Take the highest month-end from the monthly figures, not the year-end balance, which in a seasonal business can be near its lowest, and say which month it was. Tangible equity is equity less goodwill and other intangible assets, at the latest balance sheet date. Where it is nil or below nil, any book is large against it, so answer 100 and say why in the reason. A quarter is a guide. Where the share stays below it, record the amount, the month and the equity it was measured against."
+     "note": "Count loans, advances and prepayments for goods not yet delivered, inputs supplied on credit to be repaid from a harvest, and sales on instalment or on terms longer than the ordinary trade credit of the sector, before provisions. Leave out ordinary trade receivables on usual terms, which OBS_WC_005 reads. Loans to owners, directors or companies of the group are read under CAS_RELATED_PARTY_001; a related party that is also a customer or a supplier counts here as well. Take the highest month-end from the monthly figures, not the year-end balance, which in a seasonal business can be near its lowest, and say which month it was. Tangible equity is equity less goodwill and other intangible assets, at the latest balance sheet date. Where the party lent and advanced nothing in the twelve months, answer 0 and name in the reason the notes of the accounts and the monthly figures that were read. Where tangible equity is nil or below nil, any book is large against it, so answer 100 and say why in the reason. A quarter is a guide. Where the share stays below it, record the amount, the month and the equity it was measured against."
     },
     {
      "id": "OBS_WC_009",
@@ -17046,7 +17049,7 @@
      },
      "ask": "Of what you have lent or advanced, how much is more than ninety days late? How much have you rescheduled, or replaced with a new loan or advance, because the borrower could not pay?",
      "if_unknown": "Without an ageing of the book, nobody knows how much of it is already not coming back on time.",
-     "note": "Take the list of loans and advances by borrower at the latest month-end and, for a seasonal book, at the end of the last season of collection. Count the whole balance of a loan that is overdue, not only the instalment. An advance for goods is due at the end of the delivery season agreed, so an advance that OBS_WC_009 finds outstanding after a season counts here too. Count as rescheduled a loan given a new date, a grace period or a new loan to repay the old one after it fell behind. Record how much of the share is provided for. Record the share for each of the last three years or seasons where the records allow, since OBS_CLIENTFIN_005 takes the worst. A tenth is a guide. Where the share stays below it, record the amount and the book it was measured against."
+     "note": "Take the list of loans and advances by borrower at the latest month-end and, for a seasonal book, at the end of the last season of collection. Count the whole balance of a loan that is overdue, not only the instalment. An advance for goods is due at the end of the delivery season agreed, so an advance that OBS_WC_009 finds outstanding after a season counts here too. Count as rescheduled a loan given a new date, a grace period or a new loan to repay the old one after it fell behind. Record how much of the share is provided for. Record the share for each of the last three years or seasons where the records allow, since OBS_CLIENTFIN_005 takes the worst. Where OBS_CLIENTFIN_001 found no loans or advances, answer 0 and say so. A tenth is a guide. Where the share stays below it, record the amount and the book it was measured against."
     },
     {
      "id": "OBS_CLIENTFIN_003",
@@ -17080,7 +17083,7 @@
      },
      "ask": "Who are your largest borrowers among your customers, farmers, dealers and suppliers, and how much does each owe at the highest point in the year? Are any of them linked to each other?",
      "if_unknown": "Without the largest borrowers, nobody knows whether the default of one would take a large part of the party's equity.",
-     "note": "Take the amount at its highest point in the last twelve months, before provisions, and the tangible equity of OBS_CLIENTFIN_001. Treat as one borrower those that would fail together, such as the members of a cooperative or a farmers' group that are jointly liable or sell through one channel, the companies of one group, and dealers that one person owns. Where farmers borrow through a cooperative or an aggregator that repays the party, that cooperative or aggregator is the borrower. A no needs the whole list by borrower read, and the reason names the list and its date. Whatever the answer, record the largest amount and the borrower it is owed by, since OBS_CLIENTFIN_005 takes the largest as paying nothing."
+     "note": "Take the amount at its highest point in the last twelve months, before provisions, and the tangible equity of OBS_CLIENTFIN_001. Treat as one borrower those that would fail together, such as the members of a cooperative or a farmers' group that are jointly liable or sell through one channel, the companies of one group, and dealers that one person owns. Where farmers borrow through a cooperative or an aggregator that repays the party, that cooperative or aggregator is the borrower. A no needs the whole list by borrower read, and the reason names the list and its date. Where OBS_CLIENTFIN_001 found no loans or advances, the answer is no and the reason says so. Whatever the answer, record the largest amount and the borrower it is owed by, since OBS_CLIENTFIN_005 takes the largest as paying nothing."
     },
     {
      "id": "OBS_CLIENTFIN_005",
@@ -18542,7 +18545,7 @@
      },
      "ask": "Please send your cash forecast for the next twelve months, month by month, with every loan repayment, tax payment and capital spending shown.",
      "if_unknown": "Without a monthly forecast nobody has shown that the party can pay through its weakest month. A year-end balance does not show it.",
-     "note": "Find the month in which cash is lowest, and record that month and the balance. Count a loan that falls due as a payment unless its renewal is signed. Count the proceeds of the loan under review only against the spending it is meant to pay for. Leave out credit lines that fail OBS_LIQ_003 and cash that fails OBS_LIQ_008. Take the cash from the business at what the lender's own base case expects, not at the party's budget. The base case is a default, and an institution can run a weaker case of its own and say so. The claim covers everything that falls due, so reconcile the repayments in the forecast to the debt schedule and to the debt in the latest accounts, and say what could not be reconciled. A yes needs every loan in the forecast. Record whose case it is, its main inputs, the model or spreadsheet with its version, and the date."
+     "note": "Find the month in which cash is lowest, and record that month and the balance. Count a loan that falls due as a payment unless its renewal is signed. Count the proceeds of the loan under review only against the spending it is meant to pay for. Leave out credit lines that fail OBS_LIQ_003 and cash that fails OBS_LIQ_008. Take the cash from the business at what the lender's own base case expects, not at the party's budget. The base case is a guide, and an institution can run a weaker case of its own and say so. The claim covers everything that falls due, so reconcile the repayments in the forecast to the debt schedule and to the debt in the latest accounts, and say what could not be reconciled. A yes needs every loan in the forecast. Record whose case it is, its main inputs, the model or spreadsheet with its version, and the date."
     },
     {
      "id": "OBS_LIQ_009",
@@ -20352,7 +20355,7 @@
       ]
      },
      "if_unknown": "Without an independent assessment, the lender has only the borrower's account of a setting or a category that calls for more, and the claim is not shown.",
-     "note": "The topics are those named in OBS_ES_002. An impact assessment written for a permit answers the law of the country, not the lender's standard, and is not enough by itself. The report should say, topic by topic, where the business falls short of the standard. Where OBS_ES_003 flagged a setting, the assessment covers each flagged site and supply region, and the reason names them. A flagged site of the business is visited, not only reviewed from documents; the supply from a flagged region is traced supplier by supplier in CAS_LAND_SUPPLY_CHAIN_001. Whether the assessment is adequate is a judgement by the lender's environmental and social specialist; record who made it and when. A yes shows that the risk has been assessed against the lender's standard; the gaps it finds are tested in the indicators of each topic."
+     "note": "The topics are those named in OBS_ES_002. An impact assessment written for a permit answers the law of the country, not the lender's standard, and is not enough by itself. The report should say, topic by topic, where the business falls short of the standard. Where OBS_ES_003 flagged a setting, the assessment covers each flagged site and supply region, and the reason names them. A flagged site of the business is visited, not only reviewed from documents; the supply from a flagged region is traced supplier by supplier in CAS_LAND_SUPPLY_CHAIN_001. Whether the assessment is adequate is a judgement by the lender's environmental and social specialist; record who made it and when. While an assessment is commissioned and not yet delivered, the check stays open. A no means that none will be made, or that the one delivered leaves out a topic, a flagged site or a flagged region. A yes shows that the risk has been assessed against the lender's standard; the gaps it finds are tested in the indicators of each topic."
     }
    ]
   },
@@ -21140,8 +21143,8 @@
    ],
    "applies_when": [
     {
-     "check": "OBS_IMPACT_009",
-     "is": true
+     "check": "OBS_ESG_MANDATE_001",
+     "is": "dfi_impact"
     }
    ],
    "look_again_when": [
@@ -21158,6 +21161,12 @@
      "assumption": "Every outcome agreed for the loan reached its target by its date, measured as its baseline was",
      "disproved_by": "no",
      "why": "This is the outcome the lender set out to reach with the loan. A target is met or missed only when the result is measured as the baseline was, so that the change shows what happened and not a change of method.",
+     "when": [
+      {
+       "check": "OBS_IMPACT_009",
+       "is": true
+      }
+     ],
      "look_in": [
       "10.01.a",
       "04.01.b",
@@ -21215,7 +21224,7 @@
        "analyst_note"
       ]
      },
-     "note": "Divide the change measured from the baseline by the change targeted from the baseline. A target to cut electricity use from 100 to 80 kilowatt-hours a tonne, with 85 measured, reached 75 percent of the change targeted: a miss by five percentage points of the twenty targeted. Above 100 means the target was passed. Where a target is only to keep a figure at its baseline, there is no change to divide by: leave that outcome out and name it in the reason. Name the outcome in the reason, with its baseline, target and result."
+     "note": "Divide the change measured from the baseline by the change targeted from the baseline. A target to cut electricity use from 100 to 80 kilowatt-hours a tonne, with 85 measured, reached 75 percent of the change targeted: it fell short by five kilowatt-hours a tonne of the twenty targeted. Above 100 means the target was passed. Where a target is only to keep a figure at its baseline, there is no change to divide by: leave that outcome out and name it in the reason. Name the outcome in the reason, with its baseline, target and result."
     },
     {
      "id": "OBS_OUTCOME_MIT_001",
@@ -22154,7 +22163,7 @@
       ]
      },
      "if_unknown": "Until the cap is set against a downside case, the lender cannot tell how much of a plausible overrun the support would leave unfunded.",
-     "note": "Record the cap, the overrun it was measured against and the date of the case it comes from. Where no independent downside case exists, set the cap against the contingency in the budget. A cap smaller than that contingency adds little. The independent engineer's downside case is a default; an institution can set its own measure of a plausible overrun."
+     "note": "Record the cap, the overrun it was measured against and the date of the case it comes from. Where no independent downside case exists, set the cap against the contingency in the budget. A cap smaller than that contingency adds little. The independent engineer's downside case is a guide; an institution can set its own measure of a plausible overrun."
     },
     {
      "id": "OBS_COMPSUPPORT_003",
@@ -22704,12 +22713,12 @@
    ]
   },
   {
-   "id": "CAS_GROUP_CASH_001",
-   "title": "Cash up from the company",
+   "id": "CAS_GROUP_LINK_001",
+   "title": "Owner and group",
    "pillar": "links",
-   "claim": "The cash the owner needs from the company for the owner's own debt service can reach the owner, past the company's own lenders and any limit on the company's payments, even in the company's weakest recent year.",
+   "claim": "The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost.",
    "type": "robustness",
-   "basis": "modelled",
+   "basis": "observed",
    "due_by": "diligence",
    "applies_to": [
     "owns",
@@ -22720,300 +22729,7 @@
      "check": "OBS_BORROWER_001",
      "is": "holding_company",
      "reason": "A holding company repays from what the companies it owns send up"
-    }
-   ],
-   "look_again_when": [
-    {
-     "new_source": "audited_annual_report",
-     "reason": "New accounts can give the company a new weakest year, and show what the owner owes and what it received"
     },
-    {
-     "new_source": "facility_agreement",
-     "reason": "A new or changed loan of the company can put another lender ahead of the owner, or add a dividend test or a lock-up"
-    },
-    {
-     "new_source": "shareholder_agreement",
-     "reason": "A new or changed shareholder agreement can change who can block a dividend"
-    }
-   ],
-   "checks": [
-    {
-     "id": "OBS_GROUP_006",
-     "question": "Can anything stop or limit the company from paying dividends or lending to the owner: a rule on reserves that may be distributed, a regulator's approval, exchange control, a minority shareholder's veto, a tax on the payment, or a covenant or lock-up in the company's own loans?",
-     "answer": "yes_no",
-     "assumption": "Nothing stands between the company's spare cash and the owner",
-     "disproved_by": "yes",
-     "due_by": "concept",
-     "when": [
-      {
-       "check": "OBS_GROUP_001",
-       "is": "cash_from_owned"
-      },
-      {
-       "check": "OBS_GROUP_001",
-       "is": "both"
-      }
-     ],
-     "look_in": [
-      "04.01.b",
-      "02.02.b",
-      "08.01.a"
-     ],
-     "evidence": {
-      "best": [
-       "facility_agreement",
-       "shareholder_agreement",
-       "legal_opinion"
-      ],
-      "supporting": [
-       "memorandum_and_articles",
-       "audited_annual_report",
-       "regulatory_document"
-      ],
-      "stated": [
-       "correspondence",
-       "call",
-       "analyst_note"
-      ]
-     },
-     "if_unknown": "If the company's loans, its articles and the rules on its payments have not been read, it is not known whether its cash can come up when the owner needs it.",
-     "note": "Read the company's own loan agreements for dividend tests and lock-ups. A block that applies only after a default still counts. It bites exactly when the owner needs the cash. Where no block is found, the reason names the loan agreements, the articles and the rules of the company's country that were read. Whether a rule of law blocks the payment is a classification, and counsel makes it where the law is not plain."
-    },
-    {
-     "id": "OBS_GROUP_007",
-     "question": "Does the company owe debt of its own (loans, bonds, leases, guarantees it has given) that is paid from its cash and assets before anything reaches the owner?",
-     "answer": "yes_no",
-     "assumption": "No lender of the company stands between the company's cash and the owner",
-     "disproved_by": "yes",
-     "tested_by": [
-      "OBS_GROUP_013"
-     ],
-     "why": "A lender to the owner is paid from what is left after the company's own lenders. If the company fails, they take its assets first.",
-     "due_by": "concept",
-     "when": [
-      {
-       "check": "OBS_GROUP_001",
-       "is": "cash_from_owned"
-      },
-      {
-       "check": "OBS_GROUP_001",
-       "is": "both"
-      }
-     ],
-     "look_in": [
-      "03.01.a",
-      "04.03.a",
-      "02.01.c"
-     ],
-     "evidence": {
-      "best": [
-       "audited_annual_report",
-       "facility_agreement",
-       "registry_extract"
-      ],
-      "supporting": [
-       "debt_schedule",
-       "management_accounts",
-       "annual_report",
-       "prospectus"
-      ],
-      "stated": [
-       "correspondence",
-       "call",
-       "analyst_note"
-      ]
-     },
-     "if_unknown": "If the company's own debt is not known, it is not known what its lenders take before any cash reaches the owner.",
-     "note": "Any such debt ranks first. Give its amount in the reason and set it against the company's yearly cash flow, so that a small working-capital line can be told from debt that takes most of the cash. A yes does not by itself go against the claim. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's debt needs.",
-     "leads_to": [
-      {
-       "indicator": "CAS_OTHER_LENDERS_001",
-       "is": true,
-       "reason": "The company's lenders are paid before the owner, and so before a lender to the owner"
-      }
-     ]
-    },
-    {
-     "id": "OBS_GROUP_010",
-     "question": "Does the owner, or a holding company between the owner and the company, owe debt that it can service only with dividends, fees or loans from the company?",
-     "answer": "yes_no",
-     "assumption": "The owner does not need the company's cash to service its own debt",
-     "disproved_by": "yes",
-     "tested_by": [
-      "OBS_GROUP_013"
-     ],
-     "why": "An owner that needs the company's cash to pay its own lenders takes it out whatever state the company is in. That is how a sound company is weakened from above.",
-     "look_in": [
-      "03.01.a",
-      "04.03.a",
-      "02.03.a"
-     ],
-     "evidence": {
-      "best": [
-       "audited_annual_report"
-      ],
-      "supporting": [
-       "debt_schedule",
-       "management_accounts",
-       "organizational_chart",
-       "annual_report",
-       "prospectus"
-      ],
-      "stated": [
-       "correspondence",
-       "call",
-       "analyst_note"
-      ]
-     },
-     "ask": "Does the owner, or any holding company above the company, have debt of its own? What does it pay the interest and the repayments from?",
-     "if_unknown": "Where the owner's own accounts have not been seen, its debt is not known.",
-     "note": "This check does not hang on OBS_GROUP_001. It is asked whichever way the lender relies on the tie, and where it relies on neither. Use the owner's own accounts, not the consolidated ones, and set its debt service against its income from everything other than the company. Debt taken on to buy the company's shares often sits in a holding company above it. A yes does not by itself go against the claim. Where the loan is to the owner against cash from the company, it is the structure itself. OBS_GROUP_013 asks whether the company can pay what the owner needs after its own lenders."
-    },
-    {
-     "id": "OBS_GROUP_013",
-     "question": "If the company's cash flow fell to that of its weakest of the last three financial years, would it still cover first the service of all its own debt due in the next twelve months and then what the owner needs from it to service the owner's own debt in the same months?",
-     "answer": "yes_no",
-     "assumption": "After its own lenders are paid, the company has enough cash left for what the owner's debt needs from it",
-     "disproved_by": "no",
-     "why": "OBS_GROUP_007 and OBS_GROUP_010 show only that the company's lenders come first and that the owner needs the company's cash. The test is whether the company can pay both in a weak year without running down the cash that its own lenders rely on. The weakest of three years is a default, and an institution can set its own case.",
-     "when": [
-      {
-       "check": "OBS_GROUP_007",
-       "against": true
-      },
-      {
-       "check": "OBS_GROUP_010",
-       "against": true
-      }
-     ],
-     "look_in": [
-      "03.01.a",
-      "04.03.a",
-      "03.02.b"
-     ],
-     "evidence": {
-      "best": [
-       "audited_annual_report",
-       "debt_schedule"
-      ],
-      "supporting": [
-       "management_accounts",
-       "financial_model",
-       "facility_agreement",
-       "term_sheet"
-      ],
-      "stated": [
-       "correspondence",
-       "call",
-       "analyst_note"
-      ]
-     },
-     "ask": "How much does the owner need from the company each year to pay its own interest and repayments, and how much cash does it receive from anywhere else?",
-     "if_unknown": "Until the company's cash after its own debt service is set against what the owner needs, it is not known whether the owner can be paid without taking cash that the lenders rely on.",
-     "note": "Take the company's cash flow from operations, less the capital spending needed to keep the business running, in the weakest of its last three audited years, and deduct the interest, repayments and lease payments it owes in the next twelve months, the proposed loan included where it is lent to the company. What the owner needs is its own debt service in the same months, the proposed loan included where it is lent to the owner, less its cash income from everything other than the company. Where the owner needs nothing from the company, the answer is yes. Where the company has no three years of accounts, take the weakest full year of operation in the lender's base case and say so. Limits on what the company may pay up are asked under OBS_GROUP_006 and are not counted here. Record the year, both amounts, the currency, the sources and the date of the calculation and, for projected figures, the model and its version."
-    },
-    {
-     "id": "OBS_GROUP_014",
-     "question": "In the case of OBS_GROUP_013, by how much does the company's cash left after its own debt service exceed what the owner needs from it, or fall short of it?",
-     "answer": "number",
-     "unit": "currency",
-     "why": "A yes or a no hides how close the result is. The amount shows the headroom, and below zero how far the owner's needs go beyond what the company can spare.",
-     "when": [
-      {
-       "check": "OBS_GROUP_013",
-       "answered": true
-      }
-     ],
-     "look_in": [
-      "03.01.a",
-      "04.03.a",
-      "03.02.b"
-     ],
-     "evidence": {
-      "best": [
-       "audited_annual_report",
-       "debt_schedule"
-      ],
-      "supporting": [
-       "management_accounts",
-       "financial_model"
-      ],
-      "stated": [
-       "correspondence",
-       "call",
-       "analyst_note"
-      ]
-     },
-     "note": "Take both figures from the calculation of OBS_GROUP_013, on the same basis. Give a shortfall as a negative amount, and say the year and the currency."
-    },
-    {
-     "id": "OBS_GROUP_MIT_002",
-     "question": "Does the lender hold a direct claim on the company: a guarantee from it, security over its assets, or the company as a co-borrower?",
-     "answer": "yes_no",
-     "mitigant": true,
-     "assumption": "The lender can claim against the company itself, beside the company's own lenders",
-     "disproved_by": "no",
-     "when": [
-      {
-       "check": "OBS_GROUP_006",
-       "against": true
-      },
-      {
-       "check": "OBS_GROUP_007",
-       "against": true
-      },
-      {
-       "check": "OBS_GROUP_013",
-       "against": true
-      }
-     ],
-     "calls_for": [
-      {
-       "is": true,
-       "link": [
-        "guarantees",
-        "secures",
-        "borrows"
-       ]
-      }
-     ],
-     "look_in": [
-      "04.02.a",
-      "04.02.b",
-      "04.01.a"
-     ],
-     "evidence": {
-      "best": [
-       "guarantee_agreement",
-       "security_agreement",
-       "facility_agreement"
-      ],
-      "supporting": [
-       "term_sheet"
-      ],
-      "stated": [
-       "correspondence",
-       "call",
-       "analyst_note"
-      ]
-     },
-     "note": "A pledge of the company's shares is not a direct claim. It gives the lender the owner's place, behind the company's creditors. Whether a company may guarantee its owner's debt is asked about the guarantee itself. A direct claim is a transfer. The lender then relies on the company as guarantor, security giver or co-borrower, and that link is checked in its own right. Where the loan is to the company itself, this check does not answer a shortfall under OBS_GROUP_013. The lender already has a claim on the company, and the shortfall comes from what the owner needs."
-    }
-   ]
-  },
-  {
-   "id": "CAS_GROUP_LINK_001",
-   "title": "Owner and group",
-   "pillar": "links",
-   "claim": "The tie works as the lender counts on: the owner puts money in when the company is short, and none is taken up at the lender's cost.",
-   "type": "robustness",
-   "basis": "observed",
-   "due_by": "diligence",
-   "applies_to": [
-    "owns",
-    "sponsors"
-   ],
-   "matters_more_when": [
     {
      "check": "OBS_BORROWER_001",
      "is": "spv",
@@ -23339,6 +23055,105 @@
      "note": "Use the owner's own accounts, not the consolidated ones. Cash held in other subsidiaries may not be the owner's to move. One year of debt service is a guide to the size of the support, and an institution can set its own. Record the owner's cash, its unused committed lines, its own debt due, the company's debt service, the date and the sources in the reason. Where the owner has guaranteed the loan, its capacity is tested in full as a guarantor."
     },
     {
+     "id": "OBS_GROUP_006",
+     "question": "Can anything stop or limit the company from paying dividends or lending to the owner: a rule on reserves that may be distributed, a regulator's approval, exchange control, a minority shareholder's veto, a tax on the payment, or a covenant or lock-up in the company's own loans?",
+     "answer": "yes_no",
+     "assumption": "Nothing stands between the company's spare cash and the owner",
+     "disproved_by": "yes",
+     "tested_by": [
+      "OBS_GROUP_013"
+     ],
+     "due_by": "concept",
+     "when": [
+      {
+       "check": "OBS_GROUP_001",
+       "is": "cash_from_owned"
+      },
+      {
+       "check": "OBS_GROUP_001",
+       "is": "both"
+      }
+     ],
+     "look_in": [
+      "04.01.b",
+      "02.02.b",
+      "08.01.a"
+     ],
+     "evidence": {
+      "best": [
+       "facility_agreement",
+       "shareholder_agreement",
+       "legal_opinion"
+      ],
+      "supporting": [
+       "memorandum_and_articles",
+       "audited_annual_report",
+       "regulatory_document"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "if_unknown": "If the company's loans, its articles and the rules on its payments have not been read, it is not known whether its cash can come up when the owner needs it.",
+     "note": "Read the company's own loan agreements for dividend tests and lock-ups. A block that applies only after a default still counts. It bites exactly when the owner needs the cash. Where no block is found, the reason names the loan agreements, the articles and the rules of the company's country that were read. Whether a rule of law blocks the payment is a classification, and counsel makes it where the law is not plain. A yes shows a limit, and does not by itself go against the claim: almost every company has a rule on the reserves it may distribute, and many countries tax the payment. OBS_GROUP_013 asks whether what the limits leave is enough in the company's weakest year."
+    },
+    {
+     "id": "OBS_GROUP_007",
+     "question": "Does the company owe debt of its own (loans, bonds, leases, guarantees it has given) that is paid from its cash and assets before anything reaches the owner?",
+     "answer": "yes_no",
+     "assumption": "No lender of the company stands between the company's cash and the owner",
+     "disproved_by": "yes",
+     "tested_by": [
+      "OBS_GROUP_013"
+     ],
+     "why": "A lender to the owner is paid from what is left after the company's own lenders. If the company fails, they take its assets first.",
+     "due_by": "concept",
+     "when": [
+      {
+       "check": "OBS_GROUP_001",
+       "is": "cash_from_owned"
+      },
+      {
+       "check": "OBS_GROUP_001",
+       "is": "both"
+      }
+     ],
+     "look_in": [
+      "03.01.a",
+      "04.03.a",
+      "02.01.c"
+     ],
+     "evidence": {
+      "best": [
+       "audited_annual_report",
+       "facility_agreement",
+       "registry_extract"
+      ],
+      "supporting": [
+       "debt_schedule",
+       "management_accounts",
+       "annual_report",
+       "prospectus"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "if_unknown": "If the company's own debt is not known, it is not known what its lenders take before any cash reaches the owner.",
+     "note": "Any such debt ranks first. Give its amount in the reason and set it against the company's yearly cash flow, so that a small working-capital line can be told from debt that takes most of the cash. A yes does not by itself go against the claim. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's debt needs.",
+     "leads_to": [
+      {
+       "indicator": "CAS_OTHER_LENDERS_001",
+       "is": true,
+       "reason": "The company's lenders are paid before the owner, and so before a lender to the owner"
+      }
+     ]
+    },
+    {
      "id": "OBS_GROUP_008",
      "question": "In the last five years, did the owner take cash out of the company (dividends, loans to itself, fees, or purchases at prices above the market) in a year in which the company made a loss, breached a covenant or paid its creditors late?",
      "answer": "yes_no",
@@ -23439,6 +23254,123 @@
      "note": "The cash pooling agreement shows who owes whom. In the audited accounts a pooled balance appears as an amount due from a group company, not as cash. Where no pooling is found, the reason names the bank statements and the note of the accounts that were read."
     },
     {
+     "id": "OBS_GROUP_010",
+     "question": "Does the owner, or a holding company between the owner and the company, owe debt that it can service only with dividends, fees or loans from the company?",
+     "answer": "yes_no",
+     "assumption": "The owner does not need the company's cash to service its own debt",
+     "disproved_by": "yes",
+     "tested_by": [
+      "OBS_GROUP_013"
+     ],
+     "why": "An owner that needs the company's cash to pay its own lenders takes it out whatever state the company is in. That is how a sound company is weakened from above.",
+     "look_in": [
+      "03.01.a",
+      "04.03.a",
+      "02.03.a"
+     ],
+     "evidence": {
+      "best": [
+       "audited_annual_report"
+      ],
+      "supporting": [
+       "debt_schedule",
+       "management_accounts",
+       "organizational_chart",
+       "annual_report",
+       "prospectus"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "ask": "Does the owner, or any holding company above the company, have debt of its own? What does it pay the interest and the repayments from?",
+     "if_unknown": "Where the owner's own accounts have not been seen, its debt is not known.",
+     "note": "This check does not hang on OBS_GROUP_001. It is asked whichever way the lender relies on the tie, and where it relies on neither. Use the owner's own accounts, not the consolidated ones, and set its debt service against its income from everything other than the company. Debt taken on to buy the company's shares often sits in a holding company above it. A yes does not by itself go against the claim. Where the loan is to the owner against cash from the company, it is the structure itself. OBS_GROUP_013 asks whether the company can pay what the owner needs after its own lenders."
+    },
+    {
+     "id": "OBS_GROUP_013",
+     "question": "If the company's cash flow fell to that of its weakest of the last three financial years, would it still cover first the service of all its own debt due in the next twelve months and then what the owner needs from it to service the owner's own debt in the same months, counting only what the company may pay up to the owner?",
+     "answer": "yes_no",
+     "assumption": "After its own lenders are paid, the company has enough cash that it may pay up for what the owner's debt needs",
+     "disproved_by": "no",
+     "why": "OBS_GROUP_006, OBS_GROUP_007 and OBS_GROUP_010 show only that something limits what the company may pay up, that the company's lenders come first and that the owner needs the company's cash. The test is whether the company can pay both in a weak year without running down the cash that its own lenders rely on. The weakest of three years is a default, and an institution can set its own case.",
+     "when": [
+      {
+       "check": "OBS_GROUP_006",
+       "against": true
+      },
+      {
+       "check": "OBS_GROUP_007",
+       "against": true
+      },
+      {
+       "check": "OBS_GROUP_010",
+       "against": true
+      }
+     ],
+     "look_in": [
+      "03.01.a",
+      "04.03.a",
+      "03.02.b"
+     ],
+     "evidence": {
+      "best": [
+       "audited_annual_report",
+       "debt_schedule"
+      ],
+      "supporting": [
+       "management_accounts",
+       "financial_model",
+       "facility_agreement",
+       "term_sheet"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "ask": "How much does the owner need from the company each year to pay its own interest and repayments, and how much cash does it receive from anywhere else?",
+     "if_unknown": "Until the company's cash after its own debt service is set against what the owner needs, it is not known whether the owner can be paid without taking cash that the lenders rely on.",
+     "note": "Take the company's cash flow from operations, less the capital spending needed to keep the business running, in the weakest of its last three audited years, and deduct the interest, repayments and lease payments it owes in the next twelve months, the proposed loan included where it is lent to the company. What the owner needs is its own debt service in the same months, the proposed loan included where it is lent to the owner, less its cash income from everything other than the company. Where the owner needs nothing from the company, the answer is yes. Where the company has no three years of accounts, take the weakest full year of operation in the lender's base case and say so. Count only the cash that the limits found under OBS_GROUP_006 let the company pay up, and send out of its country, in that year: the reserves it may distribute, and a dividend test or a lock-up in its own loans run on the figures of that year. A limit that takes effect only after a default of the company, or once a ratio in its own loans is broken, counts as in force where the figures of that year would bring that about. Where a limit forbids the payment or its transfer, nothing counts, and the answer is no unless the owner needs nothing from the company. A payment that needs an approval, or the consent of another shareholder, counts only where the reason shows why it would be given in that year, such as the same approval given for each payment of the last three years. Whether that is enough is a judgement of the analyst. Where what the owner needs comes up as dividends, the company must pay out more, since other shareholders take their share and a tax withheld on the payment takes its part: divide what the owner needs by the owner's share of the dividend and by one less the rate of tax withheld, set that against what the company may pay up, and say so. Record the year, both amounts, the currency, the sources and the date of the calculation and, for projected figures, the model and its version."
+    },
+    {
+     "id": "OBS_GROUP_014",
+     "question": "In the case of OBS_GROUP_013, by how much does the company's cash left after its own debt service exceed what the owner needs from it, or fall short of it?",
+     "answer": "number",
+     "unit": "currency",
+     "why": "A yes or a no hides how close the result is. The amount shows the headroom, and below zero how far the owner's needs go beyond what the company can spare.",
+     "when": [
+      {
+       "check": "OBS_GROUP_013",
+       "answered": true
+      }
+     ],
+     "look_in": [
+      "03.01.a",
+      "04.03.a",
+      "03.02.b"
+     ],
+     "evidence": {
+      "best": [
+       "audited_annual_report",
+       "debt_schedule"
+      ],
+      "supporting": [
+       "management_accounts",
+       "financial_model"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "note": "Take both figures from the calculation of OBS_GROUP_013, on the same basis. The cash left is what the limits of OBS_GROUP_006 let the company pay up, and what the owner needs is what the company must pay out for it, grossed up as there. Give a shortfall as a negative amount, and say the year and the currency."
+    },
+    {
      "id": "OBS_GROUP_MIT_001",
      "question": "Do the lender's loan terms bind the company itself to limits on dividends, on loans and guarantees to the owner and the group, and on taking part in a cash pool?",
      "answer": "yes_no",
@@ -23456,6 +23388,10 @@
       },
       {
        "check": "OBS_GROUP_010",
+       "against": true
+      },
+      {
+       "check": "OBS_GROUP_013",
        "against": true
       }
      ],
@@ -23476,7 +23412,7 @@
        "analyst_note"
       ]
      },
-     "note": "The limits help only if the company has signed them. A covenant given by the owner alone does not stop the company from paying. It is a remedy for a lender to the company. Once the limits are signed, the owner can take only what they allow, so a shortfall under OBS_GROUP_013 falls on the owner and its lenders as far as the limits reach. Where the company leaves a cash pool, answer OBS_GROUP_009 again on that date. Keep the earlier answers. For a lender to the owner the limits do not help, as they hold back the cash it relies on. OBS_GROUP_010 is a check of CAS_GROUP_CASH_001 on the same tie. A shortfall under OBS_GROUP_013 there needs a yes to OBS_GROUP_010, since an owner that needs nothing from the company answers yes to OBS_GROUP_013. So that yes opens this check, which does not also wait for OBS_GROUP_013, which is not asked where nothing calls for it.",
+     "note": "The limits help only if the company has signed them. A covenant given by the owner alone does not stop the company from paying. It is a remedy for a lender to the company. Once the limits are signed, the owner can take only what they allow, so a shortfall under OBS_GROUP_013 falls on the owner and its lenders as far as the limits reach. Where the company leaves a cash pool, answer OBS_GROUP_009 again on that date. Keep the earlier answers. For a lender to the owner the limits do not help, as they hold back the cash it relies on.",
      "leads_to": [
       {
        "indicator": "CAS_COVENANT_DESIGN_001",
@@ -23484,6 +23420,59 @@
        "reason": "Limits on dividends and on loans to the group belong in the covenants"
       }
      ]
+    },
+    {
+     "id": "OBS_GROUP_MIT_002",
+     "question": "Does the lender hold a direct claim on the company: a guarantee from it, security over its assets, or the company as a co-borrower?",
+     "answer": "yes_no",
+     "mitigant": true,
+     "assumption": "The lender can claim against the company itself, beside the company's own lenders",
+     "disproved_by": "no",
+     "when": [
+      {
+       "check": "OBS_GROUP_006",
+       "against": true
+      },
+      {
+       "check": "OBS_GROUP_007",
+       "against": true
+      },
+      {
+       "check": "OBS_GROUP_013",
+       "against": true
+      }
+     ],
+     "calls_for": [
+      {
+       "is": true,
+       "link": [
+        "guarantees",
+        "secures",
+        "borrows"
+       ]
+      }
+     ],
+     "look_in": [
+      "04.02.a",
+      "04.02.b",
+      "04.01.a"
+     ],
+     "evidence": {
+      "best": [
+       "guarantee_agreement",
+       "security_agreement",
+       "facility_agreement"
+      ],
+      "supporting": [
+       "term_sheet"
+      ],
+      "stated": [
+       "correspondence",
+       "call",
+       "analyst_note"
+      ]
+     },
+     "note": "A pledge of the company's shares is not a direct claim. It gives the lender the owner's place, behind the company's creditors. Whether a company may guarantee its owner's debt is asked about the guarantee itself. A direct claim is a transfer. The lender then relies on the company as guarantor, security giver or co-borrower, and that link is checked in its own right. Where the loan is to the company itself, this check does not answer a shortfall under OBS_GROUP_013. The lender already has a claim on the company, and the shortfall comes from what the owner needs."
     }
    ]
   },
@@ -24397,7 +24386,7 @@
      },
      "ask": "Does this customer have a credit rating, or can you share its latest audited accounts or a credit report on it?",
      "if_unknown": "Until the customer's accounts or rating have been seen, nobody knows whether it can pay for the life of the loan.",
-     "note": "investment_grade means a rating of BBB- (or Baa3) or higher. rated_BB means the double-B range just below it. rated_B_or_below means single-B or lower. Choose unrated_strong where there is no rating but the customer's audited accounts show profits, cash and debt it can carry. Choose unrated_weak where they show losses, heavy debt or late payment. Choose unknown where neither a rating nor accounts have been seen. A government body without its own rating takes the rating of its state. A rating does not say that the customer pays on time. OBS_OFFTAKER_004 asks that. Give the agency, the rating and its date in the reason. A weak or unknown standing does not by itself show that the customer will stop paying. It opens OBS_OFFTAKER_007, which asks whether the seller could sell the volume to others."
+     "note": "investment_grade means a rating of BBB- (or Baa3) or higher. rated_BB means the double-B range just below it. rated_B_or_below means single-B or lower. Choose unrated_strong where there is no rating but the customer's audited accounts show profits, cash and debt it can carry. Choose unrated_weak where they show losses, heavy debt or late payment. Choose unknown where neither a rating nor accounts have been seen. A government body without its own rating takes the rating of its state only where the state guarantees its payments under the contract. Otherwise judge it from its own accounts, as for any unrated customer, since a state utility or buyer can be much weaker than its state. A rating does not say that the customer pays on time. OBS_OFFTAKER_004 asks that. Give the agency, the rating and its date in the reason. A weak or unknown standing does not by itself show that the customer will stop paying. It opens OBS_OFFTAKER_007, which asks whether the seller could sell the volume to others."
     },
     {
      "id": "OBS_OFFTAKER_004",
@@ -25459,7 +25448,7 @@
      },
      "ask": "If the event that would leave the supported project short of cash also hit the supporting project, how much cash would the supporting project have left after its own costs, debt service and reserves? Please share its model for that case.",
      "if_unknown": "Nobody knows whether the support would be there in the event most likely to call for it.",
-     "note": "Run both projects' models under the same shock to the driver named in OBS_PORTSUPPORT_008, for the same period, over at least the year after the shock. A default is the shock in the supported project's own downside case, such as the lost customer, the low resource year or the tariff cut the lender already runs, deepened until the supported project falls short of its debt service where that case shows no shortfall; an institution can set its own. Count only the supporting project's cash after its own operating costs, its debt service and the reserves its lenders require, and after any cap on the support. Compare it with the supported project's shortfall in the same case. Record the case, its inputs, the models and their versions, the cash available, the shortfall and the date. If no such case has been run, the check stays open."
+     "note": "Run both projects' models under the same shock to the driver named in OBS_PORTSUPPORT_008, for the same period, over at least the year after the shock. As a guide, the shock is the one in the supported project's own downside case, such as the lost customer, the low resource year or the tariff cut the lender already runs, deepened until the supported project falls short of its debt service where that case shows no shortfall; an institution can set its own. Count only the supporting project's cash after its own operating costs, its debt service and the reserves its lenders require, and after any cap on the support. Compare it with the supported project's shortfall in the same case. Record the case, its inputs, the models and their versions, the cash available, the shortfall and the date. If no such case has been run, the check stays open."
     }
    ]
   },
@@ -25981,7 +25970,7 @@
      },
      "ask": "For each business, subsidiary or plant moved into or out of the company to or from a related party in the last two years, what price was paid, and is there an independent valuation from the time that supports it?",
      "if_unknown": "A business or an asset may have left the party, or come into it, at a price that the owners set to suit themselves.",
-     "note": "The set is every transfer found for OBS_RP_PERIMETER_001 in which the other side is a related party. A transfer with a party that is not related takes nothing out under this claim: where every transfer was of that kind, answer yes and say so in the reason. A yes needs each transfer with a related party set against a valuation. An offer from an unrelated buyer at the time counts as one. Book value alone does not. Where no such valuation or offer exists, or nothing was paid, as in a demerger to the shareholders, the answer is no. Whether the valuation supports the price is a judgement: record who made it. The reason names each transfer, its price, the valuation and its date. A price left owing by the related party is a balance it owes the party, counted under OBS_RP_EXPOSURE_001."
+     "note": "The set is every transfer found for OBS_RP_PERIMETER_001 in which the other side is a related party. A transfer with a party that is not related takes nothing out under this claim: where every transfer was of that kind, answer yes and say so in the reason. A yes needs each transfer with a related party set against a valuation. An offer from an unrelated buyer at the time counts as one. Book value alone does not. Where no such valuation or offer exists, or a business left the party for nothing, as in a demerger to the shareholders, the answer is no. A business put into the party for nothing, as a contribution by its owners, takes nothing out and needs no valuation. Whether the valuation supports the price is a judgement: record who made it. The reason names each transfer, its price, the valuation and its date. A price left owing by the related party is a balance it owes the party, counted under OBS_RP_EXPOSURE_001."
     }
    ]
   },
@@ -26258,7 +26247,7 @@
      },
      "ask": "If this supplier stopped, how many days could you keep producing from the stock you hold and from your other suppliers, and is any of them bound by contract to deliver more?",
      "if_unknown": "Not knowing what would carry the buyer leaves the second half of the claim untested, so the claim rests on the supplier alone.",
-     "note": "Give the stock in days of use, and the share of the need that the second supplier delivers today and is bound to deliver. Count only stock the buyer holds and deliveries already bound by contract. Set the days they would carry production against the time to approve a replacement and receive its first deliveries, as estimated for OBS_SUPPLIER_002. Answer stock, second_source or both only where they last at least that long, and neither where they do not. The time to replace is a judgement, so say who made it and from what, such as a market study, a consultant or the buyer's own past changes of supplier. The default case is a complete stop from the date of the answer; an institution can set its own. Record the case, the days and the time to replace, their sources and the date."
+     "note": "Give the stock in days of use, and the share of the need that the second supplier delivers today and is bound to deliver. Count only stock the buyer holds and deliveries already bound by contract. Set the days they would carry production against the time to approve a replacement and receive its first deliveries, as estimated for OBS_SUPPLIER_002. Answer stock, second_source or both only where they last at least that long, and neither where they do not. The time to replace is a judgement, so say who made it and from what, such as a market study, a consultant or the buyer's own past changes of supplier. The case, as a guide, is a complete stop from the date of the answer; an institution can set its own. Record the case, the days and the time to replace, their sources and the date."
     },
     {
      "id": "OBS_SUPPLIER_006",

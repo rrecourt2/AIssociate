@@ -63,7 +63,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: It is not known whether the party could bear the loss of its pending cases, so the claim is not tested.
   note: 'This is the worst case, and it is meant to be. If the answer is no, OBS_LIT_003 and OBS_LIT_008 show how likely
-    the loss is and who else would bear it. The amount claimed is a default severity: an institution can set its own, such
+    the loss is and who else would bear it. The amount claimed is a guide to severity: an institution can set its own, such
     as the loss the lawyers expect, and says so. Count every case known, including any found under OBS_LIT_007 that the
     party had not mentioned. Where OBS_LIT_003 found a case without a provision, nothing in the accounts has absorbed it:
     count the whole amount claimed in it, once. Assume the amounts fall due at the date of the answer, unless counsel''s
@@ -136,7 +136,7 @@ checks:
     you pay it?
   if_unknown: It is not known whether an open inquiry could leave the party unable to pay its lenders.
   note: 'The heaviest penalty or sanction open on the facts known is a judgement by counsel: record the law, the sanction,
-    its amount and the date of the advice. This is a default severity: an institution can set its own, such as the most
+    its amount and the date of the advice. This is a guide to severity: an institution can set its own, such as the most
     the law allows, and says so. Assume the amounts fall due at the date of the answer, unless counsel''s advice gives a
     later date, and say which. Where the sanction could include the withdrawal of a licence, or a debarment from contracts,
     that the business depends on, the answer is no unless the lenders could still be paid without that business. Where no

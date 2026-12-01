@@ -47,7 +47,7 @@ The lender to one project relies on cash from a second project to cover a shortf
 - Not built: OBS_PORTSUPPORT_006 going against the claim on a release before repayment. Its reference point stays; OBS_PORTSUPPORT_011 asks it instead, so earlier answers keep their meaning.
 - To confirm: OBS_PORTSUPPORT_010, and its reading that support owed only on a construction delay or a cost overrun is a no, and that support owed on a missed payment is a yes only where it falls due within the supported loan's grace period.
 - To confirm: OBS_PORTSUPPORT_011, and its reading that a release needing the supported lender's consent counts as yes.
-- To confirm: OBS_PORTSUPPORT_008 as a signal, and that a lender can answer OBS_PORTSUPPORT_009 from the supporting project's model, with the supported project's own downside case, deepened until that project falls short, as the default shock.
+- To confirm: OBS_PORTSUPPORT_008 as a signal, and that a lender can answer OBS_PORTSUPPORT_009 from the supporting project's model, with the supported project's own downside case, deepened until that project falls short, as the shock, a guide that an institution can replace.
 - To confirm whether support capped below the likely shortfall meets the claim. No check asks the amount.
 - To confirm whether support that is only a cross-default should go against the claim.
 

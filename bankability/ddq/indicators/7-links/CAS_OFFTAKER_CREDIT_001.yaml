@@ -82,10 +82,12 @@ checks:
   note: investment_grade means a rating of BBB- (or Baa3) or higher. rated_BB means the double-B range just below it. rated_B_or_below
     means single-B or lower. Choose unrated_strong where there is no rating but the customer's audited accounts show profits,
     cash and debt it can carry. Choose unrated_weak where they show losses, heavy debt or late payment. Choose unknown where
-    neither a rating nor accounts have been seen. A government body without its own rating takes the rating of its state.
-    A rating does not say that the customer pays on time. OBS_OFFTAKER_004 asks that. Give the agency, the rating and its
-    date in the reason. A weak or unknown standing does not by itself show that the customer will stop paying. It opens
-    OBS_OFFTAKER_007, which asks whether the seller could sell the volume to others.
+    neither a rating nor accounts have been seen. A government body without its own rating takes the rating of its state
+    only where the state guarantees its payments under the contract. Otherwise judge it from its own accounts, as for any
+    unrated customer, since a state utility or buyer can be much weaker than its state. A rating does not say that the customer
+    pays on time. OBS_OFFTAKER_004 asks that. Give the agency, the rating and its date in the reason. A weak or unknown
+    standing does not by itself show that the customer will stop paying. It opens OBS_OFFTAKER_007, which asks whether the
+    seller could sell the volume to others.
 - id: OBS_OFFTAKER_004
   question: Over the last twelve months, has the customer paid the seller within the agreed payment term or, where it has
     not yet bought from the seller, paid its other suppliers under comparable contracts on time?

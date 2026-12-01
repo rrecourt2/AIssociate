@@ -17,7 +17,7 @@ Each claim records its type, which is a necessary condition, a robustness claim 
 
 **What the paper asks.** Each claim has a type and a basis, observed or modelled (paper, section 5 and Annex A.1, rule 1). A failed necessary condition means that the objective cannot be met as specified. A failed robustness test shows how the investment might fail, and does not by itself rule it out. See [claim](../concepts/claim.md).
 
-**What the list holds.** `type` and `basis` are two fields of an indicator. Of the 73 claims, 40 are necessary conditions, 32 are robustness claims and 1 is an outcome target. The build refuses a type without a basis, and a claim with a type and no test of the claim. `show` prints both fields. The guide tells the AI assistant to name a challenged necessary condition first.
+**What the list holds.** `type` and `basis` are two fields of an indicator. Of the 72 claims, 40 are necessary conditions, 31 are robustness claims and 1 is an outcome target. The build refuses a type without a basis, and a claim with a type and no test of the claim. `show` prints both fields. The guide tells the AI assistant to name a challenged necessary condition first.
 
 **How the type is told.** A necessary condition is a state of fact or law that observation settles. A claim about the future, under a shock, a price or a forecast, is a robustness claim, however much the lender relies on it. The line was drawn after a trial run read forecasts as necessary conditions. The objective at stake is the lender's repayment or recovery, unless the claim says otherwise.
 
