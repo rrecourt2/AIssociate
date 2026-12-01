@@ -3,6 +3,8 @@ title: 'Bank: funding and liquidity'
 pillar: liquidity
 claim: The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling
   assets at a loss.
+type: robustness
+basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -52,6 +54,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Which liquidity ratios does your regulator require, and at what level? Please send your returns for each month of
     the last year.
+  if_unknown: Nobody knows whether the institution has already fallen short of its liquidity rules, and so whether the regulator
+    could restrict it.
   note: Ask for the returns of every month or quarter, not for the year-end alone, because a ratio is easily dressed for
     one day. Where the regulator sets no liquidity requirement, say so, and answer against the limit the institution's own
     board has set.
@@ -60,21 +64,26 @@ checks:
   answer: yes_no
   assumption: No small group of depositors could drain the institution by leaving
   disproved_by: 'yes'
+  tested_by: [OBS_FIL_011]
   look_in: [07.01.a, 03.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, audited_annual_report]
     supporting: [company_record, management_accounts, credit_rating_report, annual_report, prospectus]
     stated: [call, analyst_note]
   ask: What share of your deposits do your twenty largest depositors hold? How much of it could be withdrawn within a month?
-  note: Twenty depositors and a quarter are a guide. Count connected depositors as one, and count the deposits of the state
-    and of state bodies together, because they move on one decision. An institution that takes no deposits is a no. Its
-    funding is tested in OBS_FIL_007.
+  if_unknown: Nobody knows whether a few depositors could drain the institution by leaving.
+  note: Twenty depositors and a quarter are a guide. Where the share stays below the guide, the answer is no; record the
+    share and the date of the deposit figures in the reason. Count connected depositors as one, and count the deposits of
+    the state and of state bodies together, because they move on one decision. An institution that takes no deposits is
+    a no. Its funding is tested in OBS_FIL_007. Record how much the twenty largest could withdraw within one, three and
+    twelve months, because OBS_FIL_011 takes them to withdraw it.
 - id: OBS_FIL_003
   question: Are the institution's loans larger than its customer deposits, its funding with more than a year left to run
     and its equity taken together?
   answer: yes_no
   assumption: The loans are funded by money that stays, namely deposits, long-term funding and equity
   disproved_by: 'yes'
+  tested_by: [OBS_FIL_011]
   why: Loans cannot be called in when funding leaves. Where loans exceed the funding that stays, the difference is financed
     by money that must be renewed within a year, and the institution depends on its lenders being willing every time.
   look_in: [03.01.a, 07.01.a, 03.01.b]
@@ -82,6 +91,7 @@ checks:
     best: [audited_annual_report, regulatory_document]
     supporting: [management_accounts, company_record, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Nobody knows how much of the lending rests on funding that must be renewed within the year.
   note: Take the figures from the maturity table in the notes to the accounts, by the time left to run and not by the original
     term. Where the institution reports a net stable funding ratio, a ratio below 100 percent is a yes. Where OBS_FIL_002
     found the deposits concentrated, they are less sure to stay than this test takes them to be.
@@ -91,6 +101,7 @@ checks:
   answer: yes_no
   assumption: The institution could repay the wholesale funding that falls due within a year even if none of it were renewed
   disproved_by: 'yes'
+  tested_by: [OBS_FIL_011]
   why: Wholesale lenders are few, well informed and quick. They do not renew when there is doubt, and funding from abroad
     can stop for reasons that have nothing to do with the institution, such as a downgrade of the country or a shortage
     of foreign currency.
@@ -101,9 +112,61 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Please send a list of your borrowings from banks, funds and other lenders, with the amount, the currency and the
     date on which each falls due.
+  if_unknown: Nobody knows whether the institution depends on its wholesale lenders renewing within the year.
   note: Include the part of long-term loans that falls due within the year, and loans that a lender can call early because
     a covenant is breached. Record separately what is owed in foreign currency and the liquid assets held in that currency.
-    Local-currency cash does not repay a foreign-currency loan when foreign currency is scarce.
+    Local-currency cash does not repay a foreign-currency loan when foreign currency is scarce. The answer leaves out the
+    loan repayments that come in. OBS_FIL_011 counts them.
+- id: OBS_FIL_011
+  question: If none of the institution's wholesale funding were renewed, its twenty largest depositors withdrew all they
+    can and about a tenth of its other deposits left in the first month, would its unpledged liquid assets and the repayments
+    due on its performing loans cover what falls due at one, three and twelve months, in each currency it owes?
+  answer: yes_no
+  assumption: The institution can pay what falls due within a year, in each currency it owes, if its funding leaves as assumed
+  disproved_by: 'no'
+  why: Each signal shows one way that funding can leave. Only setting what comes in against what must be paid, over time
+    and by currency, shows whether the institution can pay without selling assets at a loss. The run-off is a guide, and
+    an institution can set its own.
+  when:
+  - {check: OBS_FIL_002, against: true}
+  - {check: OBS_FIL_003, against: true}
+  - {check: OBS_FIL_007, against: true}
+  look_in: [07.01.a, 03.01.a, 03.01.b, 04.03.a]
+  evidence:
+    best: [regulatory_document, company_record]
+    supporting: [audited_annual_report, management_accounts, debt_schedule, financial_model, internal_memo]
+    stated: [call, analyst_note]
+  ask: Please send your latest maturity gap report, by currency, as it goes to your asset and liability committee or to
+    your regulator.
+  if_unknown: Nobody knows whether the institution could pay its depositors and lenders if its funding left, so the exposures
+    the signals found stay unanswered.
+  note: Work out the gap cumulatively at one, three and twelve months, by the time left to run and not by the original term.
+    The institution's own gap report usually gives the figures by currency; the maturity table in the audited accounts checks
+    it. Count the liquid assets of OBS_FIL_001 that are not pledged, with securities at their market value less the central
+    bank's haircut, and nothing that would have to be sold at a loss. Count repayments only on performing loans, and no
+    new lending. Take the wholesale funding from the list of OBS_FIL_007, with loans a lender can call early, and the largest
+    depositors from OBS_FIL_002, each taken to withdraw as soon as its deposits allow. Apart from the run-off, deposits
+    are taken to stay. Leave out borrowing from the central bank; OBS_FIL_004 works the case again with it. The set is every
+    currency in which the institution owes funding. Count liquid assets and repayments only in their own currency, because
+    local currency cannot be relied on to buy foreign currency when it is scarce. A yes needs every currency worked out,
+    and the reason names them. Record the case, its inputs, the gap report or spreadsheet with its version, and the date.
+    If no such case has been run, the check stays open.
+- id: OBS_FIL_012
+  question: In the case of OBS_FIL_011, what is the institution's smallest cumulative surplus, at any of the three horizons
+    and in any currency, as a percentage of its total funding?
+  answer: number
+  unit: percent
+  why: The yes or no of OBS_FIL_011 hides how close the institution comes to running short. The same gap report gives the
+    figure anyway.
+  when:
+  - {check: OBS_FIL_011, answered: true}
+  look_in: [07.01.a, 03.01.a, 03.01.b]
+  evidence:
+    best: [regulatory_document, company_record]
+    supporting: [audited_annual_report, management_accounts, financial_model, internal_memo]
+    stated: [call, analyst_note]
+  note: Give a negative figure for a shortfall. Total funding is all the institution's liabilities, converted at the exchange
+    rate of the date of the figures. Name in the reason the horizon and the currency where the smallest figure falls.
 - id: OBS_FIL_005
   question: 'What share of the institution''s total funding (all its liabilities) is owed to other banks: interbank deposits,
     money-market borrowing and repurchase agreements?'
@@ -137,6 +200,7 @@ checks:
     stated: [call, analyst_note]
   ask: What is your net open position in foreign currency as a share of your capital, and what limit applies to it? What
     share of your foreign-currency loans went to borrowers who earn local currency?
+  if_unknown: Nobody knows how much of its capital the institution could lose to a move in the exchange rate.
   note: A fifth is a guide. Take the highest month-end of the last twelve months. Record what share of the loans in foreign
     currency went to borrowers without income in that currency. Where the loan under review is in foreign currency, work
     the position out again with it included.
@@ -154,6 +218,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, was there any moment when a payment to one of your lenders was late, a financial covenant
     was not met, or you asked a lender for a waiver or for more time?
+  if_unknown: Nobody knows whether the institution has already failed to pay or to perform under its own borrowings.
   note: An institution that says yes is believed. An institution that says no is believed once the accounts, a lender or
     a credit report bear it out. Deposits are not meant here.
 - id: OBS_FIL_004
@@ -168,6 +233,7 @@ checks:
   - {check: OBS_FIL_002, against: true}
   - {check: OBS_FIL_003, against: true}
   - {check: OBS_FIL_007, against: true}
+  - {check: OBS_FIL_011, against: true}
   look_in: [07.01.a, 04.01.b, 10.03.a]
   evidence:
     best: [regulatory_document, facility_agreement]
@@ -177,7 +243,9 @@ checks:
     months?
   note: Access in name is not enough. The collateral must be in hand and free. A central bank lends its own currency, so
     the facility does not answer a shortage of foreign currency. Record whether the institution has drawn on it in the last
-    twelve months, and why. Frequent use is itself a sign of strain.
+    twelve months, and why. Frequent use is itself a sign of strain. Once it holds, and where OBS_FIL_011 has been worked
+    out, work it out again with what the central bank would lend against that collateral, less its haircut, and take the
+    securities pledged to it out of the liquid assets, so that nothing is counted twice. Keep both answers.
 - id: OBS_FIL_010
   question: Have the lenders concerned confirmed in writing that the breach is cured or waived?
   answer: yes_no
@@ -191,4 +259,6 @@ checks:
     best: [facility_agreement, correspondence]
     supporting: [audited_annual_report, board_minutes]
     stated: [call, analyst_note]
-  note: The letter must come from the lender concerned. The institution's own account of it is not a confirmation.
+  note: The letter must come from the lender concerned. The institution's own account of it is not a confirmation. A waiver
+    takes away the lender's right to call its loan early for that breach. It does not undo the breach, and the answer to
+    OBS_FIL_009 stays on record.
