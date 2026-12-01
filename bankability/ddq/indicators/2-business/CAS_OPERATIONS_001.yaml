@@ -2,6 +2,8 @@ id: CAS_OPERATIONS_001
 title: Operations
 pillar: business
 claim: The party can keep producing and delivering at the volume and quality its projections assume.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -44,10 +46,30 @@ checks:
     stated: [call, analyst_note, management_presentation]
   ask: What is the highest yearly volume in your projections, and what would have to be added to the plant, the fleet or
     the staff to reach it?
+  if_unknown: Whether the party can produce the projected volume at all rests on its own word.
   note: Compare with the best output reached in a full year, not with the capacity the plant was designed for.
   leads_to:
   - {indicator: CAS_PROJECTIONS_001, is: false, reason: 'The volumes in the projections then have to be cut, or the missing
       investment added'}
+- id: OBS_OPS_009
+  question: By what share does the output that the party can produce, as counted in OBS_OPS_002, exceed the highest yearly
+    volume in the projections?
+  answer: number
+  unit: percent
+  why: A yes to OBS_OPS_002 does not show how close the plan runs to what the plant can do. With little room, any stoppage
+    cuts the projected volume.
+  when:
+  - {check: OBS_OPS_002, is: true}
+  look_in: [05.01.a, 03.02.b, 03.02.a]
+  evidence:
+    best: [technical_feasibility, financial_model]
+    supporting: [financial_projections, company_record]
+    stated: [call, analyst_note, management_presentation]
+  ask: What is the most you have produced or delivered in a full year, what will new investment add, and what is the highest
+    yearly volume in your projections?
+  note: Count as in OBS_OPS_002, the best output reached in a full year plus the rated output of new capacity whose cost
+    and funding are in the projections. Give the excess as a share of the highest projected volume. Record both volumes,
+    the year of each and the source.
 - id: OBS_OPS_003
   question: Would the loss of one site, one production line or one machine stop more than half of the party's output for
     longer than a month?
@@ -63,8 +85,11 @@ checks:
     supporting: [company_record, insurance_broker_report, management_accounts]
     stated: [call, analyst_note, management_presentation]
   ask: If you lost your main site, line or machine tomorrow, how much of your output would stop, and for how long?
+  if_unknown: The party's output may hang on one asset, and the lender does not know which one or for how long.
   note: Half and a month are guides. Think of fire, flood and breakdown, and of the time it takes to have a replacement
-    delivered and running.
+    delivered and running. The set is every site, line and machine that the party produces with, from the asset register
+    or the engineer's report. A no needs each one set against output, and the reason names those examined. A yes is the
+    usual answer for a party with one plant, and leads to the mitigants.
   leads_to:
   - {indicator: CAS_ASSET_CONDITION_001, is: true, reason: The condition of that one asset then decides the party's output}
   - {indicator: CAS_COVERAGE_001, is: true, reason: Cover for the asset and for lost profit counts most where everything
@@ -75,6 +100,7 @@ checks:
   answer: yes_no
   assumption: Failures of power, water or transport have not cut the party's production or deliveries
   disproved_by: 'yes'
+  tested_by: [OBS_OPS_008]
   look_in: [05.01.a, 03.01.a]
   evidence:
     best: [technical_feasibility, audited_annual_report]
@@ -82,15 +108,19 @@ checks:
     stated: [call, analyst_note, correspondence]
   ask: In the last two years, on how many days did you stop or slow production or deliveries because power, water or transport
     failed?
-  note: 'A week in total is a guide. The party has a reason to understate this: compare its answer with production records
-    and with what stand-by power and fuel have cost. Where the utility is itself the party''s critical input, OBS_INPUT_005
-    asks about the same events.'
+  if_unknown: Stoppages from failures of power, water or transport may recur in the projected years, and the lender does
+    not know how long they last.
+  note: 'A week in total is a guide. Where there were stoppages that stay below it, the answer is no: record the days lost,
+    their cause and the period they were counted over in the reason. The party has a reason to understate this: compare
+    its answer with production records and with what stand-by power and fuel have cost. Where the utility is itself the
+    party''s critical input, OBS_INPUT_005 asks about the same events.'
 - id: OBS_OPS_005
   question: In any of the last three financial years, did the party's output or deliveries fall short of its own budget
     for that year by more than about a tenth?
   answer: yes_no
   assumption: The party has produced and delivered what it planned in each of the last three years
   disproved_by: 'yes'
+  tested_by: [OBS_OPS_008]
   look_in: [03.01.a, 05.01.a]
   evidence:
     best: [audited_annual_report, technical_feasibility]
@@ -99,7 +129,36 @@ checks:
   ask: For each of the last three years, what volume did you budget and what volume did you produce or deliver?
   if_unknown: A party that cannot set its output against its own budget gives the lender no record to hold the projections
     against.
-  note: 'A tenth is a guide. Record the cause of each shortfall: it points at the topic to look at next.'
+  note: 'A tenth is a guide. Where a shortfall stays below it, the answer is no: record the budgeted and the actual volume
+    of that year in the reason. Record the cause of each shortfall: it points at the topic to look at next.'
+- id: OBS_OPS_008
+  question: In every year of the projections, is the share of its capacity that the party is assumed to use no higher than
+    the share it actually used on average over its last three full financial years?
+  answer: yes_no
+  assumption: The projections count on no better use of the party's capacity than it has achieved
+  disproved_by: 'no'
+  why: A party that has lost output to stoppages, or fallen short of its own budgets, can still meet its projections, but
+    only if they count on no better use of its plant than it has shown. The average of three years is a guide, and an institution
+    can set its own reference, such as the weakest of the years.
+  when:
+  - {check: OBS_OPS_004, against: true}
+  - {check: OBS_OPS_005, against: true}
+  look_in: [03.02.b, 03.02.a, 05.01.a, 03.01.a]
+  evidence:
+    best: [financial_model, technical_feasibility]
+    supporting: [financial_projections, company_record, management_accounts, audited_annual_report]
+    stated: [call, analyst_note, management_presentation]
+  ask: For each year of your projections, how much do you expect to produce or deliver, and with what capacity? For each
+    of the last three years, how much did you actually produce or deliver, and with what capacity?
+  if_unknown: The projected volume may count on the stoppages and shortfalls of the past not happening again.
+  note: Measure capacity as in OBS_OPS_001, on the same basis for the past years and for the projections. New capacity counts
+    only where its cost and funding are in the projections. The years with stoppages or shortfalls count in full, since
+    they are what the test is about. Where the party has fewer than three full years, use the years it has and say so. Record
+    the highest share assumed in the projections and the share used in each of the three years, with the model, its version
+    and its date.
+  leads_to:
+  - {indicator: CAS_PROJECTIONS_001, is: false, reason: The volumes in the projections then have to be cut to what the party
+      has shown it can produce}
 - id: OBS_OPS_006
   question: In the last three years, because of quality or safety, was a product of the party recalled, a whole batch or
     shipment rejected by a customer, the product taken off a customer's list, or its sale stopped by an authority?
@@ -113,8 +172,10 @@ checks:
     stated: [call, analyst_note, correspondence]
   ask: In the last three years, has a product of yours been recalled, sent back in bulk, taken off a customer's list or
     stopped by an authority?
-  note: If the search finds nothing, record what was searched, where and when. For an agribusiness, border rejections and
-    lost certificates are asked in OBS_AGRI_007.
+  if_unknown: The quality that the projections assume rests on the party's word until the record has been searched.
+  note: If the search finds nothing, record what was searched, where and when. Search at least the recall and alert notices
+    of the authorities in the countries where the party sells, the press, and the party's own records of complaints and
+    returns. For an agribusiness, border rejections and lost certificates are asked in OBS_AGRI_007.
 - id: OBS_OPS_007
   question: Does the party's production depend on a plant that someone else owns or runs, or on a brand, a technology or
     a franchise that it uses under licence from someone else?
@@ -132,6 +193,7 @@ checks:
     stated: [call, analyst_note, correspondence, management_presentation]
   ask: Do you produce in a plant that someone else owns or runs for you? Do you make or sell your products under someone
     else's brand, technology or franchise?
+  if_unknown: The party may produce on a plant, a technology or a brand that someone else can take away.
   note: 'A permit from an authority is not meant here: those are asked under Licences and regulation. Record who the other
     party is and when its contract or licence ends.'
   leads_to:
@@ -145,7 +207,9 @@ checks:
   assumption: A second site or a back-up can carry at least half of the party's output when the main one fails
   disproved_by: 'no'
   when:
+  - {check: OBS_OPS_003, against: true}
   - {check: OBS_OPS_004, against: true}
+  - {check: OBS_OPS_008, against: true}
   look_in: [05.01.a, 06.01.a]
   evidence:
     best: [technical_feasibility, consultant_report]
@@ -154,7 +218,12 @@ checks:
   ask: If your main site or your power, water or transport failed, where would you produce, and how much could you produce
     there within a month?
   note: 'Half and a month are guides. A back-up that has never carried production is a plan: ask when it last did. Insurance
-    for a site or line that is lost is asked in OBS_OPS_MIT_002.'
+    for a site or line that is lost is asked in OBS_OPS_MIT_002. Once it holds for the loss of a site, line or machine,
+    the party keeps at least half of its output: set the output still lost against the cover in OBS_OPS_MIT_002, counting
+    nothing twice. Once it holds for failures of power, water or transport, answer OBS_OPS_008 again on a new date, leaving
+    out only the stoppages that the back-up would have prevented, and keep the earlier answer. A back-up that was already
+    in place when the stoppages happened changes nothing, and nor does a back-up where only shortfalls against budget opened
+    OBS_OPS_008.'
 - id: OBS_OPS_MIT_002
   question: Do property and business interruption policies in force cover the cost of rebuilding the site or line as new
     and the gross profit lost for as long as the rebuilding would take?
@@ -173,7 +242,9 @@ checks:
     for lost profit run? How long would it take to rebuild and restart?
   note: Both parts must hold for a yes. Set the sum insured against the cost of rebuilding as new, not against book value.
     Set the months of cover for lost profit against the time it would take to rebuild, with the delivery of the machines.
-    Insurance pays money. It does not keep the customers who went elsewhere while the plant stood still.
+    Insurance pays money. It does not keep the customers who went elsewhere while the plant stood still. Once it holds,
+    the cost of the loss passes to the insurer, whose cover and ability to pay are examined in CAS_COVERAGE_001. The answer
+    to OBS_OPS_003 stays as it is.
   leads_to:
   - {indicator: CAS_COVERAGE_001, is: true, reason: 'The cover counts only if the policies are in force, the peril is not
       excluded and the insurer can pay'}
