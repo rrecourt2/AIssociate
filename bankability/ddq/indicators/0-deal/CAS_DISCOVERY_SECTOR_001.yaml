@@ -3,6 +3,8 @@ title: Kind of business
 pillar: deal
 claim: The business earns its revenue and its profit from the activity it is described as, and not mainly from something
   else.
+type: necessary
+basis: observed
 due_by: screening
 applies_to: [deal]
 look_again_when:
@@ -112,6 +114,9 @@ checks:
   answer: yes_no
   assumption: The largest source of revenue is the activity the business is described as
   disproved_by: 'no'
+  why: The sector and the role in the value chain decide which checks apply, and every figure is read against the description.
+    Accounts whose largest revenue line is another activity show that the description, and the checks it switched on, may
+    be wrong.
   due_by: concept
   when:
   - {check: OBS_LIFECYCLE_001, is: expanding}
@@ -122,6 +127,8 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, interim_financial_statements, tax_returns, annual_report, prospectus]
     stated: [management_presentation, call, analyst_note]
+  if_unknown: Until the revenue lines are read against the description, the claim is untested for revenue, and the checks
+    switched on by the sector rest on what the business says of itself.
   note: Read the revenue note or the segment note, not the description at the front of the report. The check is not asked
     of a business that does not operate yet, because it has no revenue to read.
 - id: OBS_SECTOR_CONFIRM_004
@@ -130,6 +137,8 @@ checks:
   answer: yes_no
   assumption: Most of the profit comes from the stated business
   disproved_by: 'yes'
+  why: Profit from trading gains, revaluation, financial income or related parties may not recur, and is not examined by
+    the checks of the stated business. A lender that counts on it without knowing relies on the wrong business.
   due_by: concept
   when:
   - {check: OBS_LIFECYCLE_001, is: expanding}
@@ -140,11 +149,35 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, interim_financial_statements, tax_returns, annual_report, prospectus]
     stated: [management_presentation, call, analyst_note]
+  if_unknown: Until the sources of profit are read, the claim is untested for profit, and the lender may be counting on
+    income that the stated business does not earn.
   note: Take the profit before tax over the last three years where the accounts allow it, and count gains from revaluation
     as something else. Half is a guide. What counts is whether the business that was described is the one that earns the
-    money.
+    money. A no rests on having read the segment note and the notes on other income, finance income, gains on disposal and
+    revaluation, the share of profit of associates, and related parties. The reason names them. OBS_SECTOR_CONFIRM_005 records
+    the share.
   leads_to:
   - {indicator: CAS_RELATED_PARTY_001, is: true, reason: 'Income from related parties may not be earned at market terms,
       and may not last'}
   - {indicator: CAS_COST_001, is: true, reason: Profit that does not come from the stated business has to be understood
       before it is counted on}
+- id: OBS_SECTOR_CONFIRM_005
+  question: Over the years read for OBS_SECTOR_CONFIRM_004, what share of the profit before tax came from the stated business?
+  answer: number
+  unit: percent
+  why: A yes or a no to OBS_SECTOR_CONFIRM_004 does not show how close the business comes to half. A share just above half,
+    or one that falls from year to year, says more than the answer alone.
+  due_by: concept
+  when:
+  - {check: OBS_SECTOR_CONFIRM_004, answered: true}
+  look_in: [03.01.a, 03.01.b]
+  evidence:
+    best: [audited_annual_report]
+    supporting: [management_accounts, interim_financial_statements, tax_returns, annual_report, prospectus]
+    stated: [management_presentation, call, analyst_note]
+  if_unknown: The answer to OBS_SECTOR_CONFIRM_004 stands, but how close it came is not known.
+  note: Take the same years and the same rule as OBS_SECTOR_CONFIRM_004, counting gains from revaluation as something else.
+    The stated business earns the profit before tax less what is counted as something else, so central costs and interest
+    fall on it. Give the share for the years taken together, and record the share of each year in the reason so that a trend
+    shows. Where the profit before tax of those years is not positive, a share means nothing. Leave it unknown and record
+    in the reason the profit of the stated business and of the rest.

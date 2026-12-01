@@ -30,23 +30,28 @@ The lender relies on the business being what it is described as, because the des
 
 ## What we know
 
-**How it is tested today.** Two of the six questions decide what else is asked. OBS_SECTOR_001, the kind of credit, is the condition of many indicators: those on a company or a project wait for `corporate` or `project`, and the five on a financial institution, such as [CAS_FI_GOVERNANCE_001](../claims/CAS_FI_GOVERNANCE_001.md), for `financial_institution`. OBS_SECTOR_002 switches on the three power indicators, [CAS_AGRI_SUPPLY_001](../claims/CAS_AGRI_SUPPLY_001.md) and three traceability checks of [CAS_LAND_SUPPLY_CHAIN_001](../claims/CAS_LAND_SUPPLY_CHAIN_001.md). OBS_SECTOR_003 cross-checks the kind of credit. The two tests, OBS_SECTOR_CONFIRM_003 and OBS_SECTOR_CONFIRM_004, are asked only of a business that operates. There is no mitigant. New audited accounts ask for the claim to be looked at again.
+**How it is tested today.** Two of the six questions decide what else is asked. OBS_SECTOR_001, the kind of credit, is the condition of many indicators: those on a company or a project wait for `corporate` or `project`, and the five on a financial institution, such as [CAS_FI_GOVERNANCE_001](../claims/CAS_FI_GOVERNANCE_001.md), for `financial_institution`. OBS_SECTOR_002 switches on the three power indicators, [CAS_AGRI_SUPPLY_001](../claims/CAS_AGRI_SUPPLY_001.md) and three traceability checks of [CAS_LAND_SUPPLY_CHAIN_001](../claims/CAS_LAND_SUPPLY_CHAIN_001.md). OBS_SECTOR_003 cross-checks the kind of credit. The two tests, OBS_SECTOR_CONFIRM_003 and OBS_SECTOR_CONFIRM_004, are asked only of a business that operates. OBS_SECTOR_CONFIRM_004 names the notes of the accounts a no rests on. OBS_SECTOR_CONFIRM_005 records the share of profit before tax that comes from the stated business, once OBS_SECTOR_CONFIRM_004 is answered. There is no mitigant. New audited accounts ask for the claim to be looked at again.
 
-**In the paper's terms.** Our reading: a [discovery](../concepts/discovery.md) topic, observed, about the lender's repayment: the rest of the list reads the business through these answers. The six questions are discovery. OBS_SECTOR_CONFIRM_003 and OBS_SECTOR_CONFIRM_004 are [claim tests](../concepts/claim-test.md): either adverse answer makes the claim false as worded.
+**In the paper's terms.** A [necessary condition](../concepts/claim.md), observed, about the lender's repayment: the business is what it is described as, and the accounts settle it. The six questions are [discovery](../concepts/discovery.md): the rest of the list reads the business through them. OBS_SECTOR_CONFIRM_003 and OBS_SECTOR_CONFIRM_004 are [claim tests](../concepts/claim-test.md): either adverse answer makes the claim false as worded. OBS_SECTOR_CONFIRM_005 is a question that gives the margin of OBS_SECTOR_CONFIRM_004 (paper, Annex A.1, rule 6). No check here is a [risk signal](../concepts/risk-signal.md).
 
-**What its tests can and cannot establish.** Neither test is asked of a `greenfield` business, and the tool makes no claim where every test is not relevant, so a new business has no claim here at all. The tests check the description against the accounts. They do not check the sector or the kind of credit chosen, and a wrong choice there switches on the wrong indicators. OBS_SECTOR_CONFIRM_004 reads three years where it can, so its yes or no hides the trend.
+**What its tests can and cannot establish.** Neither test is asked of a `greenfield` business, and the tool makes no claim where every test is not relevant, so a new business has no claim here at all. The tests check the description against the accounts. They do not check the sector or the kind of credit chosen, and a wrong choice there switches on the wrong indicators. OBS_SECTOR_CONFIRM_004 reads three years where it can; its yes or no hides how close the share came to half and whether it falls, and OBS_SECTOR_CONFIRM_005 now records both. A no to OBS_SECTOR_CONFIRM_004 holds only for the notes named in its reason. A business that trades more than it makes, placed in manufacturing by OBS_SECTOR_002 because most of its profit comes from what it makes, answers no to OBS_SECTOR_CONFIRM_003, and the claim fails on revenue alone.
 
-**History.** The two tests replaced cross-checks asked of property businesses only (CHANGES.md, version 4.0.1). After the first trial, the sector and the place in the value chain both go by profit, and the two questions on the business model were added because nothing asked what the business is (CHANGES.md, version 4.1.0).
+**History.** The two tests replaced cross-checks asked of property businesses only (CHANGES.md, version 4.0.1). After the first trial, the sector and the place in the value chain both go by profit, and the two questions on the business model were added because nothing asked what the business is (CHANGES.md, version 4.1.0). The rebuild gave the claim a type and a basis, gave both tests a reason and a meaning for unknown, named the notes of the accounts a no to OBS_SECTOR_CONFIRM_004 rests on, and added OBS_SECTOR_CONFIRM_005 for the margin of OBS_SECTOR_CONFIRM_004 (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- OBS_SECTOR_002 goes by profit, OBS_SECTOR_CONFIRM_003 by revenue. A business that trades more than it makes, described as a manufacturer by the list's own rule, then challenges the claim. Proposal: ask OBS_SECTOR_CONFIRM_003 about the largest source of gross profit.
-- A fund has no checks on its own repayment (OBS_SECTOR_001, note).
-- A sector suggests where to look (paper, section 3). Here one sector answer, chosen by profit, switches indicators on: power generation that earns less than the main activity opens no power indicator.
-- Someone who does credit work should confirm "more than half" in OBS_SECTOR_CONFIRM_004.
+- A business that trades more than it makes is placed in manufacturing by OBS_SECTOR_002, while OBS_SECTOR_CONFIRM_003 goes by revenue. Proposal: ask OBS_SECTOR_CONFIRM_003 about the largest source of gross profit. Not built: it would change what an existing test means, and OBS_SECTOR_CONFIRM_004 already tests where the profit comes from. Reading "described as" against the description in OBS_BUSINESS_MODEL_001 was tried and taken back: that description is written from the same accounts and names every activity, so it cannot contradict them. For the owner: whether the claim should go by profit alone.
+- A fund has no checks on its own repayment (OBS_SECTOR_001, note). Not built here: it needs indicators of its own.
+- A sector suggests where to look (paper, section 3). Here one sector answer, chosen by profit, switches indicators on: power generation that earns less than the main activity opens no power indicator. Not built: the fix lies in the conditions of the power and agribusiness indicators, or in a question asked of every deal, which this rebuild may not add.
+
+**To confirm**
+
+- "More than half" in OBS_SECTOR_CONFIRM_004.
+- The type, a necessary condition: a business that trades more than it makes then shows a failed necessary condition on revenue alone.
+- That the share in OBS_SECTOR_CONFIRM_005 is taken over the years together, with each year in the reason, as what is left of profit before tax once the other sources are taken out.
 
 ## Sources
 
-- Paper, section 3, section 6 ("What a test can establish").
+- Paper, section 3, section 6 ("What a test can establish"), Annex A.1, rule 6.
 - FRAMEWORK.md, section 7.
-- CHANGES.md, versions 4.0.1 and 4.1.0.
+- CHANGES.md, versions 4.0.1, 4.1.0 and 5.0.0.
