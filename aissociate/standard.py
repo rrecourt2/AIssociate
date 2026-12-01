@@ -7,6 +7,7 @@ from .files import Refused
 ANSWERS = ("yes_no", "number", "choice", "text")
 TIERS = ("stated", "supporting", "best")  # weakest first
 STRENGTHS = ("not_now", "not_for_this_deal")
+TYPES = {"necessary": "necessary condition", "robustness": "robustness claim", "outcome": "outcome target"}  # of a claim
 FLAG = re.compile(r"^(above|below|at most|at least) (-?\d+(?:\.\d+)?)$|^is (not )?(\w+(?: or \w+)*)$")
 
 
@@ -182,6 +183,8 @@ def problems(std):
     for ind in std["indicators"]:
         iid, own = ind["id"], {check["id"] for check in ind["checks"]}
         need(iid, ind.get("title") and ind.get("claim"), "needs a title and a claim")
+        need(iid, ind.get("type") in (None, *TYPES) and ind.get("basis") in ((None,) if "type" not in ind else ("observed", "modelled")),
+             "type is necessary, robustness or outcome, and comes with a basis: observed or modelled")
         need(iid, ind.get("pillar") in {pillar["id"] for pillar in std["pillars"]}, "unknown pillar")
         need(iid, ind.get("due_by") in stages, f"unknown stage {ind.get('due_by')!r}")
         need(iid, set(ind.get("applies_to", ["?"])) <= applicable, "applies_to names something unknown")

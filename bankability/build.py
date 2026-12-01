@@ -15,7 +15,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from aissociate.standard import problems  # noqa: E402  the tool's own check of a standard
+from aissociate.standard import TYPES, problems  # noqa: E402  the tool's own check of a standard
 
 JSON_PATH = os.path.join(HERE, "..", "aissociate", "standard.json")
 TIERS = ("best", "supporting", "stated")
@@ -207,6 +207,8 @@ def glance(ind, std):
     own = sum("when" in check for check in ind["checks"])
     lines = [f"- **Claim:** {ind['claim']}", f"- **Pillar:** {title[ind['pillar']]}. **Asked of:** "
              f"{', '.join(ind['applies_to'])}. **Ideally by:** {title[ind['due_by']]}."]
+    if "type" in ind:
+        lines.append(f"- **Type:** {TYPES[ind['type']]}, {ind['basis']}.")
     if "applies_when" in ind:
         lines.append(f"- **Applies only when:** {asked(ind['applies_when'])}.")
     lines += ["- **Checks:** " + ", ".join(f"{jobs.count(name)} {name}{'s' * (jobs.count(name) != 1)}" for name in dict.fromkeys(jobs))

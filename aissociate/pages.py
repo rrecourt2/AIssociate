@@ -172,13 +172,14 @@ def check_lines(rows, memory, std):
 
 
 def signals(claim, about, std, mark):
-    """One line for each risk signal of a claim that no test has settled yet: what the answer shows, and the test it calls for."""
+    """One line for a claim with risk signals that no test has settled yet: what the answers show, and the tests they call for."""
     def said(ids):
         return "; ".join(f"{std['checks'][cid]['assumption']} {mark.format(cid)}" for cid in ids)
 
-    return [f"- **Risk signal:** {about}. The answer goes against: {said([cid])}. That shows an exposure, not that the claim fails. "
-            f"To test: {said(std['checks'][cid]['tested_by'])}." + f" Decision: {', '.join(claim['actions'])}." * bool(claim["actions"])
-            for cid in claim["signals"]]
+    tests, one = list(dict.fromkeys(tid for cid in claim["signals"] for tid in std["checks"][cid]["tested_by"])), len(claim["signals"]) == 1
+    return [f"- **Risk signal{'' if one else 's'}:** {about}. The answer{' goes' if one else 's go'} against: {said(claim['signals'])}. "
+            f"That shows an exposure, not that the claim fails. To test: {said(tests)}."
+            + f" Decision: {', '.join(claim['actions'])}." * bool(claim["actions"])] * bool(claim["signals"])
 
 
 def claim_lines(found, memory, std):
