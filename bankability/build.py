@@ -283,9 +283,10 @@ def main():
     print(f"{std['name']} {std['version']}: {len(std['indicators'])} indicators, {checks} checks")
     texts = wiki(std)
     for path, text in texts.items():
-        os.makedirs(os.path.dirname(os.path.join(WIKI, path)), exist_ok=True)
-        with open(os.path.join(WIKI, path), "w", encoding="utf-8") as f:
-            f.write(text)
+        if path.startswith("claims/") or path == "index.md":  # the pages the build has a part in. It writes no other page
+            os.makedirs(os.path.dirname(os.path.join(WIKI, path)), exist_ok=True)
+            with open(os.path.join(WIKI, path), "w", encoding="utf-8") as f:
+                f.write(text)
     print("\n".join(f"Wiki: {line}" for line in wiki_problems(std, texts)) or f"The development wiki: {len(texts)} pages, no problems found.")
     if "--site" in sys.argv:
         write_site(std, sys.argv[sys.argv.index("--site") + 1])
