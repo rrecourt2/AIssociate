@@ -3,6 +3,8 @@ title: The accounts
 pillar: cash_flow
 claim: 'The party''s accounts can be relied on: an independent auditor has signed them without reservation, they cover the
   companies the lender relies on, and the profit they show was earned in cash.'
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
 matters_more_when:
@@ -34,8 +36,8 @@ checks:
   if_unknown: Without an audit, every figure in the analysis is the party's own word.
   note: The audit report must be signed and dated. A review, a compilation or accounts marked as draft are not an audit.
     A year that ended less than six months ago, and whose audit is still under way, does not count. Go one year further
-    back. A guarantor who is a natural person has no audited accounts. Answer no for that person, and rely on what The guarantor's
-    capacity finds.
+    back. A guarantor who is a natural person is recorded as a person and is not asked this indicator. The guarantor's capacity
+    covers that person.
 - id: OBS_ACC_002
   question: Which firm audits the party's accounts, and since which financial year?
   answer: text
@@ -70,6 +72,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is your audit firm registered with the body that oversees auditors? Which other companies of your size does it audit?
     Does it, or anyone in it, do other work for you or have a tie to your owners?
+  if_unknown: Without it, nobody knows whether the auditor's signature adds anything to the party's own word.
   note: All three parts must hold for a yes. Say which part fails. Look the firm up in the public register of the audit
     regulator or the professional body. If a search for ties between the firm and the owners finds nothing, record what
     was searched, where and when. "About the party's size" is a guide.
@@ -88,6 +91,7 @@ checks:
     best: [audited_annual_report]
     supporting: [audit_management_letter, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without the auditor's own report, nobody knows whether the accounts were signed without reservation.
   note: Read the audit report itself. A summary of the figures, or a set of accounts without the auditor's pages, does not
     show the opinion. Look at the two years before as well, and say so if a reservation was made then and has since gone.
   leads_to:
@@ -112,11 +116,12 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Are the accounts you sent us for this company alone, for this company with its subsidiaries, or for a larger group?
     Which companies are in them, and which are left out?
+  if_unknown: Without the note on the basis of consolidation, nobody knows whether the figures are those of the party the
+    lender relies on.
   note: 'The note on the basis of consolidation lists what is in and what is out. Part only: a division, a branch, or one
     of several companies that together make up the party. Combined unaudited: figures that management added together for
     companies that do not report as one. Where consolidated accounts are used, ask for the party''s own stand-alone accounts
-    as well. Where the party the lender relies on is itself a group, the consolidated accounts of that group are party
-    alone.'
+    as well. Where the party the lender relies on is itself a group, the consolidated accounts of that group are party alone.'
   leads_to:
   - {indicator: CAS_GROUP_LINK_001, is: party_and_subsidiaries, reason: Cash earned in subsidiaries has to come up to the
       party before it can pay the lender}
@@ -140,6 +145,7 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without the year-end date of the latest audit, nobody knows how old the audited figures are.
   note: Count to the day of the answer and give the year-end date. The answer grows older with every month, so look at it
     again before approval.
 - id: OBS_ACC_006
@@ -148,6 +154,7 @@ checks:
   answer: yes_no
   assumption: No auditor has left the party early in the last three years
   disproved_by: 'yes'
+  tested_by: [OBS_ACC_013]
   why: An auditor who leaves early has often disagreed with management about the figures. The reason is in the resignation
     letter and the board minutes, not in the new auditor's report.
   applies_to: [borrower, repayment_source]
@@ -159,8 +166,35 @@ checks:
     supporting: [board_minutes, shareholder_resolution, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Has the same firm audited your accounts in each of the last three years? If not, why did the earlier firm leave?
+  if_unknown: Without the audit reports of the last three years, nobody knows whether an auditor left before the accounts
+    now relied on were signed.
   note: Compare the firm that signed each of the last three audit reports. A party that says yes is believed. A party that
-    says no is believed once the three reports bear it out.
+    says no is believed once the three reports bear it out. An early departure alone leaves the claim standing. Whether
+    the auditor left over the figures is settled by OBS_ACC_013.
+- id: OBS_ACC_013
+  question: Did the auditor who left early do so after a disagreement with management about the accounts, the scope of its
+    audit or the information it was given?
+  answer: yes_no
+  assumption: The auditor who left early did not leave over a disagreement about the accounts or the audit
+  disproved_by: 'yes'
+  why: A new auditor's clean report does not show why the earlier one left. An auditor that left over the figures, followed
+    by one that signs them, means that the accounts the lender reads were not accepted by the firm that knew them best.
+  applies_to: [borrower, repayment_source]
+  when:
+  - {check: OBS_ACC_006, against: true}
+  look_in: [02.02.a, 03.01.e, 03.01.a]
+  evidence:
+    best: [board_minutes, correspondence]
+    supporting: [audit_management_letter, shareholder_resolution, regulatory_document, audited_annual_report]
+    stated: [call, analyst_note]
+  ask: Could you send us the letter in which your earlier auditor resigned or declined to stand again, and the board minutes
+    of the meeting that dealt with it?
+  if_unknown: Nobody knows whether the auditor left over the figures that the lender now relies on.
+  note: Read the resignation letter, the statement the departing auditor makes where the law requires one, the board minutes
+    that dealt with the departure, and the departing auditor's last management letter. A dispute over fees, a merger of
+    audit firms or a group's choice of one auditor for all its companies is a no, once a document bears it out. A disagreement
+    later settled is a yes. Say what it was about and how it was settled. That the party's own account of the departure
+    finds no disagreement is not enough for a no. The reason names the documents read.
 - id: OBS_ACC_007
   question: In the last three years, has the party restated earlier figures to correct an error, or changed an accounting
     policy by its own choice, in a way that changed reported profit or equity?
@@ -175,6 +209,8 @@ checks:
     best: [audited_annual_report]
     supporting: [audit_management_letter, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without the notes on restatements and accounting policies, nobody knows whether the years can be compared
+    on one basis.
   note: A change that a new accounting standard required of every company is a no. Say what changed, and compare the years
     on one basis.
   leads_to:
@@ -195,8 +231,10 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, company_record, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Without the income statement and its notes, nobody knows how much of the profit came in as cash.
   note: A quarter is a guide. Take the items from the income statement and its notes, and set them against profit before
-    tax of the same year.
+    tax of the same year. Whatever the answer, record in the reason the largest share and its year, so that the margin to
+    the guide shows.
   leads_to:
   - {indicator: CAS_DEBT_SERVICE_001, is: true, reason: 'The cover has to be worked out from cash, with these items taken
       out'}
@@ -216,6 +254,8 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [management_accounts, interim_financial_statements, annual_report, prospectus]
     stated: [call, analyst_note]
+  if_unknown: Without management accounts set against the audit, the figures since the audited year-end are the party's
+    own word.
   note: A few percent is a guide. A party that keeps no monthly or quarterly accounts cannot show this. Answer no for it
     and say so.
 - id: OBS_ACC_011
@@ -234,6 +274,7 @@ checks:
     stated: [call, analyst_note]
   ask: Please send your value added or sales tax returns for the last financial year, as filed, and the statements of all
     your bank accounts for the same months.
+  if_unknown: Without the tax returns and the bank statements, the revenue rests on the accounts alone.
   note: A few percent is a guide. Use the returns as filed and the statements of all the party's bank accounts. Allow for
     sales that carry no value added or sales tax (exports, exempt goods), for the tax itself in the receipts, and for receipts
     that are not sales (loans, money from the owners). Record each difference and its cause. A party that cannot produce

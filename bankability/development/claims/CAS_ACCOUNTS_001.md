@@ -33,19 +33,21 @@ The lender relies on the party's accounts as the record of its past results: aud
 
 ## What we know
 
-**How it is tested today.** OBS_ACC_001, due at screening, asks whether three years were audited. A no goes against the claim, and the six checks that wait for a yes fall away. Four tests are asked in any case: OBS_ACC_004, OBS_ACC_007, OBS_ACC_008 and OBS_ACC_011. There is no mitigant. A going-concern doubt leads to [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md), profit without cash to [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md). The pillar is asked of the [perimeter](../concepts/perimeter.md) (FRAMEWORK.md, sections 3 and 5).
+**How it is tested today.** OBS_ACC_001, due at screening, asks whether three years were audited. A no goes against the claim, and the checks that wait for a yes fall away. Four tests are asked in any case: OBS_ACC_004, OBS_ACC_007, OBS_ACC_008 and OBS_ACC_011. One signal opens a test of its own: an auditor that left early (OBS_ACC_006) is tested in OBS_ACC_013 for whether it left over the figures. There is no mitigant. A going-concern doubt leads to [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md), profit without cash to [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md). The pillar is asked of the [perimeter](../concepts/perimeter.md) (FRAMEWORK.md, sections 3 and 5). A guarantor who is a natural person is a person and is not asked this indicator (CHANGES.md, version 4.1.0).
 
-**In the paper's terms.** Our reading: a [necessary condition](../concepts/claim.md), observed. The lender's repayment analysis is at stake. OBS_ACC_002 is [discovery](../concepts/discovery.md). OBS_ACC_001, OBS_ACC_003, OBS_ACC_004 and OBS_ACC_008 are [claim tests](../concepts/claim-test.md) of a part of the wording. The other six tests are [risk signals](../concepts/risk-signal.md): old accounts, a departed auditor or a missing tax return leave the current accounts possibly sound, and a no to OBS_ACC_010 for registration or experience alone leaves "independent" true. Today an adverse answer to any of the six marks the claim challenged.
+**In the paper's terms.** A [necessary condition](../concepts/claim.md), observed: every test rests on documents and registers (paper, section 5). The lender's repayment analysis is at stake. OBS_ACC_002 is [discovery](../concepts/discovery.md). OBS_ACC_006 is a [risk signal](../concepts/risk-signal.md): an auditor that left early, over fees or a merger of firms, leaves the claim possibly true, and OBS_ACC_013 settles whether it left over the figures. The other ten are [claim tests](../concepts/claim-test.md). OBS_ACC_010 stays one: independence, which the claim names, is one of its three parts, and no test that a lender can answer would show that an audit by an unregistered or unfit firm can be relied on. OBS_ACC_005 stays one because accounts more than eighteen months old mean that a whole year's audit is late or missing. OBS_ACC_007, OBS_ACC_009 and OBS_ACC_011 stay tests because no further test that a lender can answer would show the accounts sound once earlier figures were wrong, management figures part from the audit, or revenue is not borne out by tax returns and bank receipts.
 
-**What its tests can and cannot establish.** Ten of the eleven checks list audited statements as their best evidence, so their favourable answers are not independent confirmations (paper, section 6). Only OBS_ACC_011 sets the figures against records the party does not control, for one year. Full coverage of OBS_ACC_004 needs the note on consolidation set against the companies of the perimeter. OBS_ACC_008 does not record the share of profit that brought in no cash.
+**What its tests can and cannot establish.** Most checks list audited statements as their best evidence, so their favourable answers are not independent confirmations (paper, section 6). OBS_ACC_011 sets the figures against records the party does not control, for one year, and OBS_ACC_013 rests on minutes and letters beside the accounts. OBS_ACC_013 needs a document for a no: the party's own account of the departure is not enough. Full coverage of OBS_ACC_004 needs the note on consolidation set against the companies of the perimeter. OBS_ACC_008 records the largest share of profit that brought in no cash in its reason, not as a number of its own.
 
-**History.** OBS_ACC_010 and OBS_ACC_011 were added because the financial core was thin (CHANGES.md, version 4.0.1). The consolidated accounts of a party that is a group count as "party alone" in OBS_ACC_004 (CHANGES.md, version 4.3.1).
+**History.** OBS_ACC_010 and OBS_ACC_011 were added because the financial core was thin (CHANGES.md, version 4.0.1). The consolidated accounts of a party that is a group count as "party alone" in OBS_ACC_004 (CHANGES.md, version 4.3.1). The rebuild gave the claim its type and basis, made OBS_ACC_006 a signal with a new test OBS_ACC_013, gave every test an answer for not knowing, and took out of OBS_ACC_001 the instruction for a guarantor who is a natural person (CHANGES.md, version 5.0.0).
 
 ## Assumptions and open points
 
-- The note of OBS_ACC_001 still says to answer no for a guarantor who is a natural person. Since 4.1.0 a person is not asked this indicator.
-- Proposal: let the six risk signals leave the claim unchallenged.
-- Proposal: split OBS_ACC_010, so that independence, which the claim names, is a test, and registration and experience are signals.
+- Proposal not built: let the other risk signals the page read (OBS_ACC_005, OBS_ACC_007, OBS_ACC_009, OBS_ACC_011) leave the claim unchallenged. None has a further test that a lender can answer and that would show the claim holds.
+- OBS_ACC_009 and OBS_ACC_005 test the management accounts and the age of the audit, which the claim does not name in its own words.
+- Proposal not built: split OBS_ACC_010, so that independence is a test and registration and experience are signals. Its three parts cannot be parted without changing what it asks, and nothing a lender can answer would settle a no on registration or experience.
+- To confirm: OBS_ACC_006, now a risk signal; and OBS_ACC_013, the new test of why an auditor left early, that a party's own account of the departure is not enough for a no, and that a disagreement later settled is a yes.
+- To confirm: whether a no to OBS_ACC_010 on experience with companies of the party's size alone should go against the claim.
 - To confirm: whether an emphasis of matter alone, asked in OBS_ACC_003, is a reservation in the sense of the claim.
 - To confirm: the guides of eighteen months in OBS_ACC_005 and a quarter of profit in OBS_ACC_008.
 
@@ -53,5 +55,5 @@ The lender relies on the party's accounts as the record of its past results: aud
 
 - Paper, section 5 (claim types), section 6 ("What a test can establish").
 - FRAMEWORK.md, sections 3 and 5 (the perimeter).
-- CHANGES.md, versions 4.0.1, 4.1.0 and 4.3.1.
+- CHANGES.md, versions 4.0.1, 4.1.0, 4.3.1 and 5.0.0.
 
