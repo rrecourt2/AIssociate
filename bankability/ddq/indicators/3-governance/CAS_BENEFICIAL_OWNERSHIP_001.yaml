@@ -3,6 +3,8 @@ title: Owners and control
 pillar: governance
 claim: The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them
   unseen.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor, sponsor, shareholder, controller]
 matters_more_when:
@@ -77,17 +79,23 @@ checks:
     best: [kyc_package, registry_extract, shareholder_register, legal_opinion]
     supporting: [beneficial_ownership_declaration, organizational_chart]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until every person in the set is identified and verified, the lender does not know whom it lends to, and the
+    claim is not established.
   note: 'Common practice sets the threshold at a quarter of the shares or votes. Many lenders set it lower, and lower still
     where the risk is higher: use the lender''s own. Where no one is above it, identify the person who in fact controls
     the party, or failing that its most senior manager. For a party that is a natural person, the question is whether that
     person''s own identity has been checked. Use extracts no more than about twelve months old. A holder or a holding that
-    differs from what the party declared, or a transfer agreed but not registered, is a no.'
+    differs from what the party declared, or a transfer agreed but not registered, is a no. The set is every natural person
+    who owns or controls the party above the threshold, through any step of the chain: a yes needs the whole chain examined,
+    and the reason names each person, the document that verified the identity, and the register or extract used for each
+    step.'
 - id: OBS_BO_005
   question: Is any step in the chain between the party and its ultimate owners held through a nominee, a trustee, a foundation
     or bearer shares?
   answer: yes_no
   assumption: Every holder in the chain holds its shares for itself and in its own name
   disproved_by: 'yes'
+  tested_by: [OBS_BO_008]
   due_by: concept
   applies_to: [borrower, repayment_source]
   look_in: [02.04.a, 02.01.c, 08.01.a]
@@ -95,8 +103,11 @@ checks:
     best: [shareholder_register, registry_extract, legal_opinion]
     supporting: [beneficial_ownership_declaration, organizational_chart]
     stated: [correspondence, call, analyst_note]
-  ask: Does anyone in your ownership chain hold shares for someone else, as a nominee or as a trustee? If so, for whom?
+  ask: Does anyone in your ownership chain hold shares for someone else, as a nominee, a trustee or a foundation? If so,
+    for whom? Has any company in the chain issued shares to bearer, and if so, who holds them?
   if_unknown: A nominee or a trust that is not disclosed hides the owner the other checks are meant to reach.
+  note: A yes does not by itself mean the owners are unknown. It opens OBS_BO_008, which asks whether the lender can see
+    through each such holder to the people behind it.
 - id: OBS_BO_004
   question: Can the party give a business, legal or tax reason for every company and every country in the chain between
     it and its ultimate owners?
@@ -110,6 +121,8 @@ checks:
     supporting: [organizational_chart, beneficial_ownership_declaration, internal_memo]
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Why is each holding company in your chain there, and why in that country?
+  if_unknown: A step whose purpose is not known is a step where an owner could stay out of sight, so the claim is not established
+    until the party states a reason.
   note: A company in a country with no tie to the business, to the owners or to the financing needs a reason of its own.
     "For tax" is a reason only if the party can say which tax and how.
   leads_to:
@@ -133,14 +146,18 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there anyone outside the shareholder register whose agreement is needed for the big decisions, or who gives instructions
     to the directors?
+  if_unknown: Until the search is done, someone may direct the party from behind its registered owners, and the claim is
+    not established.
   note: Signs are a director who cannot answer for the business, a power of attorney over the shares or the bank accounts,
     a lender whose consent is needed for everything, or a name that people in the market give as the owner. If the search
-    finds nothing, record what was searched, where and when.
+    finds nothing, record what was searched, where and when. A search a lender can do by this stage is its own screening
+    and an adverse media search on the owners and directors, a reading of the shareholder agreement, the board minutes and
+    the powers of attorney it holds, and the company registers of the countries of the deal. A no without such a search
+    only means that nobody looked. A person found here is to be identified and verified under OBS_BO_002.
 - id: OBS_BO_008
   question: Is the person behind each nominee, trust or foundation named, and is the arrangement shown by its own document
     (a nominee agreement, a trust deed, the foundation's statutes)?
   answer: yes_no
-  mitigant: true
   assumption: The lender can see through each nominee, trust or foundation to the people behind it
   disproved_by: 'no'
   applies_to: [borrower, repayment_source]
@@ -151,5 +168,9 @@ checks:
     best: [kyc_package, legal_opinion]
     supporting: [beneficial_ownership_declaration, company_certificate]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the lender sees through each such holder, the person behind it stays unseen and the claim is not established.
   note: For a trust, name the settlor, the trustees, the protector if there is one, and the beneficiaries. Each person so
-    named is entered as a party.
+    named is entered as a party. A yes needs every nominee, trust and foundation that OBS_BO_005 found examined, and the
+    reason names each and the document that shows it. Where the yes to OBS_BO_005 rests on bearer shares, the holder counts
+    as named only where a custodian's record or the register shows who holds them; otherwise the answer is no. A yes settles
+    this exposure only; the persons so named are still verified under OBS_BO_002.
