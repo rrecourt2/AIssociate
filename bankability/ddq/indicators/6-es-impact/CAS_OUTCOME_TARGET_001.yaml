@@ -1,0 +1,83 @@
+id: CAS_OUTCOME_TARGET_001
+title: Development outcomes reached
+pillar: es_impact
+claim: Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as
+  its baseline.
+type: outcome
+basis: observed
+due_by: monitoring
+applies_to: [deal]
+applies_when:
+- {check: OBS_IMPACT_009, is: true}
+look_again_when:
+- {new_source: facility_agreement, reason: 'An amendment can change the outcomes agreed, their targets or their dates'}
+checks:
+- id: OBS_OUTCOME_001
+  question: At its target date, measured on the same definition, boundary and method as its baseline, has every development
+    outcome agreed for the loan reached its target?
+  answer: yes_no
+  assumption: Every outcome agreed for the loan reached its target by its date, measured as its baseline was
+  disproved_by: 'no'
+  why: This is the outcome the lender set out to reach with the loan. A target is met or missed only when the result is
+    measured as the baseline was, so that the change shows what happened and not a change of method.
+  look_in: [10.01.a, 04.01.b, 10.03.a]
+  evidence:
+    best: [consultant_report]
+    supporting: [company_record, management_accounts, annual_report]
+    stated: [company_certificate, correspondence, call, analyst_note, management_presentation]
+  ask: For each benefit agreed with us, what was the figure at its target date, measured as it was before the loan, and
+    from which of your records does it come?
+  if_unknown: Nobody knows whether the outcomes agreed for the loan were reached, so the development result the lender relies
+    on is not shown.
+  note: The set is every outcome that OBS_IMPACT_009 found with its indicator, baseline, target and date. A yes needs each
+    of them measured at its date, or from records of that date, and the reason names each with its baseline, its target
+    and its result. One outcome that missed its target at its date is a no, and can be answered at once. A result measured
+    on another definition, boundary or method is not an answer, and the outcome stays open until it is measured as the baseline
+    was or the baseline is measured again on the new basis. Whether a change of method keeps the same basis is a judgement,
+    made by the lender's impact or environmental and social specialist. The borrower's report is its own word until it is
+    traced to its records, such as meter readings, payroll or purchase records, or checked by someone independent. The test
+    says whether the target was reached, not how much of the change the loan caused.
+- id: OBS_OUTCOME_002
+  question: For the outcome furthest from its target, what share of the change targeted from its baseline did the change
+    measured reach?
+  answer: number
+  unit: percent
+  why: A yes or a no does not show how near the outcomes came. A figure that says how far the weakest one fell short, or
+    how far it went beyond, helps the lender judge a corrective plan and the next target.
+  when:
+  - {check: OBS_OUTCOME_001, answered: true}
+  look_in: [10.01.a, 10.03.a]
+  evidence:
+    best: [consultant_report]
+    supporting: [company_record, management_accounts]
+    stated: [company_certificate, correspondence, call, analyst_note]
+  note: 'Divide the change measured from the baseline by the change targeted from the baseline. A target to cut electricity
+    use from 100 to 80 kilowatt-hours a tonne, with 85 measured, reached 75 percent of the change targeted: a miss by five
+    percentage points of the twenty targeted. Above 100 means the target was passed. Where a target is only to keep a figure
+    at its baseline, there is no change to divide by: leave that outcome out and name it in the reason. Name the outcome
+    in the reason, with its baseline, target and result.'
+- id: OBS_OUTCOME_MIT_001
+  question: For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the
+    actions, the party responsible for each and a new date by which the target is to be reached?
+  answer: yes_no
+  mitigant: true
+  assumption: A corrective plan agreed with the lender sets, for each outcome missed, the actions, who is responsible and
+    a new date
+  disproved_by: 'no'
+  why: A missed target is a finding. A plan with a new date is what lets the lender expect the outcome later and test it
+    again then.
+  when:
+  - {check: OBS_OUTCOME_001, against: true}
+  look_in: [10.01.a, 04.01.b, 10.02.a]
+  evidence:
+    best: [facility_agreement, board_minutes]
+    supporting: [internal_memo, correspondence]
+    stated: [call, analyst_note]
+  ask: For each benefit that fell short of its target, what will you do, who is responsible for it, and by when do you expect
+    to reach the target?
+  if_unknown: Nobody knows whether anything is being done about the outcomes missed, so the lender cannot expect them to
+    be reached later.
+  note: The plan counts once the borrower has signed it or it is written into the facility agreement. The plan is a remedy
+    and does not undo the miss. On the new date, answer OBS_OUTCOME_001 again for the outcomes missed, measured as their
+    baseline was, and keep the earlier answer. A target lowered or a date moved without such a plan is not a remedy, and
+    the earlier miss stays recorded.

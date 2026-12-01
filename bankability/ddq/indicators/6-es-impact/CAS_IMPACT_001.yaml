@@ -7,6 +7,8 @@ type: necessary
 basis: observed
 due_by: concept
 applies_to: [deal]
+applies_when:
+- {check: OBS_ESG_MANDATE_001, is: dfi_impact}
 matters_more_when:
 - {check: OBS_INVESTOR_ROLE_002, is: true, reason: 'Where other financing is in place, the question is what this lender
     adds to it'}
@@ -110,6 +112,9 @@ checks:
     A yes needs each of them examined, and the reason names each with its indicator. One without an indicator, a baseline,
     a target or a source of data is a no. Where the missing items are set before the loan, answer again on the new date
     and keep the earlier answer.
+  leads_to:
+  - {indicator: CAS_OUTCOME_TARGET_001, is: true, reason: 'Once every impact has a baseline, a target and a date, whether
+      each is reached by its date is tested at monitoring'}
 - id: OBS_IMPACT_010
   question: Does the loan finance any activity that the lender treats as not aligned with the Paris Agreement?
   answer: yes_no
