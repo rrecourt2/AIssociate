@@ -293,7 +293,8 @@ def claims(rows, memory, std):
         said = {(answer["check"], answer.get("for")): answer["value"] for answer in old.get("answers", [])}
         if new.get("source", old["source"]) != old["source"] and any(
                 said.get((answer["check"], answer.get("for")), answer["value"]) != answer["value"] for answer in new.get("answers", [])):
-            contradicted[old["source"]] = (new["rev"], f"{fid} from {old['source']} was contradicted by {old['replaced_by']} from {new['source']}")
+            what = f"{fid} from {old['source']} was contradicted by {old['replaced_by']} from {new['source']}"
+            contradicted[old["source"]] = max(contradicted.get(old["source"], (0, "")), (new["rev"], what))  # the latest one counts
     for key, claim in found.items():
         for sid, (rev, what) in contradicted.items():  # what else rests on that source, and was not read again since
             again = [fid for fid in dict.fromkeys(rests[key]) if memory["facts"][fid]["source"] == sid and memory["facts"][fid]["rev"] < rev]
