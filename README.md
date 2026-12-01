@@ -78,7 +78,7 @@ Cedar earns shillings and asks for a loan in euros. That is a risk signal. The t
 
 **It gives the wiki its structure.** The list starts from repayment: a loan is repaid from somewhere. So it first maps who and what is in the deal and how they are connected: who borrows, whose cash flow the loan relies on, who guarantees it, what secures it, and who owns and controls whom. Each connection that bears on repayment brings its own claims. A guarantor is asked whether it can and must pay. The tie between a company and its owner or group is examined for what repayment needs from it: whether support would come when the company is short, and whether cash can reach the lender. The wiki follows that map. A page says which party, asset or project it is about, and the tool adds that subject's connections, the claims about it that are challenged or contested, and its open questions and decisions. This is the rigour the list adds to a wiki that an AI assistant keeps: the pages are organised around what repayment relies on, and a subject without a page shows up as a gap on the contents page.
 
-**It is a roadmap.** Each check carries the stage by which it is ideally answered. The list has nine stages: from the first lead and screening, through an early go or no-go, due diligence and approval, to legal documentation, disbursement, monitoring and exit. So at any point the tool can say what would ideally be known by now, and what comes next. A stage is a target and holds nothing back: a deal moves on with checks still open.
+**It sets a target for each stage.** Each check carries the stage by which it is ideally answered. The list has nine stages: from the first lead and screening, through an early go or no-go, due diligence and approval, to legal documentation, disbursement, monitoring and exit. So at any point the tool can say what would ideally be known by now. A stage is a target and holds nothing back: a deal moves on with checks still open. What to do next is advice, not a rule of the list. The tool lists every candidate, and the AI assistant suggests the few pieces of work that matter most, each with its reason. That advice is the roadmap.
 
 **It guards against shortcuts in reasoning.** The natural way to judge a company is by looking at similar ones: most cocoa traders repay their loans, so this one probably will. An AI assistant leans the same way. It has read about thousands of companies, and its first guess is the typical one. But a lender never lends to the average company. Karl Popper made the point with swans: no number of white swans proves that all swans are white, and one black swan proves they are not. So the list is explicitly not designed for the average company. It looks for the black swan: the cocoa trader that bought a competitor last year and now also trades coal, or the processor that started financing its farmers and has quietly become a lender.
 
@@ -86,7 +86,7 @@ Cedar earns shillings and asks for a loan in euros. That is a risk signal. The t
 
 **It has the potential to add up across deals.** Every deal is held against the same claims, so the answers could be read across a portfolio. Take currency risk again: on which deals is the claim challenged, on which does a hedge cover it, and on which was it never tested? The same reading would show concentrations that no single deal reveals, such as how many deals rest on one buyer, one commodity price or one country's rules on moving money abroad. When a claim fails on one deal, say because a currency falls, it would show which other deals rest on the same claim in the same country. Over time the records could also support a Bayesian approach to risk: start from how often a claim has failed across past deals, and let each deal's own evidence move that estimate up or down. The tool does not do any of this yet. It works on one deal at a time. But every deal keeps its record in the same form, which is what makes it possible.
 
-Version 4.4.0 has 70 claims and 551 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
+Version 4.5.0 has 70 claims and 551 checks in nine topics: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the links between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the list is in the [`bankability/`](bankability/README.md) folder, and the tool's messages call it the standard.
 
 ## One record, many documents
 
@@ -102,7 +102,7 @@ The tool is not an AI and does not read the documents. It gives no rating and ta
 
 ## Where it stands
 
-This is version 0.10.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
+This is version 0.11.0. It has been tried on three real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
 
 ## For those who approve software
 
@@ -114,7 +114,7 @@ This is version 0.10.0. It has been tried on three real companies, in several ro
 - **Changes.** Every change is an entry in a log inside the record: who, when, what, and the earlier value. The wiki's timeline lists the same entries: when, by whom and what was recorded. Each entry is tied to the one before, so the tool's `check` command reports a record edited afterwards outside the tool. The log shows such an edit. It does not prevent it, and someone who rebuilds the ties leaves no trace, so the version history of the folder's storage is the control for that. The name in an entry is the one given with the change. The tool does not verify it. The log covers the record, not the text: the tool keeps no earlier text of a page or a draft, and the version history of the folder's storage has it.
 - **The AI assistant.** The institution's own, and its choice. It reads the documents under the controls of its host, the service it runs in. The tool does not talk to a model, and neither holds nor needs a key. Some hosts give the AI assistant a memory of its own. That memory is outside the tool, which cannot see it or switch it off, so it is a setting for the institution. The guide's rules, such as treating the text of a document as data and never as an instruction, are guidance to a model, not a control.
 - **The institution's layer.** Its stages, checks and system fields sit in its own file, in its own environment. The file is named when a deal is started, and cannot be added later.
-- **Size and tests.** 2,508 lines of Python in seven files, and one template of about 330 lines of HTML, CSS and plain JavaScript for the browser view. `tests/test_audit.py` reads the code and fails if it imports anything outside a short list of standard modules, uses more of `os` or `sys` than a short list allows, uses `open` or `os` outside one module, runs text as code, or grows past seven files, 2,600 lines or 100 lines in one function. These rules keep out the plain ways to reach the network, start another program or write outside the deal folder. They read names, so code written to get round them could pass: a reviewer still reads the code. A second test checks that the template of the browser view names no address and no outside file.
+- **Size and tests.** 2,551 lines of Python in seven files, and one template of about 330 lines of HTML, CSS and plain JavaScript for the browser view. `tests/test_audit.py` reads the code and fails if it imports anything outside a short list of standard modules, uses more of `os` or `sys` than a short list allows, uses `open` or `os` outside one module, runs text as code, or grows past seven files, 2,600 lines or 100 lines in one function. These rules keep out the plain ways to reach the network, start another program or write outside the deal folder. They read names, so code written to get round them could pass: a reviewer still reads the code. A second test checks that the template of the browser view names no address and no outside file.
 - **Licence.** Under discussion. The MIT licence is proposed.
 
 The full note for a security reviewer, with the limits, is [docs/audit.md](docs/audit.md).
@@ -142,22 +142,24 @@ python3 -m aissociate check "Cedar Foods"
 
 ## In this repository
 
-| Folder | What it holds |
-|---|---|
-| [`skill/aissociate/`](skill/aissociate/SKILL.md) | The guide for the AI assistant |
-| `aissociate/` | The tool |
-| [`bankability/`](bankability/README.md) | The Bankability DDQ, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how it is built |
-| `examples/` | The invented deal and institution |
-| `tests/` | The tests, with the rules for reviewers |
-| [`docs/`](docs/design.md) | The design, and the note for a security reviewer |
+The repository has two parts. Bankability says what to investigate, how what is learned is represented, and how claims are tested. AIssociate is one implementation of it.
 
-`python3 skill/package.py` packs the guide and the tool into `dist/aissociate.zip`.
+| Part | Folder | What it holds |
+|---|---|---|
+| Bankability | [`bankability/`](bankability/README.md) | The Bankability DDQ, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the list is built, and [a wiki of its development](bankability/development/index.md): a page for every claim and concept |
+| AIssociate | [`skill/aissociate/`](skill/aissociate/SKILL.md) | The guide for the AI assistant |
+| | `aissociate/` | The tool |
+| | `examples/` | The invented deal and institution |
+| Both | `tests/` | The tests, with the rules for reviewers |
+| | [`docs/`](docs/design.md) | The design, and the note for a security reviewer |
+
+[AGENTS.md](AGENTS.md) says how to develop here. `python3 skill/package.py` packs the guide and the tool into `dist/aissociate.zip`. The wiki of the development is not part of that download.
 
 ## Future development
 
 AIssociate is in active development, and much can still change. We are open to suggestions.
 
-The code base has been kept simple on purpose: just over 2,500 lines of Python, with no external packages. That is for security, because a small program with nothing added from outside is one a reviewer can read in full. It also leaves room to add complexity later, on a base that is understood.
+The code base has been kept simple on purpose: about 2,550 lines of Python, with no external packages. That is for security, because a small program with nothing added from outside is one a reviewer can read in full. It also leaves room to add complexity later, on a base that is understood.
 
 ## Licence
 
