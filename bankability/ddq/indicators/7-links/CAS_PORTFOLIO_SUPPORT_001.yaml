@@ -3,6 +3,8 @@ title: Support between projects
 pillar: links
 claim: When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the
   owners.
+type: necessary
+basis: observed
 due_by: diligence
 applies_to: [portfolio_support]
 matters_more_when:
@@ -61,9 +63,40 @@ checks:
     best: [facility_agreement, guarantee_agreement, intercreditor_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Until the triggers are known, the lender cannot say that the support is owed when the shortfall comes.
   note: dscr_breach means the supported project's debt service cover ratio has fallen below a stated level. distribution_lockup
     means the supported project is barred from paying its owners. Choose unclear where the trigger is not defined or depends
-    on someone's judgement. Unclear may be chosen together with other options.
+    on someone's judgement. Unclear may be chosen together with other options. Whether the trigger is clear is a reading
+    of the agreement; where it is not plain, it is counsel's. Whether the triggers cover a shortfall in the supported project's
+    debt service is asked in OBS_PORTSUPPORT_010.
+- id: OBS_PORTSUPPORT_010
+  question: Is the supporting project obliged to pay whenever the supported project's cash falls short of its debt service,
+    whatever the cause of the shortfall?
+  answer: yes_no
+  assumption: The support becomes payable whenever the supported project cannot meet its debt service, whatever the cause
+  disproved_by: 'no'
+  why: A trigger can be clear and still miss the shortfall the lender relies on the support for. Support owed only on a
+    construction delay or a cost overrun leaves a shortfall in operation uncovered.
+  due_by: concept
+  when:
+  - {check: OBS_PORTSUPPORT_005, is: dscr_breach}
+  - {check: OBS_PORTSUPPORT_005, is: construction_delay}
+  - {check: OBS_PORTSUPPORT_005, is: cost_overrun}
+  - {check: OBS_PORTSUPPORT_005, is: distribution_lockup}
+  - {check: OBS_PORTSUPPORT_005, is: event_of_default}
+  - {check: OBS_PORTSUPPORT_005, is: other}
+  look_in: [04.01.b, 04.02.a, 08.01.a]
+  evidence:
+    best: [facility_agreement, guarantee_agreement, legal_opinion]
+    supporting: [term_sheet, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: A shortfall may arise that the support does not cover, and the lender would learn so only when it happens.
+  note: Read the triggers together. A breach of a cover ratio or a lock-up that always comes before a payment is missed
+    counts as yes. Triggers limited to construction delay or cost overrun are a no. Support owed on a missed payment of
+    the supported loan counts as yes only where it falls due within that loan's grace period, so that the payment can be
+    cured. Support owed only once that loan has been accelerated or enforced is a no. Whether the wording covers every cause
+    of a shortfall is a reading of the agreement; where it is not plain, it is counsel's. Name in the reason the trigger
+    relied on.
 - id: OBS_PORTSUPPORT_003
   question: Once a trigger event has occurred, must the supporting project pay without a further decision by its board or
     its owners?
@@ -76,6 +109,7 @@ checks:
     best: [facility_agreement, guarantee_agreement, legal_opinion]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: Support that waits on a decision by the supporting project's board or owners may be refused when it is needed.
   note: Wording such as "may", "intends to" or "subject to approval" is a no.
 - id: OBS_PORTSUPPORT_004
   question: Where does the support come in the supporting project's order of payments (its cash waterfall)?
@@ -91,6 +125,7 @@ checks:
     best: [facility_agreement, intercreditor_agreement]
     supporting: [term_sheet, financial_model, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The owners of the supporting project may be paid first, and the support only from what they leave.
   note: The debt service meant in the options is the supporting project's own.
   leads_to:
   - {indicator: CAS_DEBT_SERVICE_001, reason: There is cash to pass on only if the supporting project has some left after
@@ -106,6 +141,7 @@ checks:
     best: [facility_agreement, intercreditor_agreement, legal_opinion]
     supporting: [term_sheet, debt_schedule]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The supporting project's own lenders may be able to keep the cash in that project when the support is called.
   note: Read the supporting project's own loan documents, not only the agreement that grants the support. Where the supporting
     project has no debt of its own, the answer is yes. Record that.
   leads_to:
@@ -126,18 +162,76 @@ checks:
     best: [facility_agreement, guarantee_agreement, intercreditor_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The supporting project may treat itself as released at the moment the supported project needs the cash.
   note: dsra_funded means the supported project's debt service reserve account is filled. Any release before the supported
-    loan is repaid leaves the rest of its life without the support. Record the event and any fixed end date.
+    loan is repaid leaves the rest of its life without the support. Record the event and any fixed end date. Any event but
+    facility_repaid opens OBS_PORTSUPPORT_011, which asks whether the support lasts until the loan is repaid.
+- id: OBS_PORTSUPPORT_011
+  question: Does the obligation to pay the support last until the supported loan is repaid in full?
+  answer: yes_no
+  assumption: The support cannot end while any of the supported loan is outstanding
+  disproved_by: 'no'
+  why: A shortfall after the support has ended gets no cash from the supporting project. A release at completion leaves
+    the operating years of the loan, often the longer part, without the support.
+  when:
+  - {check: OBS_PORTSUPPORT_006, is: project_completion}
+  - {check: OBS_PORTSUPPORT_006, is: financial_completion}
+  - {check: OBS_PORTSUPPORT_006, is: commercial_operation_date}
+  - {check: OBS_PORTSUPPORT_006, is: dsra_funded}
+  - {check: OBS_PORTSUPPORT_006, is: lender_approval}
+  - {check: OBS_PORTSUPPORT_006, is: other}
+  look_in: [04.01.b, 04.02.a, 04.02.c]
+  evidence:
+    best: [facility_agreement, guarantee_agreement, intercreditor_agreement]
+    supporting: [term_sheet, legal_opinion, internal_memo]
+    stated: [correspondence, call, analyst_note]
+  if_unknown: The support may lapse before the loan is repaid, and the lender cannot say for how much of its life it holds.
+  note: Where several events end the support, the first to occur ends it. A release at completion, at commercial operation,
+    once a reserve is filled or on a fixed date before the loan matures is a no. Record the event and the date it is expected.
+    A release that needs the consent of the supported project's own lender, and is not yet given, counts as yes. Record
+    that, because the lender then decides when it gives up the support.
 - id: OBS_PORTSUPPORT_008
   question: Do the supporting project and the supported project depend on the same customer, the same resource or the same
     tariff, so that one event would weaken both at once?
   answer: yes_no
   assumption: The two projects would not be weakened by the same event
   disproved_by: 'yes'
+  tested_by: [OBS_PORTSUPPORT_009]
   look_in: [06.01.a, 05.01.a, 03.02.b]
   evidence:
     best: [offtake_agreement, technical_feasibility, regulatory_document]
     supporting: [financial_model, company_record, internal_memo]
     stated: [correspondence, call, analyst_note]
+  if_unknown: The lender does not know whether the support would be there in the event most likely to call for it.
   note: Two plants that sell to the same buyer, draw on the same river or wind region, or are paid under the same tariff
-    scheme fall short together. The support is then weakest when it is needed.
+    scheme fall short together. The support is then weakest when it is needed. A shared driver does not by itself show that
+    the supporting project would have no cash to pass on. A yes opens OBS_PORTSUPPORT_009, which tests that. Name the shared
+    customer, resource or tariff in the reason.
+- id: OBS_PORTSUPPORT_009
+  question: If the event that would leave the supported project short of cash for its debt service struck the supporting
+    project at the same time, would the supporting project still have cash, after its own operating costs, debt service
+    and reserves, to pay the support up to the shortfall?
+  answer: yes_no
+  assumption: Under the shock they share, the supporting project can still pay the support the supported project needs
+  disproved_by: 'no'
+  why: A shared driver says only that the two projects can fall short together. The test is whether the supporting project
+    would still have cash to pass on when the shock that calls for the support hits it too.
+  when:
+  - {check: OBS_PORTSUPPORT_008, against: true}
+  look_in: [03.02.b, 06.01.a, 05.01.a]
+  evidence:
+    best: [financial_model, consultant_report]
+    supporting: [internal_memo, offtake_agreement, technical_feasibility, audited_annual_report]
+    stated: [call, analyst_note]
+  ask: If the event that would leave the supported project short of cash also hit the supporting project, how much cash
+    would the supporting project have left after its own costs, debt service and reserves? Please share its model for that
+    case.
+  if_unknown: Nobody knows whether the support would be there in the event most likely to call for it.
+  note: Run both projects' models under the same shock to the driver named in OBS_PORTSUPPORT_008, for the same period,
+    over at least the year after the shock. A default is the shock in the supported project's own downside case, such as
+    the lost customer, the low resource year or the tariff cut the lender already runs, deepened until the supported project
+    falls short of its debt service where that case shows no shortfall; an institution can set its own. Count only the supporting
+    project's cash after its own operating costs, its debt service and the reserves its lenders require, and after any cap
+    on the support. Compare it with the supported project's shortfall in the same case. Record the case, its inputs, the
+    models and their versions, the cash available, the shortfall and the date. If no such case has been run, the check stays
+    open.
