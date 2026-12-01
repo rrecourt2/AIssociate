@@ -3,6 +3,8 @@ title: 'Bank: loan quality'
 pillar: cash_flow
 claim: The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of
   borrowers could bring a loss that its capital cannot take.
+type: robustness
+basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
 applies_when:
@@ -39,6 +41,7 @@ checks:
   answer: yes_no
   assumption: Loans that have stopped paying are counted as bad loans
   disproved_by: 'no'
+  tested_by: [OBS_FIP_010]
   why: Ninety days is the international convention (the Basel Committee's definition of default). An institution that waits
     longer, or that counts only the overdue instalment and not the whole loan, reports fewer bad loans than it has.
   due_by: concept
@@ -49,9 +52,12 @@ checks:
     stated: [call, analyst_note]
   ask: After how many days in arrears do you classify a loan as non-performing? Do you then classify the whole loan, or
     only the instalments that are overdue?
+  if_unknown: Without the rule by which loans are classified, nobody knows whether the reported bad loans are all the bad
+    loans.
   note: Read the accounting policy note and the credit policy, then check them against the arrears report. The balance of
     loans more than ninety days overdue should not be larger than the reported non-performing loans. The whole outstanding
-    balance of a loan counts, not only the instalments in arrears.
+    balance of a loan counts, not only the instalments in arrears. A no does not by itself mean that losses are missing
+    from the accounts. OBS_FIP_010 works out the coverage again with these loans counted.
 - id: OBS_FIP_004
   question: What share of the gross loan book consists of loans that were rescheduled, refinanced or otherwise restructured
     because the borrower could not pay as agreed, and that are counted as performing?
@@ -59,6 +65,7 @@ checks:
   unit: percent
   assumption: Few loans are kept out of the bad-loan figure by restructuring them
   flag_when: above 5
+  tested_by: [OBS_FIP_010]
   why: Loans restructured because the borrower could not pay are the first place where bad loans hide. They are counted
     as performing and carry little provision. The European Banking Authority's guidelines ask banks in the European Union
     whose non-performing loans reach five percent of their loans to adopt a plan to reduce them. Other supervisors use other
@@ -73,7 +80,9 @@ checks:
     How do you classify such loans afterwards?
   if_unknown: An institution that cannot say how much of its book is restructured does not know its own bad loans.
   note: Include loans repaid with a new loan from the institution, loans on which unpaid interest was added to the balance,
-    and loans given a grace period after they fell into arrears. Record the figure for each of the last three years.
+    and loans given a grace period after they fell into arrears. Record the figure for each of the last three years. Where
+    the share stays below the guide, record the amount and the gross loans it was measured against. Above the guide, OBS_FIP_010
+    works out the coverage again with these loans counted as non-performing.
 - id: OBS_FIP_002
   question: Do the institution's loan-loss provisions alone cover at least about half of its non-performing loans, and do
     provisions together with collateral at its forced-sale value cover them in full?
@@ -87,10 +96,43 @@ checks:
     stated: [call, analyst_note]
   ask: What provisions do you hold against your non-performing loans, and what collateral? When was the collateral last
     valued, and by whom?
+  if_unknown: Without the provisions and the collateral held against the bad loans, nobody knows whether their loss is provided
+    for.
   note: Count only collateral that the institution holds under a registered charge and that an independent valuer has valued
     within the last two years. Record the coverage ratio (provisions as a percentage of non-performing loans) as well. Where
     the supervisor or the auditor has asked for more provisions, the answer is no. Half is a guide. An institution can set
-    its own figure.
+    its own figure. The answer rests on the loans the institution itself counts as non-performing. Where OBS_FIP_008 or
+    OBS_FIP_004 goes against its assumption, OBS_FIP_010 asks the same on a wider count.
+  leads_to:
+  - {indicator: CAS_FI_CAPITAL_001, is: false, reason: What is not provided for comes out of capital}
+- id: OBS_FIP_010
+  question: Once every loan more than ninety days overdue, and every loan restructured because the borrower could not pay,
+    is counted as non-performing, do provisions alone still cover at least about half of those loans, and provisions with
+    collateral at its forced-sale value cover them in full?
+  answer: yes_no
+  assumption: The loss in the bad loans is provided for, however the institution classifies them
+  disproved_by: 'no'
+  why: OBS_FIP_002 rests on the loans the institution itself counts as non-performing. Where it counts them late, or keeps
+    restructured loans as performing, the same coverage on the wider count shows whether the provisions still hold. Analysts
+    add restructured loans to non-performing loans for this reason. Half is the guide of OBS_FIP_002. An institution can
+    set its own figure.
+  due_by: diligence
+  when:
+  - {check: OBS_FIP_008, against: true}
+  - {check: OBS_FIP_004, against: true}
+  look_in: [03.01.a, 10.03.a, 07.01.a]
+  evidence:
+    best: [audited_annual_report, regulatory_document]
+    supporting: [company_record, management_accounts, audit_management_letter, valuation_report]
+    stated: [call, analyst_note]
+  ask: Please send your arrears report by days overdue and your list of restructured loans, with the provisions and the
+    collateral held against each.
+  if_unknown: Nobody knows whether the provisions cover the bad loans that the institution's own count leaves out.
+  note: Add to the reported non-performing loans the whole balance of every loan more than ninety days overdue that is not
+    already in them, and the restructured loans of OBS_FIP_004, counting each loan once. Where only one of the two went
+    against its assumption, add only that group and say so. Set all the loan-loss provisions the institution holds against
+    the wider count, and count collateral on the rules of OBS_FIP_002. Record the wider count, as an amount and as a share
+    of gross loans, and the coverage ratio on it, with the date of the figures.
   leads_to:
   - {indicator: CAS_FI_CAPITAL_001, is: false, reason: What is not provided for comes out of capital}
 - id: OBS_FIP_005
@@ -106,6 +148,8 @@ checks:
     stated: [call, analyst_note]
   ask: When do you write a loan off, and who decides? Please send the policy and the list of write-offs of the last two
     years.
+  if_unknown: Without the policy and the write-offs, nobody knows whether bad loans are kept on the books or removed to
+    flatter the figures.
   note: Set the write-offs of the last two years against the policy. Loans written off earlier than the policy says lower
     the bad-loan ratio. Loans kept beyond it overstate the assets. Ask whether written-off loans were sold or moved to a
     related party, and at what price.
@@ -115,6 +159,7 @@ checks:
   answer: yes_no
   assumption: The loan book has grown at a pace at which its quality can already be seen
   disproved_by: 'yes'
+  tested_by: [OBS_FIP_011]
   why: Loans go bad a year or two after they are made. A book that grows fast is young, so its bad-loan ratio stays low
     for a while whatever the lending is like. Fast growth is also often won by taking the borrowers that other banks turned
     down.
@@ -123,13 +168,44 @@ checks:
     best: [audited_annual_report, regulatory_document]
     supporting: [public_source, press_article, credit_rating_report, management_accounts, annual_report, prospectus]
     stated: [management_presentation, call, analyst_note]
+  if_unknown: Without the growth of the book and of the market, nobody knows whether the bad-loan ratio can yet show the
+    quality of the lending.
   note: Twice is a guide. Take the growth of the market from the central bank's published figures, and say which figures
-    were used. Growth by buying another institution or a portfolio is growth all the same.
+    were used. Growth by buying another institution or a portfolio is growth all the same. Where the growth stays below
+    the guide, record the institution's growth and the market growth it was measured against.
+- id: OBS_FIP_011
+  question: At the same age, have the loans made in each of the last three years fallen more than ninety days overdue, or
+    been written off, no more often than the loans the institution made in earlier years?
+  answer: yes_no
+  assumption: The loans made during the fast growth go bad no faster than the loans made before it
+  disproved_by: 'no'
+  why: A fast-growing book shows a low bad-loan ratio because most of its loans are new. Set against earlier loans at the
+    same age, each year's loans show whether the new lending is worse. Where it is not, the reported ratio can be read as
+    it stands.
+  due_by: diligence
+  when:
+  - {check: OBS_FIP_006, against: true}
+  look_in: [10.03.a, 03.01.b]
+  evidence:
+    best: [company_record]
+    supporting: [management_accounts, credit_rating_report, audit_management_letter]
+    stated: [call, analyst_note]
+  ask: For the loans you made in each of the last five years, what share was more than ninety days overdue or written off
+    twelve months after the loans were made, and twenty-four months after?
+  if_unknown: Nobody knows whether the loans made during the growth are worse than those made before, so the bad-loan ratio
+    cannot be read.
+  note: Use the institution's report of arrears by year of lending, or work it out from its list of loans with the date
+    each was made, the amount, the days overdue and the write-offs. Compare at twelve months and, where the loans are old
+    enough, at twenty-four. Count restructured loans (OBS_FIP_004) as overdue. Loans of a bought portfolio count from the
+    date they were first made. Where the products or the borrowers changed, which years are comparable is a judgement of
+    the analyst, and so is whether a small difference counts as worse. Say what was compared, and record the share for each
+    year and age. Where the institution has no earlier lending to compare with, the answer is unknown.
 - id: OBS_FIP_003
   question: Does any one economic sector, or any one region, account for more than about a quarter of the loan book?
   answer: yes_no
   assumption: No single sector or region could, by its own downturn, turn a large part of the loan book bad
   disproved_by: 'yes'
+  tested_by: [OBS_FIP_012]
   look_in: [03.01.a, 07.01.a, 10.03.a]
   evidence:
     best: [audited_annual_report, regulatory_document]
@@ -137,15 +213,19 @@ checks:
     stated: [management_presentation, call, analyst_note]
   ask: How is your loan book spread over sectors and regions? Which is the largest of each, and what share of the book does
     it hold?
+  if_unknown: An institution that cannot say how its book is spread over sectors and regions cannot say what one downturn
+    would cost it.
   note: A quarter is a guide. An institution built to serve one sector or one region (an agricultural bank, a regional microfinance
     institution) will answer yes. Then record how that sector or region fared in its last bad year. Sort loans by what the
     borrower's cash flow depends on, not by the label in the institution's system. Single borrowers are asked in OBS_FIP_007.
+    Where the largest share stays below the guide, record the sector and the region and their shares of the gross loans.
 - id: OBS_FIP_007
   question: Do the institution's ten largest exposures, with connected borrowers counted as one, add up to more than its
     regulatory capital?
   answer: yes_no
   assumption: The failure of a handful of large borrowers would not take away the institution's capital
   disproved_by: 'yes'
+  tested_by: [OBS_FIP_012]
   look_in: [07.01.a, 03.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, audited_annual_report]
@@ -153,15 +233,19 @@ checks:
     stated: [call, analyst_note]
   ask: Please send the list of your twenty largest exposures, with borrowers that belong together shown as one group, and
     each as a percentage of your capital.
+  if_unknown: Without the largest exposures, with connected borrowers grouped, nobody knows what the failure of a few borrowers
+    would cost.
   note: Ten exposures and the whole of capital are a guide. Count loans, guarantees and undrawn commitments. Record the
     largest single exposure as a share of capital, and whether it is within the limit the regulator sets for one borrower.
-    Ask how the institution decides which borrowers are connected.
+    Ask how the institution decides which borrowers are connected. Where the ten stay below the guide, record their total
+    and the capital it was measured against.
 - id: OBS_FIP_009
   question: Are more than about half of the institution's loans in foreign currency owed by borrowers who do not earn that
     currency?
   answer: yes_no
   assumption: The institution lends foreign currency mainly to borrowers who earn it
   disproved_by: 'yes'
+  tested_by: [OBS_FIP_012]
   why: A borrower who earns local currency and owes foreign currency owes more after a devaluation and earns the same. The
     institution's own currency position can be matched while its borrowers carry the mismatch, and their losses come back
     to it as bad loans.
@@ -176,4 +260,52 @@ checks:
     a devaluation would do to its loan book.
   note: Half is a guide. Record the share of the whole loan book that is in foreign currency. A borrower earns the currency
     where its sales are paid in it. Loans in local currency whose amount follows the exchange rate count as foreign currency.
-    Where the institution lends no foreign currency, answer no and say so.
+    Where the institution lends no foreign currency, answer no and say so. Where the share stays below the guide, record
+    the amount owed by borrowers who do not earn the currency and the foreign-currency loans it was measured against.
+- id: OBS_FIP_012
+  question: If, at once, about a fifth of the loans in a concentration found by OBS_FIP_003 or OBS_FIP_009 were lost, or
+    the three largest connected groups of OBS_FIP_007 failed with half of what they owe lost, each concentration taken alone,
+    would the institution's capital adequacy ratio stay above the regulatory minimum?
+  answer: yes_no
+  assumption: Capital stays above the minimum if the largest sector, region or group of borrowers goes bad
+  disproved_by: 'no'
+  why: A concentration shows where one shock would fall on much of the book. Whether it breaks the claim depends on how
+    much would be lost against the capital above the minimum. At the minimum the supervisor can act, and a breach is an
+    event of default under most loans to banks. A fifth is about what is lost when two loans in five go bad and half of
+    each is never recovered. Supervisory stress tests of concentration often take the few largest borrowers as failing.
+    The loss rates are guides. An institution can set its own.
+  due_by: diligence
+  when:
+  - {check: OBS_FIP_003, against: true}
+  - {check: OBS_FIP_007, against: true}
+  - {check: OBS_FIP_009, against: true}
+  look_in: [03.01.a, 07.01.a, 10.03.a]
+  evidence:
+    best: [audited_annual_report, regulatory_document]
+    supporting: [company_record, management_accounts, internal_memo, credit_rating_report]
+    stated: [call, analyst_note]
+  if_unknown: Nobody knows whether one bad sector, region or group of borrowers would take the institution below the minimum.
+  note: Take each concentration that went against its assumption alone. For the largest sector or region, or for the foreign-currency
+    loans owed by borrowers who do not earn the currency, take a fifth of those loans as lost. For the large exposures,
+    take the three largest connected groups as failing and half of what they owe as lost. Take off the provisions already
+    held against those loans, and take what remains off both capital and risk-weighted assets of the latest reporting date,
+    as in OBS_FIC_006. The loss falls at once, so count no profit to absorb it. Use the minimum of OBS_FIC_002, with all
+    buffers and any add-on. The answer is no if any one concentration takes the ratio below the minimum. Record the case,
+    its inputs, the spreadsheet with its version, and the date.
+- id: OBS_FIP_013
+  question: After the loss of OBS_FIP_012 in the concentration that costs most, by how many percentage points does the capital
+    adequacy ratio stand above the regulatory minimum?
+  answer: number
+  unit: percent
+  why: The yes or no of OBS_FIP_012 hides how close the result is. The same calculation gives the ratio after the loss,
+    so the margin costs nothing more to record.
+  due_by: diligence
+  when:
+  - {check: OBS_FIP_012, answered: true}
+  look_in: [03.01.a, 07.01.a, 10.03.a]
+  evidence:
+    best: [audited_annual_report, regulatory_document]
+    supporting: [company_record, management_accounts, internal_memo, credit_rating_report]
+    stated: [call, analyst_note]
+  note: Give a negative figure where the ratio falls below the minimum. Name the concentration, and give the figures for
+    the others in the reason.
