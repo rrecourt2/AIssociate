@@ -135,22 +135,22 @@ What the paper could say differently:
 
 15. Annex A.4: say where the list or an index holds who can settle a check: the company, the lender's own search, counsel or a specialist.
 16. Section 5: say whether every failed necessary condition stops a deal, or whether materiality still applies to it.
-17. Section 7: name the decision that each document asks for: a concept note asks whether to spend the work of due diligence, and on which terms.
+17. Section 7: say what each document lets its reader decide, without fixing its form: a concept note, whether to spend the work of due diligence, and on which terms.
 
 **From four trials held side by side, 2 December 2026.** The folder of that trial against the folders of three earlier ones, and what the owner made of it: see [what four trials show](research/four-trials-side-by-side.md).
 
 What held up:
 
 - **"Retesting earlier cases helps us see what improves"** (Annex A.1). Three earlier folders came up to the current list with one command and kept every answer. The same evidence then read differently: of 41 answers against a claim in one folder, 8 became risk signals.
-- **Knowledge before documents** (section 1). Apart from any draft, the wiki and the record of the four folders held 18 to 32 of 45 things that a concept note needs to know.
+- **Knowledge before documents** (section 1). Apart from any draft, the wiki and the record of the four folders held 18 to 31 of 45 things that a concept note needs to know.
 - **Context debt** (section 1). In each folder, part of what a note needs was only in the draft: what the findings mean for the structure, the order of the work that is left, a proposed category.
 
 What was unclear or hard to apply:
 
 - **What a draft gives back** (section 7). "Each new document should draw on what we know and expose what we still need to learn." The paper does not say what becomes of what is worked out while a document is drafted. The guide now sends it onto a page of the wiki: [decision](decisions/a-draft-tests-the-knowledge.md).
-- **Where the common standard ends and an institution's document begins** (section 7). The guide carries a default outline for a draft. The version after the trial went further: it gave a concept note a decision that it always asks for, and a length. The owner took that back.
-- **A failed necessary condition, again** (section 5). In one earlier folder six claims of that type are challenged, among them the kind of business and changes without a cause. Two readers called the lines that name them as stopping the deal mechanical.
-- **Whether a folder knows enough** (Annex A.1, rule 8). The paper warns against taking completion for assurance, and gives no other measure. The comparison used 45 things to know, which are a reading of ours, beside a count of the checks answered.
+- **Where the common standard ends and an institution's document begins** (section 7). The guide carries a default outline for a draft. The version after the trial went further: it gave a concept note a decision that it always asks for, and a length. Both were taken out after the owner's reading of 2 December 2026.
+- **A failed necessary condition, again** (section 5). In one earlier folder six claims of that type are challenged, among them the kind of business and changes without a cause. Readers of two folders called the lines that name such claims as stopping the deal mechanical, or trivial.
+- **Whether a folder knows enough** (Annex A.1). The paper warns against taking completion for assurance, and names what tells more when cases are retested: missed risks, unjustified challenges, unnecessary questions, effort and cost. It does not say how to tell whether one folder knows enough for a document. The comparison used 45 things to know, which are a reading of ours, beside a count of the checks answered.
 
 What the paper could say differently:
 

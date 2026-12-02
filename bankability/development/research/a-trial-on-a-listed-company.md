@@ -31,7 +31,7 @@ Both readers named the same strengths, which the changes had to keep: the honest
 
 **What changed**, in standard 5.1.0 and tool 0.13.0: see `bankability/CHANGES.md`.
 
-- The guide gives a draft a default outline: a summary that makes the case with both ways out, a table of the loan on top of the business, the few risks that matter in plain words, and the work that is left by who can do it. It first gave a concept note a decision that it always asks for, and a length. The owner took both back on 2 December 2026: see "Held against three earlier trials" below.
+- The guide gives a draft a default outline: a summary that makes the case with both ways out, a table of the loan on top of the business, the few risks that matter in plain words, and the work that is left by who can do it. It first gave a concept note a decision that it always asks for, and a length. Both were taken out after the owner's reading of 2 December 2026: see "Held against three earlier trials" below.
 - An index maps every claim to a part of a credit memo, and `show <deal> memo` prints a deal by those parts: [the memo index shows a deal by the parts of a memo](../decisions/the-memo-index-is-the-outline-of-a-draft.md).
 - The tool holds a favourable answer against the note of its check, reports a quotation on another page than its fact names, searches every text at once, and no longer reads a page reference as a figure.
 - The list gained three checks: a signal and its test for a benefit that must be paid back if a condition is missed, and a test of whether the company that will run a project has made its product before. Fourteen notes say more clearly how to work out an answer.
@@ -44,9 +44,9 @@ Both readers named the same strengths, which the changes had to keep: the honest
 
 **The second note, corrected.** The AI assistant then corrected the second note itself, from the trace and from what the readers still missed, as it had corrected the first after the audit. It found every point of the trace right. The corrected note is shorter, about 3,400 words, and adds the lines the readers missed where the record or the documents hold them.
 
-**Held against three earlier trials.** On 2 December 2026 the owner asked for the folder to be compared with those of three earlier trials, and with the paper: see [what four trials show side by side](four-trials-side-by-side.md). The folder is the same kind of thing as the earlier ones, narrower in its sources and fuller on the credit figures. The earlier drafts concluded as firmly as the second note. And in each of the four folders, part of what a concept note needs was only in the draft. The owner's reading: the knowledge is the product, and a draft tests it ([decision](../decisions/a-draft-tests-the-knowledge.md)). The guide's line on a concept note says again that it describes the opportunity and lists what still needs testing, and a new sentence sends what is worked out while drafting onto a page of the wiki.
+**Held against three earlier trials.** On 2 December 2026 the owner asked for the folder to be compared with those of three earlier trials, and with the paper: see [what four trials show side by side](four-trials-side-by-side.md). The folder is the same kind of thing as the earlier ones, narrower in its sources and fuller on the credit figures. The earlier drafts already gave a view, what would change it and the points the decision turns on; none asked for a decision, and two had no terms to decide on. And in each of the four folders, part of what a concept note needs was only in the draft. The owner's reading: the knowledge is the product, and a draft tests it ([decision](../decisions/a-draft-tests-the-knowledge.md)). In tool 0.13.1 the guide's line on a concept note says again that it describes the opportunity and lists what still needs testing, and a new sentence sends what is worked out while drafting onto a page of the wiki. The guide is then at 14,399 words, one below its budget.
 
-**What it cost.** The tool grew from 2,587 to 2,746 lines, and its working limit from 2,600 to 2,750. The guide grew from 13,345 to 14,389 words, and its budget from 13,500 to 14,400: 540 of the new words are in the page on drafting. The list grew by three checks, to 643. The trial took about 4 million tokens of AI assistants' work, the readers and the second draft included.
+**What it cost.** The tool grew from 2,587 to 2,746 lines, and its working limit from 2,600 to 2,750. The guide grew from 13,352 to 14,373 words, and its budget from 13,500 to 14,400: 517 of the new words are in the page on drafting. The list grew by three checks, to 643. The trial took about 4 million tokens of AI assistants' work, the readers and the second draft included.
 
 ## Assumptions and open points
 
@@ -62,7 +62,7 @@ Both readers named the same strengths, which the changes had to keep: the honest
 
 ## Sources
 
-- The trial of 1 December 2026: six sessions with their notes for the makers, an audit, two readings of the first note, three blind comparisons and a trace of the second note. Not in the repository.
+- The trial of 1 December 2026: eight sessions with their notes for the makers, an audit, two readings of the first note, three blind comparisons and a trace of the second note. Not in the repository.
 - `bankability/CHANGES.md`, standard 5.1.0 and tool 0.13.0
 - [The memo index shows a deal by the parts of a memo](../decisions/the-memo-index-is-the-outline-of-a-draft.md)
 - [What four trials show side by side](four-trials-side-by-side.md)

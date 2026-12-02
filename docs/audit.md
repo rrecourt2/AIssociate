@@ -1,6 +1,6 @@
 # Audit note
 
-For whoever reviews AIssociate before it is used inside an institution. Version 0.13.0, 1 December 2026.
+For whoever reviews AIssociate before it is used inside an institution. Version 0.13.1, 2 December 2026.
 
 ## What the tool is
 

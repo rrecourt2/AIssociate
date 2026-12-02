@@ -2,7 +2,7 @@
 
 **A draft is written when the analyst asks for one.** You write it from the wiki and the record. It is the analyst's document, saved in `Internal/outputs`, and it is not part of the wiki.
 
-**A draft shows whether the folder knows enough.** What you work out while you draft, such as what a finding means for the structure or what would stop the deal, goes onto a page of the wiki first.
+**A draft shows whether the folder knows enough.** What you work out while drafting, such as what a finding means for the structure or what would stop the deal, goes onto a page of the wiki first. The view stays in the draft.
 
 **The institution's own template and style come first.** Ask the analyst for them. Where the institution's layer gives the parts of its memo, `show <deal> memo` prints those. Use the outline below only where the institution has none.
 
@@ -17,7 +17,7 @@
 ## What each document is
 
 - **A scan** says what the opportunity is and whether it fits. It may rest on what the client said. Say so.
-- **A CIP**, the concept note, describes the opportunity and lists what still needs testing, so that its reader can decide whether to go on to due diligence, and on which terms. A term that is missing is a term to explore, not a reason to conclude nothing.
+- **A CIP**, the concept note, describes the opportunity and lists what still needs testing, so that its reader can decide whether to go on to due diligence, and on which terms. A missing term is a term to explore, not a reason to conclude nothing.
 - **An FP**, the financial proposal, concludes. It holds what is material for the decision, and leaves the wider context to the wiki. For each claim that matters it says what tested it, how strong the evidence is, for a challenged claim what mitigates it or which action is agreed, and for a risk signal the test it calls for.
 
 ## The outline

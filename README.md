@@ -102,7 +102,7 @@ The tool is not an AI and does not read the documents. It gives no rating and ta
 
 ## Where it stands
 
-This is version 0.13.0. It has been tried on four real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
+This is version 0.13.1. It has been tried on four real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The DDQ still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
 
 ## For those who approve software
 
