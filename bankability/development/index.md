@@ -155,6 +155,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 ## Decisions
 
 - [A contradicted source reopens what else rests on it](decisions/a-contradicted-source.md): When a fact gives way to a fact from another source that answers a check differently, each claim with a test that rests on the first source is to look at again.
+- [The knowledge is the product, and a draft tests it](decisions/a-draft-tests-the-knowledge.md): What the list, the tool and the guide produce on a deal is the knowledge that a concept note or a proposal needs: the record, the wiki and the state of the checks.
 - [A risk signal names the test that settles it](decisions/a-risk-signal-names-its-test.md): A check of the list can be a risk signal.
 - [A small tool](decisions/a-small-tool.md): The tool never passes 3,000 lines of Python, and ideally stays well under.
 - [A check opens on what is discovered, not on the kind of credit](decisions/activation-by-feature.md): The paper asks that checks follow what is found in the business, wherever it is found, and not the category the deal appears to fit.
@@ -177,7 +178,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [The stages and the pillars stay with the DDQ](decisions/stages-and-pillars-stay-with-the-ddq.md): `stages.yaml` and `pillars.yaml` stay in `bankability/ddq/`, with the checks.
 - [The wiki of a deal stays as it is](decisions/the-deal-wiki-stays.md): The wiki of a deal changes only when a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
 - [The list is rebuilt from the wiki](decisions/the-list-is-rebuilt-from-the-wiki.md): Version 5.0.0 rebuilt every claim of the Bankability DDQ from its page in this wiki, so that the list follows the methodology paper: checks were updated, and new checks and new claims were created.
-- [The memo index is the outline of a draft](decisions/the-memo-index-is-the-outline-of-a-draft.md): The list comes with an index that maps every claim to a part of a credit memo.
+- [The memo index shows a deal by the parts of a memo](decisions/the-memo-index-is-the-outline-of-a-draft.md): The list comes with an index that maps every claim to a part of a credit memo.
 - [The methodology leads](decisions/the-methodology-leads.md): The methodology paper guides the list, and the list does not narrow the paper.
 - [The methodology develops the ontology](decisions/the-ontology-follows-the-methodology.md): The ontology is not a project of its own, and it must not be overdone.
 - [The methodology paper is in the wiki, as Markdown](decisions/the-paper-is-in-the-wiki.md): The methodology paper is public, and stands in this wiki as one page in Markdown.
@@ -189,6 +190,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 ## Research
 
 - [What a trial on a listed company taught](research/a-trial-on-a-listed-company.md): On 1 December 2026 the guide, the tool and the list were tried on a real listed company, from three public documents and with an invented loan.
+- [What four trials show side by side](research/four-trials-side-by-side.md): On 2 December 2026 the folder of the latest trial was held against the folders of three earlier trials, each on a real company with an invented loan, and against the methodology paper.
 - [What the pages propose](research/proposals-by-theme.md): This page counts the proposals on the pages of the claims and the concepts by theme.
 - [What the rebuild of version 5.0.0 changed](research/rebuild-5-0-0.md): Every change that the rebuild of version 5.0.0 made to the claims and checks of the Bankability DDQ, claim by claim, each with the reason its AI assistant gave.
 - [Reference standards](research/reference-standards.md): The reference standards are the outside standards that the paper names as possible sources of definitions for the common model.

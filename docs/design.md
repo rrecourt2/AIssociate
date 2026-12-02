@@ -182,6 +182,7 @@ It is an opportunity until terms are on paper, and a deal from then on. The fold
 - **The contents page is the map.** It gives the first sentence of every page. An assistant reads the contents page and the page of the opportunity first, and opens another page only when the task needs it. A long wiki is then no burden.
 - **What matters most comes first on each shelf**, in the contents page and in the menu of the view. The tool works the order out from the record: the page of a party or a project with a main role, then the pages that cite the most facts behind a marked check or behind an answer that goes against a claim. Nobody keeps the order by hand, and it moves when the record or the marks do.
 - **The view fits the window.** Where five columns of checks have no room, each check is a block with its cells under one another. In a narrow window the menu folds away above the page, and the record that a citation opens comes up from the foot.
+- **One page lists every check**, `checks.md`, with its state. Nobody types it: the tool works the states out from the record on each run, and `pages` writes the page in Markdown and into the view for a browser, which adds the buttons that choose which states show.
 - **One page lists every source**: what it is, how far it was read, how many facts rest on it, and links to its original and its extract.
 - **One page lists the log**: what was recorded, when and by whom, the newest first.
 - **One page lists every check**, as an add-on at the foot of the contents page: the due diligence list. The tool writes it from the record. It gives the count of checks in each state and of the open checks by stage, the checks marked as what matters most, the parties and people that the record names, and then every check by pillar and claim, one row where a check stands the same for several subjects, with its state, its answer, what is missing or what it waits for, and the stage it is ideally answered by. It does not say who or what settles a check: that depends on the deal, and the assistant says it, where it helps, in the note on an open check. In the view for a browser, buttons choose which states show. A reader sees at once what is left and whether it matters.
@@ -245,7 +246,7 @@ The standard says what a deal folder holds and what must be known. It is data on
 | Structure | Holds | Size |
 |---|---|---|
 | Data room | Where each document belongs: an index, not folders on disk | 10 folders, 32 sub-folders, 64 slots |
-| Memo | Which claims belong in which part of a credit memo: an index, and the outline of a draft | 9 parts |
+| Memo | Which claims belong in which part of a credit memo: an index, to read a deal by those parts, and the default outline of a draft | 9 parts |
 | Checks | What must be known, as claims in nine pillars | 9 pillars, 72 indicators, 643 checks |
 | Systems | What each of the bank's systems asks for | Private to the institution |
 

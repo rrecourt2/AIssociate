@@ -2,6 +2,8 @@
 
 **A draft is written when the analyst asks for one.** You write it from the wiki and the record. It is the analyst's document, saved in `Internal/outputs`, and it is not part of the wiki.
 
+**A draft shows whether the folder knows enough.** What you work out while you draft, such as what a finding means for the structure or what would stop the deal, goes onto a page of the wiki first.
+
 **The institution's own template and style come first.** Ask the analyst for them. Where the institution's layer gives the parts of its memo, `show <deal> memo` prints those. Use the outline below only where the institution has none.
 
 ## Before you draft
@@ -15,12 +17,12 @@
 ## What each document is
 
 - **A scan** says what the opportunity is and whether it fits. It may rest on what the client said. Say so.
-- **A CIP**, the concept note, asks whether the opportunity is worth the work of due diligence, and on which terms to explore it. It always asks for that decision: go on, go on with other terms, or stop. A term that is missing is a term to explore, not a reason to ask for nothing.
+- **A CIP**, the concept note, describes the opportunity and lists what still needs testing, so that its reader can decide whether to go on to due diligence, and on which terms. A term that is missing is a term to explore, not a reason to conclude nothing.
 - **An FP**, the financial proposal, concludes. It holds what is material for the decision, and leaves the wider context to the wiki. For each claim that matters it says what tested it, how strong the evidence is, for a challenged claim what mitigates it or which action is agreed, and for a risk signal the test it calls for.
 
 ## The outline
 
-The parts of `show <deal> memo` are the outline, and each says what it holds. A scan takes the transaction and the business in a page or two, the fatal flaws (exclusion list, sanctions, country) and what to do next. A CIP takes every part that applies in short, in about five pages, some 2,500 words. An FP takes every part in full. Each starts with a summary of at most a page, which says each point in a sentence or two:
+The parts of `show <deal> memo` are the outline, and each says what it holds. A scan takes the transaction and the business in a page or two, the fatal flaws (exclusion list, sanctions, country) and what to do next. A CIP takes every part that applies in short. An FP takes every part in full. Each starts with a summary of at most a page, which says each point in a sentence or two:
 
 1. **What the reader is asked to decide**, and the loan that is asked for: the terms that are known, assumed and open.
 2. **The case in a few sentences.** Where the money to repay comes from, in figures, and what that rests on. What the lender falls back on if it fails: what is or could be offered, what it is worth and who else ranks on it.

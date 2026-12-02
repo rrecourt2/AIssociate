@@ -137,14 +137,34 @@ What the paper could say differently:
 16. Section 5: say whether every failed necessary condition stops a deal, or whether materiality still applies to it.
 17. Section 7: name the decision that each document asks for: a concept note asks whether to spend the work of due diligence, and on which terms.
 
+**From four trials held side by side, 2 December 2026.** The folder of that trial against the folders of three earlier ones, and what the owner made of it: see [what four trials show](research/four-trials-side-by-side.md).
+
+What held up:
+
+- **"Retesting earlier cases helps us see what improves"** (Annex A.1). Three earlier folders came up to the current list with one command and kept every answer. The same evidence then read differently: of 41 answers against a claim in one folder, 8 became risk signals.
+- **Knowledge before documents** (section 1). Apart from any draft, the wiki and the record of the four folders held 18 to 32 of 45 things that a concept note needs to know.
+- **Context debt** (section 1). In each folder, part of what a note needs was only in the draft: what the findings mean for the structure, the order of the work that is left, a proposed category.
+
+What was unclear or hard to apply:
+
+- **What a draft gives back** (section 7). "Each new document should draw on what we know and expose what we still need to learn." The paper does not say what becomes of what is worked out while a document is drafted. The guide now sends it onto a page of the wiki: [decision](decisions/a-draft-tests-the-knowledge.md).
+- **Where the common standard ends and an institution's document begins** (section 7). The guide carries a default outline for a draft. The version after the trial went further: it gave a concept note a decision that it always asks for, and a length. The owner took that back.
+- **A failed necessary condition, again** (section 5). In one earlier folder six claims of that type are challenged, among them the kind of business and changes without a cause. Two readers called the lines that name them as stopping the deal mechanical.
+- **Whether a folder knows enough** (Annex A.1, rule 8). The paper warns against taking completion for assurance, and gives no other measure. The comparison used 45 things to know, which are a reading of ours, beside a count of the checks answered.
+
+What the paper could say differently:
+
+18. Section 7: say what a draft gives back: what is worked out while drafting returns to the wiki, so that the next document does not have to find it again.
+19. Section 7 or Annex A.1: say how to tell whether a folder knows enough for a document, if not by the share of its checks that are answered.
+
 ## Assumptions and open points
 
-- This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company from public documents, not from a live deal.
-- The three earlier private trials were not replayed.
+- This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.
+- The three earlier private trials were brought to the current list and read side by side. No AI assistant worked on them again, so nobody answered the new checks on them.
 - Nobody who does credit work has read it.
 
 ## Sources
 
 - The methodology paper, version 76.
 - The pages of the claims and the concepts.
-- The decisions of 1 December 2026.
+- The decisions of 1 and 2 December 2026.
