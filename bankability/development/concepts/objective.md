@@ -18,7 +18,7 @@ The objective of a claim is the aim or the obligation the claim is about, and wh
 ## Assumptions and open points
 
 - A reading: CAS_SOCIAL_001 says that workers are employed lawfully and safely, and gives as the reason that a strike, protest or sanction could stop operations or discredit the lenders. The paper treats worker safety as mattering whatever its effect on returns (paper, section 6, worked example B).
-- `bankability/indexes/` holds no index of objectives, only the data room. See [Index and mapping](index-and-mapping.md).
+- `bankability/indexes/` holds the data room and, since standard 5.1.0, the memo, and no index of objectives. See [Index and mapping](index-and-mapping.md).
 - Proposal: tag the six `es_impact` claims with their objective, and see on Cedar Foods whether the AI assistant reads a challenge on them differently.
 
 ## Sources

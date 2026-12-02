@@ -25,7 +25,8 @@ In the invented Cedar Foods deal, F-009 names two customers above a tenth of rev
 - No field holds a set, its boundary or a reconciliation to a total.
 - Partial coverage has no state: Example B would show only as challenged. See [Headline state](headline-state.md).
 - A member that is not in the structure is asked nothing, unless an answer calls for it (`FRAMEWORK.md`, section 7). See [Subject](subject.md).
-- Proposal: an optional `coverage` on an answer, `partial` or `complete`. A favourable answer marked `partial` is recorded, not left open, and counts as work left. Try it on OBS_COST_007.
+- Set aside on 1 December 2026: an optional `coverage` on an answer, `partial` or `complete`, under which a favourable answer on part of a set would have counted as an answer. What would call for coverage now is an answer against a claim that must show how much of the set was seen: see the decision.
+- Where each member of a set is a subject or a link, the page of checks already shows each one answered or open. A member that was given no link does not show: a trial linked three of ten lenders, and that the three held about half the debt stood only in the text of a fact and of a decision.
 
 ## Sources
 
