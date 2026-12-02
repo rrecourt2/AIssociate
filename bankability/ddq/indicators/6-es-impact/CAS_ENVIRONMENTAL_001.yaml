@@ -12,6 +12,8 @@ matters_more_when:
     and has no record to be judged by'}
 - {check: OBS_SECTOR_002, is: manufacturing, reason: 'Process industry brings emissions, effluent, waste and, on old sites,
     contamination'}
+- {check: OBS_SECTOR_002, is: agribusiness, reason: 'Processing farm produce brings effluent and waste, and growing it the
+    use of water and chemicals'}
 - {check: OBS_COLLATERAL_001, is: single_asset, reason: 'A site that is the only security loses its value, and may bring
     a clean-up cost, if it is contaminated'}
 look_again_when:

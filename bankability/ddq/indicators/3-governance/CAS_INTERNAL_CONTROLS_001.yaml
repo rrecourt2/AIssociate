@@ -112,8 +112,8 @@ checks:
     answer. That none was shown is not.
   note: 'A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points,
     and many do not touch the claim; OBS_IC_008 asks whether any of them does. Where the law has the auditor report on the
-    controls in the audit report itself, those remarks count as the auditor''s word: record them, and say that no management
-    letter was seen.'
+    controls in the audit report itself, those remarks may answer the check: the reason says that no management letter was
+    seen, and the letter is still asked for.'
 - id: OBS_IC_008
   question: Does any of the open weaknesses let one person make, approve or record a payment, or change an entry in the
     books, without someone else seeing it?

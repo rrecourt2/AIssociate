@@ -1469,16 +1469,18 @@
     "claims": [
      "CAS_DISCOVERY_INVESTOR_ROLE_001",
      "CAS_DISCOVERY_BORROWER_001",
+     "CAS_TERM_SHEET_001",
      "CAS_REPAYMENT_THESIS_001"
     ]
    },
    {
     "id": "business",
     "title": "Business and market",
-    "holds": "Who runs the business. What it sells and to whom, what it buys and from whom, its plants and how full they are, its market and where it stands in it, and what is particular about it. The project the loan pays for.",
+    "holds": "Who runs the business. What it sells and to whom, what it buys and from whom, its plants and how full they are, its market and where it stands in it, and what is particular about it. The country, moving money out of it and enforcing a claim there. The project the loan pays for.",
     "claims": [
      "CAS_DISCOVERY_SECTOR_001",
      "CAS_DISCOVERY_LIFECYCLE_001",
+     "CAS_SUCCESSION_001",
      "CAS_COUNTRY_RISK_001",
      "CAS_REGULATORY_001",
      "CAS_SECTOR_MARKET_001",
@@ -1502,7 +1504,7 @@
    {
     "id": "financials",
     "title": "Financials",
-    "holds": "Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity, and the cause of each large movement. The debt lender by lender, with what falls due when. The loan on top. Its size in the currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it, beside the reference point and the borrower's own figures. What currency and interest rates could do.",
+    "holds": "Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity, and the cause of each large movement. The debt lender by lender, with what falls due when. The business with the loan added. The size of the loan in the currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it, beside the reference point and the borrower's own figures. What currency and interest rates could do.",
     "claims": [
      "CAS_ACCOUNTS_001",
      "CAS_CHANGES_001",
@@ -1525,9 +1527,8 @@
    {
     "id": "structure",
     "title": "Structure and security",
-    "holds": "The security and what it is worth, the guarantees and support, the other lenders, where the loan ranks and what they must consent to, and what the owner owes and receives. What the findings mean for the structure. For each risk that matters, the condition, covenant, security or tranche to explore.",
+    "holds": "The security and what it is worth, the guarantees and support, the other lenders, where the loan ranks and what they must consent to, and what the owner owes and receives. The covenants and the conditions. What the findings mean for the structure. For each risk that matters, the condition, covenant, security or tranche to explore.",
     "claims": [
-     "CAS_TERM_SHEET_001",
      "CAS_COVENANT_DESIGN_001",
      "CAS_CONDITIONS_001",
      "CAS_SECURITY_PACKAGE_001",
@@ -1556,7 +1557,6 @@
      "CAS_SANCTIONS_001",
      "CAS_PEP_001",
      "CAS_BOARD_001",
-     "CAS_SUCCESSION_001",
      "CAS_INTERNAL_CONTROLS_001",
      "CAS_FI_GOVERNANCE_001",
      "CAS_RELATED_PARTY_001",
@@ -1592,7 +1592,7 @@
    {
     "id": "decision",
     "title": "Decision",
-    "holds": "What the reader is asked to decide, and what would change the view. The conditions and the actions agreed. The work that is left, by who can do it, each piece with what it would settle.",
+    "holds": "What the reader is asked to decide, and what would change the view. The actions agreed, each with its owner and its date. The work that is left, by who can do it, each piece with what it would settle. The questions still open are listed below by whom they are asked of.",
     "draws": "decision"
    }
   ]
@@ -2931,7 +2931,7 @@
       ]
      },
      "ask": "What does the business do, and which activity earns the largest part of its profit?",
-     "note": "Choose the sector that earns the largest part of the profit, also where another activity brings in more revenue. A business that trades more than it makes, and earns most of its profit from what it makes, is in manufacturing. OBS_VALUE_CHAIN_001 goes by the same rule. Agribusiness covers growing, processing and trading farm produce: a dairy, a mill or another processor of produce that it buys from farms is in agribusiness, not in manufacturing. Power covers generating, transmitting and selling electricity."
+     "note": "Choose the sector that earns the largest part of the profit, also where another activity brings in more revenue. A business that trades more than it makes, and earns most of its profit from what it makes, is in manufacturing. OBS_VALUE_CHAIN_001 goes by the same rule. Agribusiness covers growing, processing and trading farm produce: a dairy, a grain or sugar mill, or another processor of produce that it buys from farms is in agribusiness, not in manufacturing. Power covers generating, transmitting and selling electricity."
     },
     {
      "id": "OBS_SECTOR_003",
@@ -8146,7 +8146,7 @@
       ]
      },
      "ask": "Is there one input that your production cannot run without, such as a feedstock, a fuel or a utility? Or one supplier from which you buy a large part of what you need? If so, please name the input and the supplier.",
-     "note": "A fifth is a guide. The checks below call this input \"the critical input\". Where the critical input comes from many small suppliers, none of which provides a fifth, no single supplier is called for: record a decision that covers this check and says so.",
+     "note": "A fifth is a guide. The checks below call this input \"the critical input\". Where the critical input comes from many small suppliers, none of which provides a fifth, no single supplier is called for: say so in the reason.",
      "leads_to": [
       {
        "indicator": "CAS_SUPPLIER_LINK_001",
@@ -9041,7 +9041,7 @@
      },
      "ask": "Do you produce in a plant that someone else owns or runs for you? Do you make or sell your products under someone else's brand, technology or franchise?",
      "if_unknown": "The party may produce on a plant, a technology or a brand that someone else can take away.",
-     "note": "A permit from an authority is not meant here: those are asked under Licences and regulation. Record who the other party is and when its contract or licence ends. Software and know-how count where only one party supplies them and production stops without them. What can be bought from several vendors does not.",
+     "note": "A permit from an authority is not meant here: those are asked under Licences and regulation. Record who the other party is and when its contract or licence ends. A licence of software or know-how counts where only one party can supply it and production stops without it.",
      "leads_to": [
       {
        "indicator": "CAS_CONTRACT_REVIEW_001",
@@ -9259,7 +9259,7 @@
       ]
      },
      "ask": "Is there a customer that brings in a tenth or more of your sales, or that will once a signed contract starts? If so, who is it and what share does it bring?",
-     "note": "A tenth is a guide, not a gate. Listed companies that report under IFRS, or under a national standard that follows it, disclose reliance on a customer of that size (IFRS 8), so look for that note in their accounts. Where the note on segments is there and reports no customer of that size, that is evidence that there is none: record it as a search that found nothing, and name the standard and the note. Count customers under common control as one. This check does not hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.",
+     "note": "A tenth is a guide, not a gate. Listed companies that report under IFRS, or under a national standard that follows it, disclose reliance on a customer of that size (IFRS 8), so look for that note in their accounts. Where the note on segments is there and reports no customer of that size, that is evidence that there is none: record it as a search that found nothing, and name the standard and the note. It covers the year of the accounts only: a contract signed since then is still to be asked about. Count customers under common control as one. This check does not hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.",
      "leads_to": [
       {
        "indicator": "CAS_OFFTAKER_CREDIT_001",
@@ -9764,7 +9764,7 @@
       ]
      },
      "ask": "Who holds your shares directly: people in their own name, companies, a trust, or someone who holds them for another person? A copy of the shareholder register would answer this.",
-     "note": "Give every kind that applies. Enter each holder above the lender's threshold as a party with an 'owns' link, so that it gets these checks itself. Where the institution has set no threshold, take a tenth as the guide and say so. For a party that is a natural person, answer party_is_a_person: the chain ends there."
+     "note": "Give every kind that applies. Enter each holder above the lender's threshold as a party with an 'owns' link, so that it gets these checks itself. Where the institution has set no threshold, take the one of OBS_BO_002 and say so. For a party that is a natural person, answer party_is_a_person: the chain ends there."
     },
     {
      "id": "OBS_BO_001",
@@ -10933,7 +10933,7 @@
      },
      "ask": "Could we have the auditor's last two management letters, with your replies?",
      "if_unknown": "If no management letter has been seen, ask the auditor whether one was issued. That none was issued is an answer. That none was shown is not.",
-     "note": "A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points, and many do not touch the claim; OBS_IC_008 asks whether any of them does. Where the law has the auditor report on the controls in the audit report itself, those remarks count as the auditor's word: record them, and say that no management letter was seen."
+     "note": "A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points, and many do not touch the claim; OBS_IC_008 asks whether any of them does. Where the law has the auditor report on the controls in the audit report itself, those remarks may answer the check: the reason says that no management letter was seen, and the letter is still asked for."
     },
     {
      "id": "OBS_IC_008",
@@ -14903,7 +14903,7 @@
       ]
      },
      "ask": "Please send a schedule of all your loans and leases that shows, year by year, the interest and the principal that fall due on each.",
-     "note": "Include lease payments, and shareholder loans that must be paid. Take the interest on seasonal lines at the amounts drawn through the year, not at the year-end balance. Leave out the principal of revolving lines that are committed beyond the year, and say so. Where the debt has changed since the last schedule of repayments and no new one exists, take what the latest balance sheet shows as due within a year, say so, and ask for the new schedule."
+     "note": "Include lease payments, and shareholder loans that must be paid. Take the interest on seasonal lines at the amounts drawn through the year, not at the year-end balance. Leave out the principal of revolving lines that are committed beyond the year, and say so. Where the debt has changed since the last schedule of repayments and no new one exists, take as principal what the latest balance sheet shows as due within a year and add the interest. Say that this is an estimate, and of an earlier year than the one asked where this loan starts to be repaid later, and ask for the new schedule."
     },
     {
      "id": "OBS_DS_003",
@@ -18925,27 +18925,17 @@
     },
     {
      "id": "OBS_LIQ_010",
-     "question": "Could the party have to pay back a duty or a tax it was let off, or a grant or an incentive it received, with interest or a penalty, if it misses a condition it accepted for it, such as a target of exports, investment or jobs by a set date, for amounts that together come to more than about a tenth of a year's profit before tax?",
+     "question": "Could the party have to pay back a customs duty or a tax it was exempted from, or a grant or an incentive it received, if it misses a condition it accepted for it, such as a target of exports, investment or jobs by a set date? Count amounts that, with interest and penalties, together come to more than about a tenth of a year's profit before tax.",
      "answer": "yes_no",
      "assumption": "Nothing large that the party received on a condition could have to be paid back",
      "disproved_by": "yes",
      "tested_by": [
       "OBS_LIQ_011"
      ],
-     "why": "A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked where a tax regime or another government measure that the party relies on goes against its assumption, because such measures are often granted on conditions.",
+     "why": "A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked of every party the claim is made about, because no other answer in the list shows that a benefit was granted on a condition: a party that meets its conditions today answers no to OBS_TAX_008 and to OBS_MARKET_006.",
      "applies_to": [
       "borrower",
       "repayment_source"
-     ],
-     "when": [
-      {
-       "check": "OBS_TAX_008",
-       "against": true
-      },
-      {
-       "check": "OBS_MARKET_006",
-       "against": true
-      }
      ],
      "look_in": [
       "03.01.a",
@@ -19890,6 +19880,11 @@
      "reason": "Process industry brings emissions, effluent, waste and, on old sites, contamination"
     },
     {
+     "check": "OBS_SECTOR_002",
+     "is": "agribusiness",
+     "reason": "Processing farm produce brings effluent and waste, and growing it the use of water and chemicals"
+    },
+    {
      "check": "OBS_COLLATERAL_001",
      "is": "single_asset",
      "reason": "A site that is the only security loses its value, and may bring a clean-up cost, if it is contaminated"
@@ -20563,7 +20558,7 @@
       ]
      },
      "if_unknown": "Without a category, the lender does not know what depth of assessment its standard asks for, and the claim stays open.",
-     "note": "A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The category is a judgement by the lender's environmental and social specialist. Until the specialist has set it, a category that the team proposes, with its reasons, goes into the draft and into a note on this check, not into an answer. Category A does not by itself contradict the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category A deal at all, say so in the reason, because the claim then fails whatever the assessment finds."
+     "note": "A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The category is a judgement by the lender's environmental and social specialist. Until the specialist has set it, a category that the team proposes is not an answer: the check stays open. Category A does not by itself contradict the claim; it calls for OBS_ES_005. Where the lender's own policy does not allow a category A deal at all, say so in the reason, because the claim then fails whatever the assessment finds."
     },
     {
      "id": "OBS_ES_006",

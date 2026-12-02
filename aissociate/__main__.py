@@ -11,7 +11,7 @@ from .files import Refused
 
 TEXT = re.compile(r"\.(md|txt|html?)$", re.I)  # an original that is a text itself
 READ = re.compile(r"^[ \t]*\[read from the page\][ \t]*$.*?^[ \t]*\[end\][ \t]*$", re.I | re.M | re.S)  # rows written out from a scan
-PLACE = re.compile(r"(PDF\s+)?\bpp?(?:ages?|\.)\s*(\d+)(?:\s*(?:-|–|to)\s*(\d+))?", re.I)  # the page, or the pages, that a place names
+PLACE = re.compile(r"(PDF\s+)?\bp(?:p|ages?)?\.?\s*(\d+(?:\s*(?:-|–|to|and|,)\s*\d+)*)", re.I)  # the page, or the pages, that a place names
 PAGE = re.compile(r"\f|^=+[^=\n]*\bpage\s+(\d+)\b[^=\n]*=+[ \t]*$", re.I | re.M)  # where a page of a text starts
 
 
@@ -236,10 +236,11 @@ def add(args):
         print(f"Checks: {', '.join(moved)}.")
     for line in assess.stray(memory, std, rows, [*entry["added"], *entry["changed"]]):
         print(f"Note: {line}. It is recorded all the same.")
-    held = {row["check"] for row in rows if row["state"] == "answered" and not row.get("against")
-            and {*entry["added"], *entry["changed"]} & set(row["facts"])}
+    favourable = [{(row["check"], row["for"]): row["value"] for row in found if row["state"] == "answered" and not row.get("against")}
+                  for found in (before, rows)]  # what was answered in favour before this set, and what is now
+    held = {cid for (cid, who), value in favourable[1].items() if favourable[0].get((cid, who), not value) != value}
     for cid in [cid for cid in std["checks"] if cid in held and "assumption" in std["checks"][cid] and std["checks"][cid].get("note")]:
-        print(f"Note: {cid} is now answered in favour of its claim. Hold the answer against what its note asks: {std['checks'][cid]['note']}")
+        print(f"Note: {cid} is answered in favour. Hold the answer against what its note asks: {std['checks'][cid]['note']}")
     for call in assess.called_for(rows, memory, std):
         if call not in wanted:
             print(f"Note: the answer to {call['check']} for {call['for']} calls for {call['wanted']}, and there is none.")
@@ -325,8 +326,8 @@ def show_memo(memory, std, rows, only):
     spare = list(dict.fromkeys(claim["indicator"] for claim in found if not any(claim["indicator"] in part.get("claims", []) for part in parts)))
     parts = parts + [{"id": "none", "title": "In no part of the memo", "claims": spare}] * bool(spare) + [
         {"id": "values", "title": "Values by date", "holds": "What the record holds under a label, for the tables of the memo.", "draws": "values"}]
-    if only and only[0] not in [part["id"] for part in parts]:
-        raise Refused(f"show memo takes no part, or one of: {', '.join(part['id'] for part in parts)}")
+    if only and only[0] not in [part.get("id") for part in parts]:
+        raise Refused(f"show memo takes no part, or one of: {', '.join(str(part.get('id')) for part in parts)}")
 
     def rests(cids, who, strength=False):
         """Each check as what it assumes or asks, with the number it was answered with, its ID and the facts it rests on."""
@@ -345,12 +346,12 @@ def show_memo(memory, std, rows, only):
         merged = {}
         for text, name in blocks:
             merged.setdefault(text, []).append(name)
-        return [text.replace("\0", "; ".join(names)) for text, names in merged.items()]
+        return [text.replace("\0", "; ".join(dict.fromkeys(names)), 1) for text, names in merged.items()]
 
-    at_risk, stops = [], []
-    for number, part in enumerate(parts, 1):
-        blocks, quiet = [], {}
-        for claim in [claim for iid in part.get("claims", []) for claim in found if claim["indicator"] == iid]:
+    at_risk, stops, printed = [], [], {}
+    for number, part in enumerate(parts, 1):  # first the parts with claims, in whatever order: what they find goes to the other parts
+        blocks, quiet, mine = [], {}, [claim for iid in part.get("claims", []) for claim in found if claim["indicator"] == iid]
+        for claim in mine:
             ind, who, name = std["by_id"][claim["indicator"]], claim["for"], pages.name_of(claim["for"], memory)
             own = [(row, std["checks"][row["check"]]) for row in rows if row["indicator"] == ind["id"] and row["for"] == who]
             tests = [(row, check) for row, check in own if "assumption" in check and not check.get("mitigant")]
@@ -369,7 +370,7 @@ def show_memo(memory, std, rows, only):
             if claim["stands"] == "not tested" and not any(cids for _, cids, _ in groups) and not claim["actions"]:
                 quiet.setdefault(name, []).append(ind["title"])
                 continue
-            lines = [f"- **{ind['title']} (\0)**" + f", {standard.TYPES[ind['type']]}" * bool(ind.get("type")) + f": {claim['stands']}, with "
+            lines = [f"- **{ind['title']} (\0)**" + "".join(f", {kind}" for kind in [standard.TYPES.get(ind.get("type"))] if kind) + f": {claim['stands']}, with "
                      f"{claim['tests'] + len(claim['against']) + len(claim['contested'])} of its {claim['asked']} tests answered."]
             lines += [f"  - {word}: {rests(cids, who, strength)}." for word, cids, strength in groups if cids]
             unknown = [cid for cid, state in claim["mitigants"].items() if state == "not known"]
@@ -380,19 +381,17 @@ def show_memo(memory, std, rows, only):
             lines += [f"  - Still to test: {', '.join(left) or 'nothing that can be answered now'}"
                       + f"; {waits} more wait{'s' * (waits == 1)} for an earlier answer" * bool(waits) + "."] * bool(left or waits)
             blocks.append(("\n".join(lines), name))
-        lines = joined(blocks) + ["- Not tested: " + ". ".join(joined((f"for \0: {', '.join(titles)}", name) for name, titles in quiet.items()))
-                                  + "."] * bool(quiet)
-        if part.get("draws") == "risks":
-            lines += joined(at_risk) + [f"- Marked as what matters: {line}" for line in marked_lines(rows, memory, std)]
-        elif part.get("draws") == "decision":
-            todo = assess.next_list(memory, std, rows)
-            lines += joined(stops) + [f"- Agreed action: {line}" for line in todo["actions"]] + [f"- Structure still open: {line}" for line in todo["structure"]]
-            lines += joined((f"- Questions without an answer, to {question['asked_of']}: \0.", question["id"]) for question in todo["questions"])
-        elif part.get("draws") == "values":
-            lines += pages.values_by_date(memory)
-        if not only or only[0] == part["id"]:
-            print(f"## {number}. {part['title']}\n\n" + f"{part.get('holds')}\n\n" * bool(part.get("holds"))
-                  + "\n".join(lines or ["- Nothing in the record yet."]) + "\n")
+        printed[number] = joined(blocks) + ["- Not tested: " + ". ".join(joined((f"for \0: {', '.join(titles)}", name) for name, titles in quiet.items()))
+                                            + "."] * bool(quiet) + ["- No claim of this part is asked of this deal."] * ("claims" in part and not mine)
+    todo = assess.next_list(memory, std, rows)
+    drawn = {"risks": joined(at_risk) + [f"- Marked as what matters: {line}" for line in marked_lines(rows, memory, std)],
+             "decision": joined(stops) + [f"- Agreed action: {line}" for line in todo["actions"]] + [f"- Structure still open: {line}" for line in todo["structure"]]
+             + joined((f"- Questions without an answer, to {question['asked_of']}: \0.", question["id"]) for question in todo["questions"]),
+             "values": pages.values_by_date(memory)}
+    for number, part in enumerate(parts, 1):
+        if not only or only[0] == part.get("id"):
+            print(f"## {number}. {part.get('title')}\n\n" + f"{part.get('holds')}\n\n" * bool(part.get("holds"))
+                  + "\n".join(printed[number] + drawn.get(part.get("draws"), []) or ["- Nothing in the record yet."]) + "\n")
 
 
 def fact_lines(memory, terms, dated=False):
@@ -436,13 +435,13 @@ def text_pages(text):
     return {n: part for n, part in found.items() if part.strip()} or {1: text}
 
 
-def show_text(deal, memory, terms):
+def show_text(deal, memory, terms, search=False):
     """From the text of a source: one page, the lines that hold all the words with their page, or the pages."""
-    if terms[:1] == ["all"] and len(terms) > 1:  # the same words in the text of every source: before saying that none holds them
+    if terms[:1] and terms[0].lower() == "all" and len(terms) > 1:  # the same words in every text: before saying that none holds them
         for sid in [sid for sid, source in memory["sources"].items() if text_paths(source) and source["state"] == "current"]:
             print(f"## {sid} {memory['sources'][sid]['title']}")
             try:
-                show_text(deal, memory, [sid, *terms[1:]])
+                show_text(deal, memory, [sid, *terms[1:]], search=True)
             except Refused as none:  # its text is not in this copy of the folder
                 print(none)
         return
@@ -459,7 +458,7 @@ def show_text(deal, memory, terms):
     parts, offset = text_pages(text), source.get("page_offset") or 0  # the page of the PDF less the page number printed on it
     if len(terms) == 3 and terms[1].lower() in ("page", "p.", "p", "printed") and terms[2].isdigit():  # "page 14" as well as "14"
         terms = [terms[0], str(int(terms[2]) + offset * (terms[1].lower() == "printed"))]  # "printed 12": the page printed as 12
-    if len(terms) == 2 and terms[1].isdigit():
+    if len(terms) == 2 and terms[1].isdigit() and not search:
         print(parts.get(int(terms[1]), "").strip() or f"{path} has no page {terms[1]}. Its pages run from {min(parts)} to {max(parts)}.")
     elif len(terms) > 1:
         words = [word.casefold() for word in terms[1:]]
@@ -611,7 +610,8 @@ def quote_problems(deal, memory, only=None):
             paths = text_paths(source)
             try:
                 raw = [text for text in (files.read(deal, path) for path in paths) if text]
-                texts[sid], paged[sid] = [plain(text) for text in raw], {n: plain(part) for n, part in text_pages(raw[0]).items()} if raw else {}
+                texts[sid] = [plain(PAGE.sub(" ", text)) for text in raw]  # without the marks of its pages: a quotation may run over one
+                paged[sid] = {n: plain(part) for n, part in text_pages(raw[0]).items()} if raw else {}
             except UnicodeDecodeError:
                 texts[sid] = found.append(f"{sid}: its text is not UTF-8, so its quotations were not checked") or []
             if not paths:
@@ -620,11 +620,11 @@ def quote_problems(deal, memory, only=None):
         if texts[sid] and not any(quote in text for text in texts[sid]):
             found.append(f"{fid}: its quotation is not in the text of {sid}. Copy the words as the text has them, with nothing left out")
         named, there = PLACE.search(str(fact.get("place", ""))), [n for n, part in paged.get(sid, {}).items() if quote in part]
-        first, last = (int(named.group(2)), int(named.group(3) or named.group(2))) if named else (0, 0)
+        given = [int(n) for n in re.findall(r"\d+", named.group(2))] if named else [0]
         shift = offset * (not named.group(1)) if named else 0  # a place gives a printed page, unless it says "PDF p."
-        if named and there and len(paged[sid]) > 1 and not any(first + shift <= n <= last + shift for n in there):
+        if named and there and len(paged[sid]) > 1 and not any(min(given) + shift <= n <= max(given) + shift for n in there):
             found.append(f"{fid}: its place names page {named.group(2)}, and the text of {sid} has its quotation on page {there[0]}"
-                         + f", which is printed as {there[0] - offset}" * bool(offset) + ". A place gives the printed page, or the page of the file as PDF p.")
+                         + f", which is printed as {there[0] - offset}" * bool(offset) + ". A place gives the printed page, or the page of the file as in PDF p. 4")
     return found
 
 
@@ -820,18 +820,23 @@ def upgrade(args):
 
     def differs(cid):  # the fields of a check that changed: where to read it again
         both = (asked(now[cid]), asked(was[cid])) if cid in now and cid in was else ({}, {})
-        return "".join(f", {key}" for key in sorted({*both[0], *both[1]} - {"indicator"}) if both[0].get(key) != both[1].get(key))
+        moved = f", moved from {both[1].get('indicator')}" * (both[0].get("indicator") != both[1].get("indicator"))
+        return moved + "".join(f", {key}" for key in sorted({*both[0], *both[1]} - {"indicator"}) if both[0].get(key) != both[1].get(key))
 
     for title, ids in (("New checks", now.keys() - was.keys()), ("Checks that are gone", was.keys() - now.keys()),
                        ("Checks that changed", [cid for cid in now.keys() & was.keys() if asked(now[cid]) != asked(was[cid])])):
         if ids:  # with the indicator of each, where the check that took the place of a removed one is found
             print(f"{title}: " + (f"{len(ids)} checks. `show <check>` has each." if len(ids) > 40 else ", ".join(
                 f"{cid} ({(now.get(cid) or was[cid])['indicator']}{differs(cid)})" for cid in sorted(ids)) + "."))
+    answered = {answer["check"] for fact in memory["facts"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])}
+    again = sorted(cid for cid in answered & now.keys() & was.keys() if asked(now[cid]) != asked(was[cid]))
+    if again:  # an answer given under the earlier wording of a note may no longer fit it
+        print(f"The deal holds answers to these changed checks. Read each again with show: {', '.join(again)}.")
     counts = [cid for cid in now.keys() & was.keys() if any(now[cid].get(key) != was[cid].get(key) for key in (
         "question", "answer", "options", "unit", "assumption", "disproved_by", "flag_when", "tested_by", "mitigant", "when", "applies_to", "indicator"))
         or any(std["by_id"][now[cid]["indicator"]].get(key) != older["by_id"][was[cid]["indicator"]].get(key) for key in ("applies_when", "applies_to"))]
     if counts:  # of the checks that changed, those to read again: the rest changed only in their guidance
-        held = sorted({answer["check"] for fact in memory["facts"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])} & set(counts))
+        held = sorted(answered & set(counts))
         print(f"In {len(counts)} of the checks that changed, what is asked, of whom, when, or what an answer means has changed. "
               f"Of these, the deal holds answers to: {', '.join(held) or 'none'}.")
     for note in std["notes"]:

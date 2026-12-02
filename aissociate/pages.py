@@ -211,7 +211,7 @@ def claim_lines(found, memory, std):
     merged = {}
     for rank, line, name in sorted(lines, key=lambda ranked: ranked[0]):
         merged.setdefault(line, []).append(name)
-    lines = [line.replace("\0", "; ".join(names)) for line, names in merged.items()]
+    lines = [line.replace("\0", "; ".join(dict.fromkeys(names)), 1) for line, names in merged.items()]
     said = sum(claim["own_word"] for claim in found)
     if counts:
         lines.append("- **Claims:** " + ", ".join(f"{counts[name]} {name}" for name in VERDICTS if name in counts)
@@ -338,7 +338,7 @@ def values_by_date(memory):
     """Every current value that a fact holds under a label, by whom it is about: a line for each label, in the order of its dates."""
     held = {}
     for fid, fact in memory["facts"].items():
-        if fact["state"] == "current" and fact.get("label"):
+        if fact["state"] == "current" and fact.get("label") and "value" in fact:
             when = str(fact.get("as_of") or memory["sources"][fact["source"]].get("date") or "no date")
             held.setdefault(fact["about"], {}).setdefault(fact["label"], []).append(
                 (when, f"{shown(fact.get('value', ''))} {fact.get('unit', '')}".strip() + f" at {when} [{fid}]"))
@@ -611,7 +611,8 @@ def numbers(text):
     a text refers to, as in "p. 272" or "pages 134 to 145". Each as written, then with its scale word applied, and the step
     it is written to: "2.5bn" is (2.5, 2.5e9, 1e8)."""
     found = set()
-    for token, word in NUMBER.findall(re.sub(r"\]\([^)]*\)|\b[A-Z]+_\w+|\b(?i:pp?\.|pages?)\s?\d+(?:\s?(?:[-–]|to)\s?\d+)?", " ", ID.sub("", text))):
+    for token, word in NUMBER.findall(re.sub(r"\]\([^)]*\)|\b[A-Z]+_\w+|\b(?i:pp?\.|pages?)\s?\d[\d,]*(?:\s?(?:[-–]|to)\s?\d[\d,]*)?(?![\d.]|\s?(?i:thousand|[mbtr]+illion|[mbt]n|k|m)\b)", " ",
+                                         ID.sub("", text))):
         token, scale = token.replace(",", "").rstrip("."), SCALE.get(word.strip().lower(), 1)
         try:
             found.add((float(token), float(token) * scale, 10 ** -len(token.partition(".")[2]) * scale))
@@ -663,9 +664,10 @@ def problems(deal, memory, checks):
         found += [f"{path}: cites {rid}, which does not exist" for rid in cited if not table_of(memory, rid)]
         if len(ID.sub("", body).split()) > 40 and not notes and not any(table_of(memory, rid) for rid in cited):
             found.append(f"{path}: has text and cites nothing")
-        named = sorted(set(re.findall(r"\b[A-Z]+_\w+", body)) & set(checks)) if path.startswith(files.OUTPUTS + "/") else []
+        known = {*checks, *(check["indicator"] for check in checks.values())}  # in a draft, outside a citation in square brackets
+        named = sorted(set(re.findall(r"\b[A-Z]+_\w+", re.sub(r"\[[^\]]*\]", " ", body))) & known) if path.startswith(files.OUTPUTS + "/") else []
         found += [f"{path}: names {', '.join(named[:5])}" + f" and {len(named) - 5} more" * (len(named) > 5)
-                  + ". Whoever reads a draft does not know a check by its ID: say what it asks"] * bool(named)
+                  + ". Whoever reads a draft does not know a check or a claim by its ID: say what it asks"] * bool(named)
         for link in re.findall(r"\]\((?![a-z]+:)([^)#\s]+\.md)", text):  # a link to another page, also in the tool's parts
             target = files.beside(path, decoded(link))
             if path in pages and target != path:
@@ -690,8 +692,7 @@ def problems(deal, memory, checks):
                 held += " ".join(f" {value}" for key, value in [*entry.items(), *source.items()]  # not its map of the document
                                  if key not in ("fingerprint", "rev", "value", "answers") and (key != "map" or "map" in entry))
                 unit = str(entry.get("unit", "")).split()[-1:]  # the scale word of a unit such as KES m goes with the value
-                held += f" {entry.get('value', '')}{''.join(unit)}" + "".join(  # and the reference point of a test it answers
-                    f" {checks[answer['check']].get('flag_when', '')}" for answer in entry.get("answers", []) if answer.get("check") in checks)
+                held += f" {entry.get('value', '')}{''.join(unit)}"
             held = numbers(held)  # a figure passes where a record cited beside it holds it, also rounded or with a scale word
             loose = sorted({n for n, value, step in numbers(block) if (value >= 10 or n != int(n)) and not supported((n, value, step), held)})
             if loose and not notes:  # where a cited record holds the same digits, it gives them another scale word

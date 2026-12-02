@@ -56,8 +56,9 @@ checks:
     fall due on each.
   note: Include lease payments, and shareholder loans that must be paid. Take the interest on seasonal lines at the amounts
     drawn through the year, not at the year-end balance. Leave out the principal of revolving lines that are committed beyond
-    the year, and say so. Where the debt has changed since the last schedule of repayments and no new one exists, take what
-    the latest balance sheet shows as due within a year, say so, and ask for the new schedule.
+    the year, and say so. Where the debt has changed since the last schedule of repayments and no new one exists, take as
+    principal what the latest balance sheet shows as due within a year and add the interest. Say that this is an estimate,
+    and of an earlier year than the one asked where this loan starts to be repaid later, and ask for the new schedule.
 - id: OBS_DS_003
   question: How many times did the party's cash flow available for debt service in the last financial year cover the debt
     service of the first full year of repayment, this loan included?

@@ -148,7 +148,7 @@ def memo_problems(std, indicators):
     placed = [iid for part in parts for iid in part.get("claims", [])]
     return [f"part {part.get('id')!r} of the memo: needs an id and a title, and draws nothing, risks or decision" for part in parts
             if not (part.get("id") and part.get("title") and part.get("draws") in (None, "risks", "decision"))] + [
-        f"the memo names {iid}, which is {'in two parts' if iid in indicators else 'no indicator'}"
+        f"the memo names {iid}, which is {'named twice' if iid in indicators else 'no indicator'}"
         for iid in sorted(set(placed)) if placed.count(iid) > 1 or iid not in indicators]
 
 

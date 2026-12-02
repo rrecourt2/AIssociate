@@ -119,7 +119,7 @@ What the paper could say differently, beside the ten points above:
 
 What held up:
 
-- **Risk signal against test** (section 6). Debt in another currency than the revenue showed as a signal with its test, and the concept note said so in those terms. The readers found that the right weight.
+- **Risk signal against test** (section 6). Debt in another currency than the revenue showed as a signal with its test, and the concept note gave the exposure its size and the test its result. The readers found that the right treatment. They objected to the words "risk signal" in a note for a committee.
 - **The memo index** (Annex A.4). The first concept note had no shape and walked the pillars. With the claims mapped to the parts of a memo, a second note scored 38 to 39 of 40 with three readers who did not know which was which, against 28 to 30. The index is now in the list: [decision](decisions/the-memo-index-is-the-outline-of-a-draft.md).
 - **"Not finding a problem counts only insofar as the test could have detected it"** (section 6). The audit found that every answer against a claim was right, and that nine favourable or neutral answers did not follow the method of their check. The tool now holds a favourable answer against the note of its check.
 - **"Retain inputs"** (section 6). An assumption behind a worked figure, recorded as a fact of its own, let the tool name every figure that rested on it when it changed.

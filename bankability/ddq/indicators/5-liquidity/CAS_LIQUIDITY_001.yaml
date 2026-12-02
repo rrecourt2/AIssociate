@@ -165,21 +165,19 @@ checks:
   - {indicator: CAS_DEBT_001, is: true, reason: A party that ran short of cash has often asked its lenders for more time
       as well}
 - id: OBS_LIQ_010
-  question: Could the party have to pay back a duty or a tax it was let off, or a grant or an incentive it received, with
-    interest or a penalty, if it misses a condition it accepted for it, such as a target of exports, investment or jobs
-    by a set date, for amounts that together come to more than about a tenth of a year's profit before tax?
+  question: Could the party have to pay back a customs duty or a tax it was exempted from, or a grant or an incentive it
+    received, if it misses a condition it accepted for it, such as a target of exports, investment or jobs by a set date?
+    Count amounts that, with interest and penalties, together come to more than about a tenth of a year's profit before
+    tax.
   answer: yes_no
   assumption: Nothing large that the party received on a condition could have to be paid back
   disproved_by: 'yes'
   tested_by: [OBS_LIQ_011]
-  why: A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation
-    in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked where a tax regime or another
-    government measure that the party relies on goes against its assumption, because such measures are often granted on
-    conditions.
+  why: 'A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation
+    in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked of every party the claim is made
+    about, because no other answer in the list shows that a benefit was granted on a condition: a party that meets its conditions
+    today answers no to OBS_TAX_008 and to OBS_MARKET_006.'
   applies_to: [borrower, repayment_source]
-  when:
-  - {check: OBS_TAX_008, against: true}
-  - {check: OBS_MARKET_006, against: true}
   look_in: [03.01.a, 07.01.a, 06.01.a]
   evidence:
     best: [audited_annual_report, regulatory_document]

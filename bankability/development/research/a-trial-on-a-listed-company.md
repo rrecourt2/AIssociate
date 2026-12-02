@@ -15,7 +15,7 @@ On 1 December 2026 the guide, the tool and the list were tried on a real listed 
 
 **The record held up.** The folder ended with about 370 facts, each with its quotation and page. The audit traced about 150 of them to their page: seven were faulty and five needed their wording amended. Every answer that went against a claim was right. Of 44 answered checks read in full, nine did not follow the method that their own note gives, and all nine were favourable or neutral answers. The tool's `check` reported no problems throughout: each fault of meaning rested on a fact that was cited correctly.
 
-**The list found the case.** The claims that the assistant found challenged were the ones a credit reader would name: the use of the money, cash flow against debt service, the licence of the only plant, changes in working capital without a cause. Debt in another currency than the revenue showed as a risk signal with its test, not as a failed claim. The points that the assistant marked as what matters, each with its reason, were the five points both readers called "the right five".
+**The list found the case.** The claims that the assistant found challenged were the ones a credit reader would name: the use of the money, cash flow against debt service, the licence of the only plant, changes in working capital without a cause. Debt in another currency than the revenue showed as a risk signal with its test, not as a failed claim. Among the fifteen checks that the assistant marked as what matters, each with its reason, were the five points that both readers called the right ones.
 
 **The first concept note scored 26 of 40 with both readers, for the same reasons.**
 
@@ -36,11 +36,15 @@ Both readers named the same strengths, which the changes had to keep: the honest
 - The tool holds a favourable answer against the note of its check, reports a quotation on another page than its fact names, searches every text at once, and no longer reads a page reference as a figure.
 - The list gained three checks: a signal and its test for a benefit that must be paid back if a condition is missed, and a test of whether the company that will run a project has made its product before. Fourteen notes say more clearly how to work out an answer.
 
+**The change was then reviewed.** Three reviewers, one for the tool, one for the guide and one for the list and its documents, tried to show it wrong, each with a case. They found about thirty points. Two were crashes of the memo view on a claim that a deal had added itself. One was a reference point that could back a wrong figure. One was the new signal, which its own condition switched off in the very case the trial had found. Four notes said more than their question. Seven numbers in the documents were untrue. All are put right, or listed below.
+
 **The second note scored 38, 38 and 39 of 40, against 30, 28 and 29 for the first as corrected after the audit.** All three readers chose it, each "clearly", and each said that a committee could take from it the decision a concept note is for. It asks for the decision on its first page, states the case with both ways out, sets the loan on top of the business in one table, proposes a category and the terms to explore, and says which answers would stop the deal. The trace found 120 of 125 figures held by the fact they cite, and all 64 facts that were read against their page right. It also found two lines of reasoning that go further than the figures and several loose wordings: none reverses the note's view.
 
 **What the first note did better.** The readers named what the second note lost: a comparison with named peers, the quality of the latest half-year figures, some risks that are not among the few (interest rates, the country, execution of the expansion), and brevity. The second note ran to about 3,900 words against 3,100. The guide now gives a concept note about five pages and asks for each thing a part says it holds, or a line that the record lacks it.
 
-**What it cost.** The tool grew from 2,587 to 2,739 lines, and its working limit from 2,600 to 2,750. The guide grew from 13,345 to 14,302 words, and its budget from 13,500 to 14,400: 461 of the new words are in the page on drafting. The list grew by three conditional checks, to 643. The trial took about 4 million tokens of AI assistants' work, the readers and the second draft included.
+**The second note, corrected.** The AI assistant then corrected the second note itself, from the trace and from what the readers still missed, as it had corrected the first after the audit. It found every point of the trace right. The corrected note is shorter, about 3,400 words, and adds the lines the readers missed where the record or the documents hold them.
+
+**What it cost.** The tool grew from 2,587 to 2,746 lines, and its working limit from 2,600 to 2,750. The guide grew from 13,345 to 14,366 words, and its budget from 13,500 to 14,400: 517 of the new words are in the page on drafting. The list grew by three checks, to 643. The trial took about 4 million tokens of AI assistants' work, the readers and the second draft included.
 
 ## Assumptions and open points
 
@@ -50,8 +54,9 @@ Both readers named the same strengths, which the changes had to keep: the honest
 - `check` cannot see a sentence that says more than the fact it cites. The guide now asks for a last reading of the summary against the record. The trace of the second note still found such sentences.
 - Where only the lender can settle a check, such as a screening, the assistant wrote a note by hand on each. The list said who settles a check until version 4.4.0. Whether to bring that back is for the owner.
 - A claim typed as a necessary condition reads in the memo view as stopping the deal when it is challenged. For some claims of that type, such as changes in the figures without a cause, a credit reader may find that too strong.
-- The signal on benefits that must be paid back opens on two answers that the trial's assistant had not given. It was reachable through a pointer in a neighbouring check. The answer that did go against its assumption in the trial cannot be named in its condition without a change to the tool: see the page of [Liquidity](../claims/CAS_LIQUIDITY_001.md).
-- `upgrade` names the fields of a check that changed, and not the old and the new text.
+- The signal on benefits that must be paid back has no condition of its own, against the rule that a new check has one. No answer in the list shows that a benefit was granted on a condition: see the page of [Liquidity](../claims/CAS_LIQUIDITY_001.md). It is one more open check on every deal.
+- The sample of ten facts that the guide has compared with their pages holds no inference. Most of the faulty facts that the audit and the trace found were inferences. The guide now asks for each inference that a draft cites to be read against the facts it names.
+- `upgrade` names the fields of a check that changed, and not the old and the new text. Above forty changed checks it gives only their number.
 
 ## Sources
 

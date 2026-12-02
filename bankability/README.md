@@ -160,7 +160,7 @@ An institution or a deal does not edit these files. It adjusts the standard in i
 
 ## Limits
 
-The common list holds at most 1,200 checks in at most 100 claims. It holds 640 in 72 today. An institution's own checks and a deal's own checks do not count.
+The common list holds at most 1,200 checks in at most 100 claims. It holds 643 in 72 today. An institution's own checks and a deal's own checks do not count.
 
 It grows by conditional checks: at most 220 checks carry no condition, and 199 do today. A check is conditional when it has a `when` or its indicator has an `applies_when`. The limit of 220 is proposed, and not yet confirmed.
 

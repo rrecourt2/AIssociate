@@ -55,8 +55,9 @@ checks:
   note: 'A tenth is a guide, not a gate. Listed companies that report under IFRS, or under a national standard that follows
     it, disclose reliance on a customer of that size (IFRS 8), so look for that note in their accounts. Where the note on
     segments is there and reports no customer of that size, that is evidence that there is none: record it as a search that
-    found nothing, and name the standard and the note. Count customers under common control as one. This check does not
-    hang on OBS_REV_001: a business with no revenue yet can already depend on one buyer.'
+    found nothing, and name the standard and the note. It covers the year of the accounts only: a contract signed since
+    then is still to be asked about. Count customers under common control as one. This check does not hang on OBS_REV_001:
+    a business with no revenue yet can already depend on one buyer.'
   leads_to:
   - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: The customer's own ability and obligation to pay then decide
       part of the party's revenue}

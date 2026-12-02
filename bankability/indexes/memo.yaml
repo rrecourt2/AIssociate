@@ -12,14 +12,17 @@ parts:
   claims:
   - CAS_DISCOVERY_INVESTOR_ROLE_001
   - CAS_DISCOVERY_BORROWER_001
+  - CAS_TERM_SHEET_001
   - CAS_REPAYMENT_THESIS_001
 - id: business
   title: Business and market
   holds: Who runs the business. What it sells and to whom, what it buys and from whom, its plants and how full they are, its
-    market and where it stands in it, and what is particular about it. The project the loan pays for.
+    market and where it stands in it, and what is particular about it. The country, moving money out of it and enforcing a
+    claim there. The project the loan pays for.
   claims:
   - CAS_DISCOVERY_SECTOR_001
   - CAS_DISCOVERY_LIFECYCLE_001
+  - CAS_SUCCESSION_001
   - CAS_COUNTRY_RISK_001
   - CAS_REGULATORY_001
   - CAS_SECTOR_MARKET_001
@@ -42,9 +45,10 @@ parts:
   title: Financials
   holds: Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before
     depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity,
-    and the cause of each large movement. The debt lender by lender, with what falls due when. The loan on top. Its size in the
-    currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it,
-    beside the reference point and the borrower's own figures. What currency and interest rates could do.
+    and the cause of each large movement. The debt lender by lender, with what falls due when. The business with the loan
+    added. The size of the loan in the currency of the cash flow and against the business, and debt, debt service and its
+    cover before the loan and with it, beside the reference point and the borrower's own figures. What currency and
+    interest rates could do.
   claims:
   - CAS_ACCOUNTS_001
   - CAS_CHANGES_001
@@ -65,10 +69,9 @@ parts:
 - id: structure
   title: Structure and security
   holds: The security and what it is worth, the guarantees and support, the other lenders, where the loan ranks and what
-    they must consent to, and what the owner owes and receives. What the findings mean for the structure. For each risk that
-    matters, the condition, covenant, security or tranche to explore.
+    they must consent to, and what the owner owes and receives. The covenants and the conditions. What the findings mean for
+    the structure. For each risk that matters, the condition, covenant, security or tranche to explore.
   claims:
-  - CAS_TERM_SHEET_001
   - CAS_COVENANT_DESIGN_001
   - CAS_CONDITIONS_001
   - CAS_SECURITY_PACKAGE_001
@@ -95,7 +98,6 @@ parts:
   - CAS_SANCTIONS_001
   - CAS_PEP_001
   - CAS_BOARD_001
-  - CAS_SUCCESSION_001
   - CAS_INTERNAL_CONTROLS_001
   - CAS_FI_GOVERNANCE_001
   - CAS_RELATED_PARTY_001
@@ -123,6 +125,7 @@ parts:
   draws: risks
 - id: decision
   title: Decision
-  holds: What the reader is asked to decide, and what would change the view. The conditions and the actions agreed. The work
-    that is left, by who can do it, each piece with what it would settle.
+  holds: What the reader is asked to decide, and what would change the view. The actions agreed, each with its owner and
+    its date. The work that is left, by who can do it, each piece with what it would settle. The questions still open are
+    listed below by whom they are asked of.
   draws: decision

@@ -40,9 +40,9 @@ checks:
   ask: What does the business do, and which activity earns the largest part of its profit?
   note: 'Choose the sector that earns the largest part of the profit, also where another activity brings in more revenue.
     A business that trades more than it makes, and earns most of its profit from what it makes, is in manufacturing. OBS_VALUE_CHAIN_001
-    goes by the same rule. Agribusiness covers growing, processing and trading farm produce: a dairy, a mill or another
-    processor of produce that it buys from farms is in agribusiness, not in manufacturing. Power covers generating, transmitting
-    and selling electricity.'
+    goes by the same rule. Agribusiness covers growing, processing and trading farm produce: a dairy, a grain or sugar mill,
+    or another processor of produce that it buys from farms is in agribusiness, not in manufacturing. Power covers generating,
+    transmitting and selling electricity.'
 - id: OBS_SECTOR_003
   question: Is the business supervised as a financial institution, by a central bank or another financial regulator (as
     a bank, an insurer, a leasing or microfinance company, or a fund manager)?

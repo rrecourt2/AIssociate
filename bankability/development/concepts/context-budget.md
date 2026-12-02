@@ -13,11 +13,11 @@ The context budget is how much an AI assistant has to read to work on a deal. Th
 
 **In the paper.** Reusing wiki pages may reduce token costs by avoiding repeated reading, and details lost as drafts evolve are "context debt" (paper, section 1). Indexes help retrieve the right context, and comparing analyses can show their token cost (paper, Annex A.5).
 
-**In the list and the tool today.** `aissociate/standard.json` is 1,148,609 bytes, about 149,800 words. The AI assistant never reads it whole: `show` prints one check or claim. On the Cedar Foods example, `show` prints 421 words for OBS_FX_008, and 1,548 for CAS_FX_001 with its checks.
+**In the list and the tool today.** `aissociate/standard.json` is 1,166,258 bytes, about 152,400 words. The AI assistant never reads it whole: `show` prints one check or claim. On the Cedar Foods example, `show` prints 421 words for OBS_FX_008, and 1,548 for CAS_FX_001 with its checks.
 
-Checks open as the deal is discovered: 444 of 643 are conditional. On a new deal, `status` prints 1,089 words, with 45 checks open and 27 waiting; 187 checks wait on OBS_SECTOR_001 alone. On the Cedar Foods example, built as the tests build it, `status` prints 1,474 words, with 237 checks open, 254 waiting, 10 parked and 25 answered, each counted once for every subject it is asked of. `status` shows 15 lines a group; `--all` prints 11,892 words. `show <deal> memo` prints 1,146 words there, and about 4,400 on a deal with 370 facts.
+Checks open as the deal is discovered: 444 of 643 are conditional. On a new deal, `status` prints 1,089 words, with 45 checks open and 27 waiting; 189 checks wait on OBS_SECTOR_001 alone. On the Cedar Foods example, built as the tests build it, `status` prints 1,474 words, with 238 checks open, 253 waiting, 10 parked and 25 answered, each counted once for every subject it is asked of. `status` shows 15 lines a group; `--all` prints 11,971 words. `show <deal> memo` prints 1,190 words there, and about 5,300 on a deal with 390 facts.
 
-The guide is split. `skill/aissociate/SKILL.md` has 2,481 words. Its references, read when needed: `drafting.md` 1,486, `pages.md` 2,698, `recording.md` 4,605, `standard.md` 3,032: 14,302 words in all. It had 13,345 before a trial on a listed company: see [what the trial taught](../research/a-trial-on-a-listed-company.md).
+The guide is split. `skill/aissociate/SKILL.md` has 2,491 words. Its references, read when needed: `drafting.md` 1,542, `pages.md` 2,691, `recording.md` 4,605, `standard.md` 3,037: 14,366 words in all. It had 13,345 before a trial on a listed company: see [what the trial taught](../research/a-trial-on-a-listed-company.md).
 
 The tests hold three budgets, all proposed: 2,500 words in `SKILL.md` and 14,400 in the whole guide (`tests/test_audit.py`), and 1,600 words of `status` on the Cedar Foods example (`tests/test_tool.py`).
 
@@ -31,7 +31,7 @@ This wiki has a contents page, `index.md`, with one line a page.
 
 - The budgets, and what context is not saved by: [saving the AI assistant's context](../decisions/saving-context.md); [most checks are conditional](../decisions/most-checks-are-conditional.md).
 - The paper counts tokens. The tests count words.
-- Cedar Foods is at 1,474 of 1,600 words, `SKILL.md` at 2,481 of 2,500, and the guide at 14,302 of 14,400.
+- Cedar Foods is at 1,474 of 1,600 words, `SKILL.md` at 2,491 of 2,500, and the guide at 14,366 of 14,400.
 - Proposal: for one session on Cedar Foods, count the words the AI assistant reads from each command and page.
 - Proposal: in `status`, list the loan and the subjects with a main role, and count the others by role, as the page of the opportunity does.
 - Proposal: leave the text of the claim out of the line of a claim that needs attention. `show` has it.

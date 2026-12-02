@@ -122,7 +122,7 @@ def place(memory, change, std, errors):
                 errors.append(f"{table}: each entry must be an object")
                 continue
             more = item.get("add")  # entries to add to a list the record holds already, such as a map or its answers
-            more = more if isinstance(more, dict) and set(more) <= {"answers", "map", "fills", "covers", "rests_on", "checks"} else None
+            more = more if isinstance(more, dict) and set(more) <= {"answers", "map", "fills", "covers", "rests_on", "checks"} - set(item) else None
             fields = {key: value for key, value in item.items() if key not in ("id", "ref") and (key != "add" or more is None)}
             rid = item.get("id")
             for key, entries in (more or {}).items():

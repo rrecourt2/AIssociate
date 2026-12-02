@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: aissociate
+Version: 0.13.0
+Summary: The tool of the AIssociate plugin: keeps the record of an investment deal against the Bankability DDQ.
+License: Under discussion; MIT proposed
+Requires-Python: >=3.9
+License-File: LICENSE
+Dynamic: license-file

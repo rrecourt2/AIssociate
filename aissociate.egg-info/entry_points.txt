@@ -1,0 +1,2 @@
+[console_scripts]
+aissociate = aissociate.__main__:main
