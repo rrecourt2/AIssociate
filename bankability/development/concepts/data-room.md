@@ -18,7 +18,7 @@ The data room is an index that says where a document of the client belongs, by f
 Three things point at a slot:
 
 - **A kind of source.** 77 of the 82 kinds in `bankability/ontology/source-kinds.yaml` name a `slot`. The other five (call, analyst note, internal memo, public source, press article) have none, and `file` puts them in `Internal/sources`. `file` records a client document's slot in the manifest.
-- **A check.** `look_in` names the slots where its answer is usually found. 636 of the 640 checks have one. OBS_FX_008 looks in `04.03.a`, `04.01.b` and `03.01.a`.
+- **A check.** `look_in` names the slots where its answer is usually found. 639 of the 643 checks have one. OBS_FX_008 looks in `04.03.a`, `04.01.b` and `03.01.a`.
 - **What is missing.** `next_list` in `aissociate/assess.py` lists each slot that holds no current source and no filed document, and is either always expected or named in the `look_in` of a check still to answer or strengthen. `status` prints it as "Documents not in the folder": 52 slots for Cedar Foods after the README's "Try it" commands, and 51 once the example's adjustment sets the checks on insurance aside. `Client folder/index.md` lists documents by folder and names only the empty always-expected slots (`documents` in `aissociate/pages.py`).
 
 Every document of the client sits in one client folder: the first version made the ten folders in every deal, which was overwhelming (`docs/design.md`, section 4).

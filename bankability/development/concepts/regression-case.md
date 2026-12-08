@@ -15,7 +15,7 @@ A regression case is a deal with what the tool must report on it and what must n
 
 **In the list and the tool today.** One public case exists: the invented Cedar Foods deal in `examples/cedar-foods`. It has three documents (a teaser, an extract of the 2025 annual report, notes of a call with the CFO), five change files (one filing, three additions, one adjustment) and three wiki pages (the deal, the borrower, the second UHT line).
 
-`tests/test_tool.py` builds the deal once and runs 26 tests on it. Among what they assert:
+`tests/test_tool.py` builds the deal once and runs 29 tests on it. Among what they assert:
 
 - CAS_FX_001 is not tested, under the [risk signal](risk-signal.md) OBS_FX_008, with the deal's decision record D-002 as its action. An answer to OBS_FX_009 on a document settles the signal, and one on the client's word does not.
 - A fact that gives way to one from another source that answers a check differently makes CAS_FX_001 to look at again, with the facts to read.

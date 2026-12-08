@@ -19,7 +19,7 @@ Most checks of the list are conditional: a check is not put in front of the AI a
 
 **Conditional does not mean blocked.** The paper says that no check waits merely for another check, a stage or a sign-off, and that a fact can be recorded in any order, even while it is not yet known whether a check applies (paper, Annex A.4). The tool keeps to that: an answer to a check that is still waiting is recorded and counts.
 
-**Where it stands.** 441 of the 640 checks are conditional, in version 5.0.0: 283 by a condition of their own, and 158 because their claim has one. A check counts as conditional when it has a `when` or its claim has an `applies_when`.
+**Where it stands.** 444 of the 643 checks are conditional, in version 5.1.0: 285 by a condition of their own, and 159 because their claim has one. A check counts as conditional when it has a `when` or its claim has an `applies_when`.
 
 ## Assumptions and open points
 

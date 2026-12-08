@@ -13,16 +13,16 @@ Baseline screening is the set of checks that carry no condition and are asked of
 
 **In the paper.** An indicator defines what activates its checks, features found or requirements, including baseline screening (paper, Annex A.1, rule 4). A lender may require sanctions screening or an E&S assessment before any exposure is known (paper, section 3).
 
-**In the list and the tool today.** A check is conditional when it has a `when` or its indicator has an `applies_when` (`bankability/README.md`, "Limits"). 199 of the 640 checks are neither, counted from `aissociate/standard.json`:
+**In the list and the tool today.** A check is conditional when it has a `when` or its indicator has an `applies_when` (`bankability/README.md`, "Limits"). 199 of the 643 checks are neither, counted from `aissociate/standard.json`:
 
 | Pillar | Checks | Without a condition |
 |---|---|---|
 | The opportunity | 45 | 33 |
 | Environment | 36 | 9 |
-| Business | 98 | 8 |
+| Business | 99 | 8 |
 | People and governance | 88 | 38 |
 | Cash flow and debt | 84 | 14 |
-| Liquidity and financial risks | 58 | 0 |
+| Liquidity and financial risks | 60 | 0 |
 | Environmental, social and impact | 49 | 20 |
 | Links | 112 | 57 |
 | The facility | 70 | 20 |
@@ -40,5 +40,5 @@ The limit of 220 is proposed: see [A limit on unconditional checks](../decisions
 
 - Paper, section 3 and Annex A.1 (rule 4)
 - `bankability/README.md`, "Limits"
-- `aissociate/standard.json`, standard 5.0.0, counted on 1 December 2026
+- `aissociate/standard.json`, standard 5.1.0, counted on 8 December 2026
 - `aissociate/assess.py`: `targets`, `assess`

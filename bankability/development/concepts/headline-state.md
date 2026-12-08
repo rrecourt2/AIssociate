@@ -13,7 +13,7 @@ A headline state is the one state that says where a check stands for a subject, 
 
 **In the paper.** The DDQ keeps nine dimensions separate (paper, section 6). One headline state per check is enough: it reflects the evidence, shows adverse results and coverage limits, and keeps the details accessible (paper, Annex A.1).
 
-**In the list and the tool today.** `assess` gives each check, for each subject it is asked of, one of seven states: `open`, `waiting`, `not relevant`, `answered`, `contested`, `parked`, `off`. `claims` gives each claim, for each subject, one of five: not tested, stands so far, stands, challenged, contested (`FRAMEWORK.md`, section 6). A risk signal against its assumption does not challenge the claim, and `status` prints a line "Risk signal". In the invented Cedar Foods deal on standard 5.0.0, Currency risk is not tested, under the signal OBS_FX_008.
+**In the list and the tool today.** `assess` gives each check, for each subject it is asked of, one of seven states: `open`, `waiting`, `not relevant`, `answered`, `contested`, `parked`, `off`. `claims` gives each claim, for each subject, one of five: not tested, stands so far, stands, challenged, contested (`FRAMEWORK.md`, section 6). A risk signal against its assumption does not challenge the claim, and `status` prints a line "Risk signal". In the invented Cedar Foods deal on standard 5.1.0, Currency risk is not tested, under the signal OBS_FX_008.
 
 | Dimension | What the tool has today |
 |---|---|

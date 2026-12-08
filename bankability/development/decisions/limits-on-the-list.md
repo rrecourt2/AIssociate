@@ -15,7 +15,7 @@ The common list holds at most 1,200 checks in at most 100 claims. An institution
 
 **Decided by the owner.** Recorded on 29 November 2026.
 
-**Where it stands.** 640 checks in 72 claims, in version 5.0.0.
+**Where it stands.** 643 checks in 72 claims, in version 5.1.0.
 
 **How it is held.** A test in `tests/test_standard.py` fails when the list passes either limit.
 
