@@ -60,7 +60,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, have you sold to, bought from or been paid from a country under embargo, or dealt with anyone
     on a sanctions list? Please include sales through agents and distributors.
-  if_unknown: Not knowing the party's dealings leaves the second half of the claim untested.
+  if_unknown: Not knowing the party's dealings leaves the second half of the statement untested.
   note: 'Dealings that a licence or an exemption allows still count: answer yes and say which. Look at where the goods end
     up, not only at where the first buyer sits. A no rests on what the party discloses: check it against the countries in
     its accounts and against the lender''s own screening of the customers, suppliers and banks it names. A yes records each

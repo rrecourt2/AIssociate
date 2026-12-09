@@ -119,7 +119,7 @@ checks:
   note: Three years is a guide. An institution can set its own. Ask local counsel how long contested enforcement by a foreign
     creditor has taken in recent cases, not how long the law says it takes. Record the time counsel gives in the reason.
     Where the answer is no, say whether a foreign claim cannot be enforced at all or only takes longer than the guide. The
-    answer is counsel's judgement, and the reason names counsel and the date of the opinion.
+    answer is counsel's judgment, and the reason names counsel and the date of the opinion.
   leads_to:
   - {assessment_topic_id: CAS_SECURITY_LEGAL_001, is: false, reason: 'Where enforcement is slow or uncertain, the security has to
       be looked at asset by asset'}

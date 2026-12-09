@@ -20,7 +20,7 @@ The lender relies on every point left open at approval being tied to a condition
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
-| OBS_COND_001 | test | yes/no |  | Does every claim that is challenged or not tested at approval have against it a condition precedent, a ... |
+| OBS_COND_001 | test | yes/no |  | Does every assessment topic that has an adverse finding or is not yet tested at approval have against it a ... |
 | OBS_COND_002 | test | yes/no |  | Are the conditions precedent listed in the term sheet or the facility agreement, each worded so that a named ... |
 | OBS_COND_003 | question | yes/no |  | Since approval, has anything that the decision rested on changed: the latest figures of the parties that ... |
 | OBS_COND_004 | test | yes/no |  | Before each disbursement so far, was every condition for it met, or waived or deferred in writing, with the ... |

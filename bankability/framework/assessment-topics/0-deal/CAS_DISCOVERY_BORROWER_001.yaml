@@ -64,8 +64,8 @@ checks:
 - id: OBS_TRANSACTION_TOPOLOGY_001
   question: Which parties, projects, assets, facilities and contracts are part of the proposed deal?
   answer: text
-  why: The answer is entered as the structure, with each party, asset and contract as a subject and each relation between
-    them as a link. The checks follow from the structure.
+  why: The answer is entered as the structure, with each party, asset and contract as an entity and each relation between
+    them as a relationship. The checks follow from the structure.
   calls_for:
   - answered: true
     relationship: [borrows]
@@ -81,7 +81,7 @@ checks:
   question: Does any party support another party or the loan, through a guarantee, a support undertaking, completion support
     or cash shared between projects (a cash sweep, shared reserves)?
   answer: yes_no
-  why: Each support is a link with its own checks. It has to be in the structure before it can be relied on.
+  why: Each support is a relationship with its own checks. It has to be in the structure before it can be relied on.
   calls_for:
   - is: true
     relationship: [guarantees, supports, completion_support, portfolio_support]
@@ -147,7 +147,7 @@ checks:
   ask: Does the borrower itself employ the people and hold the plant, premises and equipment of the business, or are they
     in another company of the group?
   if_unknown: Until it is known, the lender cannot say whether the business it lends to is run by the borrower or by another
-    company that the loan does not reach, and the claim stays open.
+    company that the loan does not reach, and the statement stays open.
   note: Read the borrower's own accounts, not the consolidated accounts of its group. Staff costs and fixed assets are in
     the notes. Where the staff or the assets sit in another company, that company is what the business runs on.
 - id: OBS_BORROWER_005
@@ -158,7 +158,7 @@ checks:
     for
   contradicted_by: 'no'
   why: A lender to a vehicle for one project or asset counts on no other creditor or loss reaching the project's cash, and
-    other indicators read the answer spv as a company with nothing but the project. A vehicle that carries something else
+    other topics read the answer spv as a company with nothing but the project. A vehicle that carries something else
     is not the kind of party it is said to be.
   due_by: diligence
   when:
@@ -195,7 +195,7 @@ checks:
     best: [audited_annual_report, registry_extract, material_contract, offtake_agreement]
     supporting: [bank_statement, management_accounts, organizational_chart, annual_report, prospectus]
     stated: [call, analyst_note]
-  if_unknown: Until the cash has been followed, a party that could stop it may be missing from the structure, and the claim
+  if_unknown: Until the cash has been followed, a party that could stop it may be missing from the structure, and the statement
     stays open.
   note: Follow the money. Who invoices the customer, into whose account does the customer pay, and who owns the site, the
     licences and the brand? This check does not hang on what the client has said. If the search finds nothing, record what

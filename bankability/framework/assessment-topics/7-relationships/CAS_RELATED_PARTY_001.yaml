@@ -53,10 +53,10 @@ checks:
     supporting: [management_accounts, company_record, board_minutes, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   note: 'Choose every kind that applies. Choose guarantees_and_security_received where a shareholder, a director or a related
-    company guarantees the party''s debt or pledges its own assets for it, and record who gave what as a fact about the
-    link that holds that debt. Choose pay_and_advances_to_insiders for salaries, bonuses and advances to shareholders, directors,
+    company guarantees the party''s debt or pledges its own assets for it, and record who gave what as recorded information about the
+    relationship that holds that debt. Choose pay_and_advances_to_insiders for salaries, bonuses and advances to shareholders, directors,
     managers and their families. A loan to a related company is loans_given. A guarantee that the party has given for a
-    related party''s debt needs no link: record for whom and how much in a fact. Its size is asked under OBS_DEBT_009.'
+    related party''s debt needs no relationship: record for whom and how much as recorded information. Its size is asked under OBS_DEBT_009.'
   leads_to:
   - {assessment_topic_id: CAS_DEBT_001, is: guarantees_given, reason: A guarantee for a related party is a debt that the balance sheet
       may not show}
@@ -97,7 +97,7 @@ checks:
     you show us what unrelated customers and suppliers pay for the same thing?
   if_unknown: Margins and cash flow may be flattered, or drained, by prices that the owners set.
   note: Compare with the party's own dealings with unrelated parties, with market prices, or with a transfer-pricing study.
-    The party's statement that its terms are at arm's length is its own word. The set is every kind of dealing chosen in
+    The party's statement that its terms are at arm's length is reported only. The set is every kind of dealing chosen in
     OBS_RP_006. A yes needs each of them compared, the largest first, and the reason names what was compared and with what.
     One dealing on better terms for the related party is enough for a no.
 - id: OBS_RP_004
@@ -262,10 +262,10 @@ checks:
     years, what price was paid, and is there an independent valuation from the time that supports it?
   if_unknown: A business or an asset may have left the party, or come into it, at a price that the owners set to suit themselves.
   note: 'The set is every transfer found for OBS_RP_PERIMETER_001 in which the other side is a related party. A transfer
-    with a party that is not related takes nothing out under this claim: where every transfer was of that kind, answer yes
+    with a party that is not related takes nothing out under this topic: where every transfer was of that kind, answer yes
     and say so in the reason. A yes needs each transfer with a related party set against a valuation. An offer from an unrelated
     buyer at the time counts as one. Book value alone does not. Where no such valuation or offer exists, or a business left
     the party for nothing, as in a demerger to the shareholders, the answer is no. A business put into the party for nothing,
     as a contribution by its owners, takes nothing out and needs no valuation. Whether the valuation supports the price
-    is a judgement: record who made it. The reason names each transfer, its price, the valuation and its date. A price left
+    is a judgment: record who made it. The reason names each transfer, its price, the valuation and its date. A price left
     owing by the related party is a balance it owes the party, counted under OBS_RP_EXPOSURE_001.'

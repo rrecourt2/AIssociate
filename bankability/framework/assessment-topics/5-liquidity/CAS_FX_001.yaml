@@ -201,7 +201,7 @@ checks:
     with the volumes of the base case. Hold the fallen rate for the years of the loan, and answer on the year in which the
     cover is lowest. Pay the purchases of OBS_FX_CAPEX_001 at the fallen rate on their payment dates, from the money set
     aside for them, its contingency and the funding committed. A rise in their cost that none of these pays, before the
-    party has the cash flow to pay it, is a no. Count no hedge here. The mitigants ask about hedges, and the case is then
+    party has the cash flow to pay it, is a no. Count no hedge here. The mitigation checks ask about hedges, and the case is then
     run again with them. Where OBS_FX_008 is also yes, put the debt in other currencies into the same case, so that one
     case answers this test and OBS_FX_009. Record the case in the reason or in the file it rests on, with the fall, the
     months, the inputs and purchases raised, the cash flow and the debt service before and after, the spreadsheet or model

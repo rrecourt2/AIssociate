@@ -119,7 +119,7 @@ parts:
   - CAS_IMPACT_001
   - CAS_OUTCOME_TARGET_001
 - id: risks
-  title: Risks and mitigants
+  title: Risks and mitigation measures
   holds: The few risks the decision turns on, in plain words. For each, what could turn out false, what is known for it and
     against it, what limits it and what that costs, and what would test it.
   draws: risks

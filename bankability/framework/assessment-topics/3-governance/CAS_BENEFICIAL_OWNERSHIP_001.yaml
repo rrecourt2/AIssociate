@@ -45,7 +45,7 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: 'Who holds your shares directly: people in their own name, companies, a trust, or someone who holds them for another
     person? A copy of the shareholder register would answer this.'
-  note: 'Give every kind that applies. Enter each holder above the lender''s threshold as a party with an ''owns'' link,
+  note: 'Give every kind that applies. Enter each holder above the lender''s threshold as a party with an ''owns'' relationship,
     so that it gets these checks itself. Where the institution has set no threshold, take the one of OBS_BO_002 and say
     so. For a party that is a natural person, answer party_is_a_person: the chain ends there.'
 - id: OBS_BO_001
@@ -80,7 +80,7 @@ checks:
     supporting: [beneficial_ownership_declaration, organizational_chart]
     stated: [correspondence, call, analyst_note]
   if_unknown: Until every person in the set is identified and verified, the lender does not know whom it lends to, and the
-    claim is not established.
+    statement is not established.
   note: 'Common practice sets the threshold at a quarter of the shares or votes. Many lenders set it lower, and lower still
     where the risk is higher: use the lender''s own. Where no one is above it, identify the person who in fact controls
     the party, or failing that its most senior manager. For a party that is a natural person, the question is whether that
@@ -121,7 +121,7 @@ checks:
     supporting: [organizational_chart, beneficial_ownership_declaration, internal_memo]
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Why is each holding company in your chain there, and why in that country?
-  if_unknown: A step whose purpose is not known is a step where an owner could stay out of sight, so the claim is not established
+  if_unknown: A step whose purpose is not known is a step where an owner could stay out of sight, so the statement is not established
     until the party states a reason.
   note: A company in a country with no tie to the business, to the owners or to the financing needs a reason of its own.
     "For tax" is a reason only if the party can say which tax and how.
@@ -146,7 +146,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there anyone outside the shareholder register whose agreement is needed for the big decisions, or who gives instructions
     to the directors?
-  if_unknown: Until the search is done, someone may direct the party from behind its registered owners, and the claim is
+  if_unknown: Until the search is done, someone may direct the party from behind its registered owners, and the statement is
     not established.
   note: Signs are a director who cannot answer for the business, a power of attorney over the shares or the bank accounts,
     a lender whose consent is needed for everything, or a name that people in the market give as the owner. If the search
@@ -168,7 +168,7 @@ checks:
     best: [kyc_package, legal_opinion]
     supporting: [beneficial_ownership_declaration, company_certificate]
     stated: [correspondence, call, analyst_note]
-  if_unknown: Until the lender sees through each such holder, the person behind it stays unseen and the claim is not established.
+  if_unknown: Until the lender sees through each such holder, the person behind it stays unseen and the statement is not established.
   note: For a trust, name the settlor, the trustees, the protector if there is one, and the beneficiaries. Each person so
     named is entered as a party. A yes needs every nominee, trust and foundation that OBS_BO_005 found examined, and the
     reason names each and the document that shows it. Where the yes to OBS_BO_005 rests on bearer shares, the holder counts

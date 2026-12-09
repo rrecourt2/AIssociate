@@ -7,7 +7,7 @@ basis: observed
 due_by: diligence
 applies_to: [guarantees]
 matters_more_when:
-- {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the guarantee is the only second way out}
+- {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the guarantee is the only secondary source of repayment}
 review_when:
 - {new_source: guarantee_agreement, reason: A new draft or the signed guarantee can change what it covers}
 checks:
@@ -71,7 +71,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: Until the waiver is read, the guarantor may be able to hold up payment by disputing the loan.
   note: Read the waiver clause itself. A summary that says "unconditional" is not enough. Whether the waiver holds under
-    the law that governs the guarantee is a judgement of counsel; record who gave it.
+    the law that governs the guarantee is a judgment of counsel; record who gave it.
 - id: OBS_GUARANTEE_RELEASE_001
   question: Can the guarantee end or shrink before the loan is repaid (an expiry date, a release on a ratio or an event,
     a change to the loan made without the guarantor's consent)?
@@ -99,7 +99,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: A guarantee that brings its giver no benefit may be challenged when it is called.
   note: Power and approvals are asked under Legal standing and Authorisation. Whether the guarantee could be set aside is
-    a judgement of counsel under the law of the guarantor's country; record who gave it. Answer no where the guarantor has
+    a judgment of counsel under the law of the guarantor's country; record who gave it. Answer no where the guarantor has
     no benefit of its own and counsel, once asked, has not confirmed that the guarantee will stand. While counsel has not
     been asked, leave it open.
 - id: OBS_GUARANTEE_ENFORCE_001
@@ -115,7 +115,7 @@ checks:
     stated: [call, analyst_note]
   if_unknown: Without counsel's view, the lender does not know whether a refusal to pay could be turned into money.
   note: Two years is a guide. What counts is that the money arrives while it still matters. Whether a judgment or award
-    can be enforced is a judgement of counsel in the country where the guarantor's assets are; record who gave it and for
+    can be enforced is a judgment of counsel in the country where the guarantor's assets are; record who gave it and for
     which country. Payment at once on a demand is asked under OBS_GUARANTEE_KIND_001 and OBS_GUARANTEE_DEFENCES_001; this
     check asks whether a refusal to pay could be turned into money.
 - id: OBS_GUARANTEE_SIGNED_001
@@ -151,6 +151,6 @@ checks:
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
   note: Record what backs the guarantee, its amount and currency, and how the lender would reach it. The test that went
-    against the claim keeps its answer. Say how much of the guaranteed amount the backing covers, and do not count it again
+    against the statement keeps its answer. Say how much of the guaranteed amount the backing covers, and do not count it again
     as security for the facility. A standby letter of credit moves the risk to the bank that issues it, whose capacity to
     pay then needs to be examined. A pledge over the guarantor's assets needs to be examined as security.

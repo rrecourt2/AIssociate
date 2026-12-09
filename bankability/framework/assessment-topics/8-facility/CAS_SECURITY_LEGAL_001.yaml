@@ -40,7 +40,7 @@ checks:
   note: 'Go through the package kind by kind: a charge over future assets, over a changing pool of stock or receivables,
     over a bank account, security held by an agent for several lenders, security given by someone other than the borrower.
     One kind that fails makes the answer no: say which. The set is every kind of security proposed, over each kind of asset
-    named under OBS_SECPKG_001. A yes needs every kind examined, and the reason names them. A judgement of counsel in the
+    named under OBS_SECPKG_001. A yes needs every kind examined, and the reason names them. A judgment of counsel in the
     country whose law governs the security.'
 - id: OBS_SECLG_006
   question: Can the lender or its counsel name cases in the country where the assets are in which a lender enforced security
@@ -73,11 +73,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there any charge over all the company's assets, any unpaid tax or wage claim, or any court order against its assets?
     A search of the company's charges register would confirm it.
-  if_unknown: A charge, lien or attachment that nobody has searched for may rank ahead of the package, so the claim is not
+  if_unknown: A charge, lien or attachment that nobody has searched for may rank ahead of the package, so the statement is not
     shown until the search is made.
   note: This check is about the package as a whole and is searched against the giver. Claims on one asset are searched for
     under CAS_SECURITY_ASSET_001. If the search finds nothing, record what was searched, where and when. A yes does not
-    by itself go against the claim. OBS_SECLG_007 then asks whether what was found will be discharged, or else leaves the
+    by itself go against the statement. OBS_SECLG_007 then asks whether what was found will be discharged, or else leaves the
     lender free to enforce.
 - id: OBS_SECLG_007
   question: Will each charge, lien or attachment found under OBS_SECLG_002 be discharged before the first drawing, or else
@@ -85,7 +85,7 @@ checks:
   answer: yes_no
   assumption: What ranks ahead of the package will be discharged before the first drawing, or cannot stop enforcement
   contradicted_by: 'no'
-  why: An earlier general charge, lien or attachment goes against the claim only if it stays and can stop the lender from
+  why: An earlier general charge, lien or attachment goes against the statement only if it stays and can stop the lender from
     enforcing. Many are paid off from the loan when it is first drawn. What one that stays takes from the proceeds is a
     matter of value, deducted under OBS_SECPKG_006. This test settles whether the one found stops enforcement.
   when:
@@ -98,8 +98,8 @@ checks:
   ask: Will the charges, unpaid taxes or court orders against the company's assets be paid off and released before the loan
     is drawn? How?
   if_unknown: Whether what ranks ahead of the package will stay, and whether it could stop enforcement, is not known, so
-    the claim is not shown.
-  note: A judgement of counsel on rank and effect, read with the conditions of the loan. The set is every charge, lien and
+    the statement is not shown.
+  note: A judgment of counsel on rank and effect, read with the conditions of the loan. The set is every charge, lien and
     attachment found under OBS_SECLG_002. For each, record what it is, who holds it, what it secures, and whether a condition
     of the first drawing requires its release. A promise to release that no condition of the drawing requires does not count.
     Record the condition, and search again under OBS_SECLG_002 once the release is registered. A yes needs every one examined,
@@ -121,7 +121,7 @@ checks:
   note: Record the register, the time limit for filing and the cost. Stamp duty and registry fees can be a real share of
     the loan, and a filing made late can lose its rank. Say which kind fails if the answer is no. The set is every kind
     of security proposed, over each kind of asset named under OBS_SECPKG_001. A yes needs every kind examined, and the reason
-    names them. A judgement of counsel in each country whose law decides whether the security holds against other creditors,
+    names them. A judgment of counsel in each country whose law decides whether the security holds against other creditors,
     usually where the assets are and where the one who gives the security is incorporated.
 - id: OBS_SECLG_004
   question: If the borrower defaults or becomes insolvent, does the law put other claims ahead of the lender's security
@@ -138,7 +138,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: The forced-sale values assume an enforcement that nobody has checked can happen.
   note: Say which obstacle it is and which assets it touches. What stands in the way of one asset only is asked about under
-    CAS_SECURITY_ASSET_001. A yes does not by itself go against the claim. Claims put ahead by law reduce what the lender
+    CAS_SECURITY_ASSET_001. A yes does not by itself go against the statement. Claims put ahead by law reduce what the lender
     receives but do not stop it from enforcing. OBS_SECLG_008 then asks whether the obstacle found stops enforcement.
   leads_to:
   - {assessment_topic_id: CAS_COUNTRY_RISK_001, is: true, reason: 'Where the obstacle is a limit on taking money out of the country,
@@ -158,8 +158,8 @@ checks:
     best: [legal_opinion]
     supporting: [internal_memo, consultant_report]
     stated: [correspondence, call, analyst_note]
-  if_unknown: Whether the security can be enforced at all is not known, so the claim is not shown.
-  note: A judgement of counsel in the country where the assets are. A suspension with a fixed end, or a limit that the central
+  if_unknown: Whether the security can be enforced at all is not known, so the statement is not shown.
+  note: A judgment of counsel in the country where the assets are. A suspension with a fixed end, or a limit that the central
     bank lifts as a matter of course, is recorded with its length and terms and does not go against the assumption. Where
     only claims put ahead by law were found, the answer is no. Record what they are and, where counsel or the accounts give
     it, their likely size, so that the forced-sale value of OBS_SECPKG_006 can allow for them.

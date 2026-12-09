@@ -35,8 +35,8 @@ checks:
     of them measured at its date, or from records of that date, and the reason names each with its baseline, its target
     and its result. One outcome that missed its target at its date is a no, and can be answered at once. A result measured
     on another definition, boundary or method is not an answer, and the outcome stays open until it is measured as the baseline
-    was or the baseline is measured again on the new basis. Whether a change of method keeps the same basis is a judgement,
-    made by the lender's impact or environmental and social specialist. The borrower's report is its own word until it is
+    was or the baseline is measured again on the new basis. Whether a change of method keeps the same basis is a judgment,
+    made by the lender's impact or environmental and social specialist. The borrower's report counts as reported only until it is
     traced to its records, such as meter readings, payroll or purchase records, or checked by someone independent. The test
     says whether the target was reached, not how much of the change the loan caused.
 - id: OBS_OUTCOME_002

@@ -10,7 +10,7 @@ applies_when:
 - {check: OBS_SECTOR_001, is: corporate}
 - {check: OBS_SECTOR_001, is: project}
 matters_more_when:
-- {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the party's cash flow is the only way out}
+- {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the party's cash flow is the only source of repayment}
 - {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: 'The cover then rests on a forecast, not on cash that has already
     been earned'}
 - {check: OBS_INVESTOR_ROLE_001, is: subordinated, reason: 'Senior lenders are paid first, so the cover has to hold after
@@ -108,7 +108,7 @@ checks:
   if_unknown: Until the lowest cover is known, nobody has shown that the loan can be repaid from cash flow in every year.
   note: Say which year the lowest cover falls in. Work out the cash flow as in OBS_DS_001 and the debt service as in OBS_DS_002,
     year by year. The base case is the lender's own, or one an independent adviser has checked. The party's model as received
-    is the party's own word. If no such case has been run, the check stays open. Count a repayment in a single sum that
+    is reported only by the party. If no such case has been run, the check stays open. Count a repayment in a single sum that
     falls within the life of the loan as debt service, not as refinanced. Where such a sum decides the lowest cover, record
     in the reason the lowest cover in the other years as well. Where OBS_DS_006 opened the test, the case turns profit into
     cash no better than in the last three years, unless the reason says why it will do better. Record the case, its inputs,
@@ -119,7 +119,7 @@ checks:
   answer: yes_no
   assumption: The cash flow of a bad year still covers the service of all the party's debt
   contradicted_by: 'no'
-  why: The claim is about a bad year, not an average one. The party's own worst recent year is a bad year that has already
+  why: The statement is about a bad year, not an average one. The party's own worst recent year is a bad year that has already
     happened. Five years is a guide. An institution can set a longer period or a deeper shock.
   look_in: [03.01.a, 03.02.b]
   evidence:

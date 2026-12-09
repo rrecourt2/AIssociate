@@ -65,7 +65,7 @@ checks:
   answer: choice
   options: [widened, stable, narrowed]
   why: The margin is where a bank's profit starts. A margin that narrows means dearer funding, cheaper lending or more loans
-    that pay no interest, and each of them points to another indicator. A margin that widens fast can mean riskier lending.
+    that pay no interest, and each of them points to another topic. A margin that widens fast can mean riskier lending.
   look_in: [03.01.a, 03.01.i]
   evidence:
     best: [audited_annual_report]

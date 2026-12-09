@@ -36,9 +36,9 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: Until the triggers are known, the lender cannot tell whether the giver must pay when the project runs late
     or over budget.
-  note: Choose unclear where the trigger depends on the giver's own judgement, on an event that is not defined, or on a
+  note: Choose unclear where the trigger depends on the giver's own judgment, on an event that is not defined, or on a
     document not yet written. Unclear may be chosen together with other options. Where the undertaking covers only the debt,
-    it is a guarantee and belongs on a guarantees link (CAS_GUARANTEE_001).
+    it is a guarantee and belongs on a guarantees relationship (CAS_GUARANTEE_001).
 - id: OBS_COMPSUPPORT_006
   question: Is the support unlimited in amount, or capped at no less than the cost overrun in the independent engineer's
     downside case?
@@ -117,8 +117,8 @@ checks:
     best: [guarantee_agreement, jv_agreement, facility_agreement]
     supporting: [term_sheet, internal_memo]
     stated: [correspondence, call, analyst_note]
-  if_unknown: Until the proof is known, the lender cannot tell whether the supported party can end the support on its own
-    word.
+  if_unknown: Until the proof is known, the lender cannot tell whether the supported party can end the support on its word
+    alone.
   note: Choose every proof that is required. Where the undertaking accepts any one of several proofs, choose only the weakest
     of them, since that one is enough to release the support. completion_certificate means a certificate signed by the project,
     its builder or its sponsor.

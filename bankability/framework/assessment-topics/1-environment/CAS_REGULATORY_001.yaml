@@ -15,7 +15,7 @@ matters_more_when:
     the state}
 review_when:
 - {new_source: operational_license, reason: A new or renewed licence can carry a new expiry date and new conditions}
-- {new_source: regulatory_document, reason: 'A letter, a notice or an order from an authority bears directly on the claim'}
+- {new_source: regulatory_document, reason: 'A letter, a notice or an order from an authority bears directly on the statement'}
 - {new_source: legal_opinion, reason: Counsel's review can find a licence that is missing or a condition that is not met}
 checks:
 - id: OBS_REG_001
@@ -155,14 +155,14 @@ checks:
     as last published, and record its version and date. The scale the lender relies on is that of its base case. A measure
     that only raises costs or caps prices is a yes here, and the reason says so. Where the party would need a new licence
     or new works to comply, the answer is yes only if it can be expected to have them by the date the measure takes effect.
-    This is counsel's judgement, and the reason names counsel and the date.
+    This is counsel's judgment, and the reason names counsel and the date.
 - id: OBS_REG_007
   question: Does the licence or the law give the party a right to renewal if it has met its conditions, or has the same
     licence been renewed at every expiry so far without a break?
   answer: yes_no
   assumption: Renewal is a right, or has been granted at every expiry so far
   contradicted_by: 'no'
-  why: A licence that expires before maturity breaks the claim only if it may not be renewed.
+  why: A licence that expires before maturity breaks the statement only if it may not be renewed.
   due_by: diligence
   when:
   - {check: OBS_REG_005, against: true}

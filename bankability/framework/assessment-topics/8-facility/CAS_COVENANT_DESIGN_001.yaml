@@ -219,7 +219,7 @@ checks:
   assumption: The borrower is within its financial covenants at the latest test date
   contradicted_by: 'no'
   follow_up_test_ids: [OBS_COV_012]
-  why: A breach is the warning the covenants are there to give, and a reason to look at the cash-flow claims. By itself
+  why: A breach is the warning the covenants are there to give, and a reason to look at the cash-flow topics. By itself
     it does not show that the warning came too late. OBS_COV_012 tests that.
   due_by: monitoring
   look_in: [10.01.a, 03.01.a, 03.01.i]
@@ -237,7 +237,7 @@ checks:
   assumption: The covenant breach came while the borrower's cash flow still covered its debt service
   contradicted_by: 'no'
   why: A breach that comes while the debt is still being serviced leaves the lender time to act. One that comes only once
-    cash flow falls short warned too late, which is what the claim denies. This is the observed counterpart of OBS_COV_004.
+    cash flow falls short warned too late, which is what the statement denies. This is the observed counterpart of OBS_COV_004.
   due_by: monitoring
   when:
   - {check: OBS_COV_008, against: true}

@@ -45,7 +45,7 @@ checks:
     searched, where and when.'
   leads_to:
   - {assessment_topic_id: CAS_REGULATORY_001, is: not_supervised, reason: 'An institution outside prudential supervision still needs
-      a licence to lend, and that indicator asks whether it holds one'}
+      a licence to lend, and that topic asks whether it holds one'}
 - id: OBS_FIG_002
   question: In the last three years, has the supervisor (or, where there is none, the licensing authority) fined the institution,
     restricted its business, or ordered it in writing to correct a breach of the rules on capital, liquidity, lending limits,
@@ -115,7 +115,7 @@ checks:
     keeps the figure low. Whether insiders borrow on easier terms than others is asked in Related parties.
   leads_to:
   - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: 'Lending to insiders above the limit takes value out of the institution,
-      and that indicator asks on what terms and whether it can be called back'}
+      and that topic asks on what terms and whether it can be called back'}
 - id: OBS_FIG_004
   question: Does a risk committee of the board meet at least once a quarter and keep minutes, and does the head of risk
     report to it directly, not through the people who make the loans?
@@ -158,7 +158,7 @@ checks:
     the reports. A line to a chief executive or a director who approves loans or sits on the credit committee is a line
     to the people who make the loans, and the answer is no. A line to the chief executive for administration only, with
     appraisal by the board and direct access to it, counts as a yes. Say so in the reason. Where there is no head of risk,
-    answer for whoever does the work. Whether the line is independent is a judgement of the analyst, made from the organisational
+    answer for whoever does the work. Whether the line is independent is a judgment of the analyst, made from the organisational
     chart, the governance policy and the minutes, and the reason says on what. A line on paper is not enough. Where the
     minutes of the last year do not show the head of risk reporting to the board or its committee, the answer is no.
 - id: OBS_FIG_006

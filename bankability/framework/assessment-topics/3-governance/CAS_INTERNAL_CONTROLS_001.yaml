@@ -43,9 +43,9 @@ checks:
     supporting: [corporate_governance_policy, organizational_chart, company_record]
     stated: [correspondence, call, analyst_note]
   ask: Who orders, who approves, who pays and who books a purchase? Are these different people?
-  if_unknown: It is not known whether one person can pay and hide the payment in the books, which is the core of the claim.
+  if_unknown: It is not known whether one person can pay and hide the payment in the books, which is the core of the statement.
   note: Include who can change supplier bank details and who reconciles the bank accounts. In a small finance team, look
-    at what the owner or an outside accountant checks each month. The claim is about everyone who can pay or record a payment,
+    at what the owner or an outside accountant checks each month. The statement is about everyone who can pay or record a payment,
     so a yes needs the whole finance function examined, the owner included; the reason names the people and the duties examined.
 - id: OBS_IC_006
   question: Does every payment above a set amount need two people to release it at the bank, with no exception for the owner
@@ -91,7 +91,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, has there been a fraud, a payment nobody had approved, or a loss of cash or stock you could
     not explain? Please include cases that are settled.
-  if_unknown: If neither the auditor's letters nor the board minutes have been seen, the party's no is its own word.
+  if_unknown: If neither the auditor's letters nor the board minutes have been seen, the party's no is reported only.
   note: A party that says yes is believed. A no counts only as far as someone looked. Read the auditor's letters and the
     board minutes for the three years, and the lender's own adverse media screen of the party; the reason names what was
     read.
@@ -111,7 +111,7 @@ checks:
   if_unknown: If no management letter has been seen, ask the auditor whether one was issued. That none was issued is an
     answer. That none was shown is not.
   note: 'A point that comes back in two letters running is open, whatever the reply says. Most letters list some open points,
-    and many do not touch the claim; OBS_IC_008 asks whether any of them does. Where the law has the auditor report on the
+    and many do not touch the statement; OBS_IC_008 asks whether any of them does. Where the law has the auditor report on the
     controls in the audit report itself, those remarks may answer the check: the reason says that no management letter was
     seen, and the letter is still asked for.'
 - id: OBS_IC_008
@@ -120,7 +120,7 @@ checks:
   answer: yes_no
   assumption: None of the open weaknesses lets one person move money or change the books unseen
   contradicted_by: 'yes'
-  why: An open weakness is a reason to look closer, not a finding. The claim fails only where the weakness opens a way for
+  why: An open weakness is a reason to look closer, not a finding. The statement fails only where the weakness opens a way for
     one person to act alone and unnoticed.
   when:
   - {check: OBS_IC_005, against: true}
@@ -131,9 +131,9 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: For each open point in the auditor's letter or the internal audit report, what could go wrong while it stays open,
     and who checks in the meantime?
-  if_unknown: If the letter does not describe the weakness well enough to judge, the open point counts against the claim
+  if_unknown: If the letter does not describe the weakness well enough to judge, the open point counts against the statement
     until the auditor or the party explains it.
-  note: This is a judgement, made by the lender's analyst from the auditor's own description and rating of each point. Count
+  note: This is a judgment, made by the lender's analyst from the auditor's own description and rating of each point. Count
     weaknesses in segregation of duties, payment release, changes to supplier bank details, access to the accounting system
     and entries made or changed in a closed period. Name in the reason each open point read and what was decided on it.
 - id: OBS_IC_007

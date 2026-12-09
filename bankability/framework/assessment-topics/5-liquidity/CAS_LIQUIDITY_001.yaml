@@ -61,7 +61,7 @@ checks:
     payment unless its renewal is signed. Count the proceeds of the loan under review only against the spending it is meant
     to pay for. Leave out credit lines that fail OBS_LIQ_003 and cash that fails OBS_LIQ_008. Take the cash from the business
     at what the lender's own base case expects, not at the party's budget. The base case is a guide, and an institution
-    can run a weaker case of its own and say so. The claim covers everything that falls due, so reconcile the repayments
+    can run a weaker case of its own and say so. The statement covers everything that falls due, so reconcile the repayments
     in the forecast to the debt schedule and to the debt in the latest accounts, and say what could not be reconciled. A
     yes needs every loan in the forecast. Record whose case it is, its main inputs, the model or spreadsheet with its version,
     and the date.
@@ -71,7 +71,7 @@ checks:
   answer: number
   unit: currency
   why: A yes or a no on the forecast hides how close the party comes to running out. The lowest balance, above or below
-    zero, is the headroom, or the shortfall that a mitigant would have to cover.
+    zero, is the headroom, or the shortfall that a mitigation measure would have to cover.
   due_by: concept
   applies_to: [borrower, repayment_source]
   when:
@@ -174,8 +174,8 @@ checks:
   contradicted_by: 'yes'
   follow_up_test_ids: [OBS_LIQ_011]
   why: 'A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation
-    in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked of every party the claim is made
-    about, because no other answer in the list shows that a benefit was granted on a condition: a party that meets its conditions
+    in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked of every party the statement is made
+    about, because no other answer in the framework shows that a benefit was granted on a condition: a party that meets its conditions
     today answers no to OBS_TAX_008 and to OBS_MARKET_006.'
   applies_to: [borrower, repayment_source]
   look_in: [03.01.a, 07.01.a, 06.01.a]
@@ -212,7 +212,7 @@ checks:
     supporting: [financial_model, financial_projections, management_accounts, audited_annual_report, regulatory_document]
     stated: [management_presentation, call, analyst_note]
   ask: If you had to pay back the duty, grant or incentive now, with interest, how would you pay it?
-  if_unknown: Nobody knows whether the party could pay back what it received on a condition, so the claim that it can pay
+  if_unknown: Nobody knows whether the party could pay back what it received on a condition, so the statement that it can pay
     everything that falls due is untested.
   note: 'Run the forecast of OBS_LIQ_007 again, on the same base case and with the same exclusions, with each amount recorded
     under OBS_LIQ_010 that could fall due within the twelve months paid in full in the month in which cash is lowest. This

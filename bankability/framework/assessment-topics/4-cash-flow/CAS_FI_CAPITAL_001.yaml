@@ -225,7 +225,7 @@ checks:
     supporting: [board_minutes, business_plan]
     stated: [correspondence, call, analyst_note]
   note: A letter of comfort, or a statement that the shareholders stand behind the institution, is a no. Whether the shareholders
-    can pay is asked in Owner and group. It is a buffer. Once it holds, work out again the test that went against the claim
+    can pay is asked in Owner and group. It is a buffer. Once it holds, work out again the test that went against the statement
     with the new capital added, and keep the earlier answer. Count nothing twice. Capital that OBS_FIC_005 or OBS_FIC_008
     already counted as committed does not count again in a rerun of that test.
   leads_to:

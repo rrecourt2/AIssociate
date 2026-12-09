@@ -524,7 +524,7 @@ class Deal(unittest.TestCase):
         self.assertIn("## 10. Values by date", said)  # last, what the record holds under a label: the material of the tables
         self.assertIn("- **Cedar Foods Ltd**\n  - Legal name: Cedar Foods Ltd at 2026-10-20 [F-001]\n", said)
         self.assertIn("  - Revenue: 4060 KES m at 2025-12-31 [F-008]\n", said)
-        self.assertIn("## 8. Risks and mitigants", said)  # what the decision turns on, drawn together
+        self.assertIn("## 8. Risks and mitigation measures", said)  # what the decision turns on, drawn together
         self.assertIn("- Profitability (Cedar Foods Ltd): adverse finding, assumption contradicted, in part 3.\n- Currency risk (Cedar Foods Ltd): under a risk signal, in part 3.", said)
         self.assertIn("- Agreed action: D-002: Cedar is to propose", said.split("## 9. Decision")[1])
         one = run("show", self.deal, "memo", "impact")[1]  # one part alone

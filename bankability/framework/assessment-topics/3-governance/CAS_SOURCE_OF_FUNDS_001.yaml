@@ -102,7 +102,7 @@ checks:
   answer: yes_no
   assumption: Nothing found shows the named source to be unlawful
   contradicted_by: 'yes'
-  why: The claim says the source is lawful. A source that is named, could have produced the amount and is borne out by documents
+  why: The statement says the source is lawful. A source that is named, could have produced the amount and is borne out by documents
     can still be the proceeds of a crime, and such money can be frozen or seized.
   when:
   - {check: OBS_SOF_001, is: true}
@@ -115,9 +115,9 @@ checks:
   note: Search each source named under OBS_SOF_001 (the business whose profits are named, the buyer in a sale, the lender
     of borrowed money) in the lender's own screening, the press, the court records and the public registers of the countries
     where the money was earned. A favourable answer needs every named source searched; record what was searched, where and
-    when. Whether a source is unlawful is a judgement, made by the lender's integrity or compliance specialist, with counsel
+    when. Whether a source is unlawful is a judgment, made by the lender's integrity or compliance specialist, with counsel
     where the law of another country decides it. A conviction is not needed. The specialist weighs what was found, an allegation
-    not yet ruled on included, and records the basis of the judgement. The party's own record is examined under CAS_KYC_AML_001;
+    not yet ruled on included, and records the basis of the judgment. The party's own record is examined under CAS_KYC_AML_001;
     this check is about where the money came from.
 - id: OBS_SOF_003
   question: 'Does the money reach the business by a roundabout way: from a third party''s account, through several accounts
@@ -142,7 +142,7 @@ checks:
   answer: yes_no
   assumption: Each step of the route is traced, and the money stays the party's own along it
   contradicted_by: 'no'
-  why: A roundabout route leaves the claim standing only if every step can be followed and the money stays the party's own
+  why: A roundabout route leaves the statement standing only if every step can be followed and the money stays the party's own
     along it.
   when:
   - {check: OBS_SOF_003, against: true}

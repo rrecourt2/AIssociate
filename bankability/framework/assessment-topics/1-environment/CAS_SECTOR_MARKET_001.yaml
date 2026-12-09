@@ -126,10 +126,10 @@ checks:
     supporting: [public_source, press_article, internal_memo]
     stated: [management_presentation, call, analyst_note]
   ask: Has any of your competitors failed or had to restructure its debt in the last five years? What went wrong?
-  if_unknown: If it is not known whether businesses like the party have failed in this market, the claim lacks its first
+  if_unknown: If it is not known whether businesses like the party have failed in this market, the statement lacks its first
     measure of how such businesses fare in a downturn.
   note: Record who failed and why. If the search finds nothing, record what was searched, where and when. A yes does not
-    by itself go against the claim. OBS_MARKET_011 asks whether the party shares what made the competitor fail.
+    by itself go against the statement. OBS_MARKET_011 asks whether the party shares what made the competitor fail.
 - id: OBS_MARKET_011
   question: Does the party share what made that competitor fail, so that it could fail the same way during the life of the
     loan?
@@ -148,13 +148,13 @@ checks:
     stated: [management_presentation, call, analyst_note]
   ask: What made that competitor fail, and why would the same not happen to you?
   if_unknown: If it is not known why the competitor failed, or whether the party shares the cause, the failure of a business
-    like it stands against the claim.
+    like it stands against the statement.
   note: Name the cause recorded under OBS_MARKET_005 and set the party's own position against it, on figures, such as its
     cost per unit against the market's, its debt against its cash flow, its buyers, its inputs and the government measures
     it relies on. Where the cause was a fall in the market's price or volume, which the party faces too, the answer is yes
     unless the party would cover its cash costs and its debt service through a fall as deep; OBS_MARKET_004 answers this
     where the fall lies within its ten years. Where several competitors failed, answer for each; one shared cause is enough
-    for a yes. Whether the party shares a cause is a judgement, which the analyst makes and bases on stated figures.
+    for a yes. Whether the party shares a cause is a judgment, which the analyst makes and bases on stated figures.
 - id: OBS_MARKET_006
   question: Does the party's margin depend on an import tariff, a quota, an export ban or levy, a subsidy or a regulated
     price that the government can change or end during the life of the loan?
@@ -173,7 +173,7 @@ checks:
     could take away the margin that services the loan.
   note: A regulated price, an export ban, a quota or a levy can protect the party in one year and squeeze it in the next.
     The test is whether a decision the party does not control can change its margin. Name the measure. A tax holiday or
-    reduced rate is asked under OBS_TAX_008. A yes does not by itself go against the claim. OBS_MARKET_012 asks whether
+    reduced rate is asked under OBS_TAX_008. A yes does not by itself go against the statement. OBS_MARKET_012 asks whether
     the party still covers its costs and its debt service without the measure.
   leads_to:
   - {assessment_topic_id: CAS_REGULATORY_001, is: true, reason: A measure the margin rests on should be checked for any change that
@@ -218,7 +218,7 @@ checks:
     stated: [business_plan, management_presentation, call, analyst_note]
   ask: Who could take your customers in the next few years? Is anyone building new capacity, or importing at a lower price
     than yours?
-  if_unknown: If it is not known what could take the party's sales or force its price down, the claim rests on the market
+  if_unknown: If it is not known what could take the party's sales or force its price down, the statement rests on the market
     staying as it is.
   note: Count only what can be named today, such as a plant under construction, an import that is already landing or a product
     that buyers are already switching to. If the search finds nothing, record what was searched, where and when.

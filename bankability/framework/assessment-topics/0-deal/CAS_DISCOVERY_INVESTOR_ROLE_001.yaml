@@ -34,7 +34,7 @@ checks:
     such as a plant, a production line or a site?'
   answer: yes_no
   why: The checks on a project are asked of the project that the loan pays for, and of no other. A yes puts that project
-    or asset into the structure, linked to the facility. A no means that the money goes into the business as a whole.
+    or asset into the structure, connected to the facility. A no means that the money goes into the business as a whole.
   calls_for:
   - is: true
     relationship: [finances]
@@ -45,9 +45,9 @@ checks:
     stated: [executive_summary, business_plan, correspondence, call, analyst_note]
   ask: Will the money pay for one thing that you can name, such as a new plant or line, or the purchase of an asset? Or
     will it go into the business as a whole?
-  note: Record the project or the asset as a subject, and link the facility to it with a link of the kind finances. Where
-    the money pays for several, link each of them. Working capital, a refinancing and general purposes are a no. Other projects
-    of the business are described in facts and on pages. They get no such link and are not checked.
+  note: Record the project or the asset as an entity, and connect the facility to it with a relationship of the type finances. Where
+    the money pays for several, connect each of them. Working capital, a refinancing and general purposes are a no. Other projects
+    of the business are described in recorded information and on pages. They get no such relationship and are not checked.
   leads_to:
   - {assessment_topic_id: CAS_FEASIBILITY_001, is: true, reason: 'What the loan pays for is described there, and examined for whether
       it can be built or bought and run as planned'}
@@ -223,7 +223,7 @@ checks:
     best: [audited_annual_report, correspondence]
     supporting: [debt_schedule, bank_statement, management_accounts, annual_report, prospectus]
     stated: [call, analyst_note]
-  note: A letter counts as best evidence only if it comes from the lender that is repaid. Twelve months is a guide. This
-    mitigant removes, absorbs and shifts nothing. Where it holds, the answer to OBS_USE_002 stands, and the record shows
+  note: A letter counts as best evidence only if it comes from the lender that is repaid. Twelve months is a guide. What
+    this mitigation check finds removes, absorbs and shifts nothing. Where it holds, the answer to OBS_USE_002 stands, and the record shows
     that the loan replaces an outside creditor that was being paid as agreed, which the decision can weigh. Where it fails,
     the money may rescue a creditor or pay out an owner, and CAS_OTHER_LENDERS_001 and CAS_RELATED_PARTY_001 examine who.

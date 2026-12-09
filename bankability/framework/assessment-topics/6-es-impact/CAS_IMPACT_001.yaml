@@ -23,7 +23,7 @@ checks:
 - id: OBS_IMPACT_006
   question: Who is better off because of what the loan finances, in what way, and about how many are they?
   answer: text
-  why: This is the impact claim. Each group and each benefit named here needs an indicator in OBS_IMPACT_009.
+  why: This is the impact that is claimed. Each group and each benefit named here needs an indicator in OBS_IMPACT_009.
   look_in: [01.01.a, 01.01.b]
   evidence:
     best: [consultant_report, market_study]
@@ -62,8 +62,8 @@ checks:
     been examined.
   note: A lower price is not the test. A borrower that can borrow from commercial lenders and prefers the lender's price
     does not need the lender. "Close to" is a guide. What counts is whether the investment could go ahead on the commercial
-    terms. A written offer or refusal from a bank is best evidence. The borrower's word that no bank would lend is its own
-    word. Loans to comparable borrowers show that the money exists in the market, not that this borrower can get it. A yes
+    terms. A written offer or refusal from a bank is best evidence. The borrower's word that no bank would lend is reported
+    only. Loans to comparable borrowers show that the money exists in the market, not that this borrower can get it. A yes
     on them is a reason to look closer, and OBS_IMPACT_013 then asks about the borrower itself. An offer to the borrower
     itself on such terms is a finding. Answer OBS_IMPACT_013 yes with it at once. An offer on terms on which the investment
     could not go ahead is not a yes. Record the terms offered and what they were compared with in the reason.
@@ -90,8 +90,8 @@ checks:
     which OBS_IMPACT_008 found, or the terms its present banks give it. Refusals, and offers on terms on which the investment
     could not go ahead (a shorter tenor, another currency, a smaller amount), count. Where the borrower has asked none of
     those banks and its present banks' terms do not show it, the check stays open. The borrower's word that no bank would
-    lend is its own word. A lower price is not the test. Whether the terms on offer would let the investment go ahead is
-    a judgement. The investment team makes it and records why.
+    lend is reported only. A lower price is not the test. Whether the terms on offer would let the investment go ahead is
+    a judgment. The investment team makes it and records why.
 - id: OBS_IMPACT_009
   question: Does every impact claimed have an indicator with a baseline figure, a target, a date and a named source of data
     from which the borrower will report it?

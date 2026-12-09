@@ -8,7 +8,7 @@ basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
 matters_more_when:
-- {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: 'The first way out is a forecast, so the forecast is what the lender
+- {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: 'The primary source of repayment is a forecast, so the forecast is what the lender
     is lending against'}
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: A new business has no record to hold the forecast against}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: Repayment counts on capacity that is not yet built}

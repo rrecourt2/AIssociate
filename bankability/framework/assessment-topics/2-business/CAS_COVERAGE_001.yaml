@@ -116,7 +116,7 @@ checks:
   assumption: The party could carry the part of a large loss that its insurance would not pay, and still service its debt
   contradicted_by: 'no'
   why: Cover below replacement cost, or a peril left uninsured, says only that part of a loss would fall on the party. The
-    claim fails where that part is more than the party could carry, and this test sets it against the cash the party could
+    statement fails where that part is more than the party could carry, and this test sets it against the cash the party could
     use.
   when:
   - {check: OBS_INS_003, against: true}
@@ -214,7 +214,7 @@ checks:
   ask: Why did the insurer refuse or reduce the claim, or cancel or not renew the policy? What has changed since, and were
     your present insurers told of it?
   if_unknown: Nobody knows whether the cause of the earlier refusal or cancellation would stop the present insurers paying.
-  note: 'This is a judgement, made from the insurer''s letters, the claims record and the present policies by the lender''s
+  note: 'This is a judgment, made from the insurer''s letters, the claims record and the present policies by the lender''s
     insurance adviser where there is one, or else by the analyst on a letter from the broker, who acts for the party. The
     set is every event found in OBS_INS_007: a yes needs each one examined, and the reason names them. A cause in the party''s
     own conduct, such as a late notice or a condition of the policy not kept, applies until the party shows what it now

@@ -25,7 +25,7 @@ checks:
     impact?'
   answer: choice
   options: [none, integration, dfi_impact]
-  why: Sets how deep the rest of this pillar has to go, and whether impact has to be shown at all.
+  why: Sets how deep the rest of this assessment area has to go, and whether impact has to be shown at all.
   evidence:
     best: [corporate_governance_policy, private_placement_memorandum]
     supporting: [internal_memo]
@@ -71,7 +71,7 @@ checks:
   answer: choice
   options: [labour, pollution, community_health_and_safety, land_and_resettlement, biodiversity, indigenous_peoples, cultural_heritage]
   many: true
-  why: Says where the rest of this pillar has to look. The topics are those of IFC Performance Standards 2 to 8.
+  why: Says where the rest of this assessment area has to look. The topics are those of IFC Performance Standards 2 to 8.
   look_in: [07.02.a, 10.03.a]
   evidence:
     best: [esia_report, consultant_report]
@@ -102,9 +102,9 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Where are your sites, and where do your main raw materials come from? Please name the regions, not only the countries.
   if_unknown: Until the regions of the sites and main supplies are known, the lender cannot tell whether the risk can be
-    assessed from documents alone, and the claim stays open.
+    assessed from documents alone, and the statement stays open.
   note: This is about the setting, not about what the business has done. A yes means that the tests on land, labour and
-    supply need evidence from the ground and not from the office. A yes does not by itself contradict the claim; it calls
+    supply need evidence from the ground and not from the office. A yes does not by itself contradict the statement; it calls
     for OBS_ES_005, an independent assessment that covers each flagged site and supply region. Say which lists, maps or
     reports were used, and their dates. If the search finds nothing, record what was searched, where and when.
   leads_to:
@@ -126,15 +126,15 @@ checks:
     best: [internal_memo, consultant_report]
     supporting: [esia_report, executive_summary]
     stated: [call, analyst_note]
-  if_unknown: Without a category, the lender does not know what depth of assessment its standard asks for, and the claim
+  if_unknown: Without a category, the lender does not know what depth of assessment its standard asks for, and the statement
     stays open.
   note: 'A is harm that is diverse, irreversible or without precedent. B is limited harm, mostly at the site, that known
     measures can deal with. C is little or no harm. FI is money passed on through a financial intermediary, where the risk
     sits in the loans the intermediary makes. A category given at screening is provisional. Say who set it and when. The
-    category is a judgement by the lender''s environmental and social specialist. Until the specialist has set it, a category
-    that the team proposes is not an answer: the check stays open. Category A does not by itself contradict the claim; it
+    category is a judgment by the lender''s environmental and social specialist. Until the specialist has set it, a category
+    that the team proposes is not an answer: the check stays open. Category A does not by itself contradict the statement; it
     calls for OBS_ES_005. Where the lender''s own policy does not allow a category A deal at all, say so in the reason,
-    because the claim then fails whatever the assessment finds.'
+    because the statement then fails whatever the assessment finds.'
 - id: OBS_ES_006
   question: Does the financial intermediary screen the loans it makes against an exclusion list and for environmental and
     social risk, under a written procedure with a named person in charge, and can it show loans that it refused or made
@@ -154,7 +154,7 @@ checks:
   ask: How do you check the loans you make for activities on an exclusion list and for environmental and social risk? Who
     is in charge of it, and can you show us loans that you turned down or attached conditions to for these reasons?
   if_unknown: Without evidence that the intermediary screens its lending, the lender cannot tell whether the loan funds
-    excluded activities or risks it cannot see, and the claim is not shown.
+    excluded activities or risks it cannot see, and the statement is not shown.
   note: A procedure on paper is not enough. Ask for the list of loans screened in the last twelve months, with the result
     for each. OBS_ENV_007 asks about the management system for the party's own operations, not for its lending.
 - id: OBS_ES_005
@@ -175,13 +175,13 @@ checks:
     supporting: [esap, internal_memo]
     stated: [correspondence, call, analyst_note]
   if_unknown: Without an independent assessment, the lender has only the borrower's account of a setting or a category that
-    calls for more, and the claim is not shown.
+    calls for more, and the statement is not shown.
   note: The topics are those named in OBS_ES_002. An impact assessment written for a permit answers the law of the country,
     not the lender's standard, and is not enough by itself. The report should say, topic by topic, where the business falls
     short of the standard. Where OBS_ES_003 flagged a setting, the assessment covers each flagged site and supply region,
     and the reason names them. A flagged site of the business is visited, not only reviewed from documents; the supply from
     a flagged region is traced supplier by supplier in CAS_LAND_SUPPLY_CHAIN_001. Whether the assessment is adequate is
-    a judgement by the lender's environmental and social specialist; record who made it and when. While an assessment is
+    a judgment by the lender's environmental and social specialist; record who made it and when. While an assessment is
     commissioned and not yet delivered, the check stays open. A no means that none will be made, or that the one delivered
     leaves out a topic, a flagged site or a flagged region. A yes shows that the risk has been assessed against the lender's
-    standard; the gaps it finds are tested in the indicators of each topic.
+    standard; the gaps it finds are tested in the assessment topic that covers each environmental and social topic.

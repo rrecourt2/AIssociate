@@ -66,7 +66,7 @@ checks:
   if_unknown: Until the triggers are known, the lender cannot say that the support is owed when the shortfall comes.
   note: dscr_breach means the supported project's debt service cover ratio has fallen below a stated level. distribution_lockup
     means the supported project is barred from paying its owners. Choose unclear where the trigger is not defined or depends
-    on someone's judgement. Unclear may be chosen together with other options. Whether the trigger is clear is a reading
+    on someone's judgment. Unclear may be chosen together with other options. Whether the trigger is clear is a reading
     of the agreement; where it is not plain, it is counsel's. Whether the triggers cover a shortfall in the supported project's
     debt service is asked in OBS_PORTSUPPORT_010.
 - id: OBS_PORTSUPPORT_010
@@ -204,7 +204,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: The lender does not know whether the support would be there in the event most likely to call for it.
   note: Two plants that sell to the same buyer, draw on the same river or wind region, or are paid under the same tariff
-    scheme fall short together. The support is then weakest when it is needed. A shared driver does not by itself show that
+    scheme fall short together. The support is then weakest when it is needed. A shared risk driver does not by itself show that
     the supporting project would have no cash to pass on. A yes opens OBS_PORTSUPPORT_009, which tests that. Name the shared
     customer, resource or tariff in the reason.
 - id: OBS_PORTSUPPORT_009
@@ -214,7 +214,7 @@ checks:
   answer: yes_no
   assumption: Under the shock they share, the supporting project can still pay the support the supported project needs
   contradicted_by: 'no'
-  why: A shared driver says only that the two projects can fall short together. The test is whether the supporting project
+  why: A shared risk driver says only that the two projects can fall short together. The test is whether the supporting project
     would still have cash to pass on when the shock that calls for the support hits it too.
   when:
   - {check: OBS_PORTSUPPORT_008, against: true}
@@ -227,7 +227,7 @@ checks:
     would the supporting project have left after its own costs, debt service and reserves? Please share its model for that
     case.
   if_unknown: Nobody knows whether the support would be there in the event most likely to call for it.
-  note: Run both projects' models under the same shock to the driver named in OBS_PORTSUPPORT_008, for the same period,
+  note: Run both projects' models under the same shock to the risk driver named in OBS_PORTSUPPORT_008, for the same period,
     over at least the year after the shock. As a guide, the shock is the one in the supported project's own downside case,
     such as the lost customer, the low resource year or the tariff cut the lender already runs, deepened until the supported
     project falls short of its debt service where that case shows no shortfall; an institution can set its own. Count only

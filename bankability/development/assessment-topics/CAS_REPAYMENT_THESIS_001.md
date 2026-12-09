@@ -12,21 +12,21 @@ The lender relies on knowing whose cash flow repays the loan, on a second source
 ## At a glance
 
 <!-- build:begin glance -->
-- **Testable statement:** The loan has a first way out in cash flow that can be named and checked, a second way out if that fails, and the two would not fail for the same reason.
+- **Testable statement:** The loan has a primary source of repayment in cash flow that can be named and checked, a secondary source of repayment if that fails, and the two would not fail for the same reason.
 - **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
 - **Statement type:** resilience assumption, modelled.
 - **Checks:** 4 questions, 4 tests, 2 mitigation checks. With a condition of their own: 2 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
-| OBS_WAYOUT_001 | question | text |  | What is the first way out: whose cash flow repays the loan, and what does that cash flow come from? |
+| OBS_WAYOUT_001 | question | text |  | What is the primary source of repayment: whose cash flow repays the loan, and what does that cash flow come ... |
 | OBS_WAYOUT_002 | question | text |  | How do businesses of this kind, in this country, usually fail to repay their loans? |
 | OBS_WAYOUT_003 | test | yes/no |  | Is the cash that repays the loan earned by the borrower itself, and not by a subsidiary, a parent, a sister ... |
-| OBS_CASHFLOW_BASIS_001 | test | choice |  | What does the first way out rest on: cash flow the business has already earned, cash flow due under signed ... |
-| OBS_WAYOUT_004 | question | text |  | Which few assumptions must hold for the first way out to work (for example a price, a volume, the renewal of ... |
-| OBS_WAYOUT_005 | question | text |  | What is the second way out: where would the money come from if the first way out failed (the sale of assets ... |
+| OBS_CASHFLOW_BASIS_001 | test | choice |  | What does the primary source of repayment rest on: cash flow the business has already earned, cash flow due ... |
+| OBS_WAYOUT_004 | question | text |  | Which few assumptions must hold for the primary source of repayment to work (for example a price, a volume, ... |
+| OBS_WAYOUT_005 | question | text |  | What is the secondary source of repayment: where would the money come from if the primary source of repayment ... |
 | OBS_COLLATERAL_001 | test | choice |  | What is the loan secured on: one asset, several assets, the whole business, or nothing? |
-| OBS_WAYOUT_006 | test | yes/no |  | If the first way out failed for its most likely reason, would the second way out still bring in enough to ... |
+| OBS_WAYOUT_006 | test | yes/no |  | If the primary source of repayment failed for its most likely reason, would the secondary source of repayment ... |
 | OBS_WAYOUT_MIT_001 | mitigation check | yes/no | OBS_CASHFLOW_BASIS_001 or OBS_COLLATERAL_001 or OBS_WAYOUT_006 goes against its assumption | Has a party whose own income does not depend on the borrower's business promised in writing to pay the lender ... |
 | OBS_WAYOUT_MIT_002 | mitigation check | yes/no | OBS_WAYOUT_003 goes against its assumption | Is every party that earns the cash bound to the loan as co-borrower or guarantor, or is its cash paid into an ... |
 <!-- build:end -->

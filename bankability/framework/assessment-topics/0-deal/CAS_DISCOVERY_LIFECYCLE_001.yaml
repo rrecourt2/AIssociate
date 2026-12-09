@@ -85,7 +85,7 @@ checks:
     every year. Choose future_state where debt service in any year is covered only with the planned business. It is a classification
     that the lender's analyst makes from the model and the accounts. Where the answer is blended, record in the reason the
     lowest cover of debt service by today's business alone, the year it falls in, and the version of the model it was read
-    from. A future_state answer does not by itself go against the claim. It calls for OBS_LIFECYCLE_MIT_001, which asks
+    from. A future_state answer does not by itself go against the statement. It calls for OBS_LIFECYCLE_MIT_001, which asks
     whether the step to the planned business is a defined project.
   leads_to:
   - {assessment_topic_id: CAS_PROJECTIONS_001, is: future_state, reason: The projections describe a business that does not exist yet}
@@ -141,4 +141,4 @@ checks:
   if_unknown: Repayment rests on a step from today's business that nobody has shown to be more than a plan.
   note: A yes needs all three in documents dated before the answer, such as an investment plan, a construction contract
     or a board resolution, not only the business plan. Name them in the reason. Whether the budget and the timetable are
-    sound is examined in CAS_FEASIBILITY_001, and the builder or the giver of completion support in their own indicators.
+    sound is examined in CAS_FEASIBILITY_001, and the builder or the giver of completion support in their own topics.

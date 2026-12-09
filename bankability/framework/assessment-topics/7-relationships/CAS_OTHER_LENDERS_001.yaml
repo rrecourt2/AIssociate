@@ -38,7 +38,7 @@ checks:
   if_unknown: Nobody knows whether the other lender would be paid first from what the lender would recover.
   note: 'Count ranking by agreement (a subordination), by law, and by place in the group: a loan to the company that holds
     the assets is paid from them before a loan to its owner. Take the worst of the three. Security is asked about in OBS_LENDER_002.
-    This indicator is for a loan that a party the lender counts on owes to someone else. A loan that such a party has made
+    This topic is for a loan that a party the lender counts on owes to someone else. A loan that such a party has made
     to someone else belongs to CAS_RELATED_PARTY_001.'
 - id: OBS_LENDER_002
   question: 'Does the other lender hold security over, or control of, anything the lender counts on: the assets offered
@@ -133,7 +133,7 @@ checks:
   answer: yes_no
   assumption: An agreement between the lenders gives the lender a vote and holds the other lender back for a fixed period
   contradicted_by: 'no'
-  why: The claim holds where the lender has a say. Once the other lender is shown able to get ahead of the lender or to
+  why: The statement holds where the lender has a say. Once the other lender is shown able to get ahead of the lender or to
     call its loan, only an agreement between the lenders gives the lender that say.
   when:
   - {check: OBS_LENDER_001, against: true}
@@ -147,7 +147,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there, or will there be, an agreement between us and this lender on who may call the loans or enforce security,
     and when? What needs our consent?
-  if_unknown: Nobody knows whether the other lender can act against the party on its own, which is what the claim is about.
+  if_unknown: Nobody knows whether the other lender can act against the party on its own, which is what the statement is about.
   note: A vote that the other lender can always outvote is not a say. Record the lender's share of the vote and what needs
     its consent. Until the agreement is signed, a term sheet agreed by both lenders is supporting evidence only. The agreement
     must reach the right that the earlier check showed (the security or control over accounts, the right to cancel or demand
@@ -174,5 +174,5 @@ checks:
     that is only promised in a term sheet, or only mentioned in the notes to the accounts, is not yet an agreement signed
     by the other lender. Once it is signed it is a remedy, so answer OBS_LENDER_004 again on its date, counting the other
     loan as falling due after the lender's loan, and keep the earlier answer. It does not give the lender a say. Where OBS_LENDER_MIT_001
-    has gone against, the claim stays contradicted, and the reason records that the other lender has agreed to be paid after
+    has gone against, the statement stays contradicted, and the reason records that the other lender has agreed to be paid after
     the lender.

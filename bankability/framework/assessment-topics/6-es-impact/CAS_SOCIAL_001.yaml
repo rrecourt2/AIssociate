@@ -14,7 +14,7 @@ matters_more_when:
     and new neighbours'}
 review_when:
 - {new_source: adverse_media_screen, reason: 'A press report of a strike, an accident or a protest bears directly on the
-    claim'}
+    statement'}
 - {new_source: regulatory_document, reason: A labour inspection report or an order from an authority can show a breach}
 - {new_source: grievance_mechanism, reason: A complaints log shows what workers and neighbours have raised and what was
     done about it}
@@ -34,13 +34,13 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Does every worker have a written contract? Do you pay at least the minimum wage, overtime, and social security contributions
     in full? When did the labour inspector last visit, and what did the report say?
-  if_unknown: Nobody knows whether the party employs its workers lawfully, so the claim is not verified.
+  if_unknown: Nobody knows whether the party employs its workers lawfully, so the statement is not verified.
   note: Count the workers of labour contractors who do the party's regular work, and the workers who build what the loan
     pays for, the builder's included. A labour inspection report or an independent labour audit is best evidence. The party's
     own personnel policy shows what it intends, not what it does. The set is every worker so counted, at every site and
     in every country. A yes needs every site and every labour contractor covered, by an inspection report or an audit that
     reaches the contractors, and the reason names the sites, countries and contractors examined and how the workers were
-    sampled. Whether the party meets the law is a judgement, made by counsel or a labour auditor.
+    sampled. Whether the party meets the law is a judgment, made by counsel or a labour auditor.
 - id: OBS_SOC_005
   question: In the last three years, has a worker of the party, or of a contractor on its sites, died or been permanently
     disabled in an accident at work?
@@ -61,7 +61,7 @@ checks:
     A party that says yes is believed. A party that says no is believed once its accident register, the authority or the
     insurer bears it out. A site that is not yet built has no record. Say so instead of answering no. The set is every site
     of the party. A no needs the record of each site, and the reason names the sites whose record was examined. A death
-    or a permanent injury is harm already done, and contradicts the claim whatever was changed afterwards. What was changed
+    or a permanent injury is harm already done, and contradicts the statement whatever was changed afterwards. What was changed
     is recorded under OBS_SOC_008.
 - id: OBS_SOC_010
   question: At the latest inspection of each of the party's sites by a safety specialist or by the authority that enforces
@@ -84,7 +84,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: When was each of your sites last inspected for safety, and by whom? Please send the latest inspection report for
     each site, with what was done about each finding.
-  if_unknown: Nobody has shown that the party's workplaces meet the safety rules today, so the claim that it employs its
+  if_unknown: Nobody has shown that the party's workplaces meet the safety rules today, so the statement that it employs its
     workers safely rests on its accident record alone.
   note: The set is every site where the party's workers, or contractors' workers who do its regular work or build what the
     loan pays for, are at work, and at each site every machine, process and place of work that the safety rules cover. A
@@ -93,7 +93,7 @@ checks:
     the sites during due diligence. One required guard or measure missing at one site is a no, even where it has been put
     in place since; the repair is recorded under OBS_SOC_008. The reason names each site, the date and author of its inspection,
     and how many required guards and measures were confirmed, found missing and not inspected. A site not inspected leaves
-    the answer open, not yes. Which guards and measures the rules require is a judgement, made by a safety engineer or the
+    the answer open, not yes. Which guards and measures the rules require is a judgment, made by a safety engineer or the
     inspectorate; say who made it and under which rules. The party's own safety policy shows what it intends, not what is
     in place. A site where nobody works yet has no inspection. Say so instead of answering.
 - id: OBS_SOC_006
@@ -130,7 +130,7 @@ checks:
     require
   contradicted_by: 'yes'
   why: A difference from permanent staff found under OBS_SOC_006 can be lawful. A fee for the job, papers held by someone
-    else, or terms below what the law requires are not, and contradict the claim that the party employs its workers lawfully
+    else, or terms below what the law requires are not, and contradict the statement that the party employs its workers lawfully
     and safely.
   applies_to: [borrower, repayment_source]
   when:
@@ -147,7 +147,7 @@ checks:
     and of the builder included. A no needs each group examined, from the contract with the labour contractor, the payroll,
     the housing where workers are housed, and interviews with workers held away from their supervisors. The reason names
     the groups and sites examined. The party's word that no fee is charged is not enough. Whether a term falls below what
-    the law requires, and whether a fee or held papers amount to forced labour, is a judgement, made by an environmental
+    the law requires, and whether a fee or held papers amount to forced labour, is a judgment, made by an environmental
     and social specialist or counsel. Under IFC Performance Standard 2 a fee for the job and papers held by someone else
     are signs of forced labour. Pay or hours below the law for these workers are also a no to OBS_SOC_001.
 - id: OBS_SOC_004

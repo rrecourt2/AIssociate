@@ -7,7 +7,7 @@ basis: observed
 due_by: diligence
 applies_to: [guarantor]
 matters_more_when:
-- {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the guarantor's means are the only second way out}
+- {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the guarantor's means are the only secondary source of repayment}
 - {check: OBS_BORROWER_001, is: spv, reason: 'A special-purpose borrower has nothing of its own to fall back on, so the
     guarantor carries the credit'}
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: 'Before the business earns anything, a call on the guarantee is more
@@ -96,7 +96,7 @@ checks:
   assumption: The guarantor's means to pay do not come from the borrower or from the companies the borrower controls
   contradicted_by: 'no'
   follow_up_test_ids: [OBS_GTOR_010]
-  why: A guarantee from someone who lives off the borrower adds a signature, not a second way out. The two can then fail
+  why: A guarantee from someone who lives off the borrower adds a signature, not a secondary source of repayment. The two can then fail
     together, which OBS_GTOR_010 tests.
   due_by: concept
   look_in: [03.01.a, 02.03.a]
@@ -199,7 +199,7 @@ checks:
     borrower''s market, this test can be answered too.'
   leads_to:
   - {assessment_topic_id: CAS_REPAYMENT_THESIS_001, is: false, reason: A guarantor that would fail together with the borrower is not
-      a second way out}
+      a secondary source of repayment}
 - id: OBS_GTOR_009
   question: What is the guarantor's credit rating from a rating agency?
   answer: choice

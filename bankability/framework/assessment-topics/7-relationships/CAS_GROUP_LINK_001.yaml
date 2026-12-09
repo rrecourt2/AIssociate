@@ -115,7 +115,7 @@ checks:
     a reason to support it.
   note: A fifth is a guide. What counts is that walking away would cost the owner something it values. A company that is
     small, new, in a side business or up for sale gives its owner little reason to pay. Whether it would cost the owner
-    enough is a judgement of the analyst, and the reason gives the figures it rests on.
+    enough is a judgment of the analyst, and the reason gives the figures it rests on.
 - id: OBS_GROUP_004
   question: When the company was last short of money (a loss, a cost overrun, a covenant breach, a payment it could not
     make), did the owner put money in?
@@ -178,7 +178,7 @@ checks:
   note: 'Read the company''s own loan agreements for dividend tests and lock-ups. A block that applies only after a default
     still counts. It bites exactly when the owner needs the cash. Where no block is found, the reason names the loan agreements,
     the articles and the rules of the company''s country that were read. Whether a rule of law blocks the payment is a classification,
-    and counsel makes it where the law is not plain. A yes shows a limit, and does not by itself go against the claim: almost
+    and counsel makes it where the law is not plain. A yes shows a limit, and does not by itself go against the statement: almost
     every company has a rule on the reserves it may distribute, and many countries tax the payment. OBS_GROUP_013 asks whether
     what the limits leave is enough in the company''s weakest year.'
 - id: OBS_GROUP_007
@@ -203,7 +203,7 @@ checks:
     owner.
   note: Any such debt ranks first. Give its amount in the reason and set it against the company's yearly cash flow, so that
     a small working-capital line can be told from debt that takes most of the cash. A yes does not by itself go against
-    the claim. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's
+    the statement. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's
     debt needs.
   leads_to:
   - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: 'The company''s lenders are paid before the owner, and so before
@@ -276,7 +276,7 @@ checks:
   note: This check does not hang on OBS_GROUP_001. It is asked whichever way the lender relies on the tie, and where it
     relies on neither. Use the owner's own accounts, not the consolidated ones, and set its debt service against its income
     from everything other than the company. Debt taken on to buy the company's shares often sits in a holding company above
-    it. A yes does not by itself go against the claim. Where the loan is to the owner against cash from the company, it
+    it. A yes does not by itself go against the statement. Where the loan is to the owner against cash from the company, it
     is the structure itself. OBS_GROUP_013 asks whether the company can pay what the owner needs after its own lenders.
 - id: OBS_GROUP_013
   question: If the company's cash flow fell to that of its weakest of the last three financial years, would it still cover
@@ -314,7 +314,7 @@ checks:
     figures of that year would bring that about. Where a limit forbids the payment or its transfer, nothing counts, and
     the answer is no unless the owner needs nothing from the company. A payment that needs an approval, or the consent of
     another shareholder, counts only where the reason shows why it would be given in that year, such as the same approval
-    given for each payment of the last three years. Whether that is enough is a judgement of the analyst. Where what the
+    given for each payment of the last three years. Whether that is enough is a judgment of the analyst. Where what the
     owner needs comes up as dividends, the company must pay out more, since other shareholders take their share and a tax
     withheld on the payment takes its part: divide what the owner needs by the owner''s share of the dividend and by one
     less the rate of tax withheld, set that against what the company may pay up, and say so. Record the year, both amounts,
@@ -382,6 +382,6 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: A pledge of the company's shares is not a direct claim. It gives the lender the owner's place, behind the company's
     creditors. Whether a company may guarantee its owner's debt is asked about the guarantee itself. A direct claim is a
-    transfer. The lender then relies on the company as guarantor, security giver or co-borrower, and that link is checked
+    transfer. The lender then relies on the company as guarantor, security giver or co-borrower, and that relationship is checked
     in its own right. Where the loan is to the company itself, this check does not answer a shortfall under OBS_GROUP_013.
     The lender already has a claim on the company, and the shortfall comes from what the owner needs.

@@ -132,7 +132,7 @@ checks:
     risk, tenor and rank?
   answer: yes_no
   why: A price below the lender's own requirement means the risk is carried for less than it costs. This is the lender's
-    judgement of its own loan, not a test of the borrower.
+    judgment of its own loan, not a test of the borrower.
   due_by: approval
   when:
   - {check: OBS_TS_011, answered: true}

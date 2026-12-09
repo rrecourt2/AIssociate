@@ -195,7 +195,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has this input been cut, reduced or suspended at any time in the last two years, even briefly? Please include partial
     cuts.
-  if_unknown: Without the record of the last 24 months, nobody knows whether the supply the claim relies on has already
+  if_unknown: Without the record of the last 24 months, nobody knows whether the supply the statement relies on has already
     failed.
   note: The party has a reason to understate this. Compare its answer with production volumes against capacity, and with
     what the supplier or the press reported. If the search finds nothing, record what was searched, where and when.
@@ -245,8 +245,8 @@ checks:
   note: Name only what is in a signed contract or a hedge confirmation, and say until when it runs and what share of the
     party's need it covers. A price fixed in a signed contract counts, also where the supplier is a state body. A tariff
     that an authority can change by its own decision does not. What protects the supply itself is asked in OBS_INPUT_MIT_002
-    and on the link to the supplier. Each of these shifts the rise to someone else, whether the supplier (checked on its
-    link), the customers or the hedge counterparty. Where OBS_INPUT_011 was answered, run its case again with the protection
+    and on the relationship with the supplier. Each of these shifts the rise to someone else, whether the supplier (checked on that
+    relationship), the customers or the hedge counterparty. Where OBS_INPUT_011 was answered, run its case again with the protection
     for the share and the time it covers, counting nothing twice.
 - id: OBS_INPUT_MIT_002
   question: Could the party keep producing within three months of losing the critical input, by switching to another input

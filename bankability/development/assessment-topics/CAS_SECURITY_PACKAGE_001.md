@@ -12,7 +12,7 @@ The lender relies on the security, sold under pressure, bringing in enough to re
 ## At a glance
 
 <!-- build:begin glance -->
-- **Testable statement:** If the first way out fails, a forced sale of the security would repay what the lender is then owed under the facility.
+- **Testable statement:** If the primary source of repayment fails, a forced sale of the security would repay what the lender is then owed under the facility.
 - **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Checks:** 2 questions, 4 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 6 of 8.

@@ -15,7 +15,7 @@ matters_more_when:
     and can change}
 review_when:
 - {new_source: regulatory_document, reason: 'A tariff order, a licence or a notice from the regulator bears directly on
-    the claim'}
+    the statement'}
 - {new_source: offtake_agreement, reason: A new draft or the signed purchase agreement can change the price and the protection
     against a change in law}
 - {new_source: legal_opinion, reason: Counsel's review can find a missing licence or a rule that is about to change}
@@ -56,10 +56,10 @@ checks:
     supporting: [financial_model, internal_memo]
     stated: [correspondence, call, analyst_note]
   if_unknown: If it is not known whether the tariff can be reviewed before the loan is repaid, it is not known whether the
-    claim rests on the tariff or on being made whole.
+    statement rests on the tariff or on being made whole.
   note: A regulated tariff that is reset every few years is a no, even where past resets were mild. Indexation by a stated
     formula is not a review. For a plant that sells at market prices the answer is no. A no does not by itself go against
-    the claim. It asks OBS_EREG_007 whether the project is made whole if the review lowers the tariff. Name the date of
+    the statement. It asks OBS_EREG_007 whether the project is made whole if the review lowers the tariff. Name the date of
     each review before the final maturity of the loan.
 - id: OBS_EREG_003
   question: Has a change to the tariff, to grid access or dispatch rules, or to the taxes and incentives for power producers
@@ -77,7 +77,7 @@ checks:
     What would it mean for the project?
   if_unknown: If no search has been made, a change that would cut the project's revenue may already be on its way.
   note: Name the measure and the date it is due. If the search finds nothing, record what was searched, where and when.
-    A yes does not by itself go against the claim. It asks OBS_EREG_007 whether the project is made whole if the change
+    A yes does not by itself go against the statement. It asks OBS_EREG_007 whether the project is made whole if the change
     comes into force.
 - id: OBS_EREG_006
   question: In the last ten years, has the government, the regulator or the state power buyer in this country cut a tariff
@@ -93,7 +93,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: If the country's record is not known, a protection owed by the state cannot be weighed against it.
   note: This asks about the country's record, not about this project. Name each case and its year. If the search finds nothing,
-    record what was searched, where and when. A yes does not by itself go against the claim. It asks OBS_EREG_007 whether
+    record what was searched, where and when. A yes does not by itself go against the statement. It asks OBS_EREG_007 whether
     a protection holds against that state, and OBS_EREG_009 whether the project itself was among the cases. A state buyer
     that stopped paying under unchanged terms bears on its credit as the project's customer (CAS_OFFTAKER_CREDIT_001), not
     on whether a protection makes good a change.
@@ -106,7 +106,7 @@ checks:
   assumption: The project has kept the tariff and the contract terms it was granted, or was made whole for any cut
   contradicted_by: 'yes'
   why: A record of cuts in the country is a reason to look closer. A cut to this project's own tariff that nobody made good
-    shows the claim already false.
+    shows the statement already false.
   due_by: diligence
   when:
   - {check: OBS_EREG_006, against: true}
@@ -117,7 +117,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has your tariff, or the price or terms of your power contract, ever been cut or renegotiated at the request of the
     government, the regulator or the buyer? Was the loss made good?
-  if_unknown: If it is not known whether the project's own tariff has already been cut, the claim cannot be shown to hold
+  if_unknown: If it is not known whether the project's own tariff has already been cut, the statement cannot be shown to hold
     to date.
   note: Compare the tariff and the contract as they stand with the tariff order and the contract as first granted, from
     the grant to the date of the answer. Indexation by a stated formula is not a cut, nor is a review that the terms granted
@@ -142,7 +142,7 @@ checks:
   if_unknown: If it is not known whether the project needs support, it is not known how much of its revenue a change in
     the rules could take away.
   note: Run the projections without the support. Name each support, who grants it and until when it is granted. A yes does
-    not by itself go against the claim. Support that the buyer or the state pays for above the cost of other power is what
+    not by itself go against the statement. Support that the buyer or the state pays for above the cost of other power is what
     a state is most tempted to cut, so it asks OBS_EREG_007 whether the project is made whole if the support is cut or ends
     before the loan is repaid.
   leads_to:
@@ -153,7 +153,7 @@ checks:
   answer: yes_no
   assumption: A signed agreement or a law makes good the project's loss if the tariff or the rules change
   contradicted_by: 'no'
-  why: The claim names compensation. Where the tariff or the rules can change, it holds only if someone is bound to make
+  why: The statement names compensation. Where the tariff or the rules can change, it holds only if someone is bound to make
     good the loss.
   due_by: diligence
   when:
@@ -166,7 +166,7 @@ checks:
     best: [offtake_agreement, guarantee_agreement, legal_opinion]
     supporting: [regulatory_document, internal_memo]
     stated: [correspondence, call, analyst_note]
-  if_unknown: If it is not known whether anything makes good the loss, the claim rests on the tariff and the rules never
+  if_unknown: If it is not known whether anything makes good the loss, the statement rests on the tariff and the rules never
     changing, which the checks that opened this one put in doubt.
   note: Read the clause itself and say who must pay, and whether that party has paid under such a clause before. A protection
     owed by the same state that changes the rule is only as good as that state's record (OBS_EREG_006). Where that record

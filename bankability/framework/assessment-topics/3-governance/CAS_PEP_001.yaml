@@ -123,8 +123,8 @@ checks:
   ask: Where does the wealth of the person in public office come from (a salary, a business, the sale of an asset, an inheritance),
     and which records show it?
   if_unknown: Without the result of the closer look, the wealth behind the person's stake is not explained, and the first
-    half of the claim cannot be relied on.
-  note: 'Whether the wealth is explained is a judgement, made by the lender''s compliance function from the records. The
+    half of the statement cannot be relied on.
+  note: 'Whether the wealth is explained is a judgment, made by the lender''s compliance function from the records. The
     reason names who made it and what was compared. Set the value of the stake, and what the person paid for it, against
     the person''s income in office and before it, the assets the person has declared, and sales or inheritances that records
     show. Where the country publishes the asset declarations of public officials, compare them. A search that finds nothing

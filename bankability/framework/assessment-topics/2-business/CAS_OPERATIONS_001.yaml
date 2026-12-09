@@ -46,7 +46,7 @@ checks:
     stated: [call, analyst_note, management_presentation]
   ask: What is the highest yearly volume in your projections, and what would have to be added to the plant, the fleet or
     the staff to reach it?
-  if_unknown: Whether the party can produce the projected volume at all rests on its own word.
+  if_unknown: Whether the party can produce the projected volume at all is reported only by the party.
   note: Compare with the best output reached in a full year, not with the capacity the plant was designed for.
   leads_to:
   - {assessment_topic_id: CAS_PROJECTIONS_001, is: false, reason: 'The volumes in the projections then have to be cut, or the missing
@@ -89,7 +89,7 @@ checks:
   note: Half and a month are guides. Think of fire, flood and breakdown, and of the time it takes to have a replacement
     delivered and running. The set is every site, line and machine that the party produces with, from the asset register
     or the engineer's report. A no needs each one set against output, and the reason names those examined. A yes is the
-    usual answer for a party with one plant, and leads to the mitigants.
+    usual answer for a party with one plant, and leads to the mitigation checks.
   leads_to:
   - {assessment_topic_id: CAS_ASSET_CONDITION_001, is: true, reason: The condition of that one asset then decides the party's output}
   - {assessment_topic_id: CAS_COVERAGE_001, is: true, reason: Cover for the asset and for lost profit counts most where everything

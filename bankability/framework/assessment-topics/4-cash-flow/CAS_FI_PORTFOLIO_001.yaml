@@ -197,7 +197,7 @@ checks:
   note: Use the institution's report of arrears by year of lending, or work it out from its list of loans with the date
     each was made, the amount, the days overdue and the write-offs. Compare at twelve months and, where the loans are old
     enough, at twenty-four. Count restructured loans (OBS_FIP_004) as overdue. Loans of a bought portfolio count from the
-    date they were first made. Where the products or the borrowers changed, which years are comparable is a judgement of
+    date they were first made. Where the products or the borrowers changed, which years are comparable is a judgment of
     the analyst, and so is whether a small difference counts as worse. Say what was compared, and record the share for each
     year and age. Where the institution has no earlier lending to compare with, the answer is unknown.
 - id: OBS_FIP_003
@@ -269,7 +269,7 @@ checks:
   answer: yes_no
   assumption: Capital stays above the minimum if the largest sector, region or group of borrowers goes bad
   contradicted_by: 'no'
-  why: A concentration shows where one shock would fall on much of the book. Whether it breaks the claim depends on how
+  why: A concentration shows where one shock would fall on much of the book. Whether it breaks the statement depends on how
     much would be lost against the capital above the minimum. At the minimum the supervisor can act, and a breach is an
     event of default under most loans to banks. A fifth is about what is lost when two loans in five go bad and half of
     each is never recovered. Supervisory stress tests of concentration often take the few largest borrowers as failing.

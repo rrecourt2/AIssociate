@@ -16,7 +16,7 @@ stages:
   ideal_max_age_months: 18
 - id: diligence
   title: Due diligence
-  purpose: Conduct comprehensive investigation across all activated workstreams to verify claims and assess risks.
+  purpose: Conduct comprehensive investigation across all activated workstreams to verify what was reported and assess risks.
   ideal_evidence: supporting
   ideal_max_age_months: 18
 - id: approval

@@ -66,7 +66,7 @@ checks:
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
   ask: Who prepared the energy yield report? Please share it.
-  if_unknown: Until it is known who made the estimate, the P90 that OBS_ERES_008 tests against is the party's own word.
+  if_unknown: Until it is known who made the estimate, the P90 that OBS_ERES_008 tests against is reported only by the party.
   note: The report must be in hand, with the name of the firm and its date. A yield figure from the developer or from the
     equipment supplier's own software is not independent.
 - id: OBS_ERES_007

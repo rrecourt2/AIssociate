@@ -23,7 +23,7 @@ review_when:
     agreed action covers'}
 checks:
 - id: OBS_COND_001
-  question: Does every claim that is challenged or not tested at approval have against it a condition precedent, a covenant,
+  question: Does every assessment topic that has an adverse finding or is not yet tested at approval have against it a condition precedent, a covenant,
     or an agreed action with an owner and a date?
   answer: yes_no
   assumption: Nothing is left open at approval without a condition, a covenant or an agreed action
@@ -34,9 +34,9 @@ checks:
     best: [internal_memo]
     supporting: [term_sheet, conditions_precedent_checklist]
     stated: [call, analyst_note]
-  if_unknown: An open point may have gone into the loan with nothing to make sure it is dealt with, so the claim is not
+  if_unknown: An open point may have gone into the loan with nothing to make sure it is dealt with, so the statement is not
     shown.
-  note: Start from the tool's own list of claims that are challenged or not tested. An open point that the approval paper
+  note: Start from the tool's own list of topics that have an adverse finding or are not yet tested. An open point that the approval paper
     mentions but ties to nothing counts as a no. A yes needs every point on that list examined, and the reason names the
     list and its date. Once the agreement is signed, answer again against it. A condition that the approval required and
     the signed terms dropped counts as a no, unless what it was there to secure was delivered before signing, which the
@@ -53,9 +53,9 @@ checks:
     best: [facility_agreement, term_sheet, conditions_precedent_checklist]
     supporting: [internal_memo]
     stated: [correspondence, call, analyst_note]
-  if_unknown: Without the wording of the conditions, whether each was met cannot be shown either, and the claim stays open.
+  if_unknown: Without the wording of the conditions, whether each was met cannot be shown either, and the statement stays open.
   note: A condition such as "insurance in place" passes only if it names what has to be delivered (the policy, the broker's
-    letter). One that says only "to the lender's satisfaction" does not pass. Whether a wording can be checked is a judgement
+    letter). One that says only "to the lender's satisfaction" does not pass. Whether a wording can be checked is a judgment
     of the analyst, or of counsel where the wording is in doubt; the reason names the conditions that fail.
 - id: OBS_COND_003
   question: 'Since approval, has anything that the decision rested on changed: the latest figures of the parties that repayment
@@ -69,8 +69,8 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: Ask at signing and again before each disbursement. If the review finds nothing, record what was looked at and when
     (the latest accounts, the registry, the press, the signed terms against the approved terms). A yes does not go against
-    this claim. It reopens it, so that OBS_COND_001 is answered again for what the change leaves open, and the analyst marks
-    for review the other claims that rested on what changed.
+    this statement. It reopens the topic, so that OBS_COND_001 is answered again for what the change leaves open, and the analyst marks
+    for review the other topics that rested on what changed.
 - id: OBS_COND_004
   question: Before each disbursement so far, was every condition for it met, or waived or deferred in writing, with the
     document that shows it on file?
@@ -82,7 +82,7 @@ checks:
     best: [conditions_precedent_checklist, legal_opinion]
     supporting: [internal_memo, correspondence]
     stated: [call, analyst_note]
-  if_unknown: Money may have moved against a condition still open, so the claim is not shown for any drawing whose conditions
+  if_unknown: Money may have moved against a condition still open, so the statement is not shown for any drawing whose conditions
     cannot be traced.
   note: The set is every condition of every drawing so far, as the signed agreement lists them. A yes needs each one traced
     to the document that shows it met, waived or deferred, and the reason names the drawings examined.
@@ -96,7 +96,7 @@ checks:
     best: [conditions_precedent_checklist, internal_memo]
     supporting: [correspondence]
     stated: [call, analyst_note]
-  if_unknown: A condition may have been let go without anyone following it, so the claim is not shown.
+  if_unknown: A condition may have been let go without anyone following it, so the statement is not shown.
   note: Record which condition, why it was let go, and what it was there to protect. A no needs the checklist reconciled
     to the conditions in the signed agreement, each shown met with its document or still to be met; a checklist that is
     silent on a condition is not a no.
@@ -112,7 +112,7 @@ checks:
     supporting: [company_record, company_certificate, management_accounts, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
   ask: Please show how the money drawn so far was spent, with the invoices and the proof of payment for the larger items.
-  if_unknown: The use of the money, which the facility agreement makes an undertaking, is not shown, so the claim stays
+  if_unknown: The use of the money, which the facility agreement makes an undertaking, is not shown, so the statement stays
     open for it.
   note: The borrower's own certificate of use is its word. Trace the larger payments to invoices and bank statements, or
     rely on an engineer's or auditor's report that did.
@@ -128,7 +128,7 @@ checks:
     best: [audited_annual_report, interim_financial_statements, company_certificate]
     supporting: [internal_memo, correspondence, annual_report, prospectus]
     stated: [call, analyst_note]
-  if_unknown: The reporting undertakings are not shown to be met, so the claim stays open for them.
+  if_unknown: The reporting undertakings are not shown to be met, so the statement stays open for them.
   note: Compare the date each report was received with the date it was due. Late figures are often the first sign that the
     figures are bad.
 - id: OBS_COND_008
@@ -144,7 +144,7 @@ checks:
     supporting: [company_record, company_certificate, internal_memo]
     stated: [correspondence, call, analyst_note]
   ask: Which of the agreed actions are complete, which are late, and what shows it for each?
-  if_unknown: The agreed actions past their date are not shown to be complete, so the claim stays open for them.
+  if_unknown: The agreed actions past their date are not shown to be complete, so the statement stays open for them.
   note: Complete means that the thing itself is there (the registered charge, the permit, the policy), not that work on
     it has started. The set is every action with a date that has passed, drawn from the approval paper, the signed agreement
     and any action plan; a yes needs each one examined, and the reason names them.

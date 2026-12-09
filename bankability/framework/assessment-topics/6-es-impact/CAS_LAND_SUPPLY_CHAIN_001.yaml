@@ -16,7 +16,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: 'New land is being taken now, and those who lose it are still there
     to object'}
 - {check: OBS_COLLATERAL_001, is: single_asset, reason: 'Where the land is the security, a flaw in the right to it is a
-    flaw in the second way out'}
+    flaw in the secondary source of repayment'}
 review_when:
 - {new_source: lease_agreement, reason: 'A new or renewed lease changes how long, and on what terms, the land is held'}
 - {new_source: legal_opinion, reason: A review of title can find a competing right or a defect in how the land was acquired}
@@ -43,7 +43,7 @@ checks:
     Where the country keeps no register for this kind of right, answer from the signed document and a legal opinion, and
     say so. The set is every site that the operations need, and every site the loan pays for. A yes needs each of them examined,
     and the reason names the sites examined. Whether a right counts as a title or a lease here, and whether it is valid,
-    is a judgement, made by counsel.
+    is a judgment, made by counsel.
   leads_to:
   - {assessment_topic_id: CAS_SECURITY_ASSET_001, is: false, reason: Land that the party does not hold securely cannot be given as
       good security}
@@ -125,11 +125,11 @@ checks:
     supporting: [stakeholder_engagement_plan, esap, company_record]
     stated: [correspondence, call, analyst_note]
   if_unknown: People are known to have lost land, or to use it by custom, and nobody can say that they were treated fairly.
-    The claim is not verified.
+    The statement is not verified.
   note: IFC Performance Standards 5 and 7 are the usual reference. The people concerned are all those found under OBS_LAND_002
     and OBS_LAND_004. A yes needs each group of them covered by the plan, and the reason names the groups. Customary users
     whose use the operations neither end nor reduce need to be consulted, not compensated. Money paid to a chief or an official
-    is not compensation paid to those who lost the land. Whether the plan meets the standard is a judgement, made by an
+    is not compensation paid to those who lost the land. Whether the plan meets the standard is a judgment, made by an
     environmental and social specialist. Where the plan is not yet carried out, the answer is no, and what remains belongs
     in an action agreed with the lender. Once that action is done, answer again on a new date, and keep the earlier answer.
 - id: OBS_SUPPLYCHAIN_001
@@ -173,7 +173,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has any forest or other natural land been cleared on your own land, and since when is each plot in use? What do you
     know about clearing on the land of your suppliers?
-  if_unknown: For land or supply whose history nobody has checked, the claim that no forest was cleared for it is not verified.
+  if_unknown: For land or supply whose history nobody has checked, the statement that no forest was cleared for it is not verified.
   note: Record the cut-off date used and where it comes from (the lender's policy, a certification scheme, or a rule of
     the market where the goods are sold). A no for supply that cannot be traced is not a no. It is not known. If a search
     of satellite records or the press finds nothing, record what was searched, where and when.

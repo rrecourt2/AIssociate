@@ -60,7 +60,7 @@ checks:
   assumption: The board meets at least once a quarter, so that it knows the business between year-ends
   contradicted_by: 'no'
   follow_up_test_ids: [OBS_BOARD_008]
-  why: Fewer meetings are a reason to look closer, not a breach of the claim. The claim is that the board sees the figures
+  why: Fewer meetings are a reason to look closer, not a breach of the statement. The statement is that the board sees the figures
     each quarter, which it can also do in writing between meetings. OBS_BOARD_008 asks whether it did.
   when:
   - {check: OBS_BOARD_001, is: true}
@@ -79,7 +79,7 @@ checks:
   answer: yes_no
   assumption: The board saw the party's figures in every quarter of the last financial year
   contradicted_by: 'no'
-  why: The claim relies on a body that knows the business between year-ends. A board that has not seen the figures for a
+  why: The statement relies on a body that knows the business between year-ends. A board that has not seen the figures for a
     quarter cannot have checked management in it.
   when:
   - {check: OBS_BOARD_004, against: true}
@@ -94,14 +94,14 @@ checks:
   note: 'The set is the four quarters of the last financial year. Figures count if they cover the quarter, or a month of
     it, and were put to all the members, at a meeting or by circulation. A yes needs each quarter shown, and the reason
     names for each the minutes or the covering message. One quarter without figures is enough for a no. The party''s statement
-    that it reports to the board is its own word: ask for the minutes or the messages themselves.'
+    that it reports to the board is reported only: ask for the minutes or the messages themselves.'
 - id: OBS_BOARD_005
   question: Are minutes kept of every board meeting, signed by the chair, and do they record what was decided and who voted
     against?
   answer: yes_no
   assumption: What the board decides, and who disagreed, is on record
   contradicted_by: 'no'
-  why: The claim relies on the body's approval. Without minutes of what the board decided and who disagreed, the lender
+  why: The statement relies on the body's approval. Without minutes of what the board decided and who disagreed, the lender
     cannot see that the large decisions were put to it, nor whether its independent member could stand against them.
   when:
   - {check: OBS_BOARD_001, is: true}
@@ -142,9 +142,9 @@ checks:
   ask: As there is no board, who reviews what management does, and how often?
   if_unknown: The lender does not know whether anyone other than management can refuse what management proposes.
   note: 'A body counts if it can refuse a proposal and has someone on it who does not report to the manager it oversees.
-    Where it is the board of the parent, say so in the fact, and count how many of its members manage this party: if all
+    Where it is the board of the parent, say so in the entry, and count how many of its members manage this party: if all
     of them do, it does not count. The parent is asked the tests of its board when it is recorded as a member of the group
-    the loan relies on, so that governance is examined where the decisions are taken. Where it is not, say in the fact that
+    the loan relies on, so that governance is examined where the decisions are taken. Where it is not, say in the entry that
     the parent''s board is not examined.'
 - id: OBS_BOARD_009
   question: Do the articles, a shareholders' agreement or a written delegation of authority require the approval of the
@@ -153,7 +153,7 @@ checks:
   answer: yes_no
   assumption: Management cannot borrow, make a large investment or deal with the owners without the approval of the body
   contradicted_by: 'no'
-  why: The claim is that the large decisions need the body's approval. A body that is independent and well informed checks
+  why: The statement is that the large decisions need the body's approval. A body that is independent and well informed checks
     nothing if management can take these decisions alone.
   when:
   - {check: OBS_BOARD_001, is: true}
@@ -167,7 +167,7 @@ checks:
     and deals with your shareholders? Where is this written down, and above what amounts?
   if_unknown: The lender does not know whether management can borrow, invest or deal with the owners without the body's
     approval.
-  note: 'This is a reading of documents, and where they are unclear a judgement by counsel. A yes needs all three kinds
+  note: 'This is a reading of documents, and where they are unclear a judgment by counsel. A yes needs all three kinds
     of decision reserved to the body: record for each where it is written and the amount above which it applies. A threshold
     so high that the party''s usual large decisions fall below it counts as no reservation. Where the documents are silent,
     the power usually rests with the board under company law, but it may have been delegated: read the delegations and signing

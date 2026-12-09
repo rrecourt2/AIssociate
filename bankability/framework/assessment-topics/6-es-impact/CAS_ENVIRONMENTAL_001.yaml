@@ -19,7 +19,7 @@ matters_more_when:
 review_when:
 - {new_source: esia_report, reason: 'A new assessment can show harm, or a missing permit, that was not known'}
 - {new_source: regulatory_document, reason: 'A notice, a fine or an order from an environmental authority bears directly
-    on the claim'}
+    on the statement'}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: An expansion can need a new assessment and new permits}
 checks:
 - id: OBS_ENV_001
@@ -40,7 +40,7 @@ checks:
     share the report and the authority's approval of it. If none was needed, who confirmed that?
   if_unknown: Without the assessment, nobody has set out what harm the operations can do.
   note: Where neither the law nor the category requires an assessment, answer yes and record who confirmed that and on what
-    basis. Whether one is required is a judgement, made by counsel or an environmental and social specialist. An assessment
+    basis. Whether one is required is a judgment, made by counsel or an environmental and social specialist. An assessment
     done for an earlier, smaller plant does not cover an expansion. The set is every site of the party and everything the
     loan finances. A yes needs each of them examined, and the reason names what was examined.
 - id: OBS_ENV_003
@@ -60,7 +60,7 @@ checks:
     any permit expired, under renewal or held in another name?
   if_unknown: Nobody knows whether the party may run its sites as it does, or whether an authority could close one.
   note: Compare the monitoring results with the limits written in the permit itself. Record the expiry date of each permit.
-    The set is every site of the party and every permit each needs. Which permits a site needs is a judgement, made by counsel
+    The set is every site of the party and every permit each needs. Which permits a site needs is a judgment, made by counsel
     or an environmental and social specialist. A yes needs every site examined, and the reason names the sites and permits
     examined.
   leads_to:
@@ -101,7 +101,7 @@ checks:
   ask: Do you know of any contamination of soil or water at your sites, or at sites you used before? Do you have to clean
     up, dismantle or restore any site, now or when operations end? Is there a provision for it in your accounts?
   if_unknown: Old contamination tends to come to light at a sale, an expansion or an enforcement. Until it is looked for,
-    the claim is not verified for that site.
+    the statement is not verified for that site.
   note: A site with a long industrial past that nobody has tested is not known to be clean. Ask what the land was used for
     before the party came. The set is every site the party owns, leases or used to operate. A no needs each of them examined,
     by a site investigation or at least a study of its past use, and the reason names the sites and how each was examined.

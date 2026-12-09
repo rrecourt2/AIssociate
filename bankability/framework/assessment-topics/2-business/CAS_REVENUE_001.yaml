@@ -39,7 +39,7 @@ checks:
     already signed?
   answer: yes_no
   why: A customer of this size has to be in the structure, where its own ability and obligation to pay are examined. A yes
-    does not go against the claim. Whether the party could lose its largest customer is tested in OBS_REV_008.
+    does not go against the statement. Whether the party could lose its largest customer is tested in OBS_REV_008.
   due_by: concept
   calls_for:
   - is: true
@@ -67,7 +67,7 @@ checks:
   answer: yes_no
   assumption: The party can lose its largest customer for a year and still service its debt
   contradicted_by: 'no'
-  why: The claim is about what the loss of one customer would do to debt service, not about how large the customer is.
+  why: The statement is about what the loss of one customer would do to debt service, not about how large the customer is.
   look_in: [03.01.a, 03.02.b, 06.01.a]
   evidence:
     best: [audited_annual_report, offtake_agreement, consultant_report]
@@ -195,10 +195,10 @@ checks:
   unit: currency
   assumption: The party's cash stays above zero for a year after any one large customer stops buying and paying
   flag_when: below 0
-  why: 'The claim speaks of a customer lost or left unpaid. OBS_REV_008 takes out the sales of the largest customer over
+  why: 'The statement speaks of a customer lost or left unpaid. OBS_REV_008 takes out the sales of the largest customer over
     a year. This test follows each large customer month by month and counts what it already owes as lost, since the largest
     by revenue need not do the most harm. The lowest balance, above or below zero, is the headroom, or the shortfall that
-    a mitigant would have to cover. Zero is where the party runs out of cash. Twelve months without replacement, and the
+    a mitigation measure would have to cover. Zero is where the party runs out of cash. Twelve months without replacement, and the
     loss of all that is owed, are a guide: an institution can set its own.'
   when:
   - {check: OBS_BUYER_CONC_001, is: true}

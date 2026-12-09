@@ -168,7 +168,7 @@ checks:
     signed, as OBS_LIQ_007 does, so that a book funded by borrowing that falls due before the book comes back shows in the
     case. Count no guarantee, insurance or security here. OBS_CLIENTFIN_MIT_001 asks about them, and the case is then run
     again with them. Where the party has lent for less than three years, use the years there are and say so. Where it has
-    no record, the rate taken and its source are a judgement of the lender, and the reason says so. The worst of three years
+    no record, the rate taken and its source are a judgment of the lender, and the reason says so. The worst of three years
     and the largest borrower paying nothing are guides, and an institution can set its own case. Record the case, its rate
     of collection, the amount of the largest borrower, the month in which cash is lowest and its balance, the model or spreadsheet
     with its version, and the date. If no such case has been run, the check stays open. The test does not wait for the terms

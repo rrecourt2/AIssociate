@@ -8,7 +8,7 @@ basis: observed
 due_by: diligence
 applies_to: [contract]
 matters_more_when:
-- {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: The first way out rests on what the contract says}
+- {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: The primary source of repayment rests on what the contract says}
 - {check: OBS_SECTOR_001, is: project, reason: A project lives on a few contracts and has no other business to fall back
     on}
 review_when:
@@ -38,9 +38,9 @@ checks:
     that the business cannot run without.'
   leads_to:
   - {assessment_topic_id: CAS_OFFTAKER_CREDIT_001, is: true, reason: 'Whether the customer under a sales contract can pay, and can
-      be replaced, is asked on the link to it'}
+      be replaced, is asked on the relationship with it'}
   - {assessment_topic_id: CAS_SUPPLIER_LINK_001, is: true, reason: 'Whether the supplier under a supply contract can deliver, and
-      can be replaced, is asked on the link to it'}
+      can be replaced, is asked on the relationship with it'}
 - id: OBS_CONT_002
   question: 'What does the contract give the party and what does it ask of it: who the parties are, the term, the volume,
     the price or price formula, and the main duties of each side?'
@@ -129,8 +129,8 @@ checks:
   note: Look for a right to end for convenience or on notice, price review and benchmarking clauses, most-favoured-customer
     clauses, volume flexibility, and wide rights on force majeure or change in law. A no needs the whole contract read,
     signed or in its latest draft, with its schedules, amendments and side letters, and the reason says what was read. Whether
-    a clause has this effect is a judgement for counsel; record who made it. What leaving would cost a customer is asked
-    on the link to it (OBS_OFFTAKER_005).
+    a clause has this effect is a judgment for counsel; record who made it. What leaving would cost a customer is asked
+    on the relationship with it (OBS_OFFTAKER_005).
 - id: OBS_CONT_003
   question: Can the other side end or change the contract if the ownership of the party changes, or if the lender enforces
     its security over the party's shares or assets?
@@ -151,7 +151,7 @@ checks:
   note: Read the clauses on change of control, on assignment and on insolvency. A ban on assignment without consent has
     the same effect when the lender sells the business. A no needs the whole contract read, signed or in its latest draft,
     with its schedules, amendments and side letters, and the reason says what was read. Whether a clause has this effect
-    is a judgement for counsel; record who made it.
+    is a judgment for counsel; record who made it.
 - id: OBS_CONT_007
   question: Does the contract name a governing law, and a court or arbitral tribunal, whose decision could be enforced against
     the other side where the other side has its assets?

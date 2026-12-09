@@ -63,7 +63,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there a shareholders' agreement? If so, could we have a copy?
   if_unknown: Without the agreement or the articles, nothing shows how the shareholders decide or break a deadlock, so the
-    claim that they agree on how the party is run is not shown.
+    statement that they agree on how the party is run is not shown.
   note: A yes shows that the rules are written, not that they work. Whether a rule in the articles breaks a deadlock is
     read by counsel where it is not plain.
 - id: OBS_OWN_004
@@ -114,7 +114,7 @@ checks:
   answer: yes_no
   assumption: Every shareholder dispute of the last five years has ended, and none still blocks a decision
   contradicted_by: 'no'
-  why: A dispute that is over leaves the shareholders able to decide together, which is what the claim relies on. One that
+  why: A dispute that is over leaves the shareholders able to decide together, which is what the statement relies on. One that
     is still open, or a settlement not yet carried out, means that today they do not agree.
   when:
   - {check: OBS_OWN_007, against: true}
@@ -132,7 +132,7 @@ checks:
     settlement that has been carried out, a claim withdrawn for good, or a resolution that took the decision once blocked.
     One dispute still open, a judgment, award or settlement not yet carried out, or a decision still blocked is a no. A
     dispute that ended with a shareholder leaving is over only once its shares have passed, as the register or a registry
-    extract shows. Whether a claim remains open can be a legal judgement; the reason says who made it.
+    extract shows. Whether a claim remains open can be a legal judgment; the reason says who made it.
 - id: OBS_OWN_008
   question: Are any of the party's shares pledged, charged or under an option in favour of someone other than the lender?
   answer: yes_no

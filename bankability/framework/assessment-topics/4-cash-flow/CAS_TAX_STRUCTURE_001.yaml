@@ -76,7 +76,7 @@ checks:
   if_unknown: An open tax claim of unknown size sits outside every figure in the analysis.
   note: A routine audit with no assessment is a no. Record it in the reason. A tenth is a guide. Say which years an audit
     covered and whether it is closed. Record the amount of every assessment or dispute, also one below the guide, and the
-    profit it was measured against. A yes does not by itself go against the claim. OBS_TAX_007 asks whether what the tax
+    profit it was measured against. A yes does not by itself go against the statement. OBS_TAX_007 asks whether what the tax
     authority claims is paid or provided for. The notes on contingent liabilities in the audited accounts list open tax
     claims. If a search of court or tax registers finds nothing, record what was searched, where and when.
   leads_to:
@@ -148,5 +148,5 @@ checks:
     and dispute recorded under OBS_TAX_005, also one below the guide. The answer is yes only if each one above the guide
     is paid or provided for in full. Record for each the amount claimed, the amount paid and the amount provided, so that
     what is left uncovered shows. A claim that the party contests and only discloses as a contingent liability is not provided
-    for. Whether the party is likely to win is a judgement for counsel in the country concerned. Record it in the reason,
+    for. Whether the party is likely to win is a judgment for counsel in the country concerned. Record it in the reason,
     but it does not turn a no into a yes. A payment shows in the bank statements or in a receipt from the tax authority.

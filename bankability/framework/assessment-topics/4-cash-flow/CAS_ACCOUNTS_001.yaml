@@ -8,7 +8,7 @@ basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
 matters_more_when:
-- {check: OBS_CASHFLOW_BASIS_001, is: historical, reason: 'The first way out rests on past results, and the accounts are
+- {check: OBS_CASHFLOW_BASIS_001, is: historical, reason: 'The primary source of repayment rests on past results, and the accounts are
     the only record of them'}
 - {check: OBS_BORROWER_003, is: true, reason: 'In a group, which companies the accounts cover decides what every figure
     means'}
@@ -33,10 +33,10 @@ checks:
     stated: [correspondence, call, analyst_note, management_presentation]
   ask: Are your annual accounts audited by an outside firm? For which of the last three years can you send us the signed
     audit report?
-  if_unknown: Without an audit, every figure in the analysis is the party's own word.
+  if_unknown: Without an audit, every figure in the analysis is reported only by the party.
   note: The audit report must be signed and dated. A review, a compilation or accounts marked as draft are not an audit.
     A year that ended less than six months ago, and whose audit is still under way, does not count. Go one year further
-    back. A guarantor who is a natural person is recorded as a person and is not asked this indicator. The guarantor's capacity
+    back. A guarantor who is a natural person is recorded as a person and is not asked this topic. The guarantor's capacity
     covers that person.
 - id: OBS_ACC_002
   question: Which firm audits the party's accounts, and since which financial year?
@@ -72,7 +72,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is your audit firm registered with the body that oversees auditors? Which other companies of your size does it audit?
     Does it, or anyone in it, do other work for you or have a tie to your owners?
-  if_unknown: Without it, nobody knows whether the auditor's signature adds anything to the party's own word.
+  if_unknown: Without it, nobody knows whether the auditor's signature adds anything to what the party reports.
   note: All three parts must hold for a yes. Say which part fails. Look the firm up in the public register of the audit
     regulator or the professional body. If a search for ties between the firm and the owners finds nothing, record what
     was searched, where and when. "About the party's size" is a guide.
@@ -104,7 +104,7 @@ checks:
   assumption: The accounts cover the party the lender relies on, no more and no less
   flag_when: is wider_group or part_only or combined_unaudited
   why: Accounts of a wider group count the profit and cash of companies that owe the lender nothing. Accounts of a part
-    leave out debts and losses elsewhere in the party. Combined figures that no auditor signed are the party's own word.
+    leave out debts and losses elsewhere in the party. Combined figures that no auditor signed are reported only by the party.
   due_by: concept
   calls_for:
   - is: wider_group
@@ -169,7 +169,7 @@ checks:
   if_unknown: Without the audit reports of the last three years, nobody knows whether an auditor left before the accounts
     now relied on were signed.
   note: Compare the firm that signed each of the last three audit reports. A party that says yes is believed. A party that
-    says no is believed once the three reports bear it out. An early departure alone leaves the claim standing. Whether
+    says no is believed once the three reports bear it out. An early departure alone leaves the statement standing. Whether
     the auditor left over the figures is settled by OBS_ACC_013.
 - id: OBS_ACC_013
   question: Did the auditor who left early do so after a disagreement with management about the accounts, the scope of its
@@ -254,8 +254,8 @@ checks:
     best: [audited_annual_report, consultant_report]
     supporting: [management_accounts, interim_financial_statements, annual_report, prospectus]
     stated: [call, analyst_note]
-  if_unknown: Without management accounts set against the audit, the figures since the audited year-end are the party's
-    own word.
+  if_unknown: Without management accounts set against the audit, the figures since the audited year-end are reported only
+    by the party.
   note: A few percent is a guide. A party that keeps no monthly or quarterly accounts cannot show this. Answer no for it
     and say so.
 - id: OBS_ACC_011

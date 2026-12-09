@@ -35,7 +35,7 @@ checks:
   if_unknown: Until the party is found on a register under its own name and number, or for a public body in the law that
     set it up, the lender does not know that the party it relies on exists in law.
   note: Check that the name and the registration number are those of the party that will sign, not of a sister company with
-    a similar name. A natural person is a subject of its own and is not asked this indicator. For a public body the law
+    a similar name. A natural person is an entity of its own kind and is not asked this topic. For a public body the law
     or decree that set it up takes the place of the registration.
 - id: OBS_LEGAL_006
   question: Is the party in insolvency proceedings, administration, receivership or a court-supervised restructuring, or
@@ -52,7 +52,7 @@ checks:
   ask: Has the company, or any creditor, filed for its insolvency, administration or winding-up, or for a restructuring
     under the court's protection?
   if_unknown: Proceedings or a petition that nobody has looked for can make the party's payments and security open to challenge,
-    so the claim stays open until the registers are searched.
+    so the statement stays open until the registers are searched.
   note: Search the company registry, the insolvency or court register and the press. If the search finds nothing, record
     what was searched, where and when. This check does not hang on OBS_LEGAL_001. A pending petition counts as a yes, because
     in many legal systems a winding-up dates back to the petition, so payments and security given while it is pending can

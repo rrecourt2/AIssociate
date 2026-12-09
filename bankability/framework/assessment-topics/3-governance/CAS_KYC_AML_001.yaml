@@ -50,7 +50,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has any director or senior manager ever been convicted of fraud, bribery, money laundering or a similar offence?
     Is any of them charged or under investigation now?
-  if_unknown: The claim is open for the people who direct and manage the party. A record that nobody has searched is not
+  if_unknown: The statement is open for the people who direct and manage the party. A record that nobody has searched is not
     a clean record.
   note: A party that says yes is believed. Owners and controllers are parties of their own and get this check themselves.
     If the search finds nothing, record what was searched, where and when.
@@ -82,7 +82,7 @@ checks:
     best: [adverse_media_screen]
     supporting: [public_source, press_article, internal_memo, consultant_report]
     stated: [call, analyst_note]
-  if_unknown: If the search could not be done or its results cannot be read, the claim is open.
+  if_unknown: If the search could not be done or its results cannot be read, the statement is open.
   note: Record who made the allegation, when, and what became of it. One report in a source with a known grudge weighs less
     than several that do not depend on each other, but it is still recorded. A penalty or a conviction goes under OBS_KYC_003
     or OBS_KYC_008. Finding no allegation counts only as far as the search under OBS_KYC_006 reached. If the search finds
@@ -101,7 +101,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Do you have a written code of conduct or a policy against bribery? Who answers for it, and how can a member of staff
     report a breach?
-  if_unknown: Rules that the party cannot show are not rules the lender can rely on. The second half of the claim is not
+  if_unknown: Rules that the party cannot show are not rules the lender can rely on. The second half of the statement is not
     shown.
   note: All three parts are needed for a yes. In a small business the person can be an owner or a senior manager beside
     other duties, and the way to report can be a named director or an outside address. What counts is that a report can

@@ -35,7 +35,7 @@ checks:
   if_unknown: Without a confirmed record of comparable work, nothing shows that this firm can do this job.
   note: For a builder, delivered means built and handed over. For an operator, it means run for at least a full year. Removal
     from a contract, a job left unfinished, a bond that was called or damages paid on comparable work is a no. Five years
-    and "about the same size" are guides. The firm's own list of references is its own word until a client, a lender or
+    and "about the same size" are guides. The firm's own list of references counts as reported only until a client, a lender or
     an independent engineer confirms it. The set is the firm's comparable jobs in the period. A yes needs each one found
     to be examined, and the reason names them. Search the lender's own adverse media screening, the public company and court
     registers of the firm's home country and of the countries where it did the work, where they can be searched, and the
@@ -128,8 +128,8 @@ checks:
   if_unknown: If the ownership of the firm is not known, the lender cannot rule out that the sponsor controls both sides
     of the contract.
   note: A sponsor that controls both sides of the contract decides whether damages are claimed, a bond is called or the
-    contract is ended. A yes is a reason to look closer, not by itself a finding against the claim. OBS_BUILDOP_008 then
-    asks whether the lender can enforce the contract itself, and a no there goes against the claim.
+    contract is ended. A yes is a reason to look closer, not by itself a finding against the statement. OBS_BUILDOP_008 then
+    asks whether the lender can enforce the contract itself, and a no there goes against the statement.
   leads_to:
   - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: A contract with a related party needs the price and the terms an
       outsider would get}

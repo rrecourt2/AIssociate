@@ -192,7 +192,7 @@ checks:
     the first full year of the base case for a business without a full year of trading. Where contracted or financed farmers
     sold elsewhere (OBS_AGRI_002) and the party now buys a larger share from farmers it does not control (OBS_AGRI_001)
     than it did then, cut the intake by their worst shortfall instead where that is deeper. Take the advances from the records
-    asked under OBS_WC_009, in CAS_CLIENT_FINANCE_001, which is asked of every party this claim is asked of. Carry the fixed
+    asked under OBS_WC_009, in CAS_CLIENT_FINANCE_001, which is asked of every party this topic is asked of. Carry the fixed
     costs in full. Set the cash flow against the debt service of the first full year of repayment, this loan included. Count
     only cash that is free to use and facilities that are committed and can be drawn in those months. Use the prices and
     costs of that season where the party's records give them, and otherwise those of the last full year, and say which.

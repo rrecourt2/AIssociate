@@ -41,7 +41,7 @@ checks:
   note: A letter of intent, a preferred bidder or a contract still under negotiation is a no. The works are those in the
     scope the independent engineer or the feasibility study sets out, connections to the grid or to utilities included.
     A yes needs that whole scope set against the signed contracts. The reason names the contracts examined and any works
-    left outside them. The terms of the contract and the builder itself are examined on the link to the builder (CAS_BUILDER_OPERATOR_001).
+    left outside them. The terms of the contract and the builder itself are examined on the relationship with the builder (CAS_BUILDER_OPERATOR_001).
 - id: OBS_ECON_003
   question: Does the construction contract make handover depend on performance tests against stated figures (such as capacity,
     output or efficiency), with damages or a right to reject the works if the figures are not met?
@@ -59,7 +59,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: The project may have to accept and pay for a plant that does not perform as designed.
   note: Record the figures and the damages or the right to reject that goes with each. A yes does not depend on how the
-    figures compare with the design. Whether they match the design that the projections assume is a judgement for the independent
+    figures compare with the design. Whether they match the design that the projections assume is a judgment for the independent
     engineer; record it in the reason where the engineer gives it.
 - id: OBS_ECON_004
   question: Would the damages the builder must pay for delay, up to their cap, cover the interest and repayments that fall
@@ -93,7 +93,7 @@ checks:
   assumption: The budget, with its contingency, covers the cost to complete as someone independent estimates it
   flag_when: is material_overrun or no_comparison_available
   why: An overrun larger than the contingency that is left means the committed money will not finish the project. Where
-    nobody independent has compared, the budget is the sponsor's own word.
+    nobody independent has compared, the budget is reported only by the sponsor.
   look_in: [05.01.a, 10.03.a, 01.02.a]
   evidence:
     best: [technical_feasibility, consultant_report]
@@ -104,7 +104,7 @@ checks:
   if_unknown: The lender does not know whether the committed money will finish the project.
   note: minor_overrun means the overrun fits within the contingency that is left. material_overrun means it does not. For
     a project that has not started, compare the budget with the independent engineer's or cost consultant's own estimate.
-    The estimate is a judgement of the independent engineer or cost consultant; record who made it and its date. A budget
+    The estimate is a judgment of the independent engineer or cost consultant; record who made it and its date. A budget
     reviewed only by the sponsor or the builder is no_comparison_available.
 - id: OBS_ECON_009
   question: By how much does the budget still unspent, with its contingency, exceed the independent estimate of the cost
@@ -162,7 +162,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: A letter of comfort or a statement of intent is a no. The undertaking transfers the overrun or the delay to its
     giver. Once it holds, keep the earlier answers to the tests it answers; whether the undertaking covers the overrun or
-    the delay found, and whether its giver can pay, is examined in CAS_COMPLETION_SUPPORT_001 and the indicators it leads
+    the delay found, and whether its giver can pay, is examined in CAS_COMPLETION_SUPPORT_001 and the topics it leads
     to.
   leads_to:
   - {assessment_topic_id: CAS_COMPLETION_SUPPORT_001, is: true, reason: 'The undertaking is worth what its triggers, its cap and its

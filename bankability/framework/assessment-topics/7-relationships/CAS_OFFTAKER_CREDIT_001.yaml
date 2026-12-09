@@ -7,7 +7,7 @@ basis: observed
 due_by: diligence
 applies_to: [sells_to]
 matters_more_when:
-- {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: The first way out rests on what this customer has signed}
+- {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: The primary source of repayment rests on what this customer has signed}
 - {check: OBS_SECTOR_001, is: project, reason: A project usually sells to one customer or to a few}
 review_when:
 - {new_source: offtake_agreement, reason: 'A new draft or an amendment can change the price, the volume, the term or the
@@ -58,7 +58,7 @@ checks:
     supporting: [company_record, term_sheet]
     stated: [correspondence, call, analyst_note, management_presentation]
   leads_to:
-  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as a subject of its own}
+  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as an entity of its own}
 - id: OBS_OFFTAKER_009
   question: What is the customer's credit standing?
   answer: choice
@@ -114,7 +114,7 @@ checks:
   answer: yes_no
   assumption: The seller could place this volume with other buyers within a season, without a large cut in price
   contradicted_by: 'no'
-  why: Once nothing holds the customer, or its ability or will to keep buying and paying is in doubt, the claim rests on
+  why: Once nothing holds the customer, or its ability or will to keep buying and paying is in doubt, the statement rests on
     its second half.
   when:
   - {check: OBS_OFFTAKER_006, is: false}
@@ -134,8 +134,8 @@ checks:
     on servicing its debt while it finds other buyers. Where there is one possible buyer by law or by geography (a single
     power buyer, the only processor within reach), the answer is no. Where the customer would stop buying because of a shock
     to its whole market, such as a fall in the price of the product, ask whether other buyers would take the volume under
-    that same shock. This is a judgement on the market. Name in the reason the other buyers, the evidence of their demand
-    and price, who made the judgement, and the date.
+    that same shock. This is a judgment on the market. Name in the reason the other buyers, the evidence of their demand
+    and price, who made the judgment, and the date.
 - id: OBS_OFFTAKER_010
   question: In the last three years, has the customer cut the price it pays, lengthened its payment term, charged the seller
     rebates or fees that were not agreed, or dropped a product of the seller, without the seller's consent?

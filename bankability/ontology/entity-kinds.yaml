@@ -13,7 +13,7 @@ entity_kinds:
   prefix: L
   title: Facility
   description: A loan under review, a guarantee facility or another financing that the lender considers. Debt that already
-    exists is not a facility. It is a `lends_to` link.
+    exists is not a facility. It is a `lends_to` relationship.
   shown_as: the loan under review
 - id: contract
   prefix: C
@@ -31,5 +31,5 @@ entity_kinds:
 - id: group
   prefix: G
   title: Group
-  description: Parties that report or are treated together, such as a consolidated group. A group is the perimeter
-    whose business and money are examined. It is not asked what is asked of a legal entity.
+  description: Parties that report or are treated together, such as a consolidated group. A group is the repayment
+    scope whose business and money are examined. It is not asked what is asked of a legal entity.

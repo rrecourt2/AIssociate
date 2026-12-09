@@ -77,14 +77,14 @@ folders:
     - id: 02.02.i
       title: Scheme of Arrangement / Restructuring Order
       holds: Court-sanctioned scheme of arrangement, carve-out, demerger, amalgamation, or group reconstruction
-        documents that change the reporting perimeter.
+        documents that change the scope of consolidation.
       expected: sometimes
   - id: '02.03'
     title: Structure Charts
     slots:
     - id: 02.03.a
       title: Organizational Chart
-      holds: Group, ownership, borrower, obligor, sponsor, or perimeter structure chart.
+      holds: Group, ownership, borrower, obligor, sponsor, or consolidation structure chart.
       expected: always
   - id: '02.04'
     title: Beneficial Ownership

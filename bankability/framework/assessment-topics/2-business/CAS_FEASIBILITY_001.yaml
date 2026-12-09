@@ -46,7 +46,7 @@ checks:
     supporting: [investment_plan, internal_memo]
     stated: [business_plan, correspondence, call, analyst_note]
   ask: Has a feasibility study been made for the project? Please share it, with its date and the name of whoever wrote it.
-  if_unknown: Without a study, the design, the cost and the schedule are the sponsor's own word.
+  if_unknown: Without a study, the design, the cost and the schedule are reported only by the sponsor.
   note: A study written by or for the sponsor counts here. Whether anyone independent agrees with it is asked in OBS_FEAS_003.
 - id: OBS_FEAS_002
   question: Is the project's core technology in commercial operation elsewhere, at about the scale of this project and under
@@ -75,7 +75,7 @@ checks:
   assumption: Those who will run the project have made what it makes, by the same process, at a commercial scale
   contradicted_by: 'no'
   why: OBS_FEAS_002 asks whether the technology works elsewhere. It can work elsewhere and still fail in the hands of a
-    company that has never run it. A company that builds and runs its own expansion has no builder or operator link, so
+    company that has never run it. A company that builds and runs its own expansion has no builder or operator relationship, so
     Builder and operator is not asked.
   when:
   - {check: OBS_LIFECYCLE_001, is: expanding}
@@ -94,7 +94,7 @@ checks:
     with where and since when the company or the partner has made each. A product the company sells but buys in, or has
     made only in a pilot, is a no. Made and sold for about a year at about this scale is a guide to commercial. A partner
     counts only under a signed contract that names the line, the period and what the partner answers for, and only if it
-    has made the product itself. Where a firm runs the line under an operates link, its record is tested in Builder and
+    has made the product itself. Where a firm runs the line under an operates relationship, its record is tested in Builder and
     operator (OBS_BUILDOP_001): say so. Whether management has run a business like this through a bad year is asked in Management
     (OBS_MGMT_001).'
   leads_to:

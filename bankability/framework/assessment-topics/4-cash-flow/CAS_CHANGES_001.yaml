@@ -11,7 +11,7 @@ applies_when:
 - {check: OBS_SECTOR_001, is: corporate}
 - {check: OBS_SECTOR_001, is: project}
 matters_more_when:
-- {check: OBS_CASHFLOW_BASIS_001, is: historical, reason: 'The first way out rests on past figures, so a move in them that
+- {check: OBS_CASHFLOW_BASIS_001, is: historical, reason: 'The primary source of repayment rests on past figures, so a move in them that
     nobody can explain undermines it'}
 - {check: OBS_LIFECYCLE_001, is: expanding, reason: 'A growing business changes fast, and growth can hide sales that are
     not collected'}
