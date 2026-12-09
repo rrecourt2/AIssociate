@@ -1,0 +1,47 @@
+{
+ "layer": "deal",
+ "adjustments": [
+  {
+   "do": "switch_off",
+   "target": "CAS_COVERAGE_001",
+   "strength": "not_now",
+   "by": "analyst",
+   "reason": "Insurance is reviewed with the insurance adviser once the term sheet is agreed.",
+   "date": "2026-12-09",
+   "rev": 4,
+   "stage": "concept"
+  },
+  {
+   "do": "note",
+   "target": "OBS_REV_004",
+   "for": "P-001",
+   "by": "assistant",
+   "reason": "The annual report gives revenue for 2025 and 2024 only (F-008). The figure for 2023 is to be asked of the CFO.",
+   "date": "2026-12-09",
+   "rev": 4,
+   "stage": "concept"
+  },
+  {
+   "do": "add",
+   "to": "CAS_INPUT_CONC_001",
+   "by": "analyst",
+   "reason": "The CFO put the 2025 margin drop down to milk prices.",
+   "check": {
+    "id": "DEAL_MILK_PRICE_001",
+    "question": "Do the supply contracts with the cooperatives cap the raw milk price?",
+    "answer": "yes_no",
+    "assumption": "The supply contracts cap the price Cedar pays for raw milk",
+    "disproved_by": "no",
+    "when": [
+     {
+      "check": "OBS_INPUT_001",
+      "is": true
+     }
+    ]
+   },
+   "date": "2026-12-09",
+   "rev": 4,
+   "stage": "concept"
+  }
+ ]
+}

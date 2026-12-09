@@ -1,5 +1,5 @@
 {
- "layer": "institution",
+ "scope": "institution",
  "note": "An invented example. A real institution keeps its own file in its own tenant.",
  "adjustments": [
   {"do": "change", "target": "stage:concept", "set": {"title": "CIP"}},

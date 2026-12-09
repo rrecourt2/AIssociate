@@ -16,6 +16,7 @@ from aissociate import assess, files, framework, pages, store  # noqa: E402
 from aissociate.__main__ import fact_lines, main, plain, show_memo  # noqa: E402
 
 EXAMPLE = os.path.join(ROOT, "examples", "cedar-foods")
+STATUS_AFTER_ADJUST = "Checks: 25 answered, 238 open, 3 not relevant, 253 waiting, 10 parked."  # Cedar Foods after its adjustment
 MAX_STATUS_WORDS = 1600  # what status prints on this example, which each conversation starts from. Proposed, for the owner to confirm
 
 
@@ -117,7 +118,7 @@ class Deal(unittest.TestCase):
         os.makedirs(os.path.join(deal, files.OLD_STANDARD))  # the standard where it was kept before
         for path in (files.BASE, files.INSTITUTION, files.DEAL_ADJUSTMENTS):
             os.replace(os.path.join(deal, path), os.path.join(deal, files.OLD_STANDARD, os.path.basename(path)))
-        self.assertIn("keeps its standard where an earlier version of the tool put it. Move it with: upgrade", run("show", deal, "log")[1])
+        self.assertIn("keeps its framework where an earlier version of the tool put it. Move it with: upgrade", run("show", deal, "log")[1])
         shutil.move(os.path.join(deal, files.OLD_STANDARD), deal + "-standard")  # a copy that left that folder behind
         self.assertIn("kept the framework in Internal/standard, that folder, then run: upgrade", run("doctor", deal)[1])
         shutil.move(deal + "-standard", os.path.join(deal, files.OLD_STANDARD))
@@ -147,37 +148,37 @@ class Deal(unittest.TestCase):
 
     def test_who_is_asked(self):
         memory, fw = self.memory(), framework.effective(self.deal)
-        memory["subjects"].update({"G-001": {"kind": "group", "name": "Cedar Group"}, "N-001": {"kind": "person", "name": "A. Owner"}})
+        memory["entities"].update({"G-001": {"kind": "group", "name": "Cedar Group"}, "N-001": {"kind": "person", "name": "A. Owner"}})
         links = (("P-001", "member_of", "G-001"), ("L-001", "relies_on", "G-001"), ("N-001", "owns", "P-001"),
                  ("N-001", "guarantees", "P-001"))  # the last is a guarantee of existing debt, not of the loan under review
         for n, (start, kind, end) in enumerate(links):
-            memory["links"][f"R-10{n}"] = {"from": start, "type": kind, "to": end, "state": "confirmed"}
+            memory["relationships"][f"R-10{n}"] = {"from": start, "type": kind, "to": end, "state": "confirmed"}
         self.assertEqual(assess.roles(memory, fw)["N-001"], {"shareholder"})
         rows = self.rows(memory)
         asked = {name: {target for check, target in rows if check == name} for name in
                  ("OBS_REV_004", "OBS_BOARD_001", "OBS_SANC_001", "OBS_BO_002", "OBS_GUARANTEE_KIND_001")}
         self.assertEqual(asked["OBS_REV_004"], {"G-001"})  # the business is examined once, on the group
         self.assertEqual(asked["OBS_BOARD_001"], {"P-001"})  # the board is that of the company, not of the group
-        memory["links"]["R-001"]["state"] = "ended"  # a member of the group is asked as a legal entity, borrower or not
+        memory["relationships"]["R-001"]["state"] = "ended"  # a member of the group is asked as a legal entity, borrower or not
         self.assertIn(("OBS_BOARD_001", "P-001"), self.rows(memory))
-        memory["links"]["R-001"]["state"] = "confirmed"
+        memory["relationships"]["R-001"]["state"] = "confirmed"
         self.assertIn("N-001", asked["OBS_SANC_001"])  # a person is asked what fits a person
         self.assertNotIn("N-001", asked["OBS_BO_002"])  # and not who owns it
         self.assertEqual(asked["OBS_GUARANTEE_KIND_001"], {"R-002"})  # only the guarantee of the loan is examined
         self.assertIn("F-008 answers OBS_REV_001 for P-001, which is not asked that check", assess.stray(memory, fw, rows.values()))
-        memory["subjects"]["A-001"] = {"kind": "asset", "name": "Nakuru plant"}
-        memory["links"]["R-200"] = {"from": "P-001", "type": "owns", "to": "A-001", "state": "confirmed"}
+        memory["entities"]["A-001"] = {"kind": "asset", "name": "Nakuru plant"}
+        memory["relationships"]["R-200"] = {"from": "P-001", "type": "owns", "to": "A-001", "state": "confirmed"}
         self.assertNotIn("shareholder", assess.roles(memory, fw)["P-001"])  # owning a plant makes nobody a shareholder
-        memory["subjects"]["A-002"] = {"kind": "asset", "name": "Filling line 1"}
-        memory["links"]["R-201"] = {"from": "A-002", "type": "part_of", "to": "A-001", "state": "confirmed"}
+        memory["entities"]["A-002"] = {"kind": "asset", "name": "Filling line 1"}
+        memory["relationships"]["R-201"] = {"from": "A-002", "type": "part_of", "to": "A-001", "state": "confirmed"}
         self.assertEqual({target for check, target in self.rows(memory) if check == "OBS_ASSET_007"}, {"A-001"})  # not its part
-        memory["subjects"]["P-009"] = {"kind": "party", "name": "Cedar Foods Ltd"}  # another company of the same name is another
+        memory["entities"]["P-009"] = {"kind": "party", "name": "Cedar Foods Ltd"}  # another company of the same name is another
         self.assertEqual((pages.name_of("P-001", memory), pages.name_of("P-003", memory)),  # subject, and each shows its ID
                          ("Cedar Foods Ltd (P-001)", "Bluegate Supermarkets"))
-        memory["subjects"]["P-009"]["state"] = "ended"  # also once one of the two has ended
+        memory["entities"]["P-009"]["state"] = "ended"  # also once one of the two has ended
         self.assertEqual(pages.name_of("P-009", memory), "Cedar Foods Ltd (P-009)")
-        del memory["subjects"]["P-009"]
-        memory["subjects"]["N-001"]["state"] = "ended"  # a subject that has ended holds no role and is asked nothing
+        del memory["entities"]["P-009"]
+        memory["entities"]["N-001"]["state"] = "ended"  # a subject that has ended holds no role and is asked nothing
         self.assertNotIn("N-001", assess.roles(memory, fw))
         self.assertNotIn("N-001", {target for _, target in self.rows(memory)})
         fw["relationship_types"][0]["counts_for"], fw["entity_kinds"][0]["asked_only"] = ["loan"], ["CAS_NOTHING_001"]
@@ -194,20 +195,20 @@ class Deal(unittest.TestCase):
         answer = {"check": "OBS_FX_002", "value": 40}  # asked only when there is revenue in a foreign currency
         fact = {"ref": "hedge", "about": "P-001", "statement": "A fact with an answer nobody asked for.", "source": "S-003"}
         worked = {"about": "P-001", "statement": "A figure worked out from (@hedge) and F-005.", "source": "S-003"}
-        _, said = run("add", deal, self.handed({"facts": [dict(fact, answers=[answer]), worked]}))
+        _, said = run("add", deal, self.handed({"recorded_information": [dict(fact, answers=[answer]), worked]}))
         self.assertIn("@hedge -> F-020", said)
-        self.assertEqual(files.read_json(deal, files.MEMORY)["facts"]["F-021"]["statement"], "A figure worked out from (F-020) and F-005.")
+        self.assertEqual(files.read_json(deal, files.MEMORY)["recorded_information"]["F-021"]["statement"], "A figure worked out from (F-020) and F-005.")
         self.assertIn("- F-021: names F-005, which is outdated (replaced by F-008)", run("check", deal)[1])
         self.assertIn("Note: F-020 answers OBS_FX_002 for P-001, where that check is not relevant.", said)
         self.assertIn("**Look again:** Currency risk", run("status", deal)[1])  # the annual report came in after F-007
-        run("add", deal, self.handed({"facts": [{"id": "F-007", "answers": [{"check": "OBS_FX_008", "value": True}]}]}))
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-007", "answers": [{"check": "OBS_FX_008", "value": True}]}]}))
         self.assertNotIn("**Look again:** Currency risk", run("status", deal)[1])  # the same answer, sent again, counts as given now
-        run("add", deal, self.handed({"facts": [{"id": "F-020", "answers": []}]}))
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-020", "answers": []}]}))
         memory = files.read_json(deal, files.MEMORY)
-        self.assertEqual((memory["facts"]["F-020"]["answers"], memory["log"][-1]["changed"]), ([], {"F-020": {"answers": [answer], "rev": 6}}))
+        self.assertEqual((memory["recorded_information"]["F-020"]["answers"], memory["log"][-1]["changed"]), ([], {"F-020": {"answers": [answer], "rev": 6}}))
         self.assertIn("Pages that cite a record this set changed, to read again: Internal/wiki/opportunity/opportunity.md",
-                      run("add", deal, self.handed({"facts": [{"id": "F-008", "place": "page 12"}]}))[1])
-        change = self.handed({"facts": [{"id": "F-014", "answers": [], "quote": "Bluegate pays within 54 days."}]})
+                      run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "place": "page 12"}]}))[1])
+        change = self.handed({"recorded_information": [{"id": "F-014", "answers": [], "quote": "Bluegate pays within 54 days."}]})
         said = run("add", deal, change, "--try")[1]  # a trial run tests the quotations of the set before anything is written
         self.assertIn("Note: F-014: its quotation is not in the text of S-003", said)
         self.assertTrue("-1 answered" in said and "+1 open" in said)  # what the set did to the checks
@@ -237,13 +238,13 @@ class Deal(unittest.TestCase):
         run("pages", deal)  # on its shelf, the page that cites what matters comes before the one that does not
         contents = files.read(deal, "Internal/wiki/index.md")
         self.assertLess(contents.index("b-matters"), contents.index("a-plain"))
-        rows = {"defaults": {"facts": {"source": "S-002", "about": "P-001", "said_by": "document"}},  # the rows of one table
-                "facts": [{"statement": "Row one."}, {"statement": "Row two.", "about": "J-001"}]}
+        rows = {"defaults": {"recorded_information": {"source": "S-002", "about": "P-001", "information_origin": "document"}},  # the rows of one table
+                "recorded_information": [{"statement": "Row one."}, {"statement": "Row two.", "about": "J-001"}]}
         run("add", deal, self.handed(rows))
-        facts = files.read_json(deal, files.MEMORY)["facts"]
+        facts = files.read_json(deal, files.MEMORY)["recorded_information"]
         self.assertEqual([(facts[fid]["source"], facts[fid]["about"]) for fid in sorted(facts)[-2:]], [("S-002", "P-001"), ("S-002", "J-001")])
         self.assertIn("defaults: give, for a table", run("add", deal, self.handed({"defaults": {"fact": {}}}))[1])
-        run("add", deal, self.handed({"subjects": [{"id": "P-001", "short": "Cedar"}]}))  # a short name keeps the lines short
+        run("add", deal, self.handed({"entities": [{"id": "P-001", "short": "Cedar"}]}))  # a short name keeps the lines short
         said = run("status", deal, "--for", "P-001")[1]
         self.assertTrue("- P-001 Cedar Foods Ltd (Cedar): party" in said and "- R-001 Cedar borrows EUR 12m senior loan" in said)
 
@@ -260,7 +261,7 @@ class Deal(unittest.TestCase):
         self.assertIn("Checks that changed: OBS_REV_003 (CAS_REVENUE_001, note).", said)  # with the fields to read again
         self.assertNotIn("The deal holds answers to these changed checks", said)  # none of them is answered here
         memory = files.read_json(deal, files.MEMORY)
-        self.assertEqual((memory["deal"]["standard"], memory["log"][-1]["changed"]), ("9.9.9", {"DEAL": {"standard": before}}))
+        self.assertEqual((memory["deal"]["framework"], memory["log"][-1]["changed"]), ("9.9.9", {"DEAL": {"framework": before}}))
         self.assertEqual(store.verify(memory), [])
 
     def test_the_views(self):
@@ -280,7 +281,7 @@ class Deal(unittest.TestCase):
         dated = run("show", self.deal, "dated", "revenue")[1]  # the dated facts with the word, in the order of their date
         self.assertTrue(dated.startswith("- 2025-12-31 F-008 about P-001: Revenue was") and "F-005" not in dated)
         self.assertEqual([line[2:12] for line in run("show", self.deal, "dated")[1].splitlines()][-1], "2026-11-12")
-        long = {"facts": {"F-1": {"state": "current", "about": "P-001", "statement": "x" * 400, "source": "S-001"}}}
+        long = {"recorded_information": {"F-1": {"state": "current", "about": "P-001", "statement": "x" * 400, "source": "S-001"}}}
         self.assertIn("x" * 300 + " ...", fact_lines(long, [])[0])  # a long statement is cut in the list of all facts
         self.assertIn("x" * 400, fact_lines(long, ["P-001"])[0])  # and whole for the facts about one subject
         self.assertIn("x" * 400, fact_lines(long, ["F-1"])[0])  # and given in full when the fact is named
@@ -319,7 +320,7 @@ class Deal(unittest.TestCase):
                  for name, place, quote in (("right", "page 1", "Borrowings 1,300"), ("wrong", "page 2", "Borrowings 1,300"),
                                             ("file", "PDF p.2", "Borrowings 1,300"), ("both", "Pages 1 and 2", "Revenue by region"),
                                             ("over", "page 1", "Borrowings 1,300 Revenue by region"))]
-        said = run("add", deal, self.handed({"facts": facts}), "--try")[1]  # a place gives the printed page: one of these does not
+        said = run("add", deal, self.handed({"recorded_information": facts}), "--try")[1]  # a place gives the printed page: one of these does not
         self.assertEqual(said.count("its place names page"), 1)
         self.assertIn("Note: F-021: its place names page 2, and the text of S-004 has its quotation on page 2, which is printed as 1. "
                       "A place gives the printed page, or the page of the file as in PDF p. 4.\n", said)
@@ -332,7 +333,7 @@ class Deal(unittest.TestCase):
         self.assertIn("## S-001 Teaser\nNothing found.\n", every)
         self.assertTrue(run("show", deal, "text", "S-002", "4,060")[1].startswith("- page 1: Note 5, revenue."))  # an original in .md
         files.write(deal, "Internal/sources/extracts/scan.txt", "===== page 2 =====\n[read from the page]\n| Cash | 512 |\n[end]\n")
-        run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cash was KES 512m.", "source": "S-004",
+        run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cash was KES 512m.", "source": "S-004",
                                                  "quote": "Cash 512", "place": "page 2"}]}))
         self.assertIn("### Quotations to compare with the page (1)\n- F-020, from S-004, page 2\n", run("status", deal)[1])
 
@@ -345,7 +346,7 @@ class Deal(unittest.TestCase):
             self.assertEqual(main(["show", self.deal, "log"]), 0)
 
     def test_a_replaced_fact_stays(self):
-        fact = self.memory()["facts"]["F-005"]
+        fact = self.memory()["recorded_information"]["F-005"]
         self.assertEqual((fact["state"], fact["replaced_by"]), ("outdated", "F-008"))
 
     def test_where_checks_stand(self):
@@ -367,7 +368,7 @@ class Deal(unittest.TestCase):
         self.assertEqual(rows["OBS_HEDGE_003", "P-001"]["action"], "D-002")  # a gap with an agreed action
         memory = self.memory()  # what was concluded from the best document is supporting evidence, not the best
         for fid in major["facts"]:
-            memory["facts"][fid]["said_by"] = "inference"
+            memory["recorded_information"][fid]["information_origin"] = "inference"
         self.assertEqual(self.rows(memory)["OBS_BUYER_CONC_001", "P-001"]["evidence"], "supporting")
         memory = self.memory()  # a decision without an owner or a date settles a check, only for the subject it is about
         memory["decisions"]["D-900"] = {"decision": "Not examined.", "reason": "It carries little.", "covers": ["OBS_REV_004"]}
@@ -379,21 +380,21 @@ class Deal(unittest.TestCase):
         memory["decisions"]["D-900"]["covers"] = ["OBS_SANC_001"]  # a check the institution has locked is not settled this way
         self.assertEqual(self.rows(memory)["OBS_SANC_001", "P-001"], rows["OBS_SANC_001", "P-001"])
         memory = self.memory()  # a fact of a later date answers, and does not contest the earlier one
-        memory["facts"]["F-900"] = dict(memory["facts"]["F-012"], as_of="2027-01-01", answers=[{"check": "OBS_COST_004", "value": False}])
+        memory["recorded_information"]["F-900"] = dict(memory["recorded_information"]["F-012"], as_of="2027-01-01", answers=[{"check": "OBS_COST_004", "value": False}])
         later = self.rows(memory)["OBS_COST_004", "P-001"]
         self.assertEqual((margin["value"], later["state"], later["value"]), (True, "answered", False))
-        memory["facts"]["F-901"] = dict(memory["facts"]["F-007"], as_of="2027-01-01", answers=[{"check": "OBS_FX_008", "value": False}])
+        memory["recorded_information"]["F-901"] = dict(memory["recorded_information"]["F-007"], as_of="2027-01-01", answers=[{"check": "OBS_FX_008", "value": False}])
         self.assertEqual(self.rows(memory)["OBS_FX_009", "P-001"]["state"], "not relevant")  # a condition goes by the latest answer too
-        memory["facts"]["F-901"]["as_of"] = "2019-12-31"  # F-007 has no date of its own: it is as of its source, the teaser of 2026
+        memory["recorded_information"]["F-901"]["as_of"] = "2019-12-31"  # F-007 has no date of its own: it is as of its source, the teaser of 2026
         self.assertEqual(self.rows(memory)["OBS_FX_008", "P-001"]["value"], True)
         memory = self.memory()  # a check that waits is not blocked: an answer to it counts, in whatever order the facts come
         self.assertEqual(rows["OBS_FX_INPUT_001", "P-001"]["state"], "waiting")
-        memory["facts"]["F-900"] = dict(memory["facts"]["F-013"], answers=[{"check": "OBS_FX_INPUT_001", "value": 30}])
+        memory["recorded_information"]["F-900"] = dict(memory["recorded_information"]["F-013"], answers=[{"check": "OBS_FX_INPUT_001", "value": 30}])
         self.assertEqual(self.rows(memory)["OBS_FX_INPUT_001", "P-001"]["against"], True)
         memory = self.memory()
-        memory["facts"]["F-007"]["state"] = "outdated"  # without it no currency test goes against the claim
+        memory["recorded_information"]["F-007"]["state"] = "outdated"  # without it no currency test goes against the claim
         self.assertEqual(self.rows(memory)["OBS_HEDGE_003", "P-001"]["state"], "waiting")
-        memory["facts"]["F-003"]["state"] = "outdated"  # without the kind of business, its checks wait for discovery
+        memory["recorded_information"]["F-003"]["state"] = "outdated"  # without the kind of business, its checks wait for discovery
         self.assertEqual(self.rows(memory)["OBS_REV_004", "P-001"]["state"], "waiting")
 
     def test_a_note_on_what_is_missing_answers_nothing(self):
@@ -401,22 +402,22 @@ class Deal(unittest.TestCase):
         self.assertEqual((row["state"], "F-008" in row["missing"]), ("open", True))  # the note of the example
         self.assertIn(note, files.read(self.deal, "Internal/wiki/checks.md"))
         deal = self.copy()
-        run("add", deal, self.handed({"facts": [{"id": "F-008", "answers": [{"check": "OBS_REV_001", "value": True},
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "answers": [{"check": "OBS_REV_001", "value": True},
                                                                           {"check": "OBS_REV_004", "value": 9}]}]}))
         run("pages", deal)
         self.assertNotIn(note, files.read(deal, "Internal/wiki/checks.md"))  # the answer takes its place
         run("adjust", deal, self.handed({"do": "note", "target": "OBS_REV_004", "for": "P-001", "by": "assistant",
                                          "reason": "The teaser gave a first figure (F-005)."}))  # a note that names a replaced fact
         self.assertNotIn("OBS_REV_004: names F-005", run("check", deal)[1])  # is not reported once its check is answered: it shows nowhere
-        run("add", deal, self.handed({"facts": [{"id": "F-008", "answers": [{"check": "OBS_REV_001", "value": True}]}]}))
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "answers": [{"check": "OBS_REV_001", "value": True}]}]}))
         self.assertIn("- OBS_REV_004: names F-005, which is outdated (replaced by F-008)", run("check", deal)[1])
-        run("add", deal, self.handed({"facts": [{"id": "F-008", "add": {"answers": [{"check": "OBS_REV_004", "value": 9}]}}],
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "add": {"answers": [{"check": "OBS_REV_004", "value": 9}]}}],
                                       "sources": [{"id": "S-002", "add": {"map": [{"at": "note 18", "topic": "debt", "gist": "All in shillings."}]}}]}))
         memory = files.read_json(deal, files.MEMORY)  # "add" adds to a list the record holds already, and sends nothing again
-        self.assertEqual([answer["check"] for answer in memory["facts"]["F-008"]["answers"]], ["OBS_REV_001", "OBS_REV_004"])
+        self.assertEqual([answer["check"] for answer in memory["recorded_information"]["F-008"]["answers"]], ["OBS_REV_001", "OBS_REV_004"])
         self.assertEqual([entry["at"] for entry in memory["sources"]["S-002"]["map"]][-2:], ["note 18", "note 18"])
-        self.assertIn("unknown field 'add'", run("add", deal, self.handed({"facts": [{"id": "F-008", "add": {"statement": "More."}}]}))[1])
-        both = {"facts": [{"id": "F-008", "answers": [], "add": {"answers": [{"check": "OBS_REV_001", "value": True}]}}]}
+        self.assertIn("unknown field 'add'", run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "add": {"statement": "More."}}]}))[1])
+        both = {"recorded_information": [{"id": "F-008", "answers": [], "add": {"answers": [{"check": "OBS_REV_001", "value": True}]}}]}
         self.assertIn("unknown field 'add'", run("add", deal, self.handed(both))[1])  # a list sent whole and added to at once: refused
 
     def test_where_claims_stand(self):
@@ -428,11 +429,11 @@ class Deal(unittest.TestCase):
                          ("not tested", [], ["OBS_FX_008"], ["D-002"]))
         self.assertEqual(currency["mitigants"]["OBS_HEDGE_003"], "not known")
         for said_by, signals, stands in (("client", ["OBS_FX_008"], "not tested"), ("document", [], "stands so far")):
-            memory["facts"]["F-900"] = {"about": "P-001", "statement": "The cash flow carries the worst fall.", "source": "S-002",
-                                        "said_by": said_by, "state": "current", "rev": 9, "answers": [{"check": "OBS_FX_009", "value": True}]}
+            memory["recorded_information"]["F-900"] = {"about": "P-001", "statement": "The cash flow carries the worst fall.", "source": "S-002",
+                                        "information_origin": said_by, "state": "current", "rev": 9, "answers": [{"check": "OBS_FX_009", "value": True}]}
             tested = {(c["indicator"], c["for"]): c for c in assess.claims(assess.assess(memory, fw), memory, fw)}["CAS_FX_001", "P-001"]
             self.assertEqual((tested["signals"], tested["stands"]), (signals, stands))  # the test it names settles it, not someone's word
-        del memory["facts"]["F-900"]
+        del memory["recorded_information"]["F-900"]
         off = [dict(row, state="off") if row["check"] == "OBS_FX_009" else row for row in rows]  # where the test it names is not asked,
         self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(off, memory, fw)}["CAS_FX_001", "P-001"]["against"],
                          ["OBS_FX_008"])  # the answer goes against the claim, as that of any test does
@@ -446,10 +447,10 @@ class Deal(unittest.TestCase):
         self.assertEqual([line[4:line.index(":")] for line in lines[:3]], ["Challenged", "Risk signal", "Look again"])
         self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "not tested")  # it rests on the seller's word
         self.assertEqual(assess.view(found.values(), fw)["cash_flow"][0], 1)  # one challenged claim in that pillar: the margin fell
-        memory["facts"]["F-014"].update(source="S-002", said_by="document")  # borne out by a document, with other tests open
+        memory["recorded_information"]["F-014"].update(source="S-002", information_origin="document")  # borne out by a document, with other tests open
         later = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(assess.assess(memory, fw), memory, fw)}
         self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "stands so far")
-        memory["facts"]["F-009"]["state"] = "disputed"  # two documents disagree on a question behind the claim
+        memory["recorded_information"]["F-009"]["state"] = "disputed"  # two documents disagree on a question behind the claim
         later = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(assess.assess(memory, fw), memory, fw)}
         self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "contested")
         for flags, stands in (([], "stands"), (["thin"], "stands so far")):  # it stands when no test is left to strengthen
@@ -466,24 +467,24 @@ class Deal(unittest.TestCase):
                          (False, True))  # a figure made more precise differs in nothing, unless it crosses the reference point of a test
         self.assertFalse(assess.differs(fw["checks"]["OBS_ACTIVITY_001"], ["none", "farm_produce"], ["farm_produce", "none"]))  # nor
         # the same options in another order
-        memory["facts"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
+        memory["recorded_information"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
         self.assertIn("F-005 from S-001 was contradicted by F-008 from S-002. Read again what else rests on S-001: F-007", again())
-        memory["facts"]["F-007"]["rev"] = 9  # the claim is to look at again until its fact from the teaser is sent again
+        memory["recorded_information"]["F-007"]["rev"] = 9  # the claim is to look at again until its fact from the teaser is sent again
         self.assertEqual(again(), [])
         wanted = {(call["check"], call["wanted"]) for call in assess.called_for(rows, memory, fw)}
         self.assertEqual(wanted, {("OBS_INPUT_001", "a link of kind supplies_to"), ("OBS_DEBT_001", "a link of kind lends_to")})
-        memory["subjects"].update({"G-001": {"kind": "group", "name": "Cedar group"}, "P-009": {"kind": "party", "name": "A bank"}})
-        memory["links"]["R-900"] = {"from": "P-001", "type": "member_of", "to": "G-001", "state": "confirmed"}
+        memory["entities"].update({"G-001": {"kind": "group", "name": "Cedar group"}, "P-009": {"kind": "party", "name": "A bank"}})
+        memory["relationships"]["R-900"] = {"from": "P-001", "type": "member_of", "to": "G-001", "state": "confirmed"}
         owes = [{"check": "OBS_DEBT_001", "for": "G-001", "state": "answered", "value": True}]  # the group owes money: a lender is called for
         self.assertEqual(len(assess.called_for(owes, memory, fw)), 1)
-        memory["links"]["R-901"] = {"from": "P-009", "type": "lends_to", "to": "P-001", "state": "confirmed"}  # linked to the company that
+        memory["relationships"]["R-901"] = {"from": "P-009", "type": "lends_to", "to": "P-001", "state": "confirmed"}  # linked to the company that
         self.assertEqual(assess.called_for(owes, memory, fw), [])  # owes the debt, a member of the group: that is the group's lender
-        memory["links"]["R-900"]["state"] = "ended"  # once the company has left the group, its lender is no longer the group's
+        memory["relationships"]["R-900"]["state"] = "ended"  # once the company has left the group, its lender is no longer the group's
         self.assertEqual(len(assess.called_for(owes, memory, fw)), 1)
-        memory["links"]["R-900"]["state"] = "confirmed"
+        memory["relationships"]["R-900"]["state"] = "confirmed"
         same = pages.claim_lines([currency, dict(currency, **{"for": "P-003"})], memory, fw)  # two parties with the same signal: one line
         self.assertIn("- **Risk signal:** Currency risk (Cedar Foods Ltd; Bluegate Supermarkets). The answer goes against", same[0])
-        memory["subjects"]["J-001"]["kind"] = "asset"  # without a project, the spending plan calls for one
+        memory["entities"]["J-001"]["kind"] = "asset"  # without a project, the spending plan calls for one
         self.assertIn(("OBS_CAPEX_PLAN_001", "a project"), {(c["check"], c["wanted"]) for c in assess.called_for(rows, memory, fw)})
 
     def test_the_case_by_the_parts_of_a_memo(self):
@@ -528,7 +529,7 @@ class Deal(unittest.TestCase):
         self.assertIn("- **Currency risk (Cedar Foods Ltd; Bluegate Supermarkets)**, resilience assumption: not tested, with 0 of its 5 tests answered.", out.getvalue())
         run("adjust", deal, self.handed([{"do": "change", "target": "CAS_FX_001", "set": {"statement_type": "necessary_condition", "basis": "observed"}, "reason": "A test."},
                                          {"do": "change", "target": "part:credit", "set": {"title": "Credit risk"}, "reason": "Its name here."}]))
-        run("add", deal, self.handed({"facts": [{"id": "F-007", "answers": [{"check": "OBS_FX_009", "value": False}]}]}))
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-007", "answers": [{"check": "OBS_FX_009", "value": False}]}]}))
         own = run("show", deal, "memo")[1]  # a part can be changed like a stage, and a necessary condition that fails is said first
         self.assertIn("## 2. Credit risk", own)
         self.assertIn("- A necessary condition is challenged: Currency risk (Cedar Foods Ltd). The deal cannot go ahead as specified", own)
@@ -540,7 +541,7 @@ class Deal(unittest.TestCase):
                "applies_to": ["borrower"], "checks": [{"id": "DEAL_MILK_002", "question": "Is the price capped?", "answer": "yes_no",
                                                        "assumption": "The price of milk is capped", "contradicted_by": "no"}]}
         run("adjust", deal, self.handed({"do": "add", "assessment_topic": own, "reason": "A claim of this deal alone."}))
-        run("add", deal, self.handed({"facts": [{"id": "F-012", "add": {"answers": [{"check": "DEAL_MILK_002", "value": False}]}}]}))
+        run("add", deal, self.handed({"recorded_information": [{"id": "F-012", "add": {"answers": [{"check": "DEAL_MILK_002", "value": False}]}}]}))
         own = run("show", deal, "memo")[1]  # a claim of the deal's own has no type and no part: it shows, also among the risks
         self.assertIn("- **Milk price (Cedar Foods Ltd)**: challenged, with 1 of its 1 tests answered.", own.split("In no part of the memo")[1])
         self.assertIn("- Milk price (Cedar Foods Ltd): challenged, in part 5.", own.split("## 2.")[0])
@@ -554,12 +555,12 @@ class Deal(unittest.TestCase):
 
     def test_a_favourable_answer_is_held_against_the_note_of_its_check(self):
         deal = self.copy()
-        said = run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "The three largest customers bring in 45% of revenue.",
+        said = run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "The three largest customers bring in 45% of revenue.",
                                                         "source": "S-002", "answers": [{"check": "OBS_REV_003", "value": False},
                                                                                        {"check": "OBS_COST_007", "value": False}]}]}))[1]
         self.assertIn("Note: OBS_REV_003 is answered in favour. Hold the answer against what its note asks: Half is a guide.", said)
         self.assertNotIn("Note: OBS_COST_007", said)  # an answer against a claim is believed whatever it rests on
-        again = run("add", deal, self.handed({"facts": [{"id": "F-020", "place": "note 5"}]}))[1]  # the same answer, said once
+        again = run("add", deal, self.handed({"recorded_information": [{"id": "F-020", "place": "note 5"}]}))[1]  # the same answer, said once
         self.assertNotIn("is answered in favour", again)
 
     def test_a_mark_that_names_a_replaced_fact_is_reported(self):
@@ -587,7 +588,7 @@ class Deal(unittest.TestCase):
         before = store.revision(self.memory())
         code, said = run("add", self.deal, self.handed({
             "sources": [{"title": "A good source", "kind": "call"}],
-            "facts": [{"about": "P-001", "statement": "A fact without a real source.", "source": "S-999"}]}))
+            "recorded_information": [{"about": "P-001", "statement": "A fact without a real source.", "source": "S-999"}]}))
         self.assertEqual(code, 1)
         self.assertIn("Nothing was recorded", said)
         self.assertEqual(store.revision(self.memory()), before)
@@ -596,14 +597,14 @@ class Deal(unittest.TestCase):
         before = store.revision(self.memory())
         _, said = run("add", self.deal, os.path.join(EXAMPLE, "changes", "1-teaser.json"))
         self.assertIn("Already recorded", said)
-        _, said = run("add", self.deal, self.handed({"subjects": [{"kind": "party", "name": "A trial"}]}), "--try")
+        _, said = run("add", self.deal, self.handed({"entities": [{"kind": "party", "name": "A trial"}]}), "--try")
         self.assertIn("A trial run: nothing was written. It would be recorded as revision", said)
         self.assertEqual(store.revision(self.memory()), before)
 
     def test_the_log_shows_a_change_made_outside_the_tool(self):
         memory = self.memory()
         self.assertEqual(store.verify(memory), [])
-        memory["facts"]["F-008"]["value"] = 9999
+        memory["recorded_information"]["F-008"]["value"] = 9999
         self.assertEqual(len(store.verify(memory)), 1)
 
     def test_the_tool_does_not_write_outside_the_deal_folder(self):
@@ -650,7 +651,7 @@ class Deal(unittest.TestCase):
         run("add", deal, self.handed({"deal": {"avoid": ["cheap loan"]}}))  # a wording the analyst asked to keep out
         self.assertIn("holds a wording to avoid: cheap loan", found("The loan is cheap for a company with revenue of KES 4,060m [F-008].\n")[0])
         self.assertEqual(found("The loan is in euros [F-008]. Milk is cheap.\n"), [])  # the words are not in one sentence
-        run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cash was KES 16,415.23m.", "source": "S-002"}]}))
+        run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cash was KES 16,415.23m.", "source": "S-002"}]}))
         self.assertTrue(found("Cash was KES 16,415m [F-008].\n")[0].endswith("holds. F-020 holds 16,415.23"))  # a figure cut short
         # A figure passes rounded at the precision the page writes, with a scale word on either side. Cut short, it does not.
         self.assertEqual(found("Revenue was about KES 4.1 billion [F-008]. Cash was KES 16.42bn [F-020].\n"), [])
@@ -663,14 +664,14 @@ class Deal(unittest.TestCase):
         self.assertIn("is no page of the wiki and no draft", run("check", deal, "Wiki.html")[1])
         self.assertTrue(found("The fleet counts 13 trucks [F-019].\n")[0].endswith("paragraph holds"))  # 13 only in an ID it cites
         # A page that a text refers to is no figure, and a fact's page backs none.
-        run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cedar owns its trucks.", "source": "S-002", "place": "page 47"}]}))
+        run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cedar owns its trucks.", "source": "S-002", "place": "page 47"}]}))
         self.assertEqual(found("Revenue was KES 4,060m (p. 22), and the debt is on pages 31 to 33 [F-008].\n"), [])
         self.assertTrue(found("Cedar has 47 trucks [F-021].\n")[0].endswith("paragraph holds"))
         # The standard's own figure, such as a reference point, passes beside the check it belongs to.
         self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times: see OBS_DS_003.\n"), [])
         self.assertIn("has 1.2, which no record", found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times.\n")[0])
-        run("add", deal, self.handed({"facts": [{"about": "P-001", "statement": "Cash flow covered debt service 0.9 times in 2025.", "source": "S-002",
-                                                 "said_by": "inference", "answers": [{"check": "OBS_DS_003", "value": 0.9}]}]}))
+        run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cash flow covered debt service 0.9 times in 2025.", "source": "S-002",
+                                                 "information_origin": "inference", "answers": [{"check": "OBS_DS_003", "value": 0.9}]}]}))
         self.assertIn("has 1.2, which no record", found("The cover was 1.2 times [F-022].\n")[0])  # not beside a fact that answers it:
         self.assertEqual(found("The cover was 0.9 times, against the 1.2 of OBS_DS_003 [F-022].\n"), [])  # a wrong figure could hide there
         self.assertEqual(found("The table is on page 1,204, and the plan is for pages 3 to 5 [F-008].\n"), [])  # a page with a separator
@@ -727,14 +728,14 @@ class Deal(unittest.TestCase):
                           "parties/cedar-foods-ltd.md", "sources.md", "timeline.md"])
         self.assertIn("- S-002 Annual report 2025: audited_annual_report, 2026-03-28, read: part, facts: 4. [Original](",
                       data["pages"]["sources.md"])
-        self.assertEqual((data["facts"]["F-008"]["value"], data["sources"]["S-002"]["where"]),
+        self.assertEqual((data["recorded_information"]["F-008"]["value"], data["sources"]["S-002"]["where"]),
                          (4060, "Client folder/Cedar Foods annual report 2025 extract.md"))
-        self.assertNotIn("F-005", data["facts"])  # a fact that was replaced is in the view only where a page cites it
+        self.assertNotIn("F-005", data["recorded_information"])  # a fact that was replaced is in the view only where a page cites it
 
     def test_the_timeline_lists_the_log_newest_first(self):
         timeline = files.read(self.deal, "Internal/wiki/timeline.md")
         self.assertLess(timeline.index("**Revision 5**"), timeline.index("**Revision 4**, "))
-        self.assertIn("Notes of the call with the CFO on 12 November (1 source, 8 facts", timeline)
+        self.assertIn("Notes of the call with the CFO on 12 November (1 source, 8 entries", timeline)
         deal = self.copy()
         with open(os.path.join(deal, "Internal", "wiki", "timeline.md"), "a", encoding="utf-8") as f:
             f.write("\nRevenue was KES 9,999m in 2025.\n")  # the tool's page: not read by check, nor counted as written
@@ -770,6 +771,120 @@ class Deal(unittest.TestCase):
         sheet = "\n".join(assess.sheet(self.memory(), framework.effective(self.deal)))
         self.assertIn("| Revenue, last financial year | CIP | 4060 KES m | 2025-12-31 | F-008 | S-002 |", sheet)
         self.assertIn("| Sector code | CIP | **missing** |", sheet)
+
+
+def old_names(item, where="framework"):
+    """A framework under the names of an earlier version: the inverse of framework.renamed."""
+    if isinstance(item, list):
+        return [old_names(one, where) for one in item]
+    if not isinstance(item, dict):
+        return item
+    names = {now: was for was, now in framework.RENAMED.get(where, {}).items()}
+    values = {now: was for was, now in framework.RENAMED["values"].items()}
+    found = {}
+    for key, value in item.items():
+        inside = framework.INSIDE.get(key)
+        value = values.get(value, value) if key in framework.VALUED else value
+        found[names.get(key, key)] = old_names(value, inside) if inside and where not in ("leads_to", "calls_for") else value
+    if where == "area" and found["id"] == "relationships":
+        found.update(id="links", title="Links")
+    return found
+
+
+class Format1(unittest.TestCase):
+    """A deal folder made by version 0.13 of the tool, with the record in format 1 and the framework under its old names."""
+    FIXTURE = os.path.join(ROOT, "tests", "fixtures", "format-1")
+
+    def setUp(self):
+        self.deal = os.path.join(tempfile.mkdtemp(), "deal")
+        self.addCleanup(shutil.rmtree, os.path.dirname(self.deal))
+        os.makedirs(os.path.join(self.deal, "Internal", "record"))
+        for name in ("record.json", "deal.json", "institution.json"):
+            shutil.copy(os.path.join(self.FIXTURE, name), os.path.join(self.deal, "Internal", "record", name))
+        files.write_json(self.deal, files.BASE, dict(old_names(files.packaged_framework()), version="5.1.0"))
+        files.WRITTEN.clear()
+
+    def text(self):
+        return files.read(self.deal, files.MEMORY)
+
+    def test_the_mapping_goes_both_ways(self):
+        fw = files.packaged_framework()
+        self.assertEqual(framework.renamed(dict(old_names(fw), version=fw["version"])), fw)
+        self.assertEqual(framework.renamed(fw), fw)  # what has the new names already comes back the same
+
+    def test_a_folder_of_format_1_is_refused_until_upgrade(self):
+        for command in (("status",), ("show", "log"), ("check",), ("pages",)):
+            self.assertEqual(run(command[0], self.deal, *command[1:])[1], "Refused: This deal folder was made by an earlier version "
+                             "of the tool. Run: upgrade <folder>\n")
+        self.assertIn("Run: upgrade <folder>", run("doctor", self.deal)[1])
+
+    def test_upgrade_takes_the_record_to_format_2(self):
+        before = json.loads(self.text())
+        said = run("upgrade", self.deal)[1]
+        self.assertIn("The record is now format 2. The record as it was is kept in Internal/record/record.format-1.json.", said)
+        memory = files.read_json(self.deal, files.MEMORY)
+        self.assertEqual(list(memory), ["format", "deal", "sources", "recorded_information", "entities", "relationships",
+                                        "decisions", "questions", "log"])
+        for was, now in (("facts", "recorded_information"), ("subjects", "entities"), ("links", "relationships"),
+                         ("sources", "sources"), ("decisions", "decisions"), ("questions", "questions")):
+            self.assertEqual(list(memory[now]), list(before[was]))  # every ID kept
+        self.assertEqual([fact.get("information_origin") for fact in memory["recorded_information"].values()],
+                         [fact.get("said_by") for fact in before["facts"].values()])
+        self.assertFalse(any("said_by" in fact for fact in memory["recorded_information"].values()))
+        self.assertEqual((memory["format"], memory["deal"]["framework"]), (2, files.packaged_framework()["version"]))
+        self.assertEqual(memory["log"][:len(before["log"])], before["log"])  # the history is kept as it was
+        self.assertEqual(store.verify(memory), [])
+        entry = memory["log"][len(before["log"])]
+        self.assertEqual(entry["by"], "tool")
+        self.assertTrue(entry["note"].startswith("Record migrated from format 1 to format 2: facts to recorded_information"))
+        self.assertTrue(entry["note"].endswith(f"Fingerprint of the format 1 record: {before['log'][-1]['state']}."))
+        with open(os.path.join(self.FIXTURE, "record.json"), encoding="utf-8") as f:
+            self.assertEqual(files.read(self.deal, files.OLD_FORMAT), f.read())  # the record as it was, beside the new one
+        institution = files.read_json(self.deal, files.INSTITUTION)
+        self.assertEqual((institution["scope"], institution["adjustments"][-1]["target"], institution["memo"]["parts"][0]["assessment_topic_ids"]),
+                         ("institution", "relationship:guarantees", ["CAS_FX_001", "CAS_COST_001"]))
+        added = files.read_json(self.deal, files.DEAL_ADJUSTMENTS)["adjustments"][-1]["check"]
+        self.assertEqual(added["contradicted_by"], "no")
+        self.assertIn(STATUS_AFTER_ADJUST, run("status", self.deal)[1])  # the counts of the folder before the change
+        run("pages", self.deal)  # the fixture holds no documents: check finds nothing else
+        self.assertEqual(run("check", self.deal)[1], "- The documents are not in this copy of the folder, so files were not checked, "
+                                                     "and a quotation only where its text is here.\n")
+
+    def test_upgrade_twice_changes_nothing_the_second_time(self):
+        run("upgrade", self.deal)
+        record, institution = self.text(), files.read(self.deal, files.INSTITUTION)
+        said = run("upgrade", self.deal)[1]
+        self.assertNotIn("format 2", said)
+        self.assertEqual((self.text(), files.read(self.deal, files.INSTITUTION)), (record, institution))
+
+    def test_a_record_that_cannot_be_mapped_is_refused_and_left_as_it_was(self):
+        memory = json.loads(self.text())
+        memory["facts"]["F-001"]["spoken_by"] = "client"  # a field that neither format knows
+        files.write_json(self.deal, files.MEMORY, memory)
+        before = self.text()
+        said = run("upgrade", self.deal)[1]
+        self.assertIn("facts F-001: a field that no format knows: 'spoken_by'", said)
+        self.assertEqual(self.text(), before)
+        self.assertIsNone(files.read(self.deal, files.OLD_FORMAT))
+        memory["facts"]["F-001"]["information_origin"] = memory["facts"]["F-001"].pop("spoken_by")  # and one with both names
+        files.write_json(self.deal, files.MEMORY, memory)
+        self.assertIn("facts F-001: has both said_by and information_origin", run("upgrade", self.deal)[1])
+
+    def test_a_set_of_changes_with_the_old_names_is_refused(self):
+        run("upgrade", self.deal)
+        change = os.path.join(self.deal, "handed.json")
+        with open(change, "w", encoding="utf-8") as f:
+            json.dump({"facts": [{"about": "P-001", "statement": "A.", "source": "S-001", "said_by": "client"}],
+                       "defaults": {"subjects": {}}}, f)
+        code, said = run("add", self.deal, change)
+        self.assertEqual((code, said), (1, "Refused: Nothing was recorded.\nfacts is now recorded_information\n"
+                                           "said_by is now information_origin\nsubjects is now entities\n"))
+
+    def test_an_institution_file_with_the_old_names_is_converted_on_the_way_in(self):
+        deal = os.path.join(os.path.dirname(self.deal), "new")
+        said = run("start", deal, "--name", "New", "--institution", os.path.join(self.FIXTURE, "institution.json"))[1]
+        self.assertIn("The institution's adjustments used the names of an earlier version, and were taken to the names this version uses.", said)
+        self.assertEqual(files.read_json(deal, files.INSTITUTION)["scope"], "institution")
 
 
 if __name__ == "__main__":

@@ -16,10 +16,14 @@ PAGE = re.compile(r"\f|^=+[^=\n]*\bpage\s+(\d+)\b[^=\n]*=+[ \t]*$", re.I | re.M)
 
 
 def older(deal):
-    """A line for a folder that keeps its record or its standard where an earlier version of the tool put it."""
-    for path, old, what in ((files.MEMORY, files.OLD_MEMORY, "record"), (files.BASE, f"{files.OLD_STANDARD}/base.json", "standard")):
+    """A line for a folder that keeps its record or its framework where an earlier version of the tool put it, or keeps
+    them under the names of an earlier version."""
+    for path, old, what in ((files.MEMORY, files.OLD_MEMORY, "record"), (files.BASE, f"{files.OLD_STANDARD}/base.json", "framework")):
         if files.read(deal, path) is None and files.read(deal, old) is not None:
             return f"{deal} keeps its {what} where an earlier version of the tool put it. Move it with: upgrade <folder>"
+    memory, base = files.read_json(deal, files.MEMORY), files.read_json(deal, files.BASE)
+    if (memory is not None and memory.get("format") != store.FORMAT) or (base is not None and "assessment_topics" not in base):
+        return "This deal folder was made by an earlier version of the tool. Run: upgrade <folder>"
     return None
 
 
@@ -48,7 +52,11 @@ def start(args):
         files.make_folder(args.deal, f"Internal/{name}")
     files.write_json(args.deal, files.BASE, fw)
     if args.institution:
-        files.write_json(args.deal, files.INSTITUTION, files.read_input(args.institution))
+        given = files.read_input(args.institution)
+        institution = framework.renamed(given, "adjustments")
+        files.write_json(args.deal, files.INSTITUTION, institution)
+        if institution != given:
+            print("The institution's adjustments used the names of an earlier version, and were taken to the names this version uses.")
     files.write_json(args.deal, files.MANIFEST, {"documents": []})
     files.write_json(args.deal, files.MEMORY, store.new(args.name, args.stage, fw["version"]))
     print(f"Started {args.name} at stage {args.stage}, with standard {fw['version']}.")
@@ -67,13 +75,13 @@ def structure(memory, fw, scope=None):
     held = assess.roles(memory, fw)
     shown_as = {kind["id"]: f", {kind['shown_as']}" for kind in fw["entity_kinds"] if "shown_as" in kind}
     print("\n## Structure")
-    ended = [rid for table in ("subjects", "links") for rid, entry in memory[table].items() if entry.get("state") == "ended"]
+    ended = [rid for table in ("entities", "relationships") for rid, entry in memory[table].items() if entry.get("state") == "ended"]
     for sid, subject in store.live(memory).items():
         if scope is None or sid in scope:
             short = f" ({subject['short']})" if subject.get("short") else ""
             print(f"- {sid} {subject.get('name') or 'not yet named'}{short}: {subject['kind']}{shown_as.get(subject['kind'], '')}"
                   + "".join(f", {role}" for role in sorted(held.get(sid, ()))))
-    for lid, link in memory["links"].items():
+    for lid, link in memory["relationships"].items():
         if (scope is None or lid in scope) and lid not in ended:
             towards = " or ".join(framework.find(fw, "relationship:" + link["type"]).get("counts_for", []))
             why = "one of its ends has ended" if {link["from"], link["to"]} & set(ended) else f"it does not point at a {towards}"
@@ -91,7 +99,7 @@ def marked_lines(rows, memory, fw):
     for row in sorted(rows, key=lambda row: pages.ORDER.index(row["state"])):
         if fw["checks"][row["check"]].get("matters"):
             found.setdefault(row["check"], {}).setdefault(row["state"], []).append(  # a link by its ID, to keep the line short
-                row["for"] if row["for"] in memory["links"] else pages.name_of(row["for"], memory))
+                row["for"] if row["for"] in memory["relationships"] else pages.name_of(row["for"], memory))
     lines = []
     for cid, states in found.items():
         whom = "; ".join(f"{state} for {', '.join(names[:3])}" + f" and {len(names) - 3} more" * (len(names) > 3)
@@ -108,10 +116,10 @@ def status(args):
         rows = [row for row in rows if fw["by_id"][row["indicator"]]["assessment_area"] == args.about]
         scope = {row["for"] for row in rows}
     elif args.about:  # only what concerns one subject or link, and for a subject the links that touch it
-        if args.about != store.DEAL and store.table_of(memory, args.about) not in ("subjects", "links"):
+        if args.about != store.DEAL and store.table_of(memory, args.about) not in ("entities", "relationships"):
             raise Refused(f"--for takes the ID of a subject or a link, {store.DEAL} or a pillar "
                           f"({', '.join(pillar['id'] for pillar in fw['assessment_areas'])}), and {args.about!r} is none of them")
-        scope = {args.about} | {lid for lid, link in memory["links"].items() if args.about in (link["from"], link["to"])}
+        scope = {args.about} | {lid for lid, link in memory["relationships"].items() if args.about in (link["from"], link["to"])}
         rows = [row for row in rows if row["for"] in scope]
     listed = files.read_json(args.deal, files.MANIFEST, {"documents": []})["documents"]
     todo = assess.next_list(memory, fw, rows, in_folder={doc["slot"] for doc in listed}, scope=scope)
@@ -121,14 +129,14 @@ def status(args):
                           "claims": found, "next": todo}, indent=1, ensure_ascii=False))
         return
     deal, titles = memory["deal"], fw["stage_titles"]
-    print(f"# {deal['name']}: stage {titles[deal['stage']]}, revision {store.revision(memory)}, standard {deal['standard']}")
+    print(f"# {deal['name']}: stage {titles[deal['stage']]}, revision {store.revision(memory)}, standard {deal['framework']}")
     if scope is None:
         print("\nThe record holds: " + ", ".join(f"{table} {len(memory[table])}" for table in store.TABLES) + ".")
         if deal.get("avoid"):
             print("Wordings to avoid: " + "; ".join(deal["avoid"]) + ".")
-        bare = sum(fact["state"] != "outdated" and fact.get("said_by") != "inference"
+        bare = sum(fact["state"] != "outdated" and fact.get("information_origin") != "inference"
                    and not (fact.get("quote") or fact.get("nothing_found"))  # a search that found nothing has no words to quote
-                   and bool(memory["sources"][fact["source"]].get("where")) for fact in memory["facts"].values())
+                   and bool(memory["sources"][fact["source"]].get("where")) for fact in memory["recorded_information"].values())
         if bare:
             print(f"Facts from a document that carry no quotation: {bare}.")
         loose = sum(map(len, uncited(args.deal, memory).values()))
@@ -151,7 +159,7 @@ def status(args):
     waits = [row for row in rows if row["state"] == "waiting"]
     if waits:  # a check that waits needs no work now
         others = [row["for"] for row in waits if not fw["checks"][row["check"]].get("is_mitigation_check")]
-        seats = sum(sid in memory["subjects"] and not memory["subjects"][sid].get("name") for sid in others)
+        seats = sum(sid in memory["entities"] and not memory["entities"][sid].get("name") for sid in others)
         mitigants = len(waits) - len(others)
         parts = [(mitigants, f"mitigant{'s' * (mitigants != 1)}, asked only if a signal or a test goes against its assumption"),
                  (seats, "for a party that is not yet named"), (len(others) - seats, "for an earlier answer")]
@@ -256,7 +264,7 @@ def uncited(deal, memory):
     """The current facts that no page of the wiki cites, by source. A citation in a draft, or in a part the tool writes, does not count."""
     cited = set(pages.ID.findall(" ".join(map(pages.own_text, pages.all_pages(deal).values()))))
     found = {}
-    for fid, fact in memory["facts"].items():
+    for fid, fact in memory["recorded_information"].items():
         if fact["state"] == "current" and fid not in cited:
             words = fact.get("label") or " ".join(fact["statement"].split()[:8]) + " ..." * (len(fact["statement"].split()) > 8)
             found.setdefault(fact["source"], []).append(f"- {fid}: {words}")
@@ -335,7 +343,7 @@ def show_memo(memory, fw, rows, only):
         for cid in cids:
             check, row = fw["checks"][cid], by_key.get((cid, who), {})
             text, unit = check.get("assumption", check["question"]), check.get("unit", "")
-            unit = memory["facts"][row["facts"][0]].get("unit", "") if unit == "currency" and row.get("facts") else unit  # an amount: as its fact gives it
+            unit = memory["recorded_information"][row["facts"][0]].get("unit", "") if unit == "currency" and row.get("facts") else unit  # an amount: as its fact gives it
             value = f"{':' * (text[-1] != '?')} {pages.shown(row.get('value'))} {unit}".rstrip() * (check["answer"] == "number" and "value" in row)
             how = f" ({'own word' if row.get('own_word') else row.get('evidence')})" * (strength and "facts" in row)
             said.append(f"{text}{value} [{', '.join([cid, *row.get('facts', [])])}]{how}")
@@ -398,16 +406,16 @@ def fact_lines(memory, terms, dated=False):
     """One line per fact that is current or disputed. With IDs or words: every fact whose line holds one of them, such as
     the facts about a subject, from a source or in answer to a check, a fact named by its ID, or the facts with a word.
     Dated: only the current or disputed facts that have a date, in the order of that date, each line led by it."""
-    lines, ids = [], {term.upper() for term in terms} & set(memory["facts"])  # a fact named by its ID: that fact, in full
+    lines, ids = [], {term.upper() for term in terms} & set(memory["recorded_information"])  # a fact named by its ID: that fact, in full
     words = [term for term in terms if term.upper() not in ids]
-    for fid, fact in sorted(memory["facts"].items(), key=lambda item: str(item[1].get("as_of"))) if dated else memory["facts"].items():
+    for fid, fact in sorted(memory["recorded_information"].items(), key=lambda item: str(item[1].get("as_of"))) if dated else memory["recorded_information"].items():
         if dated and (not fact.get("as_of") or fact["state"] == "outdated"):
             continue
         state = "" if fact["state"] == "current" else f" ({fact['state']})"
         value = f" {fact.get('label', 'Value')}: {fact.get('value')} {fact.get('unit', '')}".rstrip() + "."
         answers = ", ".join(f"{answer['check']}: {pages.shown(answer['value'])[:None if fid in ids else 60]}"
                             for answer in fact.get("answers", []))
-        where = [fact["source"], fact.get("place"), not dated and fact.get("as_of") and f"as of {fact['as_of']}", fact.get("said_by"),
+        where = [fact["source"], fact.get("place"), not dated and fact.get("as_of") and f"as of {fact['as_of']}", fact.get("information_origin"),
                  answers and f"answers {answers}", fid in ids and fact.get("quote") and f'quote: "{fact["quote"]}"']
         line = (f"- {fid}{state} about {fact['about']}: {fact['statement']}{value if 'value' in fact else ''} "
                 f"({'; '.join(filter(None, where))})")
@@ -498,13 +506,13 @@ def show(args):
         show_text(args.deal, memory, args.what[1:])
     elif args.what[0] == "dated":  # for the page of the history
         print("\n".join(fact_lines(memory, args.what[1:], dated=True)) or "Nothing found.")
-    elif args.what[0] == "facts" or (len(args.what) > 1 and all(term.upper() in memory["facts"] for term in args.what)):
+    elif args.what[0] == "facts" or (len(args.what) > 1 and all(term.upper() in memory["recorded_information"] for term in args.what)):
         print("\n".join(fact_lines(memory, args.what[args.what[0] == "facts":])) or "Nothing found.")
-        outdated = sum(fact["state"] == "outdated" for fact in memory["facts"].values())
+        outdated = sum(fact["state"] == "outdated" for fact in memory["recorded_information"].values())
         if outdated and len(args.what) == 1:
             print(f"\nOutdated facts not listed: {outdated}. Name one, or a word it holds, to see it.")
     elif what == "sample":  # ten facts that are not inferences, spread over the record, to compare with the place each names
-        taken = [fid for fid, fact in memory["facts"].items() if fact["state"] == "current" and fact.get("said_by") != "inference"]
+        taken = [fid for fid, fact in memory["recorded_information"].items() if fact["state"] == "current" and fact.get("information_origin") != "inference"]
         some = min(10, len(taken))  # another ten after each change to the record
         picked = [taken[(store.revision(memory) + i * len(taken) // some) % len(taken)] for i in range(some)]
         print("\n".join(fact_lines(memory, picked) if picked else []) or "Nothing found.")
@@ -602,7 +610,7 @@ def quote_problems(deal, memory, only=None):
     """Quotations that are not in the text of their source: its extract, or its original where that is a text file. And
     quotations that the text has on another page than the place of their fact names."""
     found, texts, paged = [], {}, {}
-    for fid, fact in memory["facts"].items():
+    for fid, fact in memory["recorded_information"].items():
         sid, source = fact["source"], memory["sources"][fact["source"]]
         if not fact.get("quote") or fact["state"] == "outdated" or (only is not None and fid not in only):
             continue
@@ -632,7 +640,7 @@ def copied_quotes(deal, memory):
     """Facts whose quotation is found only in the lines an assistant wrote out from a scan, between "[read from the page]"
     and "[end]": it was compared with that transcription, not with the document."""
     found, texts = [], {}
-    for fid, fact in memory["facts"].items():
+    for fid, fact in memory["recorded_information"].items():
         sid = fact["source"]
         if not fact.get("quote") or fact["state"] == "outdated":
             continue
@@ -665,12 +673,12 @@ def check(args):
     still = {(row["check"], row["for"]) for row in assess.assess(memory, fw) if row["state"] == "open"}  # a note shows while its check is open
     notes = {cid: {"note": " ".join([*(text for target, text in check.get("missing", {}).items() if (cid, target) in still),
                                      str(check.get("matters") or "")])} for cid, check in fw["checks"].items()}
-    for records, keys in ((memory["facts"], ["statement"]), (memory["decisions"], ["decision", "reason"]), (memory["links"], ["why"]),
-                          (memory["subjects"], ["note"]), (memory["questions"], ["note"]), (notes, ["note"])):  # notes: on what is missing or matters
+    for records, keys in ((memory["recorded_information"], ["statement"]), (memory["decisions"], ["decision", "reason"]), (memory["relationships"], ["why"]),
+                          (memory["entities"], ["note"]), (memory["questions"], ["note"]), (notes, ["note"])):  # notes: on what is missing or matters
         for rid, record in records.items():  # still in use, and names a fact that was replaced
             text = " ".join(str(record.get(key, "")) for key in keys)
             found += [f"{rid}: names {fid}, which is outdated (replaced by {fact.get('replaced_by')})"
-                      for fid, fact in memory["facts"].items() if fact["state"] == "outdated" and fact.get("replaced_by") != rid
+                      for fid, fact in memory["recorded_information"].items() if fact["state"] == "outdated" and fact.get("replaced_by") != rid
                       and record.get("state") not in ("outdated", "ended") and re.search(rf"\b{fid}\b", text)]
     print("\n".join(f"- {line}" for line in found) or "No problems found.")
 
@@ -681,7 +689,7 @@ def adjust(args):
     items = items if isinstance(items, list) else [items]
     if not items or not all(isinstance(item, dict) for item in items):
         raise Refused("an adjustment is a JSON object, or a list of them")
-    named = [store.DEAL, *memory["subjects"], *memory["links"]]  # what a note on what is missing can be for
+    named = [store.DEAL, *memory["entities"], *memory["relationships"]]  # what a note on what is missing can be for
     if any(item.get("do") == "note" and item.get("for") not in named for item in items):
         raise Refused("a note names in 'for' the subject or the link the check is asked of, or DEAL: the standard was not changed")
     stamp = {"date": datetime.date.today().isoformat(), "rev": store.revision(memory), "stage": memory["deal"]["stage"]}
@@ -772,34 +780,65 @@ def reshelve(deal):
         print("Moved the pages of the wiki to the shelves this version uses, and repointed the links between them.")
 
 
-def upgrade(args):
-    """Put the standard that comes with the tool into the deal folder, say which answers it leaves without a check
-    and which checks are new, gone or changed, and write the pages again.
-    A record that an earlier version of the tool kept elsewhere is first moved to its place."""
-    if files.read(args.deal, files.MEMORY) is None and files.read(args.deal, files.OLD_MEMORY) is not None:
-        files.move(args.deal, files.OLD_MEMORY, files.MEMORY)
+def migrate(deal):
+    """Bring a folder of an earlier version to this one: its record, framework and adjustments where this version keeps
+    them, and under the names it uses. A record of format 1 is checked first: what cannot be mapped is refused before
+    anything is written. Returns the record, and the framework the deal used, under the names of this version."""
+    text = files.read(deal, files.MEMORY) or files.read(deal, files.OLD_MEMORY)
+    memory = json.loads(text) if text else None
+    earlier = memory is not None and memory.get("format", 1) != store.FORMAT
+    if earlier:
+        memory, note = store.migrated(memory)  # refuses before anything is written
+        kept = files.read(deal, files.OLD_FORMAT)
+        if kept not in (None, text):
+            raise Refused(f"{files.OLD_FORMAT} is there already and holds another record. Nothing was written: move it aside first")
+        if files.read(deal, files.BASE) is None and files.read(deal, f"{files.OLD_STANDARD}/base.json") is None:
+            raise Refused(f"{deal} holds no {files.BASE}. Bring it in, then run upgrade again. Nothing was written")
+    if files.read(deal, files.MEMORY) is None and files.read(deal, files.OLD_MEMORY) is not None:
+        files.move(deal, files.OLD_MEMORY, files.MEMORY)
         print(f"Moved the record to {files.MEMORY}. It was in {files.OLD_MEMORY}.")
-    moved = [path for path in (files.BASE, files.INSTITUTION, files.DEAL_ADJUSTMENTS) if files.read(args.deal, path) is None
-             and files.read(args.deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}") is not None]
-    for path in moved:  # the standard, beside the record
-        files.move(args.deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}", path)
+    moved = [path for path in (files.BASE, files.INSTITUTION, files.DEAL_ADJUSTMENTS) if files.read(deal, path) is None
+             and files.read(deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}") is not None]
+    for path in moved:  # the framework, beside the record
+        files.move(deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}", path)
     if moved:
-        left = files.listing(args.deal, files.OLD_STANDARD)
+        left = files.listing(deal, files.OLD_STANDARD)
         print(f"Moved {', '.join(path.split('/')[-1] for path in moved)} to Internal/record. They were in {files.OLD_STANDARD}, which "
               + (f"still holds {', '.join(left)}." if left else "is empty now. The tool deletes nothing: remove that folder yourself."))
-    reshelve(args.deal)
-    memory, was = load(args.deal)
-    new, old = files.packaged_framework(), memory["deal"]["standard"]
+    reshelve(deal)
+    if earlier:
+        if kept is None:
+            files.write(deal, files.OLD_FORMAT, text)  # the record as it was, byte for byte
+        store.record(memory, "tool", note)
+        files.write_json(deal, files.MEMORY, memory)
+        print(f"The record is now format {store.FORMAT}. The record as it was is kept in {files.OLD_FORMAT}.")
+    for path in (files.INSTITUTION, files.DEAL_ADJUSTMENTS):
+        given = files.read_json(deal, path)
+        if given is not None and framework.renamed(given, "adjustments") != given:
+            files.write_json(deal, path, framework.renamed(given, "adjustments"))
+            print(f"Took {path} to the names this version uses.")
+    base = files.read_json(deal, files.BASE)
+    if memory is None or older(deal) and "assessment_topics" in (base or {}):
+        return load(deal)  # says what is wrong
+    return memory, framework.effective(deal, stored={files.BASE: framework.renamed(base)} if base else None)
+
+
+def upgrade(args):
+    """Put the framework that comes with the tool into the deal folder, say which answers it leaves without a check
+    and which checks are new, gone or changed, and write the pages again. A folder of an earlier version is first
+    brought to this one."""
+    memory, was = migrate(args.deal)
+    new, old = files.packaged_framework(), memory["deal"]["framework"]
     if files.read_json(args.deal, files.BASE) == new:
         print(f"The deal already uses the standard that comes with the tool: {old}.")
         refresh(args)
         return
     files.write_json(args.deal, files.BASE, new)
-    fw = framework.effective(args.deal)  # with the layers of the institution and the deal on top
+    fw = framework.effective(args.deal)  # with the adjustments of the institution and the deal on top
     store.note_outside_change(memory)
-    memory["deal"]["standard"] = new["version"]
-    names, before = new.get("renamed", {}), {store.DEAL: {"standard": old}}
-    for table, key in (("sources", "kind"), ("facts", "said_by"), ("decisions", "by"), ("decisions", "owner")):  # where such a name is
+    memory["deal"]["framework"] = new["version"]
+    names, before = new.get("renamed", {}), {store.DEAL: {"framework": old}}
+    for table, key in (("sources", "kind"), ("recorded_information", "information_origin"), ("decisions", "by"), ("decisions", "owner")):  # where such a name is
         for rid, record in memory[table].items():
             if record.get(key) in names:
                 before.setdefault(rid, {})[key], record[key] = record[key], names[record[key]]
@@ -809,7 +848,7 @@ def upgrade(args):
     if len(before) > 1:
         print(f"Records taken to the names the standard now uses ({', '.join(was + ' to ' + now for was, now in names.items())}): "
               f"{len(before) - 1}.")
-    gone = [f"{fid}: {answer['check']}" for fid, fact in memory["facts"].items() if fact["state"] != "outdated"
+    gone = [f"{fid}: {answer['check']}" for fid, fact in memory["recorded_information"].items() if fact["state"] != "outdated"
             for answer in fact.get("answers", []) if answer["check"] not in fw["checks"]]
     print("Answers that name a check that no longer exists. They stay in the facts and no longer count:\n- "
           + "\n- ".join(gone) if gone else "Every recorded answer still names a check of the standard.")
@@ -828,7 +867,7 @@ def upgrade(args):
         if ids:  # with the indicator of each, where the check that took the place of a removed one is found
             print(f"{title}: " + (f"{len(ids)} checks. `show <check>` has each." if len(ids) > 40 else ", ".join(
                 f"{cid} ({(now.get(cid) or was[cid])['assessment_topic_id']}{differs(cid)})" for cid in sorted(ids)) + "."))
-    answered = {answer["check"] for fact in memory["facts"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])}
+    answered = {answer["check"] for fact in memory["recorded_information"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])}
     again = sorted(cid for cid in answered & now.keys() & was.keys() if asked(now[cid]) != asked(was[cid]))
     if again:  # an answer given under the earlier wording of a note may no longer fit it
         print(f"The deal holds answers to these changed checks. Read each again with show: {', '.join(again)}.")
@@ -855,7 +894,7 @@ def doctor(args):
             return
         framework.effective(args.deal)  # refuses a folder whose standard is not there
         print(f"Deal {memory['deal']['name']}: revision {store.revision(memory)}, standard {memory['deal']['standard']}.")
-        if memory["deal"]["standard"] != packaged:
+        if memory["deal"]["framework"] != packaged:
             print("Note: the deal uses another version of the standard than this tool carries. `upgrade` brings it in line.")
         files.write(args.deal, "Internal/record/doctor.txt", f"Checked on {datetime.date.today().isoformat()}\n")
         print("Writing to the deal folder works.")

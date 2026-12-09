@@ -28,6 +28,7 @@ ID = re.compile(r"\b[A-Z]-\d{3,}\b")
 NUMBER = re.compile(r"(\d[\d,.]*\d|\d)((?:\s?(?:thousand|million|billion|trillion|mn|bn|tn)|k|m)\b)?", re.I)  # k and m only against it
 SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12, "tn": 1e12}
 ROUND = str.maketrans("[]", "()")  # square brackets in a title would end the link that carries it
+NOUNS = {"recorded_information": ("entry", "entries"), "entities": ("entity", "entities")}  # one record of a table, and several
 STALE = ("outdated", "disputed", "replaced")  # the states of a record that something newer took the place of
 # One of those words and a colon, at the start of a paragraph, of a sentence or of a bracket. What follows may cite a
 # record in that state: "Disputed:" a disputed one, "Outdated:" or "Replaced:" one that something newer took the place of.
@@ -124,13 +125,13 @@ def decoded(link):
 def name_of(rid, memory):
     if rid == DEAL:
         return "the opportunity"
-    if rid in memory["subjects"]:  # the short name, where it has one. Identity is not a name: two that share one show their IDs,
-        subject = memory["subjects"][rid]  # also where one of them has ended
+    if rid in memory["entities"]:  # the short name, where it has one. Identity is not a name: two that share one show their IDs,
+        subject = memory["entities"][rid]  # also where one of them has ended
         name = subject.get("short") or subject.get("name")
-        twice = sum(name == (other.get("short") or other.get("name")) for other in memory["subjects"].values()) > 1
+        twice = sum(name == (other.get("short") or other.get("name")) for other in memory["entities"].values()) > 1
         return (f"{name} ({rid})" if name and twice else name) or f"the {subject['kind']} not yet named ({rid})"
-    if rid in memory["links"]:
-        link = memory["links"][rid]
+    if rid in memory["relationships"]:
+        link = memory["relationships"][rid]
         return f"{name_of(link['from'], memory)} {link['type']} {name_of(link['to'], memory)}"
     return rid
 
@@ -221,8 +222,8 @@ def claim_lines(found, memory, fw):
 
 def linked(rid, memory, where, here):
     """The name of the deal, a subject or a link. Each name is a relative link to its page, where it has another page."""
-    if rid in memory["links"]:
-        link = memory["links"][rid]
+    if rid in memory["relationships"]:
+        link = memory["relationships"][rid]
         return (f"{linked(link['from'], memory, where, here)} {link['type'].replace('_', ' ')} "
                 f"{linked(link['to'], memory, where, here)}")
     name = name_of(rid, memory)
@@ -231,8 +232,8 @@ def linked(rid, memory, where, here):
 
 def described(sid, memory, fw, held):
     """The kind of a subject and the roles it holds, or that it has ended."""
-    kind = next(kind for kind in fw["entity_kinds"] if kind["id"] == memory["subjects"][sid]["kind"])
-    ended = ["ended"] if memory["subjects"][sid].get("state") == "ended" else []
+    kind = next(kind for kind in fw["entity_kinds"] if kind["id"] == memory["entities"][sid]["kind"])
+    ended = ["ended"] if memory["entities"][sid].get("state") == "ended" else []
     return ", ".join([kind["id"], *filter(None, [kind.get("shown_as")]), *sorted(held.get(sid, ())), *ended]).replace("_", " ")
 
 
@@ -264,14 +265,14 @@ def about_line(ids, found, memory, fw, name):
             stands = ", ".join(f"{claim['stands']} for {name(claim['for'])}" for claim in found if claim["indicator"] == rid)
             named.append(f"{fw['by_id'][rid]['title']} ({rid}): {stands or 'not asked yet'}")
         else:
-            known = rid == DEAL or table_of(memory, rid) in ("subjects", "links")
+            known = rid == DEAL or table_of(memory, rid) in ("entities", "relationships")
             named.append(name(rid) if known else f"{rid}, which the record does not hold")
     return [f"- **About:** {'; '.join(named)}."] if named else []
 
 
 def brief(ids, memory, here):
     """Whether a page gets one line that names what it is about and no more: by its shelf, or because it is not about subjects."""
-    return here.split("/")[0] in BRIEF or not all(rid == DEAL or rid in memory["subjects"] for rid in ids)
+    return here.split("/")[0] in BRIEF or not all(rid == DEAL or rid in memory["entities"] for rid in ids)
 
 
 def glance(ids, memory, fw, rows, held, where, here):
@@ -285,12 +286,12 @@ def glance(ids, memory, fw, rows, held, where, here):
     if brief(ids, memory, here):
         return about_line(ids, found, memory, fw, name)
     for rid in ids:
-        near = [(lid, link) for lid, link in memory["links"].items()
+        near = [(lid, link) for lid, link in memory["relationships"].items()
                 if rid in (DEAL, link["from"], link["to"]) and holds_still(link, memory)]
         mine = [claim for claim in found if rid == DEAL or claim["for"] in (rid, *(lid for lid, _ in near))]
         if rid == DEAL:
             deal = memory["deal"]
-            lines.append(f"- **Stage:** {fw['stage_titles'][deal['stage']]}. **Standard:** {deal['standard']}. "
+            lines.append(f"- **Stage:** {fw['stage_titles'][deal['stage']]}. **Standard:** {deal['framework']}. "
                          f"**Revision:** {memory['log'][-1]['n']}.")
             for sid, subject in live(memory).items():  # the loan and the main roles, each with the links that start there
                 if not central(sid, memory, held):
@@ -325,7 +326,7 @@ def key_values(ids, memory, here):
     rows = []
     for rid in [] if brief(ids, memory, here) else ids:
         latest, whose = {}, f" ({name_of(rid, memory)})" if len(ids) > 1 else ""
-        for fid, fact in memory["facts"].items():
+        for fid, fact in memory["recorded_information"].items():
             if (fact["about"] == rid and fact["state"] == "current" and fact.get("label")
                     and str(fact.get("as_of", "")) >= str(latest.get(fact["label"], (None, {}))[1].get("as_of", ""))):
                 latest[fact["label"]] = (fid, fact)
@@ -337,7 +338,7 @@ def key_values(ids, memory, here):
 def values_by_date(memory):
     """Every current value that a fact holds under a label, by whom it is about: a line for each label, in the order of its dates."""
     held = {}
-    for fid, fact in memory["facts"].items():
+    for fid, fact in memory["recorded_information"].items():
         if fact["state"] == "current" and fact.get("label") and "value" in fact:
             when = str(fact.get("as_of") or memory["sources"][fact["source"]].get("date") or "no date")
             held.setdefault(fact["about"], {}).setdefault(fact["label"], []).append(
@@ -350,7 +351,7 @@ def cited_sources(text, memory, here):
     """The sources a page cites, directly or through the facts it cites, each with a link from the page to its document."""
     lines, seen = [], set()
     for rid in ID.findall(own_text(text)):
-        sid = memory["facts"][rid]["source"] if rid in memory["facts"] else rid
+        sid = memory["recorded_information"][rid]["source"] if rid in memory["recorded_information"] else rid
         if sid in memory["sources"] and sid not in seen:
             seen.add(sid)
             source = memory["sources"][sid]
@@ -367,7 +368,7 @@ def source_lines(memory):
     lines = [f"# {memory['deal']['name']}: sources", "", "Every source of the record, with the number of facts taken "
              "from it and links to the original and to its extract.", ""]
     for sid, source in memory["sources"].items():
-        facts = sum(fact["source"] == sid for fact in memory["facts"].values())
+        facts = sum(fact["source"] == sid for fact in memory["recorded_information"].values())
         notes = [source["kind"], source.get("date", "no date"), source.get("read") and f"read: {source['read']}",
                  source["state"] != "current" and source["state"], f"facts: {facts}"]
         held = "".join(f" [{name}](../../{encoded(source[key])})" for key, name in (("where", "Original"), ("extract", "Extract"))
@@ -396,7 +397,7 @@ def check_page(memory, fw, rows, todo, where):
             agreed = "agreed action" if row["state"] == "open" else "decision"
             note = f"{agreed} {row['action']}" if "action" in row else row.get("reason", "")
             note += f"{'. ' * bool(note)}Missing: {row.get('missing')}" * ("missing" in row)
-        elif row["for"] in memory["subjects"] and not memory["subjects"][row["for"]].get("name"):
+        elif row["for"] in memory["entities"] and not memory["entities"][row["for"]].get("name"):
             note = "until it is named"
         elif check.get("is_mitigation_check") or not waits:
             note = f"only if {codes(waits) or 'a test'} goes against its assumption"
@@ -465,7 +466,7 @@ def timeline(memory):
             lines += ["", f"## {day}", ""]
         ids = [*entry.get("added", []), *entry.get("changed", {})]
         kinds = [table_of(memory, rid) for rid in ids]
-        touched = [f"{kinds.count(t)} {t if kinds.count(t) > 1 else t[:-1]}" for t in TABLES if t in kinds] + ["the opportunity"] * (DEAL in ids)
+        touched = [f"{kinds.count(t)} {NOUNS.get(t, (t[:-1], t))[kinds.count(t) > 1]}" for t in TABLES if t in kinds] + ["the opportunity"] * (DEAL in ids)
         lines.append(f"- **Revision {entry['n']}**, {entry['at'][11:16]}, {' '.join(entry['by'].split())}: {' '.join(entry['note'].split())}"
                      + f" ({', '.join(touched)})" * bool(touched))
     return "\n".join([*lines, ""])
@@ -528,10 +529,10 @@ def refresh(deal, memory, fw, rows, held):
             where.setdefault(ids[0], path)
     created, changed = [], []
     has_page = {rid for path, ids in named if path.split("/")[0] not in BRIEF for rid in ids}  # also one it shares
-    wanted = [sid for sid, subject in memory["subjects"].items() if subject.get("name") and held.get(sid, set()) & MAIN]
+    wanted = [sid for sid, subject in memory["entities"].items() if subject.get("name") and held.get(sid, set()) & MAIN]
     for rid in [DEAL, *wanted]:
         if rid not in has_page:
-            subject = memory["subjects"].get(rid, {"kind": "", "name": memory["deal"]["name"]})  # the opportunity is no subject
+            subject = memory["entities"].get(rid, {"kind": "", "name": memory["deal"]["name"]})  # the opportunity is no subject
             shelf = "parties" if subject["kind"] in ("party", "group", "person") else "assets"
             slug = re.sub(r"[^a-z0-9]+", "-", subject["name"].lower()).strip("-") or rid.lower()
             path = f"{files.WIKI}/" + (START if rid == DEAL else f"{shelf}/{slug}.md")
@@ -595,7 +596,7 @@ def refresh(deal, memory, fw, rows, held):
              client: documents(memory["deal"]["name"], listed, fw), **log, "checks.md": checks}
     notes = [row.get("missing", "") for row in rows]  # a note on what is missing cites what it names
     cited = set(ID.findall(" ".join([*(text for path, text in texts.items() if path not in ("sources.md", "checks.md")), *notes])))
-    past = {"facts": "outdated", "sources": "replaced", "links": "ended"}  # history goes in only where a page cites it
+    past = {"recorded_information": "outdated", "sources": "replaced", "relationships": "ended"}  # history goes in only where a page cites it
     kept = {table: {rid: record for rid, record in memory[table].items()
                     if rid in cited or record.get("state", "current") != past.get(table)} for table in TABLES}
     data = {"name": memory["deal"]["name"], "revision": memory["log"][-1]["n"], "shelves": SHELVES, "pages": texts,
@@ -652,7 +653,7 @@ def problems(deal, memory, checks):
     found, pages, reached = [], all_pages(deal), set()
     there = set(files.listing(deal, files.WIKI) + files.listing(deal, files.OUTPUTS))
     holders = {}  # each number, and the facts that hold it
-    for fid, fact in memory["facts"].items():
+    for fid, fact in memory["recorded_information"].items():
         if fact["state"] != "outdated":
             said = " ".join(str(fact.get(key, "")) for key in ("statement", "value", "unit", "as_of", "place", "quote"))
             for n in {n for n, _, _ in numbers(said)}:

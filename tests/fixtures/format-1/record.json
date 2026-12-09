@@ -1,0 +1,662 @@
+{
+ "format": 1,
+ "deal": {
+  "name": "Cedar Foods",
+  "stage": "concept",
+  "standard": "5.1.0"
+ },
+ "sources": {
+  "S-001": {
+   "state": "current",
+   "title": "Teaser",
+   "kind": "executive_summary",
+   "date": "2026-10-20",
+   "where": "Client folder/Cedar Foods teaser.md",
+   "about": [
+    "P-001"
+   ],
+   "read": "full",
+   "sent_by": "Cedar Foods",
+   "map": [
+    {
+     "at": "paragraph 3",
+     "topic": "the request",
+     "gist": "EUR 12m over 7 years for a second UHT line. A parent guarantee is asked, the guarantor is not decided."
+    }
+   ],
+   "fingerprint": "f1c7bb4fdc9b410a853831dcfb62885eff76d52e043b1c2b0da53e56073d3654",
+   "rev": 2
+  },
+  "S-002": {
+   "state": "current",
+   "title": "Annual report 2025",
+   "kind": "audited_annual_report",
+   "date": "2026-03-28",
+   "where": "Client folder/Cedar Foods annual report 2025 extract.md",
+   "about": [
+    "P-001"
+   ],
+   "read": "part",
+   "sent_by": "Cedar Foods",
+   "map": [
+    {
+     "at": "note 5",
+     "topic": "revenue and customers",
+     "gist": "Revenue KES 4,060m. Two customers above 10% of revenue."
+    },
+    {
+     "at": "note 18",
+     "topic": "borrowings",
+     "gist": "KES 1,300m, all in shillings."
+    }
+   ],
+   "fingerprint": "22b6083aede6cc53c471ca0d37dc02201f36c9970228cbe91cdbc9454dd103c9",
+   "rev": 3
+  },
+  "S-003": {
+   "state": "current",
+   "title": "Call with the CFO, 12 November 2026",
+   "kind": "call",
+   "date": "2026-11-12",
+   "where": "Internal/sources/2026-11-12 CFO call.md",
+   "about": [
+    "P-001"
+   ],
+   "read": "full",
+   "sent_by": "The investment analyst",
+   "fingerprint": "967b72ac1ba42813b7808735f5da023a6faa3d3e0d892fef7de6d3fdc44473a2",
+   "rev": 4
+  }
+ },
+ "facts": {
+  "F-001": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Cedar Foods Ltd processes raw milk into UHT milk and yoghurt at its plant in Nakuru, Kenya.",
+   "label": "Legal name",
+   "value": "Cedar Foods Ltd",
+   "quote": "Cedar Foods Ltd processes raw milk into UHT milk and yoghurt at its plant in Nakuru, Kenya.",
+   "source": "S-001",
+   "place": "paragraph 1",
+   "said_by": "document",
+   "fills": [
+    "CRM.client_name"
+   ],
+   "rev": 2
+  },
+  "F-002": {
+   "state": "current",
+   "about": "DEAL",
+   "statement": "Cedar Foods Ltd is an operating company with about 420 employees.",
+   "quote": "It is an operating company with about 420 employees.",
+   "source": "S-001",
+   "place": "paragraph 1",
+   "said_by": "document",
+   "answers": [
+    {
+     "check": "OBS_BORROWER_001",
+     "value": "operating_entity"
+    }
+   ],
+   "rev": 2
+  },
+  "F-003": {
+   "state": "current",
+   "about": "DEAL",
+   "statement": "Cedar Foods is a dairy processor: an operating company in agribusiness that manufactures.",
+   "source": "S-001",
+   "said_by": "inference",
+   "answers": [
+    {
+     "check": "OBS_SECTOR_001",
+     "value": "corporate"
+    },
+    {
+     "check": "OBS_SECTOR_002",
+     "value": "agribusiness"
+    },
+    {
+     "check": "OBS_VALUE_CHAIN_001",
+     "value": "manufacturer"
+    }
+   ],
+   "rev": 2
+  },
+  "F-004": {
+   "state": "current",
+   "about": "DEAL",
+   "statement": "The borrower and its plant are in Kenya.",
+   "label": "Country",
+   "value": "Kenya",
+   "quote": "at its plant in Nakuru, Kenya",
+   "source": "S-001",
+   "place": "paragraph 1",
+   "said_by": "document",
+   "fills": [
+    "CRM.country"
+   ],
+   "answers": [
+    {
+     "check": "OBS_COUNTRY_001",
+     "value": "Kenya"
+    }
+   ],
+   "rev": 2
+  },
+  "F-005": {
+   "state": "outdated",
+   "about": "P-001",
+   "statement": "Revenue was about KES 4.1bn in 2025.",
+   "label": "Revenue",
+   "value": 4100,
+   "unit": "KES m",
+   "as_of": "2025-12-31",
+   "quote": "Revenue was about KES 4.1bn in 2025.",
+   "source": "S-001",
+   "place": "paragraph 2",
+   "said_by": "document",
+   "fills": [
+    "CRM.revenue_last_year"
+   ],
+   "answers": [
+    {
+     "check": "OBS_REV_001",
+     "value": true
+    }
+   ],
+   "rev": 2,
+   "replaced_by": "F-008"
+  },
+  "F-006": {
+   "state": "current",
+   "about": "L-001",
+   "statement": "Cedar asks for a senior loan of EUR 12m over 7 years to add a second UHT line, with a guarantee from a group company that is not yet decided.",
+   "label": "Amount",
+   "value": 12,
+   "unit": "EUR m",
+   "quote": "Cedar asks for a senior loan of EUR 12m over 7 years to add a second UHT line.",
+   "source": "S-001",
+   "place": "paragraph 3",
+   "said_by": "document",
+   "fills": [
+    "CRM.amount_eur"
+   ],
+   "answers": [
+    {
+     "check": "OBS_REQUEST_001",
+     "value": "EUR 12m senior loan over 7 years for a second UHT line"
+    },
+    {
+     "check": "OBS_CAPEX_PLAN_001",
+     "value": true
+    },
+    {
+     "check": "OBS_SUPPORT_TOPOLOGY_001",
+     "value": true
+    },
+    {
+     "check": "OBS_STRUCTURE_001",
+     "value": true
+    }
+   ],
+   "rev": 2
+  },
+  "F-007": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "The loan is asked in euros while all sales are in Kenya.",
+   "source": "S-001",
+   "said_by": "inference",
+   "answers": [
+    {
+     "check": "OBS_FX_008",
+     "value": true
+    }
+   ],
+   "rev": 2
+  },
+  "F-008": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Revenue was KES 4,060m in 2025 (2024: KES 3,720m).",
+   "label": "Revenue",
+   "value": 4060,
+   "unit": "KES m",
+   "as_of": "2025-12-31",
+   "quote": "Revenue was KES 4,060m (2024: KES 3,720m).",
+   "source": "S-002",
+   "place": "note 5",
+   "said_by": "document",
+   "fills": [
+    "CRM.revenue_last_year"
+   ],
+   "answers": [
+    {
+     "check": "OBS_REV_001",
+     "value": true
+    }
+   ],
+   "rev": 3
+  },
+  "F-009": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Two customers each account for more than 10% of revenue: Bluegate Supermarkets with 31% and Lakeside Distributors with 14%.",
+   "as_of": "2025-12-31",
+   "quote": "Bluegate Supermarkets with 31% and Lakeside Distributors with 14%",
+   "source": "S-002",
+   "place": "note 5",
+   "said_by": "document",
+   "answers": [
+    {
+     "check": "OBS_BUYER_CONC_001",
+     "value": true
+    },
+    {
+     "check": "OBS_OFFTAKER_001",
+     "value": true,
+     "for": "R-003"
+    },
+    {
+     "check": "OBS_OFFTAKER_002",
+     "value": 31,
+     "for": "R-003"
+    }
+   ],
+   "rev": 3
+  },
+  "F-010": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "All revenue is in Kenyan shillings.",
+   "as_of": "2025-12-31",
+   "quote": "All revenue is in Kenyan shillings.",
+   "source": "S-002",
+   "place": "note 5",
+   "said_by": "document",
+   "answers": [
+    {
+     "check": "OBS_FX_001",
+     "value": false
+    }
+   ],
+   "rev": 3
+  },
+  "F-011": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Borrowings were KES 1,300m at 31 December 2025, all from Kenyan banks and all in Kenyan shillings.",
+   "label": "Borrowings",
+   "value": 1300,
+   "unit": "KES m",
+   "as_of": "2025-12-31",
+   "quote": "Borrowings were KES 1,300m at 31 December 2025, all from Kenyan banks and all in Kenyan shillings.",
+   "source": "S-002",
+   "place": "note 18",
+   "said_by": "document",
+   "answers": [
+    {
+     "check": "OBS_DEBT_001",
+     "value": true
+    },
+    {
+     "check": "OBS_DEBT_002",
+     "value": 1300
+    }
+   ],
+   "rev": 3
+  },
+  "F-012": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "The CFO said the gross margin fell in 2025 because raw milk prices rose 18% during the drought.",
+   "as_of": "2026-11-12",
+   "quote": "the gross margin fell in 2025 because raw milk prices rose 18% during the drought",
+   "source": "S-003",
+   "said_by": "client",
+   "answers": [
+    {
+     "check": "OBS_COST_004",
+     "value": true
+    }
+   ],
+   "rev": 4
+  },
+  "F-013": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Cedar buys milk from three cooperatives under contracts that fix volumes, not prices.",
+   "as_of": "2026-11-12",
+   "quote": "The contracts fix volumes, not prices.",
+   "source": "S-003",
+   "said_by": "client",
+   "answers": [
+    {
+     "check": "OBS_INPUT_001",
+     "value": true
+    }
+   ],
+   "rev": 4
+  },
+  "F-014": {
+   "state": "current",
+   "about": "R-003",
+   "statement": "The CFO said Bluegate pays within 45 days.",
+   "as_of": "2026-11-12",
+   "quote": "Bluegate pays within 45 days.",
+   "source": "S-003",
+   "said_by": "client",
+   "answers": [
+    {
+     "check": "OBS_OFFTAKER_004",
+     "value": true
+    }
+   ],
+   "rev": 4
+  },
+  "F-015": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Lakeside Distributors buys under a one-year contract, and three other distributors serve the same region.",
+   "as_of": "2026-11-12",
+   "quote": "Lakeside buys through a one-year contract.",
+   "source": "S-003",
+   "said_by": "client",
+   "rev": 4
+  },
+  "F-016": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "About 6,000 smallholder farmers deliver milk through the three cooperatives. In the dry months, January to March, the plant gets about a third less milk.",
+   "as_of": "2026-11-12",
+   "quote": "About 6,000 smallholder farmers deliver through the three cooperatives.",
+   "source": "S-003",
+   "said_by": "client",
+   "answers": [
+    {
+     "check": "OBS_BUSINESS_MODEL_002",
+     "value": "All milk comes from smallholders, at an open price, and a third less of it in the dry months. Costs and volumes move with the weather."
+    },
+    {
+     "check": "OBS_ACTIVITY_001",
+     "value": [
+      "farm_produce"
+     ]
+    }
+   ],
+   "rev": 4
+  },
+  "F-017": {
+   "state": "current",
+   "about": "J-001",
+   "statement": "The second UHT line goes into the existing hall in Nakuru and doubles capacity to 24,000 litres an hour. The first line has run close to full since 2024.",
+   "label": "Capacity with the second line",
+   "value": 24000,
+   "unit": "litres an hour",
+   "as_of": "2026-11-12",
+   "quote": "It doubles capacity to 24,000 litres an hour.",
+   "source": "S-003",
+   "said_by": "client",
+   "rev": 4
+  },
+  "F-018": {
+   "state": "current",
+   "about": "J-001",
+   "statement": "The second line costs EUR 14m. The loan pays EUR 12m and Cedar pays the rest from its own cash. The supplier is not chosen. Start-up is planned for the third quarter of 2027.",
+   "label": "Cost",
+   "value": 14,
+   "unit": "EUR m",
+   "as_of": "2026-11-12",
+   "quote": "The line costs EUR 14m. The loan pays EUR 12m and Cedar pays the rest from its own cash.",
+   "source": "S-003",
+   "said_by": "client",
+   "answers": [
+    {
+     "check": "OBS_REQUEST_003",
+     "value": true
+    },
+    {
+     "check": "OBS_FEAS_008",
+     "value": "A second UHT line in the existing hall in Nakuru, EUR 14m, start-up planned for the third quarter of 2027. Not yet ordered."
+    }
+   ],
+   "rev": 4
+  },
+  "F-019": {
+   "state": "current",
+   "about": "P-001",
+   "statement": "Cedar buys raw milk from three cooperatives, makes UHT milk and yoghurt from it in Nakuru and sells them in Kenya to supermarkets and distributors (F-001, F-009, F-013).",
+   "as_of": "2026-11-12",
+   "source": "S-003",
+   "said_by": "inference",
+   "answers": [
+    {
+     "check": "OBS_BUSINESS_MODEL_001",
+     "value": "Buys raw milk from cooperatives, processes it into UHT milk and yoghurt, sells in Kenya to supermarkets and distributors."
+    }
+   ],
+   "rev": 4
+  }
+ },
+ "subjects": {
+  "P-001": {
+   "state": "current",
+   "kind": "party",
+   "name": "Cedar Foods Ltd",
+   "rev": 2
+  },
+  "L-001": {
+   "state": "current",
+   "kind": "facility",
+   "name": "EUR 12m senior loan",
+   "rev": 2
+  },
+  "P-002": {
+   "state": "current",
+   "kind": "party",
+   "name": null,
+   "note": "A group company is asked to guarantee the loan. Which one is not decided.",
+   "rev": 2
+  },
+  "P-003": {
+   "state": "current",
+   "kind": "party",
+   "name": "Bluegate Supermarkets",
+   "rev": 3
+  },
+  "J-001": {
+   "state": "current",
+   "kind": "project",
+   "name": "Second UHT line",
+   "rev": 4
+  }
+ },
+ "links": {
+  "R-001": {
+   "state": "confirmed",
+   "from": "P-001",
+   "type": "borrows",
+   "to": "L-001",
+   "source": "S-001",
+   "rev": 2
+  },
+  "R-002": {
+   "state": "proposed",
+   "from": "P-002",
+   "type": "guarantees",
+   "to": "L-001",
+   "why": "The teaser asks the parent to guarantee the loan.",
+   "source": "S-001",
+   "rev": 2
+  },
+  "R-003": {
+   "state": "confirmed",
+   "from": "P-001",
+   "type": "sells_to",
+   "to": "P-003",
+   "source": "S-002",
+   "why": "Bluegate buys 31% of Cedar's revenue, so whether it pays matters for repayment.",
+   "rev": 3
+  },
+  "R-004": {
+   "state": "confirmed",
+   "from": "L-001",
+   "type": "finances",
+   "to": "J-001",
+   "source": "S-003",
+   "why": "The loan pays EUR 12m of the EUR 14m that the line costs.",
+   "rev": 4
+  }
+ },
+ "decisions": {
+  "D-001": {
+   "about": "P-001",
+   "decision": "Lakeside Distributors gets no page and no checks of its own.",
+   "reason": "It buys 14% of revenue and can be replaced: three other distributors serve the same region.",
+   "rests_on": [
+    "F-009",
+    "F-015"
+   ],
+   "by": "assistant",
+   "rev": 4
+  },
+  "D-002": {
+   "about": "P-001",
+   "decision": "Cedar is to propose how it will cover the euro loan before the concept note goes in.",
+   "reason": "The loan is asked in euros and all revenue is in shillings.",
+   "rests_on": [
+    "F-007",
+    "F-010"
+   ],
+   "by": "analyst",
+   "covers": [
+    "OBS_HEDGE_003"
+   ],
+   "owner": "analyst",
+   "due": "2026-12-15",
+   "rev": 4
+  }
+ },
+ "questions": {
+  "Q-001": {
+   "state": "open",
+   "asked_of": "CFO of Cedar Foods",
+   "text": "Please send the supply contracts with the three cooperatives.",
+   "about": "P-001",
+   "asked": "2026-11-12",
+   "via": "S-003",
+   "checks": [
+    "OBS_INPUT_MIT_001"
+   ],
+   "rev": 4
+  }
+ },
+ "log": [
+  {
+   "n": 1,
+   "at": "2026-12-09T21:51:56+00:00",
+   "by": "tool",
+   "note": "Deal folder created",
+   "op": null,
+   "added": [],
+   "changed": {},
+   "state": "7c8e4f2d174e5b8748d6e7f14a10b0f5cc95dca2e1e7e303c8eb898074853a38",
+   "prev": null,
+   "hash": "2e4f39d10d6297279385d4ab9180b9d538dffae7fae0e32aced0fc2ff185e338"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-09T21:51:56+00:00",
+   "by": "assistant",
+   "note": "Read the teaser",
+   "op": "teaser",
+   "added": [
+    "S-001",
+    "F-001",
+    "F-002",
+    "F-003",
+    "F-004",
+    "F-005",
+    "F-006",
+    "F-007",
+    "P-001",
+    "L-001",
+    "P-002",
+    "R-001",
+    "R-002"
+   ],
+   "changed": {},
+   "state": "e62e458caab6bcb550adb31a6148e6e07190d22f76706df03f0fdb4adb97d75d",
+   "prev": "2e4f39d10d6297279385d4ab9180b9d538dffae7fae0e32aced0fc2ff185e338",
+   "hash": "788d631a513c70b9af09cc888cf5cb030dabafd43058d9b601f863054aefbe71"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-09T21:51:56+00:00",
+   "by": "assistant",
+   "note": "Read the 2025 annual report",
+   "op": "annual-report-2025",
+   "added": [
+    "S-002",
+    "F-008",
+    "F-009",
+    "F-010",
+    "F-011",
+    "P-003",
+    "R-003"
+   ],
+   "changed": {
+    "F-005": {
+     "state": "current",
+     "replaced_by": null
+    }
+   },
+   "state": "679a014706b5a2b2add9271bf53fa45c993b89807e21e268240120dff1e1553b",
+   "prev": "788d631a513c70b9af09cc888cf5cb030dabafd43058d9b601f863054aefbe71",
+   "hash": "81c570501eb93371a77e1d3edae0c224f158cda05bfef01d1377988283ace9b8"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-09T21:51:56+00:00",
+   "by": "assistant",
+   "note": "Notes of the call with the CFO on 12 November",
+   "op": "cfo-call-2026-11-12",
+   "added": [
+    "S-003",
+    "F-012",
+    "F-013",
+    "F-014",
+    "F-015",
+    "F-016",
+    "F-017",
+    "F-018",
+    "F-019",
+    "J-001",
+    "R-004",
+    "D-001",
+    "D-002",
+    "Q-001"
+   ],
+   "changed": {
+    "DEAL": {
+     "stage": "screening"
+    }
+   },
+   "state": "39e3b8ff284fdd541620cf72a6e5b8293c4a03d65c17467c3fda427413402f2e",
+   "prev": "81c570501eb93371a77e1d3edae0c224f158cda05bfef01d1377988283ace9b8",
+   "hash": "ae15cd346f0673775e43012c7ff165c708b8052d41e88cfa03bdd68105b59db4"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-09T21:51:57+00:00",
+   "by": "analyst, assistant",
+   "note": "Adjusted the standard: switch_off CAS_COVERAGE_001; note OBS_REV_004; add DEAL_MILK_PRICE_001",
+   "op": null,
+   "added": [],
+   "changed": {},
+   "state": "39e3b8ff284fdd541620cf72a6e5b8293c4a03d65c17467c3fda427413402f2e",
+   "prev": "ae15cd346f0673775e43012c7ff165c708b8052d41e88cfa03bdd68105b59db4",
+   "hash": "9875ee3cea1b98d02f104ad053a4de21366c66395ce5c7329958451509f09469"
+  }
+ ]
+}

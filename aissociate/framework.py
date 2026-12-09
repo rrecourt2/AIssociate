@@ -12,6 +12,25 @@ STATEMENT_TYPES = {"necessary_condition": "necessary condition", "resilience_ass
 FLAG = re.compile(r"^(above|below|at most|at least) (-?\d+(?:\.\d+)?)$|^is (not )?(\w+(?: or \w+)*)$")
 
 
+RENAMED = {  # the names an earlier version used, by what they stood in, and the names that took their place
+    "record": {"facts": "recorded_information", "subjects": "entities", "links": "relationships", "said_by": "information_origin"},
+    "show": {"claims": "assessments", "facts": "information", "subjects": "entities", "links": "relationships"},
+    "framework": {"pillars": "assessment_areas", "subject_kinds": "entity_kinds", "link_types": "relationship_types",
+                  "indicators": "assessment_topics"},
+    "adjustments": {"layer": "scope"},
+    "adjustment": {"indicator": "assessment_topic"},
+    "area": {"layer": "analysis_level"},
+    "topic": {"pillar": "assessment_area", "claim": "testable_statement", "type": "statement_type", "look_again_when": "review_when"},
+    "check": {"disproved_by": "contradicted_by", "tested_by": "follow_up_test_ids", "mitigant": "is_mitigation_check"},
+    "leads_to": {"indicator": "assessment_topic_id"},
+    "calls_for": {"link": "relationship", "kind": "entity_kind"},
+    "part": {"claims": "assessment_topic_ids"},
+    "values": {"necessary": "necessary_condition", "robustness": "resilience_assumption", "outcome": "outcome_target",
+               "links": "relationships", "link": "relationship", "perimeter": "repayment_scope", "entity": "legal_entity"},
+}
+VALUED = ("statement_type", "assessment_area", "analysis_level", "asked_of")  # the keys whose values RENAMED["values"] renames
+INSIDE = {"assessment_areas": "area", "assessment_topics": "topic", "assessment_topic": "topic", "checks": "check", "check": "check",
+          "leads_to": "leads_to", "calls_for": "calls_for", "memo": "memo", "parts": "part", "adjustments": "adjustment", "set": "set"}
 EXPECTS = {"yes_no": "true or false", "number": "a number", "choice": "one of the check's options", "text": "text"}
 
 
@@ -106,19 +125,41 @@ def adjust(fw, item, scope):
     return None
 
 
-def effective(deal, extra=()):
-    """The framework as this deal uses it. `extra` holds adjustments that are being tried out."""
-    fw = files.read_json(deal, files.BASE)
+def renamed(item, where="framework"):
+    """A framework, an adjustment or a file of adjustments under the names of this version, whatever names it had: an
+    item that has them already comes back the same. `where` says what the item is, which says what its keys mean."""
+    if isinstance(item, list):
+        return [renamed(one, where) for one in item]
+    if not isinstance(item, dict):
+        return item
+    names = {**RENAMED["topic"], **RENAMED["check"]} if where == "set" else RENAMED.get(where, {})
+    new = {}
+    for key, value in item.items():
+        key = names.get(key, key)
+        value = RENAMED["values"].get(value, value) if key in VALUED and isinstance(value, str) else value
+        if key == "target" and isinstance(value, str) and value.startswith("link:"):
+            value = "relationship:" + value[5:]
+        new[key] = renamed(value, INSIDE[key]) if key in INSIDE and where not in ("leads_to", "calls_for") else value
+    if where == "area" and new.get("id") == "links":
+        new.update(id="relationships", title="Relationships")
+    return new
+
+
+def effective(deal, extra=(), stored=None):
+    """The framework as this deal uses it. `extra` holds adjustments that are being tried out. `stored` holds, by its
+    path, a file to use in place of the one on disk: `upgrade` reads an earlier folder under the names of this version."""
+    stored = stored or {}
+    fw = stored.get(files.BASE) or files.read_json(deal, files.BASE)
     if fw is None:
         raise Refused(f"{deal} is not a deal folder: it holds no {files.BASE}" + (
             ". Bring in that file too, or, where an earlier version kept the framework in Internal/standard, that folder, "
             "then run: upgrade <folder>") * (files.read(deal, files.MEMORY) is not None))
     notes, fw["systems"] = [], []
     for scope, path in (("institution", files.INSTITUTION), ("deal", files.DEAL_ADJUSTMENTS)):
-        stored = files.read_json(deal, path, {})
-        fw["systems"] += stored.get("systems", [])
-        fw["memo"] = stored.get("memo") or fw.get("memo")  # adjustments may give the parts of their own memo
-        for item in stored.get("adjustments", []) + (list(extra) if scope == "deal" else []):
+        given = stored.get(path) or files.read_json(deal, path, {})
+        fw["systems"] += given.get("systems", [])
+        fw["memo"] = given.get("memo") or fw.get("memo")  # adjustments may give the parts of their own memo
+        for item in given.get("adjustments", []) + (list(extra) if scope == "deal" else []):
             problem = adjust(fw, item, scope)
             if problem:
                 notes.append(f"the {scope}'s adjustments: {problem}")
@@ -132,7 +173,7 @@ def index(fw):
     fw["stage_titles"] = {stage["id"]: stage["title"] for stage in fw["stages"]}
     fw["relationship_ids"] = {link["id"] for link in fw["relationship_types"]}
     fw["kinds_by_table"] = {"sources": {kind["id"] for kind in fw["source_kinds"]},
-                             "subjects": {kind["id"] for kind in fw["entity_kinds"]}}
+                             "entities": {kind["id"] for kind in fw["entity_kinds"]}}
     fw["by_id"] = {ind["id"]: ind for ind in fw["assessment_topics"]}
     fw["checks"] = {}
     for ind in fw["assessment_topics"]:

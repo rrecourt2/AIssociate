@@ -6,6 +6,7 @@ import os
 CLIENT = "Client folder"
 MANIFEST = CLIENT + "/manifest.json"
 MEMORY = "Internal/record/record.json"  # the record of the deal
+OLD_FORMAT = "Internal/record/record.format-1.json"  # the record as it was before `upgrade` took it to format 2
 OLD_MEMORY = "Internal/memory/memory.json"  # where it was kept before; `upgrade` moves it
 WIKI = "Internal/wiki"
 OUTPUTS = "Internal/outputs"
