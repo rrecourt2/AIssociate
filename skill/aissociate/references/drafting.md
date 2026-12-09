@@ -8,11 +8,11 @@
 
 ## Before you draft
 
-1. Run `status`, `show <deal> claims` and `check`. Repair what `check` reports until only what you cannot repair is left: in a copy of the folder, the line that files were not checked, and any note on the standard, which you tell the analyst about.
+1. Run `status`, `show <deal> assessments` and `check`. Repair what `check` reports until only what you cannot repair is left: in a copy of the folder, the line that files were not checked, and any note on the standard, which you tell the analyst about.
 2. Run `show <deal> memo`. It is your material, not your text.
 3. For each claim the document leans on, read its open tests with `show <deal> <indicator>`, and answer those the record already decides. Search every text for what a lender needs, wherever it stands: `show <deal> text all covenant`, then consent, guarantee, pledge and default. Where a table would have an empty cell that a document in the folder can fill, record that fact first.
 4. Read the contents page and the page of the opportunity, then the pages the document covers.
-5. Look up the facts you will lean on: `show <deal> facts <ID>`.
+5. Look up the facts you will lean on: `show <deal> information <ID>`.
 
 ## What each document is
 
@@ -37,7 +37,7 @@ The parts give the evidence, and say nothing twice: a part that would only repea
 - **A figure you worked out carries its assumption in the same sentence**, and a range where the assumption could go either way. Where the borrower reports the same ratio, give its figure beside yours and say why they differ. A reference point is a number, cited to its check: "against 1.2 times, the guide figure of the list of checks [OBS_DS_003]", not "with room to spare". Say so where the institution has set its own.
 - **Take the rows of a table from the values by date**, and explain each large movement.
 - **Name only the risks that matter.** The other claims are the work that is left: group them by who can do it (the lender itself, the company, a search, counsel or a specialist), in the order to do it, and say for each group what it would settle and which answer would stop the deal.
-- **Keep to where the tool says a claim stands.** Do not call a claim sound that it gives as not tested. Name a challenged necessary condition first. Say it in words the reader knows: "Currency risk has not been tested. The loan is in euros and all sales are in shillings [F-007, F-010]. Whether the cash flow carries a fall of the shilling is open, and no hedge is in place [D-002]."
+- **Keep to where the tool says a claim stands.** Do not call a claim sound that it gives as not yet tested. Name a necessary condition not met first. Say it in words the reader knows: "Currency risk has not been tested. The loan is in euros and all sales are in shillings [F-007, F-010]. Whether the cash flow carries a fall of the shilling is open, and no hedge is in place [D-002]."
 - **Propose the environmental and social category** with its reasons, for the specialist to confirm, and put it in a note on its check: a proposal answers no check. Where the mandate asks for impact, say who would be better off and what the lender adds.
 
 ## When no terms exist
@@ -58,5 +58,5 @@ If the amount, the currency, the tenor, the security or the borrower is not yet 
 - **Read the summary against the record last.** Each sentence says what the fact it cites says, and no more: "most" is not "all but one".
 - **Tell the analyst what the saved draft says.** Quote its lines. Do not write them again from what you remember.
 - **Save the draft as Markdown in `Internal/outputs`**, named for the document, the borrower and the version: `FP Cedar Foods v2 draft.md`. Put the title, the date, the version and the revision of the record in top lines between two `---`, as on a page. `check` reads the draft as it reads the pages: the rules under "Citing" and "Writing" in [pages](pages.md) hold for a draft, and it reports a check or a claim that a draft names by its ID outside a citation. A link from it to a page is a path from the draft: `../wiki/parties/cedar-foods-ltd.md`. Make the Word file with your own tools once `check` reports nothing you can repair. Take the citations out only if the analyst asks.
-- **Before a draft goes out, run `show <deal> sample`.** It prints ten facts that are not inferences, spread over the record, each whole with its quote. Compare each with the page of the source it names, and correct what differs: the fact first, then the pages and the draft. The sample moves on a little with every revision, so compare the facts you have not compared yet. Compare in the same way each fact that `status` lists under "Quotations to compare with the page". The sample holds no inference, and most errors sit there: read each inference the draft cites against the facts it names (`show <deal> facts inference` lists them).
+- **Before a draft goes out, run `show <deal> sample`.** It prints ten facts that are not inferences, spread over the record, each whole with its quote. Compare each with the page of the source it names, and correct what differs: the fact first, then the pages and the draft. The sample moves on a little with every revision, so compare the facts you have not compared yet. Compare in the same way each fact that `status` lists under "Quotations to compare with the page". The sample holds no inference, and most errors sit there: read each inference the draft cites against the facts it names (`show <deal> information inference` lists them).
 - **Move a draft that was sent**, or that a newer version replaced, to a sub-folder such as `Internal/outputs/sent`. `check` reads only the drafts directly in `Internal/outputs`.

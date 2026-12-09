@@ -39,18 +39,18 @@ The client folder can be handed on as it is. Nothing in `Internal` leaves the de
 python3 scripts/run.py <command> "<deal folder>" <what the command takes>
 ```
 
-The deal folder comes right after the command: `show "<deal folder>" facts`. Below, `<deal>` stands for it. Where `add`, `adjust` or `file` takes a JSON file, `-` reads it from standard input.
+The deal folder comes right after the command: `show "<deal folder>" information`. Below, `<deal>` stands for it. Where `add`, `adjust` or `file` takes a JSON file, `-` reads it from standard input.
 
 | Command | Use it to |
 |---|---|
 | `status <deal>` | See the structure, what changed, where the claims stand and every candidate for what to do next. `--for <ID>` keeps to one subject or link, to `DEAL`, the opportunity itself, or to one pillar, such as `business`. `--all` gives the full lists. `--since <revision>` lists what changed after it. |
 | `add <deal> changes.json` | Record what you learned. It prints the ID of each new record, what the set did to the checks ("Checks: +3 answered, -2 open."), a `Note:` for a quotation that is not in its source or is on another page than its `place` names, for a link or a subject that an answer calls for, for an answer or a decision that does not count there, and for a test answered in favour of its claim, and the pages that cite a record the set changed. `--try` prints the same and writes nothing. See [recording](references/recording.md). |
-| `show <deal> claims` | Every claim by pillar, one line each: where it stands and what that rests on. |
+| `show <deal> assessments` | Every claim by pillar, one line each: where it stands and what that rests on. |
 | `show <deal> memo` | The deal by the parts of a memo: under each part its claims, with where each stands, the facts for it and against it and what is left to test; then the risks, what is asked and agreed, and every labelled value by date. `memo financials` prints one part. See [drafting](references/drafting.md). |
-| `show <deal> facts` | One line per fact that is current or disputed, a long statement cut short. Add IDs or words to see whole statements and to keep to a subject (`facts P-001`), a link (`facts R-003`), a source (`facts S-004`), a check (`facts OBS_REV_001`) or a word (`facts capacity`): outdated facts that match are then listed too. A fact named by its ID (`facts F-012 F-015`) is printed whole, with its quote: name the facts you are about to cite. |
-| `show <deal> dated` | Every current or disputed fact that has an `as_of`, in the order of that date, each line led by it: the material of the history page. Words narrow it as for `facts`. |
+| `show <deal> information` | One line per fact that is current or disputed, a long statement cut short. Add IDs or words to see whole statements and to keep to a subject (`information P-001`), a link (`information R-003`), a source (`information S-004`), a check (`information OBS_REV_001`) or a word (`information capacity`): outdated facts that match are then listed too. A fact named by its ID (`information F-012 F-015`) is printed whole, with its quote: name the facts you are about to cite. |
+| `show <deal> dated` | Every current or disputed fact that has an `as_of`, in the order of that date, each line led by it: the material of the history page. Words narrow it as for `information`. |
 | `show <deal> text <source> [page or words]` | One page of the text of a source, or each line that holds all the words, with its page. With neither, the pages and the lines on each. `text all <words>` searches every source. See [recording](references/recording.md). |
-| `show <deal> sources`, `subjects`, `links`, `decisions`, `questions` | Every record of that kind, one line each. |
+| `show <deal> sources`, `entities`, `relationships`, `decisions`, `questions` | Every record of that kind, one line each. |
 | `show <deal> uncited` | The current facts that no page cites yet, by source: what the wiki has still to take in after a large document. See [pages](references/pages.md). |
 | `show <deal> sample` | Ten facts that are not inferences, spread over the record, each whole with its quote, to compare with the page of the source each names. See [drafting](references/drafting.md). |
 | `show <deal> kinds` | The kinds of source, of subject and of link, with the folder or the role each gives. |
@@ -100,7 +100,7 @@ The standard holds the claims a lender relies on, and under each the checks that
 - **State the structure once.** Mention it again when it changes. Ask only when you cannot decide.
 - **Give specific reasons.** "Not material" is not a reason. "It buys 14% of revenue and three other distributors serve the region (F-009, F-015)" is.
 - **Look for what would disprove a claim** before what supports it. Record the search, also when you find nothing: a fact with `"nothing_found": true`.
-- **Say who said it, and only what the document says.** What a party says in its own favour is its own word. What the document does not itself say is your inference. See `said_by` in [recording](references/recording.md).
+- **Say who said it, and only what the document says.** What a party says in its own favour is its own word. What the document does not itself say is your inference. See `information_origin` in [recording](references/recording.md).
 - **Keep the analyst's private view of people out of the folder.** Record what people said, asked for and decided.
 - **When the analyst corrects you or a draft**, correct the fact and the page, not only your answer.
 - **When the analyst says that something is not to be said**, set a wording to avoid: see [recording](references/recording.md).

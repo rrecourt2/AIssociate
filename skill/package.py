@@ -1,4 +1,4 @@
-"""Pack the skill: its instructions, the tool and the standard, in one zip.
+"""Pack the skill: its instructions, the tool and the framework, in one zip.
 
     python3 skill/package.py        writes dist/aissociate.zip
 """
@@ -16,7 +16,7 @@ def main():
     for folder, _, names in os.walk(SKILL):
         packed += [(os.path.join(folder, name), os.path.relpath(os.path.join(folder, name), SKILL)) for name in names]
     packed += [(os.path.join(TOOL, name), f"scripts/aissociate/{name}")
-               for name in os.listdir(TOOL) if name.endswith((".py", ".json", ".html"))]  # the code, the standard, the wiki view
+               for name in os.listdir(TOOL) if name.endswith((".py", ".json", ".html"))]  # the code, the framework, the wiki view
     packed.append((os.path.join(ROOT, "LICENSE"), "LICENSE"))
     if len(packed) > 20:  # Copilot Cowork allows a skill 20 files
         raise SystemExit(f"{len(packed)} files: a skill may hold 20")

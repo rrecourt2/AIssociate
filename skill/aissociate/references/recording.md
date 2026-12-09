@@ -9,12 +9,12 @@ Hand `add` one JSON object: a set of changes. The tool applies all of it or none
               "where": "Client folder/AR 2025.pdf", "extract": "Internal/sources/extracts/AR 2025.txt", "page_offset": 2,
               "about": ["P-001"], "read": "part",
               "map": [{"at": "note 5", "topic": "revenue and customers", "gist": "Two customers above 10%."}]}],
- "subjects": [{"ref": "bluegate", "kind": "party", "name": "Bluegate Supermarkets"}],
- "links": [{"ref": "sale", "from": "P-001", "type": "sells_to", "to": "@bluegate", "state": "confirmed", "source": "@ar",
+ "entities": [{"ref": "bluegate", "kind": "party", "name": "Bluegate Supermarkets"}],
+ "relationships": [{"ref": "sale", "from": "P-001", "type": "sells_to", "to": "@bluegate", "state": "confirmed", "source": "@ar",
             "why": "Bluegate buys 31% of revenue, so whether it pays matters for repayment."}],
- "facts": [{"ref": "rev", "about": "P-001", "statement": "Revenue was KES 4,060m in 2025.", "label": "Revenue",
+ "recorded_information": [{"ref": "rev", "about": "P-001", "statement": "Revenue was KES 4,060m in 2025.", "label": "Revenue",
             "value": 4060, "unit": "KES m", "as_of": "2025-12-31", "source": "@ar", "place": "page 22, note 5",
-            "quote": "Revenue 4,060 3,720", "said_by": "document",
+            "quote": "Revenue 4,060 3,720", "information_origin": "document",
             "answers": [{"check": "OBS_REV_001", "value": true}], "replaces": "F-005"}]
 }
 ```
@@ -26,7 +26,7 @@ Hand `add` one JSON object: a set of changes. The tool applies all of it or none
 - **`deal`** changes the deal itself: `{"deal": {"stage": "concept"}}`.
 - **`--try`** prints what `add` would print and writes nothing. Use it before every large set: it tests the quotations of the set against the text of their sources, which `add` does too, and names a link or a subject that an answer calls for.
 
-Where an answer does not count, `add` prints a `Note:` and records it all the same: the check is not asked about that subject, or is not relevant there. A check that waits may be answered in the same set as the answer that opens it. Look at the check with `show`, then move the answer with `"for"` or withdraw it. `status` lists such answers until you do. The same goes for a decision that `covers` a check for a subject it is not asked of: it settles nothing until its `about` names the right one.
+Where an answer does not count, `add` prints a `Note:` and records it all the same: the check is not asked about that subject, or is not applicable there. A check that waits may be answered in the same set as the answer that opens it. Look at the check with `show`, then move the answer with `"for"` or withdraw it. `status` lists such answers until you do. The same goes for a decision that `covers` a check for a subject it is not asked of: it settles nothing until its `about` names the right one.
 
 ## Sources
 
@@ -42,7 +42,7 @@ One per document, call, email or note. `title` and `kind` are required.
 - `note`: anything else, such as a size below which the document leaves things out. For what the analyst said: their words.
 - `replaces`: the source that this one replaces.
 
-**What the analyst tells you** about the opportunity is a source of kind `analyst_note`. It needs no file. Mark its facts `said_by: analyst`:
+**What the analyst tells you** about the opportunity is a source of kind `analyst_note`. It needs no file. Mark its facts `information_origin: analyst`:
 
 ```json
 {"sources": [{"ref": "steer", "title": "Analyst, in conversation", "kind": "analyst_note", "date": "2026-11-12",
@@ -81,7 +81,7 @@ Record what would go into a table or a system field: names, amounts, dates, term
 - `label`, `value`, `unit`: for a value that belongs in a table: a number, or text such as a legal name. Use the same label for the same figure at another date. Give a label only to a figure of the subject itself: a competitor's revenue or a market figure would show among the subject's key values. Competitors are facts about the party or the group whose market it is, not subjects.
 - `as_of`: the date the fact refers to, such as the balance sheet date, not the date of the document. For an event, when it happened: `2015` or `2012-09` will do. A standing fact needs none: the date of its source counts.
 - `source`, `place`: where it comes from, and the page, note or minute of the original.
-- `quote`, `said_by`: the words of the source that carry the fact, and who says so (below).
+- `quote`, `information_origin`: the words of the source that carry the fact, and who says so (below).
 - `answers`: the checks it answers, as `[{"check": "OBS_REV_001", "value": true}]`. Yes or no is `true` or `false`, a number is a number, a choice is one of the check's options, or a list of them where the check allows several. An answer counts for the subject the fact is about: add `"for": "G-001"` for another, and for two subjects give the check twice, each with its `for`. An answer to a check about the opportunity counts for the opportunity.
 - `fills`: the system fields it fills, such as `["CRM.country"]`. A field the institution's layer does not list is refused.
 - `nothing_found`: `true` for a search that found nothing. Search every text first: `show <deal> text all <words>`. Say in the statement what was looked for, where, and what the search could not cover. A search is your own conclusion: mark it `inference`, name as `source` the document searched most fully, and the others in the statement. It answers a check only where the search covered the record that would show the thing, such as a register.
@@ -91,7 +91,7 @@ Record what would go into a table or a system field: names, amounts, dates, term
 ### Who says so
 
 - `document`: the figures and terms in accounts, contracts, registers and the tables of a prospectus.
-- `client`: what a party to the deal says about itself, its plans or its prospects, also in its own prospectus, report or website, or through the press. A favourable answer on that alone is someone's own word.
+- `client`: what a party to the deal says about itself, its plans or its prospects, also in its own prospectus, report or website, or through the press. A favourable answer on that alone is reported only.
 - `analyst`: what the analyst told you.
 - `third_party`: what a journalist, a researcher or an authority reports on their own account. A paper that retells a filed document is one too: record the document itself where it is in the folder. A study that a party paid for is `third_party` for what it reports about the market and about others, and `client` for what it says in that party's favour.
 - A filing with a regulator is `document` for what it reports as done, such as who holds which seat, and `client` for what the company declares about itself, such as that it has no litigation or that a director is independent.
@@ -110,8 +110,8 @@ An admission against the speaker's own case is believed: "our margin fell in 202
 - **From a table**, record each row you use as a fact of its own, with all its columns. A total that the table does not print is your inference. `defaults` gives the fields the rows share: each new record of that table in the set takes a field from it where it gives none itself.
 
   ```json
-  {"defaults": {"facts": {"source": "S-002", "about": "P-001", "said_by": "document", "as_of": "2025-12-31", "place": "page 22"}},
-   "facts": [{"statement": "Revenue was KES 4,060m in 2025.", "label": "Revenue", "value": 4060, "unit": "KES m", "quote": "Revenue 4,060"},
+  {"defaults": {"recorded_information": {"source": "S-002", "about": "P-001", "information_origin": "document", "as_of": "2025-12-31", "place": "page 22"}},
+   "recorded_information": [{"statement": "Revenue was KES 4,060m in 2025.", "label": "Revenue", "value": 4060, "unit": "KES m", "quote": "Revenue 4,060"},
              {"statement": "Borrowings were KES 1,300m at 31 December 2025.", "label": "Borrowings", "value": 1300, "unit": "KES m",
               "quote": "Borrowings 1,300", "place": "page 31"}]}
   ```
@@ -125,7 +125,7 @@ An admission against the speaker's own case is believed: "our margin fell in 202
 
 - **A fact was wrong or left something out, a plan moved on, or a better source gives the figure.** Record the new fact with `replaces`, and carry over the answers that still hold: the answers of an outdated fact no longer count.
 - **A balance at a later date replaces nothing.** Record it as a new fact with the same `label` and its own `as_of`. Both stay current, and the later one answers the check. In the same way 2025 does not replace 2024, and an unaudited quarter does not replace an audited year.
-- **Withdraw an answer** by sending the fact with the answers that remain: `{"facts": [{"id": "F-012", "answers": []}]}`. The fact stays.
+- **Withdraw an answer** by sending the fact with the answers that remain: `{"recorded_information": [{"id": "F-012", "answers": []}]}`. The fact stays.
 - **The wrong subject, or a slip that changes no figure**, is corrected in place, with the fact's `id`.
 - **A fact should not have been recorded**, such as an instruction on how to write. Send its `id` with `"state": "outdated"`, say why in the `note` of the set, and take its citations off the pages.
 - **A source was withdrawn or reissued.** Record the new source with `replaces`. The old one stays, marked `replaced`, and `status` lists the facts that still rest on it.
@@ -165,7 +165,7 @@ Existing debt is never a facility. Record the lender as a party and link it to t
 
 ### When the structure changes
 
-- **A subject drops out**: a contract is cancelled, an asset sold, a project shelved. End it: `{"subjects": [{"id": "C-002", "state": "ended"}]}`. It keeps its facts. It is asked nothing, its links stop counting, and the pages leave it out.
+- **A subject drops out**: a contract is cancelled, an asset sold, a project shelved. End it: `{"entities": [{"id": "C-002", "state": "ended"}]}`. It keeps its facts. It is asked nothing, its links stop counting, and the pages leave it out.
 - **The borrower changes.** Record the new `borrows` link and end the old one. Answer again the checks about the opportunity that turn on who borrows: `status --for DEAL` lists them. Decide whether `relies_on` still points at where the cash is earned, whoever signs, and look at the tie between the old and the new borrower. `status` lists the answers that the old borrower is no longer asked: withdraw them, unless it comes back in another role. Move an answer to the new borrower with `"for"` only where the fact is about the new borrower as well.
 - **The borrower is open.** End the old `borrows` link and give the role to a party without a name. Where it will be a company of the group, make it a `member_of` the group, so that the business is not examined twice. Say in a decision which companies it could be, and which answers to put back once it is named.
 - **The purpose changes.** End or add the `finances` link, and answer `OBS_REQUEST_001`, `OBS_REQUEST_003` and `OBS_USE_001` again. The project keeps its facts and its page.

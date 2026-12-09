@@ -1,28 +1,28 @@
 # The standard
 
-`show <deal> <ID>` prints a check of the standard, the Bankability DDQ, in full, or an indicator with its checks and the answer each takes. `status <deal> --for <pillar> --all` lists the checks of one pillar that are to answer: the pillars are `deal`, `environment`, `business`, `governance`, `cash_flow`, `liquidity`, `es_impact`, `links` and `facility`.
+`show <deal> <ID>` prints a check of the standard, the Bankability DDQ, in full, or an indicator with its checks and the answer each takes. `status <deal> --for <pillar> --all` lists the checks of one pillar that are to answer: the pillars are `deal`, `environment`, `business`, `governance`, `cash_flow`, `liquidity`, `es_impact`, `relationships` and `facility`.
 
 ## Claims
 
-The standard holds 72 claims in nine pillars. An indicator is one claim: what the lender relies on, in a sentence that can turn out false. Its checks try to disprove it. Start from the claims: `show <deal> claims` lists every claim that applies, or waits on an answer that says whether it does, and `show <deal> <indicator>` prints one with all its checks.
+The standard holds 72 claims in nine pillars. An indicator is one claim: what the lender relies on, in a sentence that can turn out false. Its checks try to disprove it. Start from the claims: `show <deal> assessments` lists every claim that applies, or waits on an answer that says whether it does, and `show <deal> <indicator>` prints one with all its checks.
 
 A **question** opens the topic or describes it. A **test** has an assumption, and one answer goes against it. A **signal** is written like a test, but an answer against its assumption shows an exposure and does not go against the claim: `status` lists it as a risk signal, with the test to answer next. A **mitigant** is asked once a signal or a test has gone against its assumption: what limits the damage.
 
-A claim has a type, which `show <deal> <indicator>` gives. A `necessary` condition is a state of fact or law that must hold: when it is challenged, say so first, because the deal cannot go ahead as specified unless that changes. A `robustness` claim says what a shock or a loss would do: a failure shows how the deal might fail. An `outcome` is a dated target. The `basis` says whether its tests rest on what is observed or on a model.
+A claim has a type, which `show <deal> <indicator>` gives. A `necessary_condition` is a state of fact or law that must hold: when it is challenged, say so first, because the deal cannot go ahead as specified unless that changes. A `resilience_assumption` says what a shock or a loss would do: a failure shows how the deal might fail. An `outcome_target` is a dated target. The `basis` says whether its tests rest on what is observed or on a model.
 
 A claim, for each party or link it is made about:
 
-- is **not tested**: no test is answered, or the answers rest only on someone's own word.
-- **stands so far**: nothing speaks against it, and work is left. A test is open, waits or is parked, or an answer rests on someone's own word, on evidence the check does not list as supporting or best, or on evidence that is weak (`thin`) or out of date (`old`) for this stage.
-- **stands**: every test is answered in its favour, on evidence the check lists as supporting or best.
-- is **challenged**: a test went against it. Each mitigant holds, fails or is not known.
-- is **contested**: two facts answer a test, or a question behind the claim, differently, or the fact that answers one is disputed.
+- **not yet tested**: no test is answered, or the answers rest only on reports ("supporting evidence needed").
+- **no adverse findings so far**: work is left. A test is open, awaits or is deferred, or an answer rests on reports only, on evidence the check does not list as supporting or best, or on evidence with `limited_evidence` or `evidence_outdated` for this stage.
+- **supported by available evidence**: every test is answered in its favour, on evidence the check lists as supporting or best.
+- **adverse finding**: a test went against it. Each mitigation check holds, fails or is not known.
+- **conflicting evidence**: two facts answer a test, or a question behind the claim, differently, or the fact that answers one is disputed.
 
-A claim is to **look at again** when a source or an answer that bears on it came in after its tests were answered, or when a source one of its tests rests on was contradicted: a fact from it gave way to a fact from another source that answers a check differently. The line names the facts to read again. Read the new source against the tests of the claim. Where an answer changes, record it. Where none does, send the fact that answers one of its tests again, with its `answers` as they are and a sentence added to its `statement` that says what you read it against and when. The claim counts as looked at once one of its tests is answered by a fact whose answers were sent after the source came in. A question of the claim does not count.
+A claim has **review required** when a source or an answer that bears on it came in after its tests were answered, or when a source one of its tests rests on was contradicted: a fact from it gave way to a fact from another source that answers a check differently. The line names the facts to read again. Read the new source against the tests of the claim. Where an answer changes, record it. Where none does, send the fact that answers one of its tests again, with its `answers` as they are and a sentence added to its `statement` that says what you read it against and when. The claim counts as looked at once one of its tests is answered by a fact whose answers were sent after the source came in. A question of the claim does not count.
 
-In `status`, the line of a pillar counts each claim once, at its worst among the parties it is made about. `show <deal> claims` gives each party its own line.
+In `status`, the line of a pillar counts each claim once, at its worst among the parties it is made about. `show <deal> assessments` gives each party its own line.
 
-An answer against a claim is believed whatever it rests on. A favourable answer to a test is **someone's own word** where it rests only on what a party says of itself (`said_by: client`), or only on evidence the check lists as `stated`, such as the notes of a call, whoever recorded it. A claim does not stand on that alone. The page of checks and `show <deal> <check>` mark such an answer `own word`. A question has no favourable answer, so it is not marked. So set `said_by` on every fact.
+An answer against a claim is believed whatever it rests on. A favourable answer to a test is **reported only** where it rests only on what a party says of itself (`information_origin: client`), or only on evidence the check lists as `stated`, such as the notes of a call, whoever recorded it. A claim does not stand on that alone. The page of checks and `show <deal> <check>` mark such an answer `client statement only` or `stated evidence only`. A question has no favourable answer, so it is not marked. So set `information_origin` on every fact.
 
 ## Judgement
 
@@ -49,11 +49,11 @@ A check is asked about the opportunity, about whoever holds a role, about a subj
 A check is answered by a fact, in its `answers`. In `status`, a check that stands the same for several subjects has one line that names them all. Each open check ends with its ID and the answer it takes: `[OBS_ACC_001: yes/no]`, `[OBS_OFFTAKER_002: number, percent]`, `[OBS_LIFECYCLE_001: one of greenfield | expanding | established | distressed]`. "any of" in place of "one of" means that a list of options may be given. A check is in one of these states:
 
 - `open`: it can be answered now.
-- `waiting`: it is not yet known to apply. An earlier answer decides that, or nobody holds the role yet, or it is a mitigant and no signal or test has gone against its assumption. Waiting is not a block: if you hold the answer, record it, and it counts.
-- `not relevant`: an earlier answer made it so.
-- `answered`: a fact answers it. `thin`: the evidence is weaker than is ideal at this stage. `old`: it is older than is ideal.
-- `contested`: two facts answer it differently, or the fact is disputed.
-- `parked`, `off`: switched off for now, or for this deal, or settled for one subject by a decision.
+- `awaiting an earlier answer`, `awaiting a named entity`: it is not yet known to apply. An earlier answer decides that, or nobody holds the role yet, or it is a mitigation check and no signal or test has gone against its assumption. Awaiting is not a block: record an answer you hold, and it counts.
+- `not applicable`: an earlier answer made it so.
+- `answered`: a fact answers it. `limited evidence`: weaker than is ideal at this stage. `evidence outdated`: older than is ideal.
+- `conflicting evidence`: two facts answer it differently, or the fact is disputed.
+- `deferred`, `excluded`, `closed by decision`: switched off for now, or for this deal, or settled for one subject.
 
 A reference point such as "above 20" is the standard's own, with its reason in `why`. `adjust` can change it.
 
@@ -61,9 +61,9 @@ A reference point such as "above 20" is the standard's own, with its reason in `
 
 Who or what settles a check depends on the deal, so the standard does not say: where it helps, say on an open check what is missing and who could give it, in a note (see "What is missing" below).
 
-The tool writes the page of checks, `Internal/wiki/checks.md`, on every `pages`. It is listed last on the contents page and in the browser view, as "The due diligence list". It holds the count of checks in each state and of the open checks by stage; "What matters most", below; "Names in the record", the parties and people that the record names; then, pillar by pillar and claim by claim, every check with its state, whom it is asked of (one row where it stands the same for several), its answer, what is missing or what it waits for, and the stage it is ideally answered by; and last the documents that are not in the folder.
+The tool writes the page of checks, `Internal/wiki/checks.md`, on every `pages`. It is listed last on the contents page and in the browser view, as "The due diligence checks". It holds the count of checks in each state and of the open checks by stage; "What matters most", below; "Names in the record", the parties and people that the record names; then, pillar by pillar and claim by claim, every check with its state, whom it is asked of (one row where it stands the same for several), its answer, what is missing or what it waits for, and the stage it is ideally answered by; and last the documents that are not in the folder.
 
-In the browser view, buttons choose which states show: to answer, waiting, answered, not relevant or off, all. Never edit this page. Send the analyst there when they ask what is left and whether it matters.
+In the browser view, buttons choose which states show: to answer, awaiting, answered, not applicable or set aside, all. Never edit this page. Send the analyst there when they ask what is left and whether it matters.
 
 **What matters for this deal.** The page lists every check, and most open checks are ordinary due diligence. Mark the ten to twenty the decision turns on, each with one sentence that says why, on the analyst's word or as your own reading, which you then say:
 
@@ -86,7 +86,7 @@ For a check about the opportunity, `"for"` is `"DEAL"`. The note answers nothing
 
 ## Evidence and kinds of source
 
-Evidence has three strengths: `best`, `supporting`, and `stated` for what someone said. Each check lists under `evidence` which kinds of source count as which. A kind it does not list counts as the weakest, but does not by itself make an answer someone's own word. Nothing is demanded.
+Evidence has three strengths: `best`, `supporting`, and `stated` for what someone said. Each check lists under `evidence` which kinds of source count as which. A kind it does not list counts as the weakest, but does not by itself make an answer reported only. Nothing is demanded.
 
 So choose the kind of a source for what the document is. An annual report that is not itself audited is `annual_report`, not `audited_annual_report`, and counts as supporting where a check lists it, as a `prospectus` does.
 
@@ -110,14 +110,14 @@ The analyst adjusts the standard by saying so. You hand `adjust` a list. Every a
   "reason": "The CFO put the margin drop down to milk prices.",
   "check": {"id": "DEAL_MILK_PRICE_001", "question": "Do the supply contracts cap the raw milk price?",
             "answer": "yes_no", "assumption": "The supply contracts cap the price Cedar pays for raw milk",
-            "disproved_by": "no", "when": [{"check": "OBS_INPUT_001", "is": true}]}},
+            "contradicted_by": "no", "when": [{"check": "OBS_INPUT_001", "is": true}]}},
  {"do": "change", "target": "OBS_REV_003", "set": {"due_by": "concept"}, "reason": "Needed for the CIP."},
  {"do": "switch_off", "target": "CAS_COVERAGE_001", "strength": "not_now",
   "reason": "Insurance is reviewed once the term sheet is agreed."}
 ]
 ```
 
-- **`add`** a check to an indicator (`to`), or a whole `indicator` with its `id`, `title`, `pillar`, `claim`, `due_by`, `applies_to` and `checks`. Copy the shape from `show` of an existing one. Give a new check an ID that starts with `DEAL_`. Write the assumption as what the lender relies on, so that the answer that disproves it is bad news.
+- **`add`** a check to an indicator (`to`), or a whole `assessment_topic` with its `id`, `title`, `assessment_area`, `testable_statement`, `due_by`, `applies_to` and `checks`. Copy the shape from `show` of an existing one. Give a new check an ID that starts with `DEAL_`. Write the assumption as what the lender relies on, so that the answer that disproves it is bad news.
 - **`change`** any field of a check or an indicator. `null` takes a field off.
 - **`note`** on an open check what is missing for one subject: see "What is missing" above.
 - **`switch_off`** a check or an indicator. `not_now`: it comes back when the stage changes or when a check it follows gets a new answer. `not_for_this_deal`: it is off until a `switch_on`, which takes a `target` and a `reason`.
