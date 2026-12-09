@@ -1,43 +1,44 @@
 ---
-title: Headline state
-about: concept
+title: Assessment status
+about: reference
+area: investigating
 ---
 
-# Headline state
+# Assessment status
 
 ## What it is
 
-A headline state is the one state that says where a check stands for a subject, with the details behind it a step away.
+An assessment status says where an assessment topic stands for one entity, on the answers recorded so far. A check has a state of its own, which says whether it can be answered now and whether it has been. [From findings to decisions](../explanations/from-findings-to-decisions.md) explains what each status means and what it does not.
 
 ## What we know
 
-**In the paper.** The DDQ keeps nine dimensions separate (paper, section 6). One headline state per check is enough: it reflects the evidence, shows adverse results and coverage limits, and keeps the details accessible (paper, Annex A.1).
+**In the paper.** The paper keeps nine dimensions apart: applicability, test coverage, basis and outcome, evidence quality, human review, materiality, the status of a mitigation measure, its effect, and the status of the decision (paper, section 6). One summary state for each check is enough: it reflects the evidence, shows adverse results and the limits of coverage, and keeps the details within reach (paper, Annex A.1). The paper calls it the headline state.
 
-**In the list and the tool today.** `assess` gives each check, for each subject it is asked of, one of seven states: `open`, `waiting`, `not relevant`, `answered`, `contested`, `parked`, `off`. `claims` gives each claim, for each subject, one of five: not tested, stands so far, stands, challenged, contested (`FRAMEWORK.md`, section 6). A risk signal against its assumption does not challenge the claim, and `status` prints a line "Risk signal". In the invented Cedar Foods deal on standard 5.0.0, Currency risk is not tested, under the signal OBS_FX_008.
+**In the framework and the tool today.** The tool gives each check, for each entity or relationship it is asked of, one of nine states: `open`, `answered`, `conflicting_evidence`, `not_applicable`, `awaiting_applicability` (shown as "awaiting an earlier answer"), `awaiting_entity` (shown as "awaiting a named entity"), `deferred`, `excluded` and `closed_by_decision`. It gives each topic, for each entity, one of five statuses, worst first: adverse finding, conflicting evidence, not yet tested, no adverse findings so far, supported by available evidence (`FRAMEWORK.md`, section 6). An adverse finding says which kind it is, by the statement type and its basis: a condition not met, a downside test failed under its stated assumptions, an assumption contradicted, or a target not met. A topic whose only favourable answers rest on reports stays not yet tested, and is shown as "supporting evidence needed". A risk signal against its assumption gives no adverse finding, and `status` prints a line "Risk signal". In the invented Cedar Foods deal, Profitability has an adverse finding, shown as "assumption contradicted" (OBS_COST_004), and Currency risk is not yet tested, under the risk signal OBS_FX_008.
 
 | Dimension | What the tool has today |
 |---|---|
-| Applicability | `waiting`, `not relevant`, `parked`, `off`: [Applicability](applicability.md) |
-| Test coverage | `open`, `waiting`; "tests answered n of m" in `show <deal> claims`: [Coverage of a set](test-coverage.md) |
-| Basis and outcome | against the assumption or not, or a risk signal; the claim's `basis`, `observed` or `modelled` (CHANGES.md, version 5.0.0): [Claim test](test.md) |
-| Evidence quality | the tier, `thin`, `old`, own word, `contested`: [Evidence quality](evidence-quality.md) |
+| Applicability | `awaiting_applicability`, `awaiting_entity`, `not_applicable`, `deferred`, `excluded`: [Applicability](applicability.md) |
+| Test coverage | `open` and the two awaiting states; "tests answered n of m" in `show <deal> assessments`: [Test coverage](test-coverage.md) |
+| Basis and outcome | against the assumption or not, or a risk signal; the topic's `basis`, `observed` or `modelled`; the kind of adverse finding: [Test](test.md) |
+| Evidence quality | the tier, limited evidence, evidence outdated, reported only, `conflicting_evidence`: [Evidence quality](evidence-quality.md) |
 | Human review | the log names who made each change: [Human review](human-review.md) |
 | Materiality | the `matters` mark: [Materiality](materiality.md) |
-| Mitigant status | a decision with an owner or a date |
-| Mitigant effect | holds, fails or not known, on a challenged claim |
-| Decision status | an agreed action, or settled and `off` |
+| Status of a mitigation measure | a decision with an owner or a date |
+| Effect of a mitigation measure | holds, fails or not known, beside the topic's status |
+| Decision status | an agreed action, or `closed_by_decision` |
 
 ## Assumptions and open points
 
-- `waiting` mixes dimensions: a condition not yet known, a mitigant not yet called for, and a seat nobody holds.
-- An answer against the claim has the state `answered`. Only its mark "against the claim" on the page of checks, and the claim, show the adverse result.
-- Proposal: make the state `answered, against` for such an answer. Try it on OBS_COST_004, which challenges Profitability in Cedar Foods.
-- Undecided: whether partial coverage becomes a state of a check or of a claim.
+- Until version 6.0.0 one state, `waiting`, mixed several causes. It is now two states: an earlier answer is missing, or the entity that would be asked is not named. Where both hold, the tool shows the second. A mitigation check that nothing has called for yet still counts as awaiting an earlier answer, and the count line says how many of those there are.
+- An answer against the statement has the state `answered`. Only its mark "an adverse finding" on the page of checks, and the status of the topic, show the adverse result.
+- Proposal: make the state `answered, against` for such an answer. Try it on OBS_COST_004, which gives Profitability an adverse finding in Cedar Foods.
+- Undecided: whether partial coverage becomes a state of a check or of a topic.
 
 ## Sources
 
 - Paper, section 6 and Annex A.1
 - `bankability/FRAMEWORK.md`, section 6
 - `aissociate/assess.py` and `aissociate/pages.py`
-- `bankability/CHANGES.md`, standard 4.5.0 and 5.0.0
-- `skill/aissociate/references/standard.md`
+- `bankability/CHANGES.md`, versions 4.5.0, 5.0.0 and 6.0.0
+- `skill/aissociate/references/framework.md`

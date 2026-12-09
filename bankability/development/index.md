@@ -95,7 +95,7 @@ What is understood about each assessment topic of the Bankability due diligence 
 - [Support between projects](assessment-topics/CAS_PORTFOLIO_SUPPORT_001.md): The lender to one project relies on cash from a second project to cover a shortfall, paid before the owners take any.
 - [Related parties](assessment-topics/CAS_RELATED_PARTY_001.md): The lender relies on the party it counts on not to lose cash or value to its owners, its managers and the companies they control.
 - [Key supplier](assessment-topics/CAS_SUPPLIER_LINK_001.md): The buyer's production, and so its cash for repayment, relies on a supplier that keeps delivering, or on another source that takes over before production stops.
-- [Support undertaking](assessment-topics/CAS_SUPPORT_UNDERTAKING_001.md): A support undertaking that is not a guarantee counts as a second way out only when it binds its giver to a definite act that the lender can enforce in its own name until the loan is repaid.
+- [Support undertaking](assessment-topics/CAS_SUPPORT_UNDERTAKING_001.md): A support undertaking that is not a guarantee counts as a secondary source of repayment only when it binds its giver to a definite act that the lender can enforce in its own name until the loan is repaid.
 
 ### The facility
 
@@ -115,7 +115,7 @@ What is understood about each assessment topic of the Bankability due diligence 
 - [Applicability](reference/applicability.md): Applicability says whether a check is relevant to a subject of the deal, excluded, or still open, and why.
 - [Assessment and decision](reference/assessment-and-decision.md): The assessment says what the evidence shows about a claim, and the decision says what people do about it.
 - [Pillar](reference/assessment-area.md): A pillar is one of the nine parts into which the list groups its claims, in the order of a credit analysis.
-- [Headline state](reference/assessment-status.md): A headline state is the one state that says where a check stands for a subject, with the details behind it a step away.
+- [Assessment status](reference/assessment-status.md): An assessment status says where an assessment topic stands for one entity, on the answers recorded so far.
 - [Check](reference/check.md): A check says what needs to be known to test a claim, and what evidence would establish it.
 - [Context budget](reference/context-budget.md): The context budget is how much an AI assistant has to read to work on a deal.
 - [Layers of adjustment](reference/customising-the-framework.md): The list is adjusted in three layers: the base for everyone, an institution's layer for all its deals, and a deal's layer for one deal.
