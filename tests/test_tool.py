@@ -16,7 +16,8 @@ from aissociate import assess, files, framework, pages, store  # noqa: E402
 from aissociate.__main__ import fact_lines, main, plain, show_memo  # noqa: E402
 
 EXAMPLE = os.path.join(ROOT, "examples", "cedar-foods")
-STATUS_AFTER_ADJUST = "Checks: 25 answered, 238 open, 3 not relevant, 253 waiting, 10 parked."  # Cedar Foods after its adjustment
+STATUS_AFTER_ADJUST = ("Checks: 25 answered, 238 open, 3 not applicable, 194 awaiting an earlier answer (47 of them mitigation checks), "
+                       "59 awaiting a named entity, 10 deferred.")  # Cedar Foods after its adjustment
 MAX_STATUS_WORDS = 1600  # what status prints on this example, which each conversation starts from. Proposed, for the owner to confirm
 
 
@@ -187,7 +188,7 @@ class Deal(unittest.TestCase):
         fw["checks"]["OBS_FX_008"]["follow_up_test_ids"] = ["OBS_FX_009"]
         fw["checks"]["OBS_FX_009"]["when"] = [{"check": "OBS_FX_001", "is": True}]  # a test that does not open on its signal could
         del fw["by_id"]["CAS_FX_001"]["basis"]  # hide it; and a type comes with a basis
-        fw["by_id"]["CAS_COST_001"]["checks"] = []  # and with a test of the claim
+        fw["by_id"]["CAS_COST_001"]["checks"] = []  # and with a test of the statement
         self.assertEqual(len(framework.problems(fw)), 5)
 
     def test_add_says_what_it_made_and_an_answer_can_be_withdrawn(self):
@@ -199,10 +200,10 @@ class Deal(unittest.TestCase):
         self.assertIn("@hedge -> F-020", said)
         self.assertEqual(files.read_json(deal, files.MEMORY)["recorded_information"]["F-021"]["statement"], "A figure worked out from (F-020) and F-005.")
         self.assertIn("- F-021: names F-005, which is outdated (replaced by F-008)", run("check", deal)[1])
-        self.assertIn("Note: F-020 answers OBS_FX_002 for P-001, where that check is not relevant.", said)
-        self.assertIn("**Look again:** Currency risk", run("status", deal)[1])  # the annual report came in after F-007
+        self.assertIn("Note: F-020 answers OBS_FX_002 for P-001, where that check is not applicable.", said)
+        self.assertIn("**Review required:** Currency risk", run("status", deal)[1])  # the annual report came in after F-007
         run("add", deal, self.handed({"recorded_information": [{"id": "F-007", "answers": [{"check": "OBS_FX_008", "value": True}]}]}))
-        self.assertNotIn("**Look again:** Currency risk", run("status", deal)[1])  # the same answer, sent again, counts as given now
+        self.assertNotIn("**Review required:** Currency risk", run("status", deal)[1])  # the same answer, sent again, counts as given now
         run("add", deal, self.handed({"recorded_information": [{"id": "F-020", "answers": []}]}))
         memory = files.read_json(deal, files.MEMORY)
         self.assertEqual((memory["recorded_information"]["F-020"]["answers"], memory["log"][-1]["changed"]), ([], {"F-020": {"answers": [answer], "rev": 6}}))
@@ -271,13 +272,16 @@ class Deal(unittest.TestCase):
         self.assertIn("- R-002 the party not yet named (P-002) guarantees EUR 12m senior loan (proposed)", said)
         self.assertNotIn("Bluegate", said)  # only the loan and the links that touch it
         self.assertIn("[DEAL_MILK_PRICE_001: yes/no]", run("status", self.deal, "--for", "P-001", "--all")[1])
-        claims = run("show", self.deal, "claims")[1]
-        self.assertIn("- Key customer (Cedar Foods Ltd sells_to Bluegate Supermarkets): not tested; tests answered 1 of", claims)
-        self.assertIn("answers on someone's own word 1 [CAS_OFFTAKER_CREDIT_001]", claims)
-        self.assertEqual(run("show", self.deal, "facts", "R-003")[1].strip(), "- F-014 about R-003: The CFO said Bluegate pays "
+        topics = run("show", self.deal, "assessments")[1]  # favourable tests on reports only: the status stays not yet tested
+        self.assertIn("- Key customer (Cedar Foods Ltd sells_to Bluegate Supermarkets): supporting evidence needed; tests answered 1 of", topics)
+        self.assertIn("answers on reports only 1 [CAS_OFFTAKER_CREDIT_001]", topics)
+        self.assertIn("- Profitability (Cedar Foods Ltd): adverse finding, assumption contradicted; tests answered 1 of 3", topics)
+        self.assertEqual(run("show", self.deal, "claims")[1], "Refused: claims is now assessments: show <deal> assessments\n")
+        self.assertEqual(run("show", self.deal, "facts", "R-003")[1], "Refused: facts is now information: show <deal> information\n")
+        self.assertEqual(run("show", self.deal, "information", "R-003")[1].strip(), "- F-014 about R-003: The CFO said Bluegate pays "
                          "within 45 days. (S-003; as of 2026-11-12; client; answers OBS_OFFTAKER_004: yes)")
-        self.assertIn("- F-005 (outdated) about", run("show", self.deal, "facts", "F-005", "S-002")[1])  # named, so it shows
-        self.assertNotIn("F-005", run("show", self.deal, "facts")[1])
+        self.assertIn("- F-005 (outdated) about", run("show", self.deal, "information", "F-005", "S-002")[1])  # named, so it shows
+        self.assertNotIn("F-005", run("show", self.deal, "information")[1])
         dated = run("show", self.deal, "dated", "revenue")[1]  # the dated facts with the word, in the order of their date
         self.assertTrue(dated.startswith("- 2025-12-31 F-008 about P-001: Revenue was") and "F-005" not in dated)
         self.assertEqual([line[2:12] for line in run("show", self.deal, "dated")[1].splitlines()][-1], "2026-11-12")
@@ -285,7 +289,7 @@ class Deal(unittest.TestCase):
         self.assertIn("x" * 300 + " ...", fact_lines(long, [])[0])  # a long statement is cut in the list of all facts
         self.assertIn("x" * 400, fact_lines(long, ["P-001"])[0])  # and whole for the facts about one subject
         self.assertIn("x" * 400, fact_lines(long, ["F-1"])[0])  # and given in full when the fact is named
-        self.assertIn('quote: "Revenue was KES 4,060m (2024: KES 3,720m)."', run("show", self.deal, "facts", "F-008")[1])
+        self.assertIn('quote: "Revenue was KES 4,060m (2024: KES 3,720m)."', run("show", self.deal, "information", "F-008")[1])
         self.assertIn("- OBS_REV_001: Does the party earn revenue from sales today? [yes/no]",  # an indicator lists its checks
                       run("show", self.deal, "CAS_REVENUE_001")[1])
         said = run("status", self.deal, "--for", "es_impact", "--all")[1]  # one pillar, and one line for a check asked of two
@@ -296,9 +300,9 @@ class Deal(unittest.TestCase):
         self.assertIn("- D-002: Cedar is to propose", run("show", self.deal, "decisions")[1])  # every record of one kind
         self.assertEqual(len(run("show", self.deal, "sample")[1].splitlines()), 10)  # ten facts to compare with their pages
         self.assertEqual(run("show", self.deal, "uncited")[1], "## S-001 Teaser (2)\n- F-003: Cedar Foods is a dairy processor: an "
-                         "operating ...\n- F-004: Country\n\nFacts that no page cites: 2, from 1 source.\n")  # F-004 only in the key values, which the tool writes
-        self.assertIn("Facts that no page cites: 2. List them with: show <deal> uncited", run("status", self.deal)[1])
-        self.assertIn("The deal folder comes right after the command", run("show", "facts", self.deal)[1])
+                         "operating ...\n- F-004: Country\n\nEntries that no page cites: 2, from 1 source.\n")  # F-004 only in the key values, which the tool writes
+        self.assertIn("Entries that no page cites: 2. List them with: show <deal> uncited", run("status", self.deal)[1])
+        self.assertIn("The deal folder comes right after the command", run("show", "information", self.deal)[1])
         kinds = run("show", self.deal, "kinds")[1]
         self.assertIn("- call: Call or meeting. Folder: Internal/sources", kinds)
         self.assertIn("Gives the role guarantor to its 'from' end. It counts only when it points at a facility.", kinds)
@@ -355,19 +359,26 @@ class Deal(unittest.TestCase):
         self.assertEqual((major["state"], major["evidence"], "against" in major), ("answered", "best", False))
         margin = rows["OBS_COST_004", "P-001"]  # a test: the CFO said on a call that the margin fell
         self.assertEqual((margin["against"], margin["evidence"]), (True, "stated"))
-        self.assertEqual(margin["flags"], [])  # an answer against the claim is believed whatever it rests on
-        self.assertEqual(rows["OBS_INPUT_001", "P-001"]["flags"], ["thin"])  # said on a call, and the stage is past screening
-        self.assertEqual(rows["OBS_FX_002", "P-001"]["state"], "not relevant")  # asked only when there is foreign revenue
+        self.assertEqual(margin["flags"], [])  # an adverse answer is believed whatever it rests on
+        self.assertEqual(rows["OBS_INPUT_001", "P-001"]["flags"], ["limited_evidence"])  # said on a call, and the stage is past screening
+        self.assertEqual(rows["OBS_FX_002", "P-001"]["state"], "not_applicable")  # asked only when there is foreign revenue
         self.assertEqual(rows["OBS_REV_004", "P-001"]["state"], "open")
-        self.assertEqual(rows["OBS_DEBT_001", "P-002"]["state"], "waiting")  # the guarantor is not named yet
-        paid = rows["OBS_OFFTAKER_004", "R-003"]  # a check on a link, answered in the customer's favour by the seller
-        self.assertEqual((paid["state"], paid["against"], paid.get("own_word")), ("answered", False, True))
+        self.assertEqual(rows["OBS_DEBT_001", "P-002"]["state"], "awaiting_entity")  # the guarantor is not named yet
+        self.assertEqual(rows["OBS_DEBT_001", "P-001"]["state"], "answered")  # the same check, for the borrower who is named
+        self.assertEqual(rows["OBS_DEBT_MIT_001", "P-001"]["state"], "awaiting_applicability")  # a mitigation check waits for a test
+        self.assertEqual(rows["OBS_DEBT_MIT_001", "P-002"]["state"], "awaiting_entity")  # with both causes, the name comes first
+        paid = rows["OBS_OFFTAKER_004", "R-003"]  # a check on a relationship, answered in the customer's favour by the seller
+        self.assertEqual((paid["state"], paid["against"], paid.get("reported_only")), ("answered", False, "client_statement"))
+        self.assertEqual(pages.shown_state(paid), "answered, limited evidence, client statement only")
+        memory = self.memory()  # the same answer, from a call but not in the client's own words: stated evidence only
+        memory["recorded_information"]["F-014"]["information_origin"] = "third_party"
+        self.assertEqual(self.rows(memory)["OBS_OFFTAKER_004", "R-003"]["reported_only"], "stated_evidence")
         self.assertEqual(rows["DEAL_MILK_PRICE_001", "P-001"]["state"], "open")  # the check this deal added
         self.assertNotIn(("OBS_FIC_001", "P-001"), rows)  # checks for banks do not apply
         self.assertIn(("OBS_AGRI_001", "P-001"), rows)  # checks for agribusiness do, because discovery said so
         self.assertEqual(rows["OBS_HEDGE_003", "P-001"]["action"], "D-002")  # a gap with an agreed action
         memory = self.memory()  # what was concluded from the best document is supporting evidence, not the best
-        for fid in major["facts"]:
+        for fid in major["information_ids"]:
             memory["recorded_information"][fid]["information_origin"] = "inference"
         self.assertEqual(self.rows(memory)["OBS_BUYER_CONC_001", "P-001"]["evidence"], "supporting")
         memory = self.memory()  # a decision without an owner or a date settles a check, only for the subject it is about
@@ -376,7 +387,7 @@ class Deal(unittest.TestCase):
         self.assertIn("D-900 covers OBS_REV_004 for DEAL, which is not asked that check: it is asked of P-001",  # and the tool says so
                       assess.stray(memory, framework.effective(self.deal), self.rows(memory).values()))
         memory["decisions"]["D-900"]["about"] = "P-001"
-        self.assertEqual(self.rows(memory)["OBS_REV_004", "P-001"]["state"], "off")
+        self.assertEqual(self.rows(memory)["OBS_REV_004", "P-001"]["state"], "closed_by_decision")
         memory["decisions"]["D-900"]["covers"] = ["OBS_SANC_001"]  # a check the institution has locked is not settled this way
         self.assertEqual(self.rows(memory)["OBS_SANC_001", "P-001"], rows["OBS_SANC_001", "P-001"])
         memory = self.memory()  # a fact of a later date answers, and does not contest the earlier one
@@ -384,18 +395,18 @@ class Deal(unittest.TestCase):
         later = self.rows(memory)["OBS_COST_004", "P-001"]
         self.assertEqual((margin["value"], later["state"], later["value"]), (True, "answered", False))
         memory["recorded_information"]["F-901"] = dict(memory["recorded_information"]["F-007"], as_of="2027-01-01", answers=[{"check": "OBS_FX_008", "value": False}])
-        self.assertEqual(self.rows(memory)["OBS_FX_009", "P-001"]["state"], "not relevant")  # a condition goes by the latest answer too
+        self.assertEqual(self.rows(memory)["OBS_FX_009", "P-001"]["state"], "not_applicable")  # a condition goes by the latest answer too
         memory["recorded_information"]["F-901"]["as_of"] = "2019-12-31"  # F-007 has no date of its own: it is as of its source, the teaser of 2026
         self.assertEqual(self.rows(memory)["OBS_FX_008", "P-001"]["value"], True)
         memory = self.memory()  # a check that waits is not blocked: an answer to it counts, in whatever order the facts come
-        self.assertEqual(rows["OBS_FX_INPUT_001", "P-001"]["state"], "waiting")
+        self.assertEqual(rows["OBS_FX_INPUT_001", "P-001"]["state"], "awaiting_applicability")
         memory["recorded_information"]["F-900"] = dict(memory["recorded_information"]["F-013"], answers=[{"check": "OBS_FX_INPUT_001", "value": 30}])
         self.assertEqual(self.rows(memory)["OBS_FX_INPUT_001", "P-001"]["against"], True)
         memory = self.memory()
-        memory["recorded_information"]["F-007"]["state"] = "outdated"  # without it no currency test goes against the claim
-        self.assertEqual(self.rows(memory)["OBS_HEDGE_003", "P-001"]["state"], "waiting")
+        memory["recorded_information"]["F-007"]["state"] = "outdated"  # without it no currency test goes against the assumption
+        self.assertEqual(self.rows(memory)["OBS_HEDGE_003", "P-001"]["state"], "awaiting_applicability")
         memory["recorded_information"]["F-003"]["state"] = "outdated"  # without the kind of business, its checks wait for discovery
-        self.assertEqual(self.rows(memory)["OBS_REV_004", "P-001"]["state"], "waiting")
+        self.assertEqual(self.rows(memory)["OBS_REV_004", "P-001"]["state"], "awaiting_applicability")
 
     def test_a_note_on_what_is_missing_answers_nothing(self):
         row, note = self.rows()["OBS_REV_004", "P-001"], "Missing: The annual report gives revenue for 2025 and 2024 only"
@@ -420,47 +431,57 @@ class Deal(unittest.TestCase):
         both = {"recorded_information": [{"id": "F-008", "answers": [], "add": {"answers": [{"check": "OBS_REV_001", "value": True}]}}]}
         self.assertIn("unknown field 'add'", run("add", deal, self.handed(both))[1])  # a list sent whole and added to at once: refused
 
-    def test_where_claims_stand(self):
+    def test_the_assessment_status_of_each_topic(self):
         memory, fw = self.memory(), framework.effective(self.deal)
         rows = assess.assess(memory, fw)
-        found = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(rows, memory, fw)}
+
+        def topics(rows, memory=memory):
+            return {(topic["assessment_topic_id"], topic["for"]): topic for topic in assess.assess_topics(rows, memory, fw)}
+
+        found = topics(rows)
         currency = found["CAS_FX_001", "P-001"]  # a loan in euros against revenue in shillings is a risk signal: an exposure,
-        self.assertEqual((currency["stands"], currency["against"], currency["signals"], currency["actions"]),  # and no test result
-                         ("not tested", [], ["OBS_FX_008"], ["D-002"]))
-        self.assertEqual(currency["mitigants"]["OBS_HEDGE_003"], "not known")
-        for said_by, signals, stands in (("client", ["OBS_FX_008"], "not tested"), ("document", [], "stands so far")):
+        self.assertEqual((currency["assessment_status"], currency["against"], currency["risk_signals"], currency["actions"]),
+                         ("not_yet_tested", [], ["OBS_FX_008"], ["D-002"]))  # and no test result
+        self.assertEqual(currency["mitigation_checks"]["OBS_HEDGE_003"], "not known")
+        for origin, signals, status in (("client", ["OBS_FX_008"], "not_yet_tested"), ("document", [], "no_adverse_findings_so_far")):
             memory["recorded_information"]["F-900"] = {"about": "P-001", "statement": "The cash flow carries the worst fall.", "source": "S-002",
-                                        "information_origin": said_by, "state": "current", "rev": 9, "answers": [{"check": "OBS_FX_009", "value": True}]}
-            tested = {(c["indicator"], c["for"]): c for c in assess.claims(assess.assess(memory, fw), memory, fw)}["CAS_FX_001", "P-001"]
-            self.assertEqual((tested["signals"], tested["stands"]), (signals, stands))  # the test it names settles it, not someone's word
-        del memory["recorded_information"]["F-900"]
-        off = [dict(row, state="off") if row["check"] == "OBS_FX_009" else row for row in rows]  # where the test it names is not asked,
-        self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(off, memory, fw)}["CAS_FX_001", "P-001"]["against"],
-                         ["OBS_FX_008"])  # the answer goes against the claim, as that of any test does
-        parked = [dict(row, state="parked") if row["check"] == "OBS_FX_009" else row for row in rows]  # but a test put off "not now"
-        self.assertEqual({(c["indicator"], c["for"]): c for c in assess.claims(parked, memory, fw)}["CAS_FX_001", "P-001"]["signals"],
-                         ["OBS_FX_008"])  # is still to be asked: the signal stays a signal
-        lines = pages.claim_lines([currency, found["CAS_COST_001", "P-001"]], memory, fw)  # what goes against a claim comes first
-        both = pages.claim_lines([dict(currency, signals=["OBS_FX_008", "OBS_FX_INPUT_001"])], memory, fw)  # two signals: one line
+                                        "information_origin": origin, "state": "current", "rev": 9, "answers": [{"check": "OBS_FX_009", "value": True}]}
+            tested = topics(assess.assess(memory, fw))["CAS_FX_001", "P-001"]
+            self.assertEqual((tested["risk_signals"], tested["assessment_status"]), (signals, status))  # the test it names settles it,
+        del memory["recorded_information"]["F-900"]  # not a client statement
+        for state in ("excluded", "closed_by_decision"):  # where the test it names is not asked,
+            off = [dict(row, state=state) if row["check"] == "OBS_FX_009" else row for row in rows]
+            self.assertEqual(topics(off)["CAS_FX_001", "P-001"]["against"], ["OBS_FX_008"])  # the answer is adverse, as that of any test
+        parked = [dict(row, state="deferred") if row["check"] == "OBS_FX_009" else row for row in rows]  # but a test put off "not now"
+        self.assertEqual(topics(parked)["CAS_FX_001", "P-001"]["risk_signals"], ["OBS_FX_008"])  # is still to be asked: the signal stays
+        lines = pages.topic_lines([currency, found["CAS_COST_001", "P-001"]], memory, fw)  # an adverse finding comes first
+        both = pages.topic_lines([dict(currency, risk_signals=["OBS_FX_008", "OBS_FX_INPUT_001"])], memory, fw)  # two signals: one line
         self.assertIn("- **Risk signals:** Currency risk (Cedar Foods Ltd). 2 answers go against their assumptions: [OBS_FX_008], "
-                      "[OBS_FX_INPUT_001]. That shows exposures, not that the claim fails. To test: ", both[0])
-        self.assertEqual([line[4:line.index(":")] for line in lines[:3]], ["Challenged", "Risk signal", "Look again"])
-        self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "not tested")  # it rests on the seller's word
-        self.assertEqual(assess.view(found.values(), fw)["cash_flow"][0], 1)  # one challenged claim in that pillar: the margin fell
+                      "[OBS_FX_INPUT_001]. That shows exposures, not that the assumption fails. To test: ", both[0])
+        self.assertEqual([line[4:line.index(":")] for line in lines[:3]],
+                         ["Adverse finding, assumption contradicted", "Risk signal", "Review required"])
+        self.assertEqual(found["CAS_OFFTAKER_CREDIT_001", "R-003"]["assessment_status"], "not_yet_tested")  # it rests on the seller's word
+        self.assertEqual(pages.status_of(found["CAS_OFFTAKER_CREDIT_001", "R-003"], fw), "supporting evidence needed")  # shown so
+        self.assertEqual(assess.view(found.values(), fw)["cash_flow"][0], 1)  # one adverse finding in that area: the margin fell
+        for kind, basis, shown in (("necessary_condition", "observed", "condition not met"), ("outcome_target", "observed", "target not met"),
+                                   ("resilience_assumption", "modelled", "downside test failed under its stated assumptions"), (None, None, "")):
+            mine = dict(fw, by_id={**fw["by_id"], "CAS_COST_001": {**fw["by_id"]["CAS_COST_001"], "statement_type": kind, "basis": basis}})
+            self.assertEqual(pages.status_of(found["CAS_COST_001", "P-001"], mine), "adverse finding" + f", {shown}" * bool(shown))
         memory["recorded_information"]["F-014"].update(source="S-002", information_origin="document")  # borne out by a document, with other tests open
-        later = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(assess.assess(memory, fw), memory, fw)}
-        self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "stands so far")
-        memory["recorded_information"]["F-009"]["state"] = "disputed"  # two documents disagree on a question behind the claim
-        later = {(claim["indicator"], claim["for"]): claim for claim in assess.claims(assess.assess(memory, fw), memory, fw)}
-        self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["stands"], "contested")
-        for flags, stands in (([], "stands"), (["thin"], "stands so far")):  # it stands when no test is left to strengthen
-            every = [dict(row, state="answered", against=False, flags=flags, own_word=False, evidence="best")
-                     for row in rows if row["for"] == "R-003"]
-            self.assertEqual({c["indicator"]: c["stands"] for c in assess.claims(every, memory, fw)}["CAS_OFFTAKER_CREDIT_001"], stands)
+        later = topics(assess.assess(memory, fw))
+        self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["assessment_status"], "no_adverse_findings_so_far")
+        memory["recorded_information"]["F-009"]["state"] = "disputed"  # two documents disagree on a question behind the topic
+        later = topics(assess.assess(memory, fw))
+        self.assertEqual(later["CAS_OFFTAKER_CREDIT_001", "R-003"]["assessment_status"], "conflicting_evidence")
+        for flags, status in (([], "supported_by_available_evidence"), (["limited_evidence"], "no_adverse_findings_so_far")):
+            every = [dict(row, state="answered", against=False, flags=flags, reported_only=None, evidence="best")
+                     for row in rows if row["for"] == "R-003"]  # supported when no test is left to strengthen
+            self.assertEqual({c["assessment_topic_id"]: c["assessment_status"] for c in assess.assess_topics(every, memory, fw)}[
+                "CAS_OFFTAKER_CREDIT_001"], status)
         memory = self.memory()  # the accounts made the teaser's revenue more precise, with the same answer: that contradicts nothing
 
         def again():
-            return {(c["indicator"], c["for"]): c for c in assess.claims(rows, memory, fw)}["CAS_FX_001", "P-001"]["look_again"]
+            return topics(rows, memory)["CAS_FX_001", "P-001"]["review_required"]
 
         self.assertEqual(len(again()), 1)
         self.assertEqual((assess.differs(fw["checks"]["OBS_DS_002"], 1300, 1296), assess.differs(fw["checks"]["OBS_REV_004"], 4, -2)),
@@ -469,10 +490,10 @@ class Deal(unittest.TestCase):
         # the same options in another order
         memory["recorded_information"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
         self.assertIn("F-005 from S-001 was contradicted by F-008 from S-002. Read again what else rests on S-001: F-007", again())
-        memory["recorded_information"]["F-007"]["rev"] = 9  # the claim is to look at again until its fact from the teaser is sent again
+        memory["recorded_information"]["F-007"]["rev"] = 9  # a review is required until its entry from the teaser is sent again
         self.assertEqual(again(), [])
         wanted = {(call["check"], call["wanted"]) for call in assess.called_for(rows, memory, fw)}
-        self.assertEqual(wanted, {("OBS_INPUT_001", "a link of kind supplies_to"), ("OBS_DEBT_001", "a link of kind lends_to")})
+        self.assertEqual(wanted, {("OBS_INPUT_001", "a relationship of type supplies_to"), ("OBS_DEBT_001", "a relationship of type lends_to")})
         memory["entities"].update({"G-001": {"kind": "group", "name": "Cedar group"}, "P-009": {"kind": "party", "name": "A bank"}})
         memory["relationships"]["R-900"] = {"from": "P-001", "type": "member_of", "to": "G-001", "state": "confirmed"}
         owes = [{"check": "OBS_DEBT_001", "for": "G-001", "state": "answered", "value": True}]  # the group owes money: a lender is called for
@@ -482,7 +503,7 @@ class Deal(unittest.TestCase):
         memory["relationships"]["R-900"]["state"] = "ended"  # once the company has left the group, its lender is no longer the group's
         self.assertEqual(len(assess.called_for(owes, memory, fw)), 1)
         memory["relationships"]["R-900"]["state"] = "confirmed"
-        same = pages.claim_lines([currency, dict(currency, **{"for": "P-003"})], memory, fw)  # two parties with the same signal: one line
+        same = pages.topic_lines([currency, dict(currency, **{"for": "P-003"})], memory, fw)  # two parties with the same signal: one line
         self.assertIn("- **Risk signal:** Currency risk (Cedar Foods Ltd; Bluegate Supermarkets). The answer goes against", same[0])
         memory["entities"]["J-001"]["kind"] = "asset"  # without a project, the spending plan calls for one
         self.assertIn(("OBS_CAPEX_PLAN_001", "a project"), {(c["check"], c["wanted"]) for c in assess.called_for(rows, memory, fw)})
@@ -490,26 +511,26 @@ class Deal(unittest.TestCase):
     def test_the_case_by_the_parts_of_a_memo(self):
         said = run("show", self.deal, "memo")[1]
         self.assertIn("## 3. Financials\n\nThree years and the latest period side by side", said)  # each part says what it holds
-        self.assertIn("- **Profitability (Cedar Foods Ltd)**, resilience assumption: challenged, with 1 of its 3 tests answered.\n  - Against: The party's margin has held over "
+        self.assertIn("- **Profitability (Cedar Foods Ltd)**, resilience assumption: adverse finding, assumption contradicted, with 1 of its 3 tests answered.\n  - Against: The party's margin has held over "
                       "the last two years [OBS_COST_004, F-012].\n  - Still to test: OBS_COST_007, OBS_COST_008.", said)
         self.assertIn("  - Risk signal: No more than a small part of the party's debt is owed in a currency other than that of the cash "
-                      "flow that services it [OBS_FX_008, F-007].\n  - Mitigants not known: OBS_FX_PASSTHROUGH_001,", said)
+                      "flow that services it [OBS_FX_008, F-007].\n  - Mitigation checks not known: OBS_FX_PASSTHROUGH_001,", said)
         self.assertIn("  - Decision D-002: Cedar is to propose how it will cover the euro loan", said)
-        self.assertIn("  - Still to test: OBS_FX_009, OBS_FX_CAPEX_001; 2 more wait for an earlier answer.", said)
-        self.assertIn("- **Key customer (Cedar Foods Ltd sells_to Bluegate Supermarkets)**, resilience assumption: not tested, with 1 of its 5 tests answered.", said)
-        self.assertIn("  - In favour: The customer pays on time [OBS_OFFTAKER_004, F-014] (own word).", said)  # with what it rests on
+        self.assertIn("  - Still to test: OBS_FX_009, OBS_FX_CAPEX_001; 2 more await an earlier answer or a name.", said)
+        self.assertIn("- **Key customer (Cedar Foods Ltd sells_to Bluegate Supermarkets)**, resilience assumption: supporting evidence needed, with 1 of its 5 tests answered.", said)
+        self.assertIn("  - In favour: The customer pays on time [OBS_OFFTAKER_004, F-014] (client statement only).", said)  # with what it rests on
         self.assertIn("  - Measured: What is the total debt outstanding, including leases and shareholder loans? 1300 KES m [OBS_DEBT_002, F-011].", said)
-        self.assertIn("- Not tested: for the opportunity: Impact and additionality, Development outcomes reached.", said)
+        self.assertIn("- Not yet tested: for the opportunity: Impact and additionality, Development outcomes reached.", said)
         self.assertIn("## 10. Values by date", said)  # last, what the record holds under a label: the material of the tables
         self.assertIn("- **Cedar Foods Ltd**\n  - Legal name: Cedar Foods Ltd at 2026-10-20 [F-001]\n", said)
         self.assertIn("  - Revenue: 4060 KES m at 2025-12-31 [F-008]\n", said)
         self.assertIn("## 8. Risks and mitigants", said)  # what the decision turns on, drawn together
-        self.assertIn("- Profitability (Cedar Foods Ltd): challenged, in part 3.\n- Currency risk (Cedar Foods Ltd): under a risk signal, in part 3.", said)
+        self.assertIn("- Profitability (Cedar Foods Ltd): adverse finding, assumption contradicted, in part 3.\n- Currency risk (Cedar Foods Ltd): under a risk signal, in part 3.", said)
         self.assertIn("- Agreed action: D-002: Cedar is to propose", said.split("## 9. Decision")[1])
         one = run("show", self.deal, "memo", "impact")[1]  # one part alone
         self.assertTrue(one.startswith("## 7. Impact and additionality") and one.count("\n## ") == 0)
         self.assertIn("show memo takes no part, or one of: transaction, business,", run("show", self.deal, "memo", "nothing")[1])
-        deal = self.copy()  # an institution gives the parts of its own memo. A claim it leaves out stays visible
+        deal = self.copy()  # an institution gives the parts of its own memo. A topic it leaves out stays visible
         path = os.path.join(deal, files.INSTITUTION)
         layer = dict(files.read_json(deal, files.INSTITUTION), memo={"parts": [
             {"id": "risks", "title": "Risks first", "draws": "risks"}, {"id": "credit", "title": "Credit", "assessment_topic_ids": ["CAS_FX_001"]},
@@ -518,21 +539,21 @@ class Deal(unittest.TestCase):
             json.dump(layer, f)
         own = run("show", deal, "memo")[1]
         self.assertIn("## 2. Credit\n\n- **Currency risk (Cedar Foods Ltd)**", own)
-        self.assertIn("## 3. Impact\n\n- No claim of this part is asked of this deal.", own)  # a claim that does not apply here
+        self.assertIn("## 3. Impact\n\n- No assessment topic of this part is asked of this deal.", own)  # a topic that does not apply here
         self.assertIn("- **Profitability (Cedar Foods Ltd)**", own.split("## 5. In no part of the memo")[1])
         self.assertIn("## 1. Risks first\n\n- Currency risk (Cedar Foods Ltd): under a risk signal, in part 2.\n"  # the risks come first here,
-                      "- Profitability (Cedar Foods Ltd): challenged, in part 5.", own)  # and hold what a later part and no part found
+                      "- Profitability (Cedar Foods Ltd): adverse finding, assumption contradicted, in part 5.", own)  # and hold what a later part and no part found
         memory, fw = files.read_json(deal, files.MEMORY), framework.effective(deal)  # two that stand the same share one entry
         rows, out = assess.assess(memory, fw), io.StringIO()
         with contextlib.redirect_stdout(out):
-            show_memo(memory, fw, rows + [dict(row, **{"for": "P-003"}) for row in rows if row["indicator"] == "CAS_FX_001"], ["credit"])
-        self.assertIn("- **Currency risk (Cedar Foods Ltd; Bluegate Supermarkets)**, resilience assumption: not tested, with 0 of its 5 tests answered.", out.getvalue())
+            show_memo(memory, fw, rows + [dict(row, **{"for": "P-003"}) for row in rows if row["assessment_topic_id"] == "CAS_FX_001"], ["credit"])
+        self.assertIn("- **Currency risk (Cedar Foods Ltd; Bluegate Supermarkets)**, resilience assumption: not yet tested, with 0 of its 5 tests answered.", out.getvalue())
         run("adjust", deal, self.handed([{"do": "change", "target": "CAS_FX_001", "set": {"statement_type": "necessary_condition", "basis": "observed"}, "reason": "A test."},
                                          {"do": "change", "target": "part:credit", "set": {"title": "Credit risk"}, "reason": "Its name here."}]))
         run("add", deal, self.handed({"recorded_information": [{"id": "F-007", "answers": [{"check": "OBS_FX_009", "value": False}]}]}))
         own = run("show", deal, "memo")[1]  # a part can be changed like a stage, and a necessary condition that fails is said first
         self.assertIn("## 2. Credit risk", own)
-        self.assertIn("- A necessary condition is challenged: Currency risk (Cedar Foods Ltd). The deal cannot go ahead as specified", own)
+        self.assertIn("- A necessary condition is not met: Currency risk (Cedar Foods Ltd). The deal cannot go ahead as specified", own)
         fw = framework.effective(self.deal)
         fw["memo"]["parts"][0]["assessment_topic_ids"] += ["CAS_FX_001", "CAS_NOTHING_001"]
         self.assertEqual([line for line in framework.problems(fw) if "memo" in line], [
@@ -540,12 +561,12 @@ class Deal(unittest.TestCase):
         own = {"id": "DEAL_MILK_001", "title": "Milk price", "assessment_area": "business", "testable_statement": "The price of milk is capped.", "due_by": "diligence",
                "applies_to": ["borrower"], "checks": [{"id": "DEAL_MILK_002", "question": "Is the price capped?", "answer": "yes_no",
                                                        "assumption": "The price of milk is capped", "contradicted_by": "no"}]}
-        run("adjust", deal, self.handed({"do": "add", "assessment_topic": own, "reason": "A claim of this deal alone."}))
+        run("adjust", deal, self.handed({"do": "add", "assessment_topic": own, "reason": "A topic of this deal alone."}))
         run("add", deal, self.handed({"recorded_information": [{"id": "F-012", "add": {"answers": [{"check": "DEAL_MILK_002", "value": False}]}}]}))
-        own = run("show", deal, "memo")[1]  # a claim of the deal's own has no type and no part: it shows, also among the risks
-        self.assertIn("- **Milk price (Cedar Foods Ltd)**: challenged, with 1 of its 1 tests answered.", own.split("In no part of the memo")[1])
-        self.assertIn("- Milk price (Cedar Foods Ltd): challenged, in part 5.", own.split("## 2.")[0])
-        base = files.read_json(deal, files.BASE)  # a folder whose standard came before the index says how to get it
+        own = run("show", deal, "memo")[1]  # a topic of the deal's own has no type and no part: it shows, also among the risks
+        self.assertIn("- **Milk price (Cedar Foods Ltd)**: adverse finding, with 1 of its 1 tests answered.", own.split("In no part of the memo")[1])
+        self.assertIn("- Milk price (Cedar Foods Ltd): adverse finding, in part 5.", own.split("## 2.")[0])
+        base = files.read_json(deal, files.BASE)  # a folder whose framework came before the index says how to get it
         del base["memo"]
         with open(os.path.join(deal, files.BASE), "w", encoding="utf-8") as f:
             json.dump(base, f)
@@ -559,7 +580,7 @@ class Deal(unittest.TestCase):
                                                         "source": "S-002", "answers": [{"check": "OBS_REV_003", "value": False},
                                                                                        {"check": "OBS_COST_007", "value": False}]}]}))[1]
         self.assertIn("Note: OBS_REV_003 is answered in favour. Hold the answer against what its note asks: Half is a guide.", said)
-        self.assertNotIn("Note: OBS_COST_007", said)  # an answer against a claim is believed whatever it rests on
+        self.assertNotIn("Note: OBS_COST_007", said)  # an adverse answer is believed whatever it rests on
         again = run("add", deal, self.handed({"recorded_information": [{"id": "F-020", "place": "note 5"}]}))[1]  # the same answer, said once
         self.assertNotIn("is answered in favour", again)
 
@@ -571,9 +592,13 @@ class Deal(unittest.TestCase):
 
     def test_not_now_lasts_until_the_stage_changes(self):
         memory = self.memory()
-        self.assertEqual(self.rows(memory)["OBS_INS_001", "P-001"]["state"], "parked")
+        self.assertEqual(self.rows(memory)["OBS_INS_001", "P-001"]["state"], "deferred")
         memory["deal"]["stage"] = "diligence"
         self.assertEqual(self.rows(memory)["OBS_INS_001", "P-001"]["state"], "open")
+        deal = self.copy()  # "not for this deal" lasts: the check is excluded
+        run("adjust", deal, self.handed({"do": "switch_off", "target": "OBS_INS_001", "strength": "not_for_this_deal", "reason": "Insured by the group."}))
+        rows = {(row["check"], row["for"]): row for row in assess.assess(memory, framework.effective(deal))}
+        self.assertEqual((rows["OBS_INS_001", "P-001"]["state"], rows["OBS_INS_001", "P-001"]["reason"]), ("excluded", "Insured by the group."))
 
     def test_a_locked_check_cannot_be_switched_off(self):
         code, said = run("adjust", self.deal, self.handed(
@@ -667,7 +692,7 @@ class Deal(unittest.TestCase):
         run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cedar owns its trucks.", "source": "S-002", "place": "page 47"}]}))
         self.assertEqual(found("Revenue was KES 4,060m (p. 22), and the debt is on pages 31 to 33 [F-008].\n"), [])
         self.assertTrue(found("Cedar has 47 trucks [F-021].\n")[0].endswith("paragraph holds"))
-        # The standard's own figure, such as a reference point, passes beside the check it belongs to.
+        # The framework's own figure, such as a reference point, passes beside the check it belongs to.
         self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times: see OBS_DS_003.\n"), [])
         self.assertIn("has 1.2, which no record", found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times.\n")[0])
         run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cash flow covered debt service 0.9 times in 2025.", "source": "S-002",
@@ -678,7 +703,7 @@ class Deal(unittest.TestCase):
         self.assertEqual([{n for n, _, _ in pages.numbers(text)} for text in ("page 1,204", "pages 3 to 5 million", "p. 22 and 4,060")],
                          [set(), {5.0}, {4060.0}])  # a figure after a page is still read
         self.assertEqual(found("The cover was 0.9 times, against 1.2 (OBS_DS_003, CAS_COST_001) [F-022].\n", "Internal/outputs/cip.md"), [
-            "Internal/outputs/cip.md: names CAS_COST_001, OBS_DS_003. Whoever reads a draft does not know a check or a claim by its ID: say what it asks"])
+            "Internal/outputs/cip.md: names CAS_COST_001, OBS_DS_003. Whoever reads a draft does not know a check or an assessment topic by its ID: say what it asks"])
         # In a draft a check is named only as a citation, in square brackets: its reference point then passes while its test is open.
         self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is still to work out, against 1.2 times [OBS_DS_003].\n", "Internal/outputs/cip.md"), [])
         os.remove(os.path.join(deal, "Internal", "outputs", "cip.md"))
@@ -702,20 +727,24 @@ class Deal(unittest.TestCase):
                       "(R-001); sells to Bluegate Supermarkets (R-003).", glance)
         self.assertIn("**Risk signal:** Currency risk ([Cedar Foods Ltd](../parties/cedar-foods-ltd.md)). The answer goes against: "
                       "No more than a small part", glance)
-        self.assertIn("(OBS_FX_008). That shows an exposure, not that the claim fails. To test: The party can service its debt after "
+        self.assertIn("(OBS_FX_008). That shows an exposure, not that the assumption fails. To test: The party can service its debt after "
                       "a fall of its earning currency as deep as the worst of the last ten years (OBS_FX_009). Decision: D-002.", glance)
-        self.assertIn("**Challenged:** Profitability (", glance)  # the CFO said the margin fell: that goes against the claim itself
-        self.assertTrue(contents.rstrip().endswith("what is answered, what is open and what it waits for."))  # the checks come last
+        self.assertIn("**Adverse finding, assumption contradicted:** Profitability (", glance)  # the CFO said the margin fell
+        self.assertTrue(contents.rstrip().endswith("what is answered, what is open and what it awaits."))  # the checks come last
         checks = files.read(self.deal, "Internal/wiki/checks.md")
         self.assertIn("| answered | Does the party earn any of its revenue in a foreign currency, or at prices that are set in one? "
                       "`OBS_FX_001` | [Cedar Foods Ltd](parties/cedar-foods-ltd.md) | no [F-010] | Screening |", checks)
         self.assertIn("until `OBS_FX_007` is answered: Does the party pay any of its costs in a foreign currency", checks)
-        self.assertIn("| answered, thin, own word | Over the last twelve months, has the customer paid", checks)  # the CFO's word
+        self.assertIn("| answered, limited evidence, client statement only | Over the last twelve months, has the customer paid", checks)  # the CFO's word
         self.assertIn("Open, by the stage each is ideally answered by: Screening ", checks)
         self.assertIn("| yes (**a risk signal**) [F-007] |", checks)
-        self.assertIn("Answers that go against their claim: 1. Risk signals, which show an exposure and call for a test: 1.", checks)
+        self.assertIn("Adverse findings: 1. Risk signals, which show an exposure and call for a test: 1.", checks)
+        self.assertIn("| awaiting a named entity |", checks)  # the guarantor is not named yet
+        self.assertIn("*The party earns its margin from its ordinary business, and that margin has held through good years and bad.* "
+                      "Assessment status: adverse finding, assumption contradicted for [Cedar Foods Ltd](parties/cedar-foods-ltd.md).", checks)
+        self.assertIn("| Mitigation check: Is everything that is paid out owed to a lender", checks)  # a mitigation check says what it is
         self.assertIn("`OBS_ENV_002` | [Cedar Foods Ltd](parties/cedar-foods-ltd.md); [Second UHT line](assets/second-uht-line.md) |",
-                      checks)  # one row for a check that stands the same for two subjects
+                      checks)  # one row for a check that stands the same for two entities
         template, view = files.packaged("wiki.html"), files.read(self.deal, "Internal/wiki/wiki.html")
         self.assertIn('url=Internal/wiki/wiki.html">', files.read(self.deal, "Wiki.html"))  # the way in, at the top of the folder
         loads = [mark for mark in ("://", "<link", " src=", "@import", "url(") if mark in template]
@@ -726,11 +755,11 @@ class Deal(unittest.TestCase):
         self.assertEqual(sorted(data["pages"]),  # every page, the contents page, the sources and the index of the documents
                          ["../../Client folder/index.md", "assets/second-uht-line.md", "checks.md", "index.md", "opportunity/opportunity.md",
                           "parties/cedar-foods-ltd.md", "sources.md", "timeline.md"])
-        self.assertIn("- S-002 Annual report 2025: audited_annual_report, 2026-03-28, read: part, facts: 4. [Original](",
+        self.assertIn("- S-002 Annual report 2025: audited_annual_report, 2026-03-28, read: part, entries: 4. [Original](",
                       data["pages"]["sources.md"])
         self.assertEqual((data["recorded_information"]["F-008"]["value"], data["sources"]["S-002"]["where"]),
                          (4060, "Client folder/Cedar Foods annual report 2025 extract.md"))
-        self.assertNotIn("F-005", data["recorded_information"])  # a fact that was replaced is in the view only where a page cites it
+        self.assertNotIn("F-005", data["recorded_information"])  # an entry that was replaced is in the view only where a page cites it
 
     def test_the_timeline_lists_the_log_newest_first(self):
         timeline = files.read(self.deal, "Internal/wiki/timeline.md")
@@ -846,6 +875,7 @@ class Format1(unittest.TestCase):
         added = files.read_json(self.deal, files.DEAL_ADJUSTMENTS)["adjustments"][-1]["check"]
         self.assertEqual(added["contradicted_by"], "no")
         self.assertIn(STATUS_AFTER_ADJUST, run("status", self.deal)[1])  # the counts of the folder before the change
+        self.assertIn(f"framework {files.packaged_framework()['version']}.", run("doctor", self.deal)[1])  # and doctor reads it
         run("pages", self.deal)  # the fixture holds no documents: check finds nothing else
         self.assertEqual(run("check", self.deal)[1], "- The documents are not in this copy of the folder, so files were not checked, "
                                                      "and a quotation only where its text is here.\n")

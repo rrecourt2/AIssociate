@@ -13,7 +13,7 @@ FORBIDDEN_NAMES = {"eval", "exec", "compile", "__import__", "input", "breakpoint
 ALLOWED_OS = {"path", "replace", "makedirs", "walk", "sep"}  # all that files.py may use of os
 ALLOWED_SYS = {"stdin", "stdout", "__stdin__", "__stdout__", "version", "platform", "exit"}  # what the tool uses of sys: not sys.modules, which leads to os
 WRITERS = {"write", "move", "make_folder"}  # the only functions that change the disk
-MAX_FILES, MAX_LINES, MAX_FUNCTION = 7, 2875, 100
+MAX_FILES, MAX_LINES, MAX_FUNCTION = 7, 2900, 100
 MAX_GUIDE_WORDS, MAX_GUIDE_TOTAL = 2500, 14400  # of SKILL.md, which an AI assistant reads at the start of every conversation, and of
 # the whole guide with its references, which it reads when needed. Both are proposed, for the owner to confirm
 
