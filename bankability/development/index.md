@@ -110,47 +110,47 @@ What is understood about each assessment topic of the Bankability due diligence 
 
 ## Reference
 
-- [Layers](reference/analysis-levels.md): Every indicator belongs to one of four layers that are kept apart: the deal, each party on its own, the links, and the facility.
-- [Perimeter](reference/analysis-scope.md): The perimeter is the party or group whose cash repays the loan, and the business and its money are examined once, there.
-- [Applicability](reference/applicability.md): Applicability says whether a check is relevant to a subject of the deal, excluded, or still open, and why.
-- [Assessment and decision](reference/assessment-and-decision.md): The assessment says what the evidence shows about a claim, and the decision says what people do about it.
-- [Pillar](reference/assessment-area.md): A pillar is one of the nine parts into which the list groups its claims, in the order of a credit analysis.
+- [Analysis levels](reference/analysis-levels.md): Every assessment topic belongs to one of four analysis levels that are kept apart: the deal, each party on its own, the relationships, and the facility.
+- [Analysis scope](reference/analysis-scope.md): The analysis scope is the set of entities, relationships, period and assumptions to which a finding or a check applies.
+- [Applicability](reference/applicability.md): Applicability says whether a check is relevant to an entity of the deal, excluded, or still unresolved, and why.
+- [Assessment and decision](reference/assessment-and-decision.md): The assessment says what the evidence shows about a testable statement, and the decision says what people do about it.
+- [Assessment area](reference/assessment-area.md): An assessment area is one of the nine groups into which the framework sorts its assessment topics, in the order of a credit analysis.
 - [Assessment status](reference/assessment-status.md): An assessment status says where an assessment topic stands for one entity, on the answers recorded so far.
-- [Check](reference/check.md): A check says what needs to be known to test a claim, and what evidence would establish it.
+- [Check](reference/check.md): A check says what needs to be known to examine a testable statement, and what evidence would establish it.
 - [Context budget](reference/context-budget.md): The context budget is how much an AI assistant has to read to work on a deal.
-- [Layers of adjustment](reference/customising-the-framework.md): The list is adjusted in three layers: the base for everyone, an institution's layer for all its deals, and a deal's layer for one deal.
+- [Customising the framework](reference/customising-the-framework.md): The framework is customised at three levels: the base framework for everyone, the institution's adjustments for all its deals, and the deal's adjustments for one deal.
 - [Data room](reference/data-room.md): The data room is an index that says where a document of the client belongs, by folder, sub-folder and slot.
 - [Dependencies between checks](reference/dependencies-between-checks.md): A dependency between checks says how one check bears on another: whether it decides that the other applies, strengthens its evidence, sets its priority, or makes it wait.
 - [Discovery](reference/discovery.md): A discovery check finds out what is in the deal and which checks apply to it.
-- [Subject](reference/entity.md): A subject is one of the things a deal is made of: a company or public body, a person, a loan under review, a contract, an asset, a project or a group.
+- [Entity](reference/entity.md): An entity is one of the things a deal is made of: a company or public body, a person, a loan under review, a contract, an asset, a project or a group.
 - [Evidence quality](reference/evidence-quality.md): Evidence quality says how strong and how recent the evidence behind an answer is, against what is ideal at the stage of the deal.
-- [Falsification](reference/falsification.md): Falsification is testing a claim about this business by looking for the evidence that would show it to be false, instead of inferring the truth from the category the business belongs to.
+- [Falsification](reference/falsification.md): Falsification is testing a condition, assumption or target about this business by looking for the evidence that would show it to be false, instead of inferring the truth from the category the business belongs to.
 - [Human review](reference/human-review.md): Human review is the record of who checked an answer, when and on what scope, kept apart from who wrote it.
 - [Index and mapping](reference/index-and-mapping.md): An index is a way into the record from where a reader starts, and not another assessment.
-- [Fact and interpretation](reference/information-and-inference.md): The record keeps what a source says apart from what someone concludes from it.
-- [Baseline screening](reference/initial-screening.md): Baseline screening is the set of checks that carry no condition and are asked of every deal.
-- [Inferences that must not be drawn](reference/limits-of-inference.md): An inference that must not be drawn is a conclusion that the record seems to invite but that its evidence does not support.
+- [Information and inference](reference/information-and-inference.md): The record keeps what a source says apart from what someone concludes from it.
+- [Initial screening](reference/initial-screening.md): Initial screening is the set of checks that carry no condition and are asked of every deal.
+- [Limits of inference](reference/limits-of-inference.md): A limit of inference marks a conclusion that the record seems to invite but that its evidence does not support.
 - [Materiality](reference/materiality.md): Materiality says whether a risk matters for this deal: material, immaterial or uncertain.
-- [Measurement](reference/measurement.md): A measurement is a value with its subject, definition, unit, date or period and reporting boundary.
-- [Mitigant](reference/mitigation-measure.md): A mitigant limits the damage if a risk comes true.
-- [Objective](reference/objective.md): The objective of a claim is the aim or the obligation the claim is about, and whose it is.
-- [Reassessment](reference/reassessment.md): Reassessment is looking at a result again because something it relies on has changed.
-- [Record and wiki](reference/record-and-wiki.md): The record holds what is known about a deal, and the wiki explains what is understood and cites the record.
-- [Own word](reference/reported-only.md): Own word is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated.
+- [Measurement](reference/measurement.md): A measurement is a value with its entity, definition, unit, date or period and reporting boundary.
+- [Mitigation measure](reference/mitigation-measure.md): A mitigation measure is an action or arrangement that limits the damage if a risk comes true.
+- [Objective](reference/objective.md): The objective of a testable statement is the aim or the obligation the statement is about, and whose it is.
+- [Reassessment](reference/reassessment.md): Reassessment is looking at a result again because something it depends on has changed.
+- [Record and wiki](reference/record-and-wiki.md): The record holds what is known about a deal, and the investment wiki explains what is understood and cites the record.
+- [Reported only](reference/reported-only.md): Reported only is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated.
 - [Requirement](reference/requirement.md): A requirement is a law, a policy or a standard that the lender must meet, and it is the second reason for a check to apply.
-- [Driver](reference/risk-driver.md): An external driver is a price, a rate, a policy, a hazard or another condition that several exposures share.
+- [Risk driver](reference/risk-driver.md): A risk driver is a price, a rate, a policy, a hazard or another external condition that several exposures share.
 - [Risk families](reference/risk-families.md): The risk families are the eight broad headings under which the paper guides the search for risks.
-- [Risk signal](reference/risk-signal.md): A risk signal is an observation that gives a reason to look more closely at a claim, such as an exposure, a concentration or a mismatch.
-- [Roadmap](reference/roadmap.md): The Bankability roadmap is advice on what to investigate or improve next on a deal, drawn from the record and the wiki.
-- [Role and link](reference/roles-and-relationships.md): A link records how two subjects of a deal relate, and a role is the end of a link.
-- [Source](reference/source.md): A source is a document, a call, an email or a note that facts come from.
-- [Reliance](reference/sources-of-repayment.md): Reliance is what repayment of the loan rests on: a first way out and a second, each pointing at something in the structure of the deal.
+- [Risk signal](reference/risk-signal.md): A risk signal is an observation that gives a reason to look more closely at a testable statement, such as an exposure, a concentration or a mismatch.
+- [Roadmap](reference/roadmap.md): The Bankability roadmap is advice on what to investigate or improve next on a deal, drawn from the record and the investment wiki.
+- [Roles and relationships](reference/roles-and-relationships.md): A relationship records how two entities of a deal relate, and a role is the end of a relationship.
+- [Source](reference/source.md): A source is a document, a call, an email or a note that recorded information comes from.
+- [Sources of repayment](reference/sources-of-repayment.md): The sources of repayment are what repayment of the loan depends on: a primary and a secondary source of repayment, each pointing at something in the structure of the deal.
 - [Stage](reference/stage.md): A stage is a point in the life of a deal, from the first lead to exit, that sets an evidence target.
-- [Regression case](reference/test-case.md): A regression case is a deal with what the tool must report on it and what must not be inferred from it.
-- [Coverage of a set](reference/test-coverage.md): Coverage says how much of a set a test has seen.
-- [Claim test](reference/test.md): A claim test is a check whose answer can show a claim to be false.
-- [Claim](reference/testable-statement.md): A claim is the one statement an indicator makes about a deal, written so that evidence can show it to be false.
-- [Kinds of check](reference/types-of-check.md): The kind of a check is the part it plays in testing a claim.
+- [Test case](reference/test-case.md): A test case is a deal with what the tool must report on it and what must not be inferred from it.
+- [Test coverage](reference/test-coverage.md): Test coverage says how much of a set a test has examined.
+- [Test](reference/test.md): A test is a check whose answer can show a testable statement to be false, or evaluate it under explicit assumptions.
+- [Testable statement](reference/testable-statement.md): A testable statement defines a condition, assumption or target that evidence or a specified model can challenge.
+- [Types of check](reference/types-of-check.md): The type of a check is the part it plays in testing a testable statement.
 
 ## Decisions
 

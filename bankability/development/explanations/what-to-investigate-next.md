@@ -27,7 +27,7 @@ What to suggest from it is the assistant's reading of the deal. The paper asks t
 
 ## Stages set targets, not the order of work
 
-A deal passes through stages, from lead and screening to approval, documentation, disbursement and monitoring. Each stage says how strong and how recent the evidence for an answer should ideally be by then: what the company says on a call may be enough at screening, and by approval the strongest kind of source that the check names is expected. An answer below that is shown as limited evidence, and one older than the stage allows as evidence outdated. Both remain answers.
+A deal passes through nine stages: lead, screening, concept note, due diligence, approval, legal documentation, disbursement, monitoring and exit. Each stage says how strong and how recent the evidence for an answer should ideally be by then: what the company says on a call may be enough at screening, and by approval the strongest kind of source that the check names is expected. An answer below that is shown as limited evidence, and one older than the stage allows as evidence outdated. Both remain answers.
 
 Nothing waits for a stage, and no command refuses an answer because the deal is at the wrong one ([paper](../methodology.md), Annex A.4). An institution can give the stages its own names: the invented institution in the repository calls the concept stage "CIP". A check set aside "not now" comes back when the stage changes, or when a check it follows gets a new answer.
 
@@ -35,7 +35,7 @@ Nothing waits for a stage, and no command refuses an answer because the deal is 
 
 An adverse finding heads the next steps, whatever the analyst chooses to do first, and it says which kind it is: a condition not met, a downside test that failed under its assumptions, an assumption contradicted by what was observed, or a target missed. An agreed action keeps its owner and its date. On Cedar, the company is to propose how it will cover the euro loan by 15 December.
 
-New information can send the work back to earlier answers. Each assessment topic names the kinds of source that should prompt a review. On Cedar, the audited annual report arrived after the currency exposure had been recorded, so currency risk is marked for review: the report's currency note shows the exposure at a new date.
+New information can send the work back to earlier answers. Each assessment topic names what should prompt a review: usually a new source of a given kind, sometimes a particular answer to a check. On Cedar, the audited annual report arrived after the currency exposure had been recorded, so currency risk is marked for review: the report's currency note shows the exposure at a new date.
 
 ## What is not built
 

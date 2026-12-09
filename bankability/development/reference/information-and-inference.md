@@ -1,34 +1,36 @@
 ---
-title: Fact and interpretation
-about: concept
+title: Information and inference
+about: reference
+area: investigating
 ---
 
-# Fact and interpretation
+# Information and inference
 
 ## What it is
 
-The record keeps what a source says apart from what someone concludes from it. Each statement says who made it, and a judgement stays with its author, date and basis without becoming a verified fact. What is known is kept apart from what exists.
+The record keeps what a source says apart from what someone concludes from it. Each entry of recorded information says where it came from, and a judgment stays with its author, date and basis without becoming an established fact. What is known is kept apart from what exists. [What does the evidence establish?](../explanations/what-does-the-evidence-establish.md) explains this with an example.
 
 ## What we know
 
-**In the paper.** A reviewer can tell what the evidence establishes from what the analyst infers (paper, section 2). An interpretation, such as that cash is legally blocked, is recorded with who made it and why (paper, section 5). A human judgement is kept with its author, date and basis and is not a verified fact (paper, section 7). Worked example C records a suspicion as judgement. A statement can be disputed or superseded without deleting its subject, and a documented link differs from an inferred one (paper, Annex A.3).
+**In the paper.** A reviewer can tell what the evidence establishes from what the analyst infers (paper, section 2). An interpretation, such as that cash is legally blocked, is recorded with who made it and why (paper, section 5). A human judgment is kept with its author, date and basis and is not a verified fact (paper, section 7). Worked example C records a suspicion as judgment. A statement can be disputed or superseded without deleting the entity it is about, and a documented relationship differs from an inferred one (paper, Annex A.3).
 
-**In the list and the tool today.** Every fact has `said_by`: `document`, `client`, `analyst`, `third_party` or `inference` (`aissociate/store.py`, `SAID_BY`). An answer resting only on inferences never counts as the best [evidence](evidence-quality.md), and a favourable answer resting only on the client, or only on stated evidence, is [own word](reported-only.md) (`aissociate/assess.py`).
+**In the framework and the tool today.** Every entry has an origin, `information_origin`: `document`, `client`, `analyst`, `third_party` or `inference` (`aissociate/store.py`, `ORIGINS`). An answer resting only on inferences never counts as the best [evidence](evidence-quality.md), and a favourable answer resting only on the client, or only on stated evidence, is [reported only](reported-only.md), "client statement only" or "stated evidence only" (`aissociate/assess.py`).
 
-Nothing is deleted. A fact is `current`, `outdated` or `disputed`; a source `current` or `replaced`; a subject `current` or `ended`; a link `proposed`, `confirmed` or `ended` (`STATES`). An ended subject keeps its facts and is asked nothing (`docs/design.md`, section 5.3).
+Nothing is deleted. An entry is `current`, `outdated` or `disputed`; a source `current` or `replaced`; an entity `current` or `ended`; a relationship `proposed`, `confirmed` or `ended` (`STATES`). An ended entity keeps its recorded information and is asked nothing (`docs/design.md`, section 5.3).
 
-In the invented Cedar Foods deal, the CFO's explanation of the fall in margin (F-012) is `client`, and that a euro loan meets sales in Kenya (F-007) is `inference`.
+In the invented Cedar Foods deal, the CFO's explanation of the fall in margin (F-012) has the origin `client`, and that a euro loan meets sales in Kenya (F-007) has the origin `inference`.
 
-**In the guide.** Say who said it, and only what the document says. A link that is an inference stays `proposed` and names the fact it rests on (`skill/aissociate/SKILL.md`, "Rules"; `references/recording.md`).
+**In the guide.** Say who said it, and only what the document says. A relationship that is an inference stays `proposed` and names the entry it rests on (`skill/aissociate/SKILL.md`, "Rules"; `references/recording.md`, "Entities and relationships").
 
 ## Assumptions and open points
 
-- The paper asks for the author and basis of a judgement. A decision has `by`, `reason` and `rests_on`. A fact of the analyst rests on a source of kind `analyst_note`, with a date and the analyst's words in `note`. No field holds the basis of a judgement.
-- An inference names the facts it rests on in its statement, not in a field.
+- The paper asks for the author and basis of a judgment. A decision has `by`, `reason` and `rests_on`. An entry from the analyst rests on a source of kind `analyst_note`, with a date and the analyst's words in `note`. No field holds the basis of a judgment.
+- An inference names the entries it rests on in its statement, not in a field.
 
 ## Sources
 
 - Paper, sections 2, 5 and 7, worked example C, Annex A.3.
-- `aissociate/store.py` (`SAID_BY`, `STATES`), `aissociate/assess.py`.
+- `aissociate/store.py` (`ORIGINS`, `STATES`), `aissociate/assess.py`.
 - `docs/design.md`, sections 5.2 and 5.3.
 - `skill/aissociate/SKILL.md`, "Rules"; `skill/aissociate/references/recording.md`.
+- `bankability/CHANGES.md`, version 6.0.0.

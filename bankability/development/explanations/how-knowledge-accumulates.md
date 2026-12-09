@@ -29,15 +29,15 @@ Assessment statuses, open checks and next steps are not stored: the tool works t
 
 ## The wiki
 
-The investment wiki is a set of linked pages, written by the AI assistant and corrected by the analyst, one for each subject a reader would look up. Each page says what the thing is, what is known about it with a citation for each statement, and, separately, the assumptions and open points. Cedar's page on the second line ends with "The extra capacity can be filled and sold. Nothing supports this yet."
+The investment wiki is a set of linked pages, written by the AI assistant and corrected by the analyst, one for each subject a reader would look up. Each page says what the thing is, what is known about it with a citation for each statement, and, separately, the assumptions and open points. On Cedar's page on the second line, the first of them reads: "The extra capacity can be filled and sold. Nothing supports this yet."
 
 The tool writes some parts of each page: a short summary near the top, the key values under each label, and the sources at the foot. It also writes the contents page, the page of checks, the timeline and a view of the whole wiki for a browser.
 
-The `check` command reads the pages against the record. It reports a citation that leads nowhere, a page with text and no citation, a figure that no cited entry holds, a citation of an outdated or disputed entry that the sentence does not mark, and a quotation that is not in its source. It does not judge whether a sentence says what its sources say. That remains a reader's job.
+The `check` command reads the pages against the record. It reports a citation that leads nowhere, a page with text and no citation, a figure that no cited entry holds, and a citation of an outdated or disputed entry that the sentence does not mark. In the record it reports a quotation that is not in the text of its source. It does not judge whether a sentence says what its sources say. That remains a reader's job.
 
 ## What a reader may not infer
 
-A record invites conclusions that its evidence does not support, and the paper names several ([paper](../methodology.md), section 6 and Annexes A.2 and A.3). A shared name is not a shared identity. Owning shares is not control or access to cash. Group cash is not the borrower's cash. A contract is not proof that the counterparty will pay. Passing the tests defined so far is not safety.
+A record invites conclusions that its evidence does not support, and the paper names several ([paper](../methodology.md), sections 4 and 6 and Annexes A.2 and A.3). A shared name is not a shared identity. Owning shares is not control or access to cash. Group cash is not the borrower's cash. A contract is not proof that the counterparty will pay. Passing the tests defined so far is not safety.
 
 The program guards few of these. It keys every party by its identifier, prints the identifier where two names coincide, and lists the relationships the assistant has only inferred as proposed. The rest are guarded by checks of the framework and rules of the guide, which depend on careful reading.
 

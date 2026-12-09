@@ -21,7 +21,7 @@ The CFO's other statement, that the gross margin fell in 2025, is treated the ot
 
 ## What a search that finds nothing is worth
 
-Suppose the analyst wants to know whether Cedar has a third large customer. The audited note answers that well. It is written to name every customer above a tenth of revenue, so its silence about a third is evidence that there is none, for the whole of the audited company and for that year. The framework's check on customer concentration says as much.
+Suppose the analyst wants to know whether Cedar has a third large customer. The audited note answers that well. It says that two customers each bring in more than a tenth of revenue, and it names them. That is an audited statement about every customer of that size, so it is evidence that there is no third one, for the whole of the audited company and for that year. The framework's check on customer concentration uses such a note in the same way. Where accounts have to disclose every customer of that size and report none, the analyst records a search that found nothing, and names the accounting standard and the note.
 
 Now suppose instead that the only list available were the CFO's ten largest debtors in one region. Finding no other large customer on that list would establish nothing about the distributors elsewhere. The search was real, and it could not have found what it was looking for.
 

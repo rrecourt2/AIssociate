@@ -21,7 +21,7 @@ The distinction decides what to examine next. After a remediation, the original 
 
 A promise to act is not evidence that the action was taken, and a measure in place is not evidence that it works.
 
-On Cedar Foods, the analyst and the company have agreed that Cedar will propose how to cover the euro loan before the concept note is written. That is an agreed action, with an owner and a date. It does not answer any question about hedging. When a proposal arrives, the mitigation checks ask how much of the exposure is hedged, for how long, and with whom. The check on the share hedged says that, where the currency test has been run, its case is to be run again with the signed hedges, counting nothing twice.
+On Cedar Foods, the analyst has recorded a decision: Cedar is to propose how it will cover the euro loan before the concept note goes in. That is an agreed action, with an owner and a date. It does not answer any question about hedging. When a proposal arrives, the mitigation checks ask how much of the exposure is hedged, for how long, and with whom. The check on the share hedged says that, where the currency test has been run, its case is to be run again with the signed hedges, counting nothing twice.
 
 The paper's worked example A shows the arithmetic ([paper](../methodology.md), worked examples). A model of the loss of the largest customer shows a peak cash shortfall of EUR 1.5m. A new funding commitment of EUR 1m, verified as drawable when needed, reduces the shortfall to EUR 0.5m. The measure did not remove the risk. It reduced a modelled number, under the same assumptions, and the residual shortfall stays on the record.
 
@@ -29,7 +29,7 @@ Remediation has its own trap. When a company says it has put a matter right, the
 
 ## What exists today
 
-Each assessment topic can hold mitigation checks. A mitigation check is asked once a risk signal or a test of the same topic has gone against its assumption, and not before. Under currency risk, for Cedar, those are now asked: hedging, its term and its counterparty, natural offsets between currencies, and whether prices can be raised to recover the cost.
+Each assessment topic can hold mitigation checks. With one exception, a mitigation check is asked only once a risk signal or a test of the same topic has gone against its assumption. Under currency risk, for Cedar, those are now asked: hedging, its term and its counterparty, natural offsets between currencies, and whether prices can be raised to recover the cost.
 
 Each mitigation check that has been called for is reported as holding, failing or not known, beside the topic's own status. A mitigation check that holds leaves the adverse finding in place. The reader sees both: what the test found, and what has been done about it.
 

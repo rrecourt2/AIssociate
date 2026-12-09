@@ -15,7 +15,7 @@ A manufacturer that lends to its customers needs some of the same checks as a ba
 
 The framework builds this in through questions asked early. One asks what kind of credit the deal is. Another asks which activity earns most of the profit. A third asks whether the business, besides what it is described as, finances its customers or suppliers, sells power, or buys farm produce at a scale that matters for repayment (`OBS_ACTIVITY_001`). Each answer opens the checks that belong to it, whatever the sector.
 
-On Cedar Foods, the answers are a corporate credit, a business in agribusiness, and one that buys farm produce. So the checks on agribusiness are asked: what share of its milk comes from farmers it does not control, how far its intake fell in its worst season, and whether its cash flow would carry a season as bad as that. The checks written for banks are not asked, because Cedar is not one.
+On Cedar Foods, the answers are a corporate credit, a business in agribusiness, and one that buys farm produce. So the checks on agribusiness are asked: what share of its milk comes from farmers it does not control, and how far its intake fell in its worst season. Whether its cash flow would carry a season as bad as that is a test, and it waits until one of the earlier answers gives a reason to run it. The checks written for banks are not asked, because Cedar is not one.
 
 ## Not knowing is different from knowing that it does not apply
 
@@ -35,7 +35,7 @@ A check is asked of something in particular: the deal as a whole, whoever holds 
 
 ## Initial screening and requirements
 
-Some checks carry no condition and are asked of every deal, of whoever their topic names. They are the initial screening: the opening questions about the request and the business, the sanctions screening of every party involved, the questions about owners and control. The framework keeps them few by design. Most checks are conditional, so that an AI assistant is not asked to read checks that nothing has called for ([most checks are conditional](../decisions/most-checks-are-conditional.md)). A proposed limit holds the unconditional checks under 220, so that the framework grows by conditional checks ([a limit on unconditional checks](../decisions/limit-on-unconditional-checks.md)).
+Some checks carry no condition and are asked of every deal, of whoever their topic names. They are the initial screening: the opening questions about the request and the business, the sanctions screening of every party involved, the questions about owners and control. The framework keeps them few by design. Most checks are conditional, so that an AI assistant is not asked to read checks that nothing has called for ([most checks are conditional](../decisions/most-checks-are-conditional.md)). A proposed limit holds the unconditional checks at 220 or fewer, so that the framework grows by conditional checks ([a limit on unconditional checks](../decisions/limit-on-unconditional-checks.md)).
 
 The second reason, a requirement, has a thinner footing today. No field in the framework names a requirement. An institution can add a check that its policy requires and lock it, and then a deal cannot change it, set it aside or settle it by a decision. The invented institution in the repository locks the sanctions screening in this way. The reason given for the lock is all that names the requirement behind it.
 
