@@ -56,7 +56,7 @@ Both readers named the same strengths, which the changes had to keep: the honest
 - `check` cannot see a sentence that says more than the fact it cites. The guide now asks for a last reading of the summary against the record. The trace of the second note still found such sentences.
 - Where only the lender can settle a check, such as a screening, the assistant wrote a note by hand on each. The list said who settles a check until version 4.4.0. Whether to bring that back is for the owner.
 - A claim typed as a necessary condition reads in the memo view as stopping the deal when it is challenged. For some claims of that type, such as changes in the figures without a cause, a credit reader may find that too strong.
-- The signal on benefits that must be paid back has no condition of its own, against the rule that a new check has one. No answer in the list shows that a benefit was granted on a condition: see the page of [Liquidity](../claims/CAS_LIQUIDITY_001.md). It is one more open check on every deal.
+- The signal on benefits that must be paid back has no condition of its own, against the rule that a new check has one. No answer in the list shows that a benefit was granted on a condition: see the page of [Liquidity](../assessment-topics/CAS_LIQUIDITY_001.md). It is one more open check on every deal.
 - The sample of ten facts that the guide has compared with their pages holds no inference. Most of the faulty facts that the audit and the trace found were inferences. The guide now asks for each inference that a draft cites to be read against the facts it names.
 - `upgrade` names the fields of a check that changed, and not the old and the new text. Above forty changed checks it gives only their number.
 

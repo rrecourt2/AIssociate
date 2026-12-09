@@ -26,53 +26,53 @@ The feedback is against version 76 of the paper, of 28 November 2026, and comes 
 **What was unclear or hard to apply.**
 
 Section 3:
-- Checks should follow the investment, yet 19 claims open on the kind of credit (`OBS_SECTOR_001`), and the paper's own case, a company that finances its customers, opens nothing. Whether a mandate (`OBS_ESG_MANDATE_001`) activates is also unclear. ([Kind of business](claims/CAS_DISCOVERY_SECTOR_001.md), [decision](decisions/activation-by-feature.md); 4 notes)
-- A check of unknown applicability "stays open". Is the tool's waiting state that, may the roadmap omit it, and is it a headline state? ([applicability](concepts/applicability.md))
+- Checks should follow the investment, yet 19 claims open on the kind of credit (`OBS_SECTOR_001`), and the paper's own case, a company that finances its customers, opens nothing. Whether a mandate (`OBS_ESG_MANDATE_001`) activates is also unclear. ([Kind of business](assessment-topics/CAS_DISCOVERY_SECTOR_001.md), [decision](decisions/activation-by-feature.md); 4 notes)
+- A check of unknown applicability "stays open". Is the tool's waiting state that, may the roadmap omit it, and is it a headline state? ([applicability](reference/applicability.md))
 
 Section 4:
-- Some mitigants are neither remedy, buffer nor transfer (`OBS_USE_MIT_001`, `OBS_PEP_007`, `OBS_ES_005`). Insurance and covenants are mitigants with claims of their own. ([Covenants](claims/CAS_COVENANT_DESIGN_001.md), [mitigant](concepts/mitigant.md); 6 notes)
+- Some mitigants are neither remedy, buffer nor transfer (`OBS_USE_MIT_001`, `OBS_PEP_007`, `OBS_ES_005`). Insurance and covenants are mitigants with claims of their own. ([Covenants](assessment-topics/CAS_COVENANT_DESIGN_001.md), [mitigant](reference/mitigation-measure.md); 6 notes)
 
 Section 5:
-- Many claims join conditions with "and", or branches with "or". One type does not fit, one headline cannot show which part failed, and under "or" no check passes the risk-signal test. Some notes ask to split such claims, others only to show the failed part. ([The accounts](claims/CAS_ACCOUNTS_001.md), [Key supplier](claims/CAS_SUPPLIER_LINK_001.md), [claim](concepts/claim.md); 24 notes)
-- Some claims fit no type: completeness of the record, a forecast assumption, a base-case forecast. None reads as an outcome target. ([Operations](claims/CAS_OPERATIONS_001.md); 8 notes)
-- Whose objective sets the type? Safety is a must for one lender and a risk to returns for another. ([objective](concepts/objective.md), [decision](decisions/the-type-of-a-claim-stays-a-reading.md); 6 notes)
+- Many claims join conditions with "and", or branches with "or". One type does not fit, one headline cannot show which part failed, and under "or" no check passes the risk-signal test. Some notes ask to split such claims, others only to show the failed part. ([The accounts](assessment-topics/CAS_ACCOUNTS_001.md), [Key supplier](assessment-topics/CAS_SUPPLIER_LINK_001.md), [claim](reference/testable-statement.md); 24 notes)
+- Some claims fit no type: completeness of the record, a forecast assumption, a base-case forecast. None reads as an outcome target. ([Operations](assessment-topics/CAS_OPERATIONS_001.md); 8 notes)
+- Whose objective sets the type? Safety is a must for one lender and a risk to returns for another. ([objective](reference/objective.md), [decision](decisions/the-type-of-a-claim-stays-a-reading.md); 6 notes)
 
 Section 6:
-- Is reassessment a check (Annex A.1, rule 8) or a trigger on a result (Annex A.4)? May age alone reopen a result? ([reassessment](concepts/reassessment.md); 5 notes)
-- "Size guides priority, not exclusion", yet the tenth of debt in `OBS_FX_008` keeps `OBS_FX_009` from being asked. A trial had shown trifles being challenged. ([Currency risk](claims/CAS_FX_001.md); 5 notes)
-- There are states for a check, none for a claim, and none for "signal fired, test not run". May a signal open mitigants? ([risk signal](concepts/risk-signal.md); 6 notes)
-- One kind per check is hard to keep: `OBS_FX_008` discovers and tests, one answer can test one claim and signal another, `OBS_CONT_006` asks two things. ([kinds of check](concepts/kinds-of-check.md); 11 notes)
-- When a claim names its remedy, its mitigant check becomes its claim test. ([Tax](claims/CAS_TAX_STRUCTURE_001.md); 6 notes)
-- How does a past event, such as a refusal (`OBS_GROUP_004`), bear on a claim about now or the future? ([Labour and community](claims/CAS_SOCIAL_001.md); 6 notes)
-- A "no" often means not found, not evidence against (`OBS_WC_006`). Checks on whether the lender's search ran (`OBS_KYC_006`, `OBS_SANC_001`) fit none of the five kinds. ([Security in law](claims/CAS_SECURITY_LEGAL_001.md), [claim test](concepts/claim-test.md); 13 notes)
+- Is reassessment a check (Annex A.1, rule 8) or a trigger on a result (Annex A.4)? May age alone reopen a result? ([reassessment](reference/reassessment.md); 5 notes)
+- "Size guides priority, not exclusion", yet the tenth of debt in `OBS_FX_008` keeps `OBS_FX_009` from being asked. A trial had shown trifles being challenged. ([Currency risk](assessment-topics/CAS_FX_001.md); 5 notes)
+- There are states for a check, none for a claim, and none for "signal fired, test not run". May a signal open mitigants? ([risk signal](reference/risk-signal.md); 6 notes)
+- One kind per check is hard to keep: `OBS_FX_008` discovers and tests, one answer can test one claim and signal another, `OBS_CONT_006` asks two things. ([kinds of check](reference/types-of-check.md); 11 notes)
+- When a claim names its remedy, its mitigant check becomes its claim test. ([Tax](assessment-topics/CAS_TAX_STRUCTURE_001.md); 6 notes)
+- How does a past event, such as a refusal (`OBS_GROUP_004`), bear on a claim about now or the future? ([Labour and community](assessment-topics/CAS_SOCIAL_001.md); 6 notes)
+- A "no" often means not found, not evidence against (`OBS_WC_006`). Checks on whether the lender's search ran (`OBS_KYC_006`, `OBS_SANC_001`) fit none of the five kinds. ([Security in law](assessment-topics/CAS_SECURITY_LEGAL_001.md), [claim test](reference/test.md); 13 notes)
 - "A contradicted source" is not defined, and Annex A.4's reopening triggers omit it. ([decision](decisions/a-contradicted-source.md); 4 notes)
 - Human review: is a fact, an answer or a result reviewed, what is "scope", and which version counts until a person decides? One reviewer reads "preserve reviewed answers" as the reviewed one counting; the attacked design marked the check contested, against the rule that no check waits for a sign-off (Annex A.4). This blocked the change. ([decision](decisions/human-review-waits-for-three-answers.md); 8 notes)
-- Coverage: does it belong to an answer, a check or a claim, who sets the set, and what is complete for a set with no register, such as related parties? This held back coverage. ([Related parties](claims/CAS_RELATED_PARTY_001.md), [decision](decisions/coverage-is-not-built-yet.md); 15 notes)
+- Coverage: does it belong to an answer, a check or a claim, who sets the set, and what is complete for a set with no register, such as related parties? This held back coverage. ([Related parties](assessment-topics/CAS_RELATED_PARTY_001.md), [decision](decisions/coverage-is-not-built-yet.md); 15 notes)
 
 Worked examples:
-- In example B, does a favourable retest restore the claim? The tool's latest-date rule turns on this. ([coverage](concepts/coverage.md))
+- In example B, does a favourable retest restore the claim? The tool's latest-date rule turns on this. ([coverage](reference/test-coverage.md))
 
 Section 7:
-- No stages are named, only five uses, and approval is a decision, not a stage. ([stage](concepts/stage.md), [record and wiki](concepts/record-and-wiki.md))
+- No stages are named, only five uses, and approval is a decision, not a stage. ([stage](reference/stage.md), [record and wiki](reference/record-and-wiki.md))
 
 Annex A.1:
-- Rule 1 puts basis on the claim, yet most claims mix observed and modelled tests, example A included. ([Agribusiness](claims/CAS_AGRI_SUPPLY_001.md); 5 notes)
-- Rule 3 lets the institution set severity, yet claims fix it: the party's worst year, a reference point of 1.2. Is such a proxy a stated shock? ([Cash flow against debt service](claims/CAS_DEBT_SERVICE_001.md), [driver](concepts/driver.md); 12 notes)
-- "One headline state per check is enough (e.g. contradicted, partial coverage)", yet example B is both. Which wins? ([headline state](concepts/headline-state.md); 7 notes)
+- Rule 1 puts basis on the claim, yet most claims mix observed and modelled tests, example A included. ([Agribusiness](assessment-topics/CAS_AGRI_SUPPLY_001.md); 5 notes)
+- Rule 3 lets the institution set severity, yet claims fix it: the party's worst year, a reference point of 1.2. Is such a proxy a stated shock? ([Cash flow against debt service](assessment-topics/CAS_DEBT_SERVICE_001.md), [driver](reference/risk-driver.md); 12 notes)
+- "One headline state per check is enough (e.g. contradicted, partial coverage)", yet example B is both. Which wins? ([headline state](reference/assessment-status.md); 7 notes)
 
 Annex A.2:
-- Relationships are subjects here but have their own identity in Annex A.3. Are a guarantee's terms facts on it, or a contract? ([The guarantee](claims/CAS_GUARANTEE_001.md))
+- Relationships are subjects here but have their own identity in Annex A.3. Are a guarantee's terms facts on it, or a contract? ([The guarantee](assessment-topics/CAS_GUARANTEE_001.md))
 
 Annex A.3:
-- Most prohibited inferences are drawn by an AI assistant, not the program. What should a regression test assert? ([prohibited inferences](concepts/prohibited-inferences.md); 5 notes)
+- Most prohibited inferences are drawn by an AI assistant, not the program. What should a regression test assert? ([prohibited inferences](reference/limits-of-inference.md); 5 notes)
 
 Annex A.4:
-- "Minimum inputs" are allowed and waiting "merely for another check" is not, with no test to tell them apart (`OBS_TS_011`). ([Terms](claims/CAS_TERM_SHEET_001.md); 4 notes)
+- "Minimum inputs" are allowed and waiting "merely for another check" is not, with no test to tell them apart (`OBS_TS_011`). ([Terms](assessment-topics/CAS_TERM_SHEET_001.md); 4 notes)
 - What becomes of a result when its check later turns out not to apply? ([decision](decisions/no-check-waits-for-another.md))
 - Are the nine pillars an index? They are not listed, yet decide whom a claim is asked of. One reviewer grounds this in Annex A.2 instead. ([decision](decisions/who-is-asked-stays-with-the-pillar.md); 5 notes)
 
 Annex A.5:
-- Is a guarantor's or buyer's exposure to the same shock a risk signal or a joint test? ([Key customer](claims/CAS_OFFTAKER_CREDIT_001.md))
+- Is a guarantor's or buyer's exposure to the same shock a risk signal or a joint test? ([Key customer](assessment-topics/CAS_OFFTAKER_CREDIT_001.md))
 
 Annex B:
 - Its references are numbered in Annex A.3, and some have no link.
@@ -96,8 +96,8 @@ What held up:
 
 - A type and a basis could be given to all 72 claims: 40 necessary conditions, 31 robustness claims and one outcome target (Annex A.1, rule 1).
 - "The meaning of unknown" (Annex A.1, rule 5) could be written for every test of a claim: all 346 now say it.
-- Example D gave the first outcome claim, [Development outcomes reached](claims/CAS_OUTCOME_TARGET_001.md). Example B gave a test of workplace safety, and Example A the case of a lost customer with its funding step.
-- "Financing provided to customers or suppliers" (section 3) became a claim that a discovery question opens: [Financing given to customers and suppliers](claims/CAS_CLIENT_FINANCE_001.md).
+- Example D gave the first outcome claim, [Development outcomes reached](assessment-topics/CAS_OUTCOME_TARGET_001.md). Example B gave a test of workplace safety, and Example A the case of a lost customer with its funding step.
+- "Financing provided to customers or suppliers" (section 3) became a claim that a discovery question opens: [Financing given to customers and suppliers](assessment-topics/CAS_CLIENT_FINANCE_001.md).
 
 What was unclear or hard to apply:
 

@@ -39,7 +39,7 @@ The standards and foundations it names, in the order of the alphabet, each with 
 
 The paper gives a possible use for each group of them (paper, Annex B). The nearest case for the list is a code or a boundary that a check already needs: the tool writes its dates in the ISO form, and the Cedar Foods example gives its currencies by their ISO codes.
 
-The IFC Performance Standards can serve as a reference index: a claim is mapped to a requirement and its edition, and the mapping does not establish compliance (paper, Annex B). See [Index and mapping](../concepts/index-and-mapping.md).
+The IFC Performance Standards can serve as a reference index: a claim is mapped to a requirement and its edition, and the mapping does not establish compliance (paper, Annex B). See [Index and mapping](../reference/index-and-mapping.md).
 
 **In the list and the tool today.** No standard above is adopted, and no claim is mapped to one. The notes of some checks under CAS_ES_SCREENING_001, CAS_SOCIAL_001 and CAS_LAND_SUPPLY_CHAIN_001 name the IFC Performance Standards as a reference, and a note under CAS_REVENUE_001 names IFRS 8.
 

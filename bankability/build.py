@@ -159,7 +159,8 @@ def write_site(std, out):
 # ---------------------------------------------------------------- the development wiki
 
 WIKI = os.path.join(HERE, "development")
-SHELVES = {"": "The methodology paper", "claims": "Claims", "concepts": "Concepts", "decisions": "Decisions", "research": "Research"}
+TOPICS = "assessment-topics"  # the folder with a page for every indicator
+SHELVES = {"": "The methodology paper", TOPICS: "Claims", "reference": "Concepts", "decisions": "Decisions", "research": "Research"}
 BEGIN, END = "<!-- build:begin glance -->", "<!-- build:end -->"
 PART = re.compile(BEGIN + ".*?" + END, re.S)
 NAMED = re.compile(r"\b(?:CAS|OBS)_[A-Z0-9_]+\b")  # the ID of an indicator or of a check
@@ -238,16 +239,16 @@ def wiki(std):
         with open(path, encoding="utf-8") as f:
             texts[os.path.relpath(path, WIKI).replace(os.sep, "/")] = f.read()
     for ind in std["indicators"]:
-        path = f"claims/{ind['id']}.md"
+        path = f"{TOPICS}/{ind['id']}.md"
         text = texts.get(path) or SKELETON.format(title=ind["title"], about=ind["id"])
         texts[path] = PART.sub(lambda _: "\n".join([BEGIN, *glance(ind, std), END]), text)
-    order = {f"claims/{ind['id']}.md": place for place, ind in enumerate(std["indicators"])}
-    pillar = {f"claims/{ind['id']}.md": next(p["title"] for p in std["pillars"] if p["id"] == ind["pillar"]) for ind in std["indicators"]}
+    order = {f"{TOPICS}/{ind['id']}.md": place for place, ind in enumerate(std["indicators"])}
+    pillar = {f"{TOPICS}/{ind['id']}.md": next(p["title"] for p in std["pillars"] if p["id"] == ind["pillar"]) for ind in std["indicators"]}
     lines = ["# Bankability: the development wiki", "", "What is understood about each claim of the Bankability DDQ and about "
              "the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.", ""]
     for shelf, heading in SHELVES.items():
         mine = sorted((path for path in texts if os.path.dirname(path) == shelf and path not in ("index.md", "README.md")
-                       and (shelf != "claims" or path in order)), key=lambda path: (order.get(path, 0), path))
+                       and (shelf != TOPICS or path in order)), key=lambda path: (order.get(path, 0), path))
         lines += [f"## {heading}", ""] * bool(mine)
         for place, path in enumerate(mine):
             if pillar.get(path) != pillar.get(mine[place - 1] if place else None):  # the claims stand by pillar
@@ -268,9 +269,9 @@ def wiki_problems(std, texts):
         found += [f"{path}: names {rid}, which the list does not hold" for rid in sorted(set(NAMED.findall(text)) - known)]
         found += [f"{path}: links to {link}, which is not there" for link in re.findall(r"\]\((?![a-z]+:)([^)#\s]+\.md)", text)
                   if os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/") not in texts]
-        if path.startswith("claims/") and path[7:-3] not in known:
+        if path.startswith(TOPICS + "/") and path[len(TOPICS) + 1:-3] not in known:
             found.append(f"{path}: is the page of no indicator of the list")
-        elif path.startswith("claims/") and not PART.search(text):
+        elif path.startswith(TOPICS + "/") and not PART.search(text):
             found.append(f"{path}: has lost the markers of the part the build writes")
     return found
 
@@ -288,7 +289,7 @@ def main():
     print(f"{std['name']} {std['version']}: {len(std['indicators'])} indicators, {checks} checks")
     texts = wiki(std)
     for path, text in texts.items():
-        if path.startswith("claims/") or path == "index.md":  # the pages the build has a part in. It writes no other page
+        if path.startswith(TOPICS + "/") or path == "index.md":  # the pages the build has a part in. It writes no other page
             os.makedirs(os.path.dirname(os.path.join(WIKI, path)), exist_ok=True)
             with open(os.path.join(WIKI, path), "w", encoding="utf-8") as f:
                 f.write(text)

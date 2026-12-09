@@ -1,0 +1,58 @@
+---
+title: Conditions and follow-up
+about: CAS_CONDITIONS_001
+---
+
+# Conditions and follow-up
+
+## What it is
+
+The lender relies on every point left open at approval being tied to a condition, a covenant or a dated action, and on each being met before the money moves or by its date. An open point tied to nothing, a drawing made while a condition was neither met nor let go in writing, or an action past its date and not done would show this wrong.
+
+## At a glance
+
+<!-- build:begin glance -->
+- **Claim:** Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.
+- **Pillar:** The facility. **Asked of:** facility. **Ideally by:** Disbursement.
+- **Type:** necessary condition, observed.
+- **Applies only when:** OBS_TS_011 is answered.
+- **Checks:** 7 tests, 1 question, 1 mitigant. With a condition of their own: 1 of 9.
+
+| Check | Job | Answer | Asked when | Question |
+|---|---|---|---|---|
+| OBS_COND_001 | test | yes/no |  | Does every claim that is challenged or not tested at approval have against it a condition precedent, a ... |
+| OBS_COND_002 | test | yes/no |  | Are the conditions precedent listed in the term sheet or the facility agreement, each worded so that a named ... |
+| OBS_COND_003 | question | yes/no |  | Since approval, has anything that the decision rested on changed: the latest figures of the parties that ... |
+| OBS_COND_004 | test | yes/no |  | Before each disbursement so far, was every condition for it met, or waived or deferred in writing, with the ... |
+| OBS_COND_005 | test | yes/no |  | Has any condition precedent been waived, or deferred to a date after disbursement? |
+| OBS_COND_006 | test | yes/no |  | Do payment records show that the money drawn so far was spent on the purposes named in the facility agreement? |
+| OBS_COND_007 | test | yes/no |  | Have all accounts, compliance certificates and other reports that fell due under the facility agreement in ... |
+| OBS_COND_008 | test | yes/no |  | Is every agreed action whose date has passed (a condition deferred to after disbursement, an action plan ... |
+| OBS_COND_009 | mitigant | yes/no | OBS_COND_003 is yes; or OBS_COND_005 goes against its assumption | Was the waiver, the deferral or the change approved at the level that the lender's rules require for it, and ... |
+<!-- build:end -->
+
+## What we know
+
+**How it is tested today.** The indicator is asked of the facility once OBS_TS_011 has an answer. OBS_COND_001 and OBS_COND_002 are due at approval, OBS_COND_006, OBS_COND_007 and OBS_COND_008 in monitoring, the rest by disbursement. A yes to OBS_COND_003, a change since approval, or to OBS_COND_005, a waiver or deferral, opens the mitigant OBS_COND_009. A yes to OBS_COND_003 also reopens the claim (`look_again_when`), so that OBS_COND_001 is answered again for what the change leaves open; it no longer marks the claim challenged. OBS_COND_001 is answered again against the signed agreement, where a condition the approval required and the signed terms dropped counts as a no, unless what it was there to secure was delivered before signing. The notes of OBS_COND_001, OBS_COND_004, OBS_COND_005 and OBS_COND_008 say what set must be examined for a favourable answer, and every test says what not knowing means.
+
+**In the paper's terms.** The list holds it as a [necessary condition](../reference/testable-statement.md) (`type: necessary`), observed (`basis: observed`): every test rests on documents and records. At stake is the lender's objective that the loan runs on the terms it approved. OBS_COND_001, OBS_COND_002, OBS_COND_004, OBS_COND_005, OBS_COND_006, OBS_COND_007 and OBS_COND_008 are [claim tests](../reference/test.md). An earlier reading took OBS_COND_002 and OBS_COND_005 for [risk signals](../reference/risk-signal.md). They stay tests. The only test that could settle either is OBS_COND_004 or OBS_COND_008, which are asked of every deal anyway; and a condition that no document can show met cannot be shown to be met, while a waived condition is, as the claim is worded, a condition not met. A deferral met by its new date would not contradict the claim, but only OBS_COND_008 could show that, and it is not opened by OBS_COND_005. OBS_COND_003 is a question that serves as a [reassessment](../reference/reassessment.md): a change since approval does not make the claim false, so it reopens the claim rather than challenge it (paper, Annex A.4). OBS_COND_009 is a [mitigant](../reference/mitigation-measure.md), a remedy: once it holds, what was let go is followed as an agreed action under OBS_COND_008, and the yes to OBS_COND_005 is kept.
+
+**What its tests can and cannot establish.** OBS_COND_001 is only as complete as the tool's list of claims: a risk that no indicator covers is outside it. OBS_COND_004 and OBS_COND_008 speak only of what fell due so far. A no to OBS_COND_003 counts only as far as the review looked, which its note asks to record (paper, section 6, "What a test can establish"). A no to OBS_COND_005 counts only where the checklist has been reconciled to every condition of the signed agreement. Whether a condition's wording can be checked (OBS_COND_002) is a judgement of the analyst or of counsel.
+
+**History.** The checks on terms, covenants and conditions were made to wait for an agreed term sheet (CHANGES.md, version 4.2.0), and then for OBS_TS_011, because "no terms yet" had made them fall away (CHANGES.md, version 4.2.1). The rebuild gave the claim its type and basis, made OBS_COND_003 a question that reopens the claim instead of challenging it, and added to the tests what not knowing means and what set a favourable answer must cover (CHANGES.md, version 5.0.0).
+
+## Assumptions and open points
+
+- Proposal: count a finding accepted with its reason as a yes to OBS_COND_001, since the paper lets a decision accept a finding ([assessment and decision](../reference/assessment-and-decision.md); paper, section 6). Not built: it would change what a no to an existing question means, and the paper keeps the decision apart from what the evidence shows (section 5), so an accepted finding belongs in the decision status, not in the answer. It is for the owner.
+- A change under OBS_COND_003 can reopen only this claim from here. Other claims that rested on what changed are marked for review by the analyst, since a condition here cannot name another indicator's subject.
+- The tool counts every test, due or not, so the three tests due by monitoring keep the claim at "stands so far" until after disbursement. A check not yet due is not a gap (FRAMEWORK.md, section 9).
+- To confirm: the level of approval OBS_COND_009 asks for is set by each lender's own rules.
+- To confirm: that a change since approval (OBS_COND_003) should reopen this claim rather than challenge it.
+- To confirm: that OBS_COND_002 and OBS_COND_005 stay claim tests, and that a waiver in writing goes against the claim under OBS_COND_005 while it passes OBS_COND_004. A condition deferred with approval and met by its new date still marks the claim challenged.
+- To confirm: OBS_COND_009 is now opened by a question as well as by a test. Where only OBS_COND_003 opened it, a no to it shows as an answer against the claim on the deal's list of checks, but not in the claim's own line.
+
+## Sources
+
+- Paper, section 5 (assessment and decision), section 6 ("What a test can establish", decision status), Annex A.4.
+- FRAMEWORK.md, section 9 (stages).
+- CHANGES.md, versions 4.2.0 and 4.2.1.

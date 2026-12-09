@@ -15,7 +15,7 @@ Human review as a state of its own is designed and not built. Three questions co
 
 **Designed and not built, for the owner to decide.** Put forward on 1 December 2026.
 
-**What the paper asks.** Author, review status, reviewer, date and scope, with a reviewed answer preserved when an AI assistant proposes a change: both versions are kept and the difference is flagged (paper, section 6 and Annex A.1). See [human review](../concepts/human-review.md).
+**What the paper asks.** Author, review status, reviewer, date and scope, with a reviewed answer preserved when an AI assistant proposes a change: both versions are kept and the difference is flagged (paper, section 6 and Annex A.1). See [human review](../reference/human-review.md).
 
 **The three questions.**
 1. What is reviewed: a fact, one answer of a fact to a check, or the result of a check? A person who compares a figure with its page has not judged which check it answers.

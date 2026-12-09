@@ -15,7 +15,7 @@ Each claim records its type, which is a necessary condition, a robustness claim 
 
 **Built in version 5.0.0, on the owner's word that the list be rebuilt on the paper.** On 1 December 2026 it was first proposed to keep the type as a reading on the page of each claim. The rebuild of the same day put it in the list: see [the list is rebuilt from the wiki](the-list-is-rebuilt-from-the-wiki.md).
 
-**What the paper asks.** Each claim has a type and a basis, observed or modelled (paper, section 5 and Annex A.1, rule 1). A failed necessary condition means that the objective cannot be met as specified. A failed robustness test shows how the investment might fail, and does not by itself rule it out. See [claim](../concepts/claim.md).
+**What the paper asks.** Each claim has a type and a basis, observed or modelled (paper, section 5 and Annex A.1, rule 1). A failed necessary condition means that the objective cannot be met as specified. A failed robustness test shows how the investment might fail, and does not by itself rule it out. See [claim](../reference/testable-statement.md).
 
 **What the list holds.** `type` and `basis` are two fields of an indicator. Of the 72 claims, 40 are necessary conditions, 31 are robustness claims and 1 is an outcome target. The build refuses a type without a basis, and a claim with a type and no test of the claim. `show` prints both fields. The guide tells the AI assistant to name a challenged necessary condition first.
 

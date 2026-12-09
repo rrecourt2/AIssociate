@@ -30,7 +30,7 @@ The list comes with an index that maps every claim to a part of a credit memo. T
 ## Assumptions and open points
 
 - The nine parts follow the paper's list. Whether "what the loan pays for" should be a part of its own is open: the project's claims are under business and market, and its cost and funding under the transaction.
-- A part's `holds` is an instruction as well as a description: see [Index and mapping](../concepts/index-and-mapping.md).
+- A part's `holds` is an instruction as well as a description: see [Index and mapping](../reference/index-and-mapping.md).
 - The view names a challenged necessary condition under the decision. Whether every claim of that type should read as stopping the deal is for a credit reader: see [What a trial on a listed company taught](../research/a-trial-on-a-listed-company.md).
 
 ## Sources

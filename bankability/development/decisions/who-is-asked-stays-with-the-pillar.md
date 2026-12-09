@@ -15,7 +15,7 @@ date: 2026-12-01
 
 **Designed and not built, for the owner to decide.** Put forward on 1 December 2026.
 
-**The question.** The paper says that an index does not activate or close checks (paper, Annex A.4), and the pillars are closest to an index. Yet a pillar decides whom its claims are asked of. See [pillar](../concepts/pillar.md) and [perimeter](../concepts/perimeter.md).
+**The question.** The paper says that an index does not activate or close checks (paper, Annex A.4), and the pillars are closest to an index. Yet a pillar decides whom its claims are asked of. See [pillar](../reference/assessment-area.md) and [perimeter](../reference/analysis-scope.md).
 
 **Why it was not moved.** Copying the pillar's value to each of its claims changes nothing but where a word is written, and a claim that an institution's or a deal's layer adds would lose the value after `upgrade` without notice. The pillars are also not among the indexes the paper lists. The real question is another one, and the paper puts it better elsewhere: the right boundary depends on the claim (paper, Annex A.2). Whether a claim about a party's own debt is asked of the group or of the borrower is a matter of that claim. Changing it changes which checks a deal is asked, and that needs the trials.
 

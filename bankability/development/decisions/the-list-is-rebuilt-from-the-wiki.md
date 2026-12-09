@@ -27,7 +27,7 @@ Version 5.0.0 rebuilt every claim of the Bankability DDQ from its page in this w
 
 - Every change is the work of AI assistants, read by a second one. Nobody who does credit work has read it. Each page lists under "To confirm" what such a reader should look at first.
 - The three private trials were not replayed on version 5.0.0. `upgrade` lists the checks that changed.
-- Many claims were reported as joining two claims. None is split in this version. A split of [Owner and group](../claims/CAS_GROUP_LINK_001.md) into support coming down and cash coming up was built and taken back after the final review: for a lender to the company, a shortfall then read as the failure of a claim that lender does not rely on. The others are listed in [what the rebuild changed](../research/rebuild-5-0-0.md).
+- Many claims were reported as joining two claims. None is split in this version. A split of [Owner and group](../assessment-topics/CAS_GROUP_LINK_001.md) into support coming down and cash coming up was built and taken back after the final review: for a lender to the company, a shortfall then read as the failure of a claim that lender does not rely on. The others are listed in [what the rebuild changed](../research/rebuild-5-0-0.md).
 
 ## Sources
 
