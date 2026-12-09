@@ -12,18 +12,18 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Screening.
-- **Type:** necessary condition, observed.
-- **Checks:** 3 tests, 2 mitigants. With a condition of their own: 2 of 5.
+- **Testable statement:** Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Screening.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 3 tests, 2 mitigation checks. With a condition of their own: 2 of 5.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_SANC_001 | test | yes/no |  | Has the lender screened the party, its directors and its senior managers against every sanctions list the ... |
 | OBS_SANC_002 | test | yes/no |  | Is the party, or any of its directors or senior managers, named on a sanctions list, or owned or controlled ... |
 | OBS_SANC_003 | test | yes/no |  | In the last three years, has the party sold to, bought from, shipped through, banked in or been paid from a ... |
-| OBS_SANC_006 | mitigant | yes/no | OBS_SANC_003 goes against its assumption | Were all those dealings allowed under the sanctions that bind the party and the lender (a licence, an ... |
-| OBS_SANC_004 | mitigant | yes/no | OBS_SANC_003 goes against its assumption | Does the party screen its customers, suppliers and banks against sanctions lists before it deals with them, ... |
+| OBS_SANC_006 | mitigation check | yes/no | OBS_SANC_003 goes against its assumption | Were all those dealings allowed under the sanctions that bind the party and the lender (a licence, an ... |
+| OBS_SANC_004 | mitigation check | yes/no | OBS_SANC_003 goes against its assumption | Does the party screen its customers, suppliers and banks against sanctions lists before it deals with them, ... |
 <!-- build:end -->
 
 ## What we know

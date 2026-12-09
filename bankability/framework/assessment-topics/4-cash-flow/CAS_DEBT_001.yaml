@@ -1,8 +1,8 @@
 id: CAS_DEBT_001
 title: Existing debt
-pillar: cash_flow
-claim: The party has paid its lenders as agreed, and what it already owes is all known to the lender.
-type: necessary
+assessment_area: cash_flow
+testable_statement: The party has paid its lenders as agreed, and what it already owes is all known to the lender.
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
@@ -13,7 +13,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: A business in distress has usually already missed a payment or asked
     for a waiver}
 - {check: OBS_INVESTOR_ROLE_002, is: true, reason: 'Other financing is in place, so the new loan has to fit beside it'}
-look_again_when:
+review_when:
 - {new_source: debt_schedule, reason: A new debt schedule shows the debt at a new date}
 - {new_source: audited_annual_report, reason: 'New accounts can show borrowings, charges or a breach that were not there
     before'}
@@ -25,7 +25,7 @@ checks:
   due_by: screening
   calls_for:
   - is: true
-    link: [lends_to]
+    relationship: [lends_to]
     end: to
   look_in: [04.03.a, 03.01.a]
   evidence:
@@ -35,8 +35,8 @@ checks:
   ask: Do you owe money to any bank, lender, leasing company or shareholder at the moment? A yes or no is enough to start
     with.
   leads_to:
-  - {indicator: CAS_COVENANT_DESIGN_001, is: true, reason: The new covenants have to fit beside the existing ones}
-  - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: A lender with covenants can call its loan before this lender can
+  - {assessment_topic_id: CAS_COVENANT_DESIGN_001, is: true, reason: The new covenants have to fit beside the existing ones}
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: A lender with covenants can call its loan before this lender can
       act}
 - id: OBS_DEBT_002
   question: What is the total debt outstanding, including leases and shareholder loans?
@@ -59,7 +59,7 @@ checks:
     a standstill, or had a loan rescheduled?
   answer: yes_no
   assumption: The party has paid and performed as agreed under its loans
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   when:
   - {check: OBS_DEBT_001, is: true}
@@ -81,7 +81,7 @@ checks:
     party has not mentioned?
   answer: yes_no
   assumption: The party has told the lender about all its debt
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [03.01.a, 02.01.c]
   evidence:
     best: [audited_annual_report, registry_extract]
@@ -100,7 +100,7 @@ checks:
     to more than about a tenth of the party's own debt?
   answer: yes_no
   assumption: The party answers for little debt other than its own and that of the group that repayment relies on
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   applies_to: [borrower, repayment_source]
   look_in: [03.01.a, 04.02.a]
   evidence:
@@ -118,9 +118,9 @@ checks:
 - id: OBS_DEBT_MIT_001
   question: Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The lenders concerned have confirmed that the default is cured or waived
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_DEBT_008, against: true}
   look_in: [10.02.a, 04.03.a]

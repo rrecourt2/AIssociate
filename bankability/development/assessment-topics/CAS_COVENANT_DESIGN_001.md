@@ -12,13 +12,13 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets from leaving the borrower before it does.
-- **Pillar:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
+- **Testable statement:** The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets from leaving the borrower before it does.
+- **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_TS_011 is answered.
-- **Checks:** 3 questions, 10 tests, 1 signal. With a condition of their own: 3 of 14.
+- **Checks:** 3 questions, 10 tests, 1 risk signal. With a condition of their own: 3 of 14.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_COV_001 | question | choice |  | Which financial covenants does the facility carry? |
 | OBS_COV_004 | test | choice |  | As results fall from the lender's base case towards the point where cash flow no longer covers debt service, ... |
@@ -32,7 +32,7 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 | OBS_COV_009 | test | yes/no |  | Can the owners cure a breach of a financial covenant with new money without a limit on how often, or in test ... |
 | OBS_COV_010 | test | yes/no |  | Do the terms of the facility give the lender the right to demand repayment if control of the borrower passes ... |
 | OBS_COV_011 | test | yes/no |  | Does a default under another loan of the borrower, or of a party that repayment relies on, give the lender ... |
-| OBS_COV_008 | signal | yes/no |  | Does the compliance certificate for the latest test date show every financial covenant within its limit? |
+| OBS_COV_008 | risk signal | yes/no |  | Does the compliance certificate for the latest test date show every financial covenant within its limit? |
 | OBS_COV_012 | test | yes/no | OBS_COV_008 goes against its assumption | At the first test date at which a financial covenant was breached, did the borrower's own cash flow over that ... |
 <!-- build:end -->
 

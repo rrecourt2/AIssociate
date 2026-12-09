@@ -1,9 +1,9 @@
 id: CAS_DISCOVERY_BORROWER_001
 title: Who is in the deal
-pillar: deal
-claim: Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party
+assessment_area: deal
+testable_statement: Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party
   it is said to be.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: screening
 applies_to: [deal]
@@ -11,7 +11,7 @@ matters_more_when:
 - {check: OBS_BORROWER_003, is: true, reason: 'In a group, the cash, the assets and the obligations can sit in a company
     other than the borrower'}
 - {check: OBS_SECTOR_001, is: project, reason: A project stands on its contracts and on the parties behind them}
-look_again_when:
+review_when:
 - {new_source: organizational_chart, reason: A new structure chart can show parties that were not in the deal before}
 - {new_source: term_sheet, reason: 'A new term sheet can change who borrows, who supports and what is given as security'}
 - {check: OBS_STRUCTURE_001, is: true, reason: 'The parties can still change, so the structure has to be read again when
@@ -25,9 +25,9 @@ checks:
   why: The kind of party says where the cash is earned and what stands between that cash and the lender.
   calls_for:
   - is: holding_company
-    link: [owns]
+    relationship: [owns]
   - is: spv
-    link: [sponsors, owns]
+    relationship: [sponsors, owns]
   look_in: [02.01.c, 03.01.a, 02.03.a]
   evidence:
     best: [audited_annual_report, registry_extract, memorandum_and_articles]
@@ -38,7 +38,7 @@ checks:
   if_unknown: Until the kind of borrower is known, nobody can say where the cash that repays the loan is earned.
   note: Where there are several borrowers and they are of different kinds, record the answer for each of them.
   leads_to:
-  - {indicator: CAS_GROUP_LINK_001, is: holding_company, reason: A holding company depends on what the companies below it
+  - {assessment_topic_id: CAS_GROUP_LINK_001, is: holding_company, reason: A holding company depends on what the companies below it
       are able and allowed to pay up}
 - id: OBS_BORROWER_003
   question: Is the borrower part of a larger group, with a parent, subsidiaries or sister companies under the same owners?
@@ -47,7 +47,7 @@ checks:
     structure.
   calls_for:
   - is: true
-    link: [member_of, owns]
+    relationship: [member_of, owns]
   look_in: [03.01.a, 02.01.c, 02.03.a]
   evidence:
     best: [audited_annual_report, registry_extract, shareholder_register]
@@ -57,9 +57,9 @@ checks:
   if_unknown: Without the group, the lender does not know which other companies can take cash out of the borrower or bring
     obligations to it.
   leads_to:
-  - {indicator: CAS_GROUP_LINK_001, is: true, reason: 'Whether the group would support the borrower, and whether it can
+  - {assessment_topic_id: CAS_GROUP_LINK_001, is: true, reason: 'Whether the group would support the borrower, and whether it can
       take cash out, is examined there'}
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: 'Companies of one group deal with each other, and not always at
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: 'Companies of one group deal with each other, and not always at
       market terms'}
 - id: OBS_TRANSACTION_TOPOLOGY_001
   question: Which parties, projects, assets, facilities and contracts are part of the proposed deal?
@@ -68,7 +68,7 @@ checks:
     them as a link. The checks follow from the structure.
   calls_for:
   - answered: true
-    link: [borrows]
+    relationship: [borrows]
   look_in: [04.01.a, 02.03.a, 01.01.a]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -84,7 +84,7 @@ checks:
   why: Each support is a link with its own checks. It has to be in the structure before it can be relied on.
   calls_for:
   - is: true
-    link: [guarantees, supports, completion_support, portfolio_support]
+    relationship: [guarantees, supports, completion_support, portfolio_support]
   look_in: [04.02.a, 04.01.a, 02.02.g]
   evidence:
     best: [guarantee_agreement, facility_agreement, jv_agreement]
@@ -94,16 +94,16 @@ checks:
     a cash sweep or shared reserves? If so, who supports whom?
   if_unknown: A support that is not in the structure is not examined, and may be counted on without reason.
   leads_to:
-  - {indicator: CAS_COMPLETION_SUPPORT_001, is: true, reason: 'Support for completion ends at a defined event, and that
+  - {assessment_topic_id: CAS_COMPLETION_SUPPORT_001, is: true, reason: 'Support for completion ends at a defined event, and that
       event has to be examined'}
-  - {indicator: CAS_PORTFOLIO_SUPPORT_001, is: true, reason: Cash shared between projects ties the fate of one to the others}
+  - {assessment_topic_id: CAS_PORTFOLIO_SUPPORT_001, is: true, reason: Cash shared between projects ties the fate of one to the others}
 - id: OBS_KEY_CONTRACTS_002
   question: Does repayment depend on one contract or a few contracts (for example a sales or offtake contract, a concession,
     a lease or a supply contract), so that the loss of one of them would put debt service in doubt?
   answer: yes_no
   why: Such a contract, and the party on the other side of it, belong in the structure and are examined on their own.
   calls_for:
-  - {is: true, kind: contract}
+  - {is: true, entity_kind: contract}
   look_in: [06.01.a, 06.05.a, 06.04.a]
   evidence:
     best: [offtake_agreement, lease_agreement, supply_agreement, material_contract]
@@ -112,9 +112,9 @@ checks:
   ask: Is there a contract that the business could not service its debt without? For example with a main customer, a public
     authority, a landlord or a main supplier.
   leads_to:
-  - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: The terms of each such contract decide whether the cash flow
+  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: The terms of each such contract decide whether the cash flow
       can be counted on}
-  - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: A sales contract is worth what the customer is able to pay}
+  - {assessment_topic_id: CAS_OFFTAKER_CREDIT_001, is: true, reason: A sales contract is worth what the customer is able to pay}
 - id: OBS_STRUCTURE_001
   question: Could the borrower, or another party that repayment relies on, still change before signing (a company that is
     yet to be set up, a guarantor or a buyer that is not yet chosen, a group that is being reorganised)?
@@ -132,13 +132,13 @@ checks:
     operating assets that it owns or leases?
   answer: yes_no
   assumption: The borrower carries on the business itself, with its own staff and assets
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_BORROWER_001, is: operating_entity}
   calls_for:
   - is: false
-    link: [relies_on]
+    relationship: [relies_on]
   look_in: [03.01.a, 03.01.b]
   evidence:
     best: [audited_annual_report]
@@ -156,7 +156,7 @@ checks:
   answer: yes_no
   assumption: The borrower does no business, and owes or guarantees nothing, besides the project or asset it was set up
     for
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A lender to a vehicle for one project or asset counts on no other creditor or loss reaching the project's cash, and
     other indicators read the answer spv as a company with nothing but the project. A vehicle that carries something else
     is not the kind of party it is said to be.
@@ -185,11 +185,11 @@ checks:
     company, or the owner of the site or of a licence)?
   answer: yes_no
   assumption: Every party that the cash passes through, or that could stop it, has been named and is in the structure
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: diligence
   calls_for:
   - is: true
-    link: [relies_on, sells_to, supplies_to, controls, other]
+    relationship: [relies_on, sells_to, supplies_to, controls, other]
   look_in: [03.01.a, 06.01.a, 02.01.c]
   evidence:
     best: [audited_annual_report, registry_extract, material_contract, offtake_agreement]

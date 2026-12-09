@@ -1,7 +1,7 @@
-# The parts of a credit memo, and the claims that belong in each: a way into the record for whoever writes or reads
-# the memo. It decides nothing. Which claims apply to a deal is for the list, and where a claim stands is for its tests.
-# An institution gives its own parts in its layer: see bankability/README.md.
-version: 1.0.0
+# The parts of a credit memo, and the assessment topics that belong in each: a way into the record for whoever writes or
+# reads the memo. It decides nothing. Which topics apply to a deal is for the framework, and the assessment status of a
+# topic is for its tests. An institution gives its own parts in its adjustments: see bankability/README.md.
+version: 2.0.0
 title: Credit memo
 parts:
 - id: transaction
@@ -9,7 +9,7 @@ parts:
   holds: What is asked, by whom and for what. The terms that are known, assumed and open. What the loan pays for, with what
     it costs and who pays for which part. How the loan is to be repaid, in figures, and what the lender falls back on if that
     fails.
-  claims:
+  assessment_topic_ids:
   - CAS_DISCOVERY_INVESTOR_ROLE_001
   - CAS_DISCOVERY_BORROWER_001
   - CAS_TERM_SHEET_001
@@ -19,7 +19,7 @@ parts:
   holds: Who runs the business. What it sells and to whom, what it buys and from whom, its plants and how full they are, its
     market and where it stands in it, and what is particular about it. The country, moving money out of it and enforcing a
     claim there. The project the loan pays for.
-  claims:
+  assessment_topic_ids:
   - CAS_DISCOVERY_SECTOR_001
   - CAS_DISCOVERY_LIFECYCLE_001
   - CAS_SUCCESSION_001
@@ -49,7 +49,7 @@ parts:
     added. The size of the loan in the currency of the cash flow and against the business, and debt, debt service and its
     cover before the loan and with it, beside the reference point and the borrower's own figures. What currency and
     interest rates could do.
-  claims:
+  assessment_topic_ids:
   - CAS_ACCOUNTS_001
   - CAS_CHANGES_001
   - CAS_COST_001
@@ -71,7 +71,7 @@ parts:
   holds: The security and what it is worth, the guarantees and support, the other lenders, where the loan ranks and what
     they must consent to, and what the owner owes and receives. The covenants and the conditions. What the findings mean for
     the structure. For each risk that matters, the condition, covenant, security or tranche to explore.
-  claims:
+  assessment_topic_ids:
   - CAS_COVENANT_DESIGN_001
   - CAS_CONDITIONS_001
   - CAS_SECURITY_PACKAGE_001
@@ -90,7 +90,7 @@ parts:
   title: Integrity and governance
   holds: Who owns and controls the business, their record, the board and the controls, the related parties and the disputes.
     What is known, and what nobody has searched yet.
-  claims:
+  assessment_topic_ids:
   - CAS_BENEFICIAL_OWNERSHIP_001
   - CAS_OWNERSHIP_001
   - CAS_SOURCE_OF_FUNDS_001
@@ -106,7 +106,7 @@ parts:
   title: Environmental and social
   holds: The category, or the one the team proposes for the specialist to confirm, and why. The environmental and social
     matters of the business, its sites and its supply chain.
-  claims:
+  assessment_topic_ids:
   - CAS_ES_SCREENING_001
   - CAS_ENVIRONMENTAL_001
   - CAS_SOCIAL_001
@@ -115,7 +115,7 @@ parts:
   title: Impact and additionality
   holds: What the loan is to change and for whom, with a figure to start from. Why the lender's money is needed. The terms
     asked, beside those the borrower already gets from others.
-  claims:
+  assessment_topic_ids:
   - CAS_IMPACT_001
   - CAS_OUTCOME_TARGET_001
 - id: risks

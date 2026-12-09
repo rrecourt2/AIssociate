@@ -1,13 +1,13 @@
 # Bankability: the development wiki
 
-What is understood about each claim of the Bankability DDQ and about the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.
+What is understood about each assessment topic of the Bankability due diligence framework and about the concepts behind it, with the decisions taken. [README.md](README.md) says how it is kept. The build writes this page.
 
 ## The methodology paper
 
 - [The Methodology Behind the Bankability DDQ](methodology.md): This is the methodology paper, working draft v76 of 28 November 2026, put into Markdown word for word.
 - [Feedback on the methodology paper](paper-feedback.md): What the work on the list and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently.
 
-## Claims
+## Assessment topics
 
 ### The opportunity
 
@@ -82,7 +82,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Development outcomes reached](assessment-topics/CAS_OUTCOME_TARGET_001.md): The lender relies on each development outcome agreed for the loan reaching its target by its date, measured as its baseline was.
 - [Labour and community](assessment-topics/CAS_SOCIAL_001.md): The lender relies on the party treating its workers lawfully and safely and being at peace with its neighbours.
 
-### Links
+### Relationships
 
 - [Builder and operator](assessment-topics/CAS_BUILDER_OPERATOR_001.md): The lender relies on the firm that builds or runs the project to have done such work before, to be bound to do it here, and to pay or be replaced if it fails.
 - [Completion support](assessment-topics/CAS_COMPLETION_SUPPORT_001.md): The lender relies on a sponsor or another giver who has promised to pay or to act if the project runs late or over budget, until it is proved complete.
@@ -108,7 +108,7 @@ What is understood about each claim of the Bankability DDQ and about the concept
 - [Security package](assessment-topics/CAS_SECURITY_PACKAGE_001.md): The lender relies on the security, sold under pressure, bringing in enough to repay all it can be owed under the loan under review if the borrower's own cash flow fails.
 - [Terms](assessment-topics/CAS_TERM_SHEET_001.md): The lender relies on each instalment of the loan falling due after the cash to pay it has come in, and on the loan being paid off from that cash by its final maturity.
 
-## Concepts
+## Reference
 
 - [Layers](reference/analysis-levels.md): Every indicator belongs to one of four layers that are kept apart: the deal, each party on its own, the links, and the facility.
 - [Perimeter](reference/analysis-scope.md): The perimeter is the party or group whose cash repays the loan, and the business and its money are examined once, there.

@@ -12,17 +12,17 @@ The lender relies on knowing the natural persons who ultimately own and control 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them unseen.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 1 question, 5 tests, 1 signal. With a condition of their own: 1 of 7.
+- **Testable statement:** The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them unseen.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 1 question, 5 tests, 1 risk signal. With a condition of their own: 1 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_BO_006 | question | choice |  | Who holds the party's shares directly? |
 | OBS_BO_001 | test | yes/no |  | Has the party given the lender its whole chain of ownership in writing, step by step and with the share held ... |
 | OBS_BO_002 | test | yes/no |  | Has every natural person who ultimately owns or controls the party above the lender's threshold been ... |
-| OBS_BO_005 | signal | yes/no |  | Is any step in the chain between the party and its ultimate owners held through a nominee, a trustee, a ... |
+| OBS_BO_005 | risk signal | yes/no |  | Is any step in the chain between the party and its ultimate owners held through a nominee, a trustee, a ... |
 | OBS_BO_004 | test | yes/no |  | Can the party give a business, legal or tax reason for every company and every country in the chain between ... |
 | OBS_BO_007 | test | yes/no |  | Does anyone who is not on the shareholder register direct the party's decisions in practice: a relative of ... |
 | OBS_BO_008 | test | yes/no | OBS_BO_005 goes against its assumption | Is the person behind each nominee, trust or foundation named, and is the arrangement shown by its own ... |

@@ -1,9 +1,9 @@
 id: CAS_AUTHORIZATION_001
 title: Authorisation
-pillar: facility
-claim: Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has
+assessment_area: facility
+testable_statement: Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has
   been given as its own rules and the law require, and those who sign have the power to bind it.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: legal
 applies_to: [borrower, guarantor]
@@ -12,7 +12,7 @@ matters_more_when:
     approvals beyond the board''s'}
 - {check: OBS_SECTOR_003, is: true, reason: A supervised financial institution may need its supervisor's consent to borrow
     or to guarantee}
-look_again_when:
+review_when:
 - {new_source: board_resolution, reason: 'A new resolution can approve the transaction, or approve something other than
     what is being signed'}
 - {new_source: shareholder_resolution, reason: A shareholders' resolution can give an approval that was missing}
@@ -24,7 +24,7 @@ checks:
     sign and the persons who sign them?
   answer: yes_no
   assumption: The board has approved the transaction and named who signs
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [02.02.a]
   evidence:
     best: [board_resolution]
@@ -43,7 +43,7 @@ checks:
     without exceeding any cap on borrowing, guarantees or security?
   answer: yes_no
   assumption: The articles do not put this transaction beyond what the directors may commit the party to
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: diligence
   look_in: [02.01.b, 08.01.a, 02.02.b]
   evidence:
@@ -104,7 +104,7 @@ checks:
     or a power of attorney, and within any signing limit?
   answer: yes_no
   assumption: Those who sign have the power to bind the party for this amount
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [02.02.a, 08.01.a, 02.01.c]
   evidence:
     best: [board_resolution, legal_opinion, registry_extract]
@@ -122,7 +122,7 @@ checks:
     needed to authorise the documents and that they are validly signed?
   answer: yes_no
   assumption: Independent counsel has confirmed that the documents are duly authorised and validly signed
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_AUTH_001, is: true}
   look_in: [08.01.a]

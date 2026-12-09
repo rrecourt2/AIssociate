@@ -1,9 +1,9 @@
 id: CAS_WORKING_CAP_001
 title: Working capital
-pillar: liquidity
-claim: The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working
+assessment_area: liquidity
+testable_statement: The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working
   capital is financed through the peak of the season.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -15,7 +15,7 @@ matters_more_when:
     short-term debt'}
 - {check: OBS_SECTOR_002, is: agribusiness, reason: Stock builds up over a season and turns into cash from a single harvest}
 - {check: OBS_LIFECYCLE_001, is: expanding, reason: Growth ties up cash in stock and receivables before the sales are collected}
-look_again_when:
+review_when:
 - {new_source: audited_annual_report, reason: 'New accounts show stock, receivables and the provisions against them at a
     new date'}
 - {new_source: management_accounts, reason: 'Monthly figures show the seasonal peak, which a year-end balance sheet hides'}
@@ -43,7 +43,7 @@ checks:
     no longer than those terms)?
   answer: yes_no
   assumption: Customers pay within the agreed terms
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [03.01.a, 03.01.b, 10.03.a]
   evidence:
@@ -79,8 +79,8 @@ checks:
     valued at the lower of its cost and the price it can be sold for?
   answer: yes_no
   assumption: Someone independent of the party has counted the stock, and it is valued at no more than it can be sold for
-  disproved_by: 'no'
-  tested_by: [OBS_WC_010]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_WC_010]
   why: Stock that nobody independent has counted rests on the party's own records. That is a reason to go and see it, not
     yet a finding that it is missing.
   when:
@@ -107,7 +107,7 @@ checks:
     in the quantity and condition that the party's stock list shows?
   answer: yes_no
   assumption: The stock on the party's stock list is there, in the quantity and condition the list shows
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Where no independent count backs the accounts, a check of the stock is the ordinary way for a lender to find out
     whether it exists before relying on it.
   when:
@@ -135,7 +135,7 @@ checks:
     or carried at a value that no sale contract and no current market price supports?
   answer: yes_no
   assumption: The stock is current and can be sold for at least its value in the accounts
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_VALUE_CHAIN_001, is: primary_producer}
   - {check: OBS_VALUE_CHAIN_001, is: manufacturer}
@@ -158,7 +158,7 @@ checks:
     review, before that stock and those receivables have turned into cash?
   answer: yes_no
   assumption: The lines that finance the season stay in place until its stock and receivables have turned into cash
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [04.01.b, 04.03.a, 03.01.b]
   evidence:
     best: [facility_agreement]

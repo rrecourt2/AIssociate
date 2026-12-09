@@ -12,12 +12,12 @@ The lender relies on the party it counts on not to lose cash or value to its own
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Dealings with related parties take no cash or value out of the party that the lender counts on.
-- **Pillar:** Links. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 3 questions, 7 tests, 2 signals. With a condition of their own: 9 of 12.
+- **Testable statement:** Dealings with related parties take no cash or value out of the party that the lender counts on.
+- **Assessment area:** Relationships. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 3 questions, 7 tests, 2 risk signals. With a condition of their own: 9 of 12.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_RP_001 | question | yes/no |  | Does the party buy from, sell to, lend to, borrow from, guarantee for or share costs with related parties ... |
 | OBS_RP_006 | question | choice | OBS_RP_001 is yes | What kinds of dealings does the party have with related parties? |
@@ -25,11 +25,11 @@ The lender relies on the party it counts on not to lose cash or value to its own
 | OBS_RP_003 | test | yes/no | OBS_RP_001 is yes | Are the prices and terms of the party's dealings with related parties the same as it gets, or would get, from ... |
 | OBS_RP_004 | test | yes/no | OBS_RP_001 is yes | Must each dealing with a related party be approved by directors or shareholders who have no interest in it, ... |
 | OBS_RP_EXPOSURE_001 | test | number | OBS_RP_001 is yes | What do related parties owe the party (loans, advances and trade receivables), as a percentage of its ... |
-| OBS_RP_PEAK_001 | signal | number | OBS_RP_006 is `loans_given` | What was the highest balance of loans and advances that related parties owed the party during the last ... |
+| OBS_RP_PEAK_001 | risk signal | number | OBS_RP_006 is `loans_given` | What was the highest balance of loans and advances that related parties owed the party during the last ... |
 | OBS_RP_PEAK_002 | test | number | OBS_RP_PEAK_001 goes against its assumption | At its highest during the last financial year, what did related parties owe the party in loans and advances, ... |
 | OBS_RP_DEMAND_001 | test | choice | OBS_RP_006 is `loans_given` | Can the party call back what it has lent to related parties, and could they pay? |
 | OBS_RP_005 | test | yes/no |  | Does the note on related parties in the audited accounts name every related party, dealing and balance that ... |
-| OBS_RP_PERIMETER_001 | signal | yes/no |  | In the last 24 months, has a business, a subsidiary or a plant been moved into or out of the party (through a ... |
+| OBS_RP_PERIMETER_001 | risk signal | yes/no |  | In the last 24 months, has a business, a subsidiary or a plant been moved into or out of the party (through a ... |
 | OBS_RP_PERIMETER_002 | test | yes/no | OBS_RP_PERIMETER_001 goes against its assumption | Was each business, subsidiary or plant moved between the party and a related party in the last 24 months ... |
 <!-- build:end -->
 

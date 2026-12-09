@@ -1,9 +1,9 @@
 id: CAS_ENERGY_GENERATION_001
 title: 'Power: generation and sale'
-pillar: business
-claim: The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for
+assessment_area: business
+testable_statement: The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for
   it.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: concept
 applies_to: [financed_project]
@@ -14,7 +14,7 @@ matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: 'Repayment rests on the purchase agreement, so its terms on output
     and curtailment decide the cash flow'}
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: There is no operating record to set the forecast against}
-look_again_when:
+review_when:
 - {new_source: offtake_agreement, reason: 'A new draft or the signed purchase agreement can change the volume, the price
     and who bears curtailment'}
 - {new_source: technical_feasibility, reason: 'A new yield study, grid study or engineer''s report can change the output
@@ -53,7 +53,7 @@ checks:
     yield assessment, taken on the same basis?
   answer: yes_no
   assumption: The projections count on no more energy than the independent central estimate of the plant's yield
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: The independent P50 is the best estimate of what the plant will produce in an average year. Projections above it
     count on energy the plant is not expected to deliver, and for a new plant there is no record to show otherwise.
   due_by: diligence
@@ -75,10 +75,10 @@ checks:
   question: Has the project signed a power purchase agreement, or another contract of sale, for its output?
   answer: yes_no
   assumption: A buyer is bound by contract to buy the plant's output
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: screening
   calls_for:
-  - {is: true, kind: contract}
+  - {is: true, entity_kind: contract}
   look_in: [06.01.a]
   evidence:
     best: [offtake_agreement]
@@ -90,10 +90,10 @@ checks:
   note: An award letter, a term sheet or an agreement that is initialled but not signed is a no. Record the share of the
     projected output that the agreement covers in OBS_EGEN_009. What it does not cover is sold at market prices (OBS_EREG_002).
   leads_to:
-  - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: The agreement is worth what the buyer can pay}
-  - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: 'The term, the price and the rights to terminate decide what
+  - {assessment_topic_id: CAS_OFFTAKER_CREDIT_001, is: true, reason: The agreement is worth what the buyer can pay}
+  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: 'The term, the price and the rights to terminate decide what
       the agreement gives the lender'}
-  - {indicator: CAS_RATE_PRICE_RISK_001, is: false, reason: Without a contract the project is exposed to the market price
+  - {assessment_topic_id: CAS_RATE_PRICE_RISK_001, is: false, reason: Without a contract the project is exposed to the market price
       of power}
 - id: OBS_EGEN_009
   question: What share of the yearly energy the projections count on does the signed agreement bind the buyer to take or
@@ -147,7 +147,7 @@ checks:
     a connection date no later than its planned start of operation?
   answer: yes_no
   assumption: The plant can deliver its full output to the grid from the day it starts
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [06.01.a, 07.01.a]
   evidence:
     best: [material_contract, regulatory_document]
@@ -163,7 +163,7 @@ checks:
     technical rules for connection and operation (the grid code)?
   answer: yes_no
   assumption: The plant meets the grid code
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A connection agreement gives the plant a place on the grid, but the grid operator lets it deliver only while it meets
     the grid code. A plant that does not meet it cannot deliver the energy the projections count on.
   due_by: diligence
@@ -181,7 +181,7 @@ checks:
     to be curtailed (held back because the grid cannot take it) than the projections allow for?
   answer: yes_no
   assumption: The grid can take the plant's output, apart from the curtailment the projections already allow for
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: diligence
   look_in: [05.01.a, 07.01.a]
   evidence:
@@ -199,8 +199,8 @@ checks:
     count on?
   answer: yes_no
   assumption: The plant's own record bears out the output the projections count on
-  disproved_by: 'no'
-  tested_by: [OBS_EGEN_011]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_EGEN_011]
   due_by: diligence
   when:
   - {check: OBS_LIFECYCLE_001, is: established}
@@ -223,7 +223,7 @@ checks:
     energy the projections count on, once each year is corrected to a year of average wind, sun or water?
   answer: yes_no
   assumption: Corrected for the resource of each year, the plant's record bears out the energy the projections count on
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A year below the projections can be a poor year of wind, sun or water rather than a plant that cannot deliver. Taken
     together and corrected for the resource, the record shows whether the shortfall in OBS_EGEN_008 is the plant's own.
   due_by: diligence

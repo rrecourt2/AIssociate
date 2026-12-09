@@ -1,9 +1,9 @@
 id: CAS_CONTRACT_REVIEW_001
 title: Material contract
-pillar: links
-claim: The contract gives the party that the lender counts on what the projections assume, and it stays in force until the
+assessment_area: relationships
+testable_statement: The contract gives the party that the lender counts on what the projections assume, and it stays in force until the
   loan is repaid.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [contract]
@@ -11,7 +11,7 @@ matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: The first way out rests on what the contract says}
 - {check: OBS_SECTOR_001, is: project, reason: A project lives on a few contracts and has no other business to fall back
     on}
-look_again_when:
+review_when:
 - {new_source: material_contract, reason: 'An amendment or a new draft can change the price, the volume, the term or the
     right to end the contract'}
 - {new_source: offtake_agreement, reason: 'An amendment or a new draft can change the price, the volume, the term or the
@@ -26,7 +26,7 @@ checks:
   due_by: screening
   calls_for:
   - is: true
-    link: [party_to]
+    relationship: [party_to]
   look_in: [06.01.a, 03.02.b]
   evidence:
     best: [material_contract, offtake_agreement, supply_agreement]
@@ -37,9 +37,9 @@ checks:
     with. Examples are a sales contract that brings most of the revenue, and a supply, lease, concession or licence contract
     that the business cannot run without.'
   leads_to:
-  - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: 'Whether the customer under a sales contract can pay, and can
+  - {assessment_topic_id: CAS_OFFTAKER_CREDIT_001, is: true, reason: 'Whether the customer under a sales contract can pay, and can
       be replaced, is asked on the link to it'}
-  - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: 'Whether the supplier under a supply contract can deliver, and
+  - {assessment_topic_id: CAS_SUPPLIER_LINK_001, is: true, reason: 'Whether the supplier under a supply contract can deliver, and
       can be replaced, is asked on the link to it'}
 - id: OBS_CONT_002
   question: 'What does the contract give the party and what does it ask of it: who the parties are, the term, the volume,
@@ -59,7 +59,7 @@ checks:
   question: Does the contract end, or come up for renewal, before the final repayment date of the loan?
   answer: yes_no
   assumption: The contract runs until the loan is repaid
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   when:
   - {check: OBS_CONT_001, is: true}
@@ -74,7 +74,7 @@ checks:
     amendments, and the latest draft where it is not yet signed. Record how much time lies between the final maturity and
     the end of the contract (the tail) in OBS_CONT_009.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: true, reason: 'The years after the contract ends should be projected at market
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: true, reason: 'The years after the contract ends should be projected at market
       terms, not at contract terms'}
 - id: OBS_CONT_009
   question: How many months lie between the final repayment date of the loan and the end of the contract term?
@@ -99,7 +99,7 @@ checks:
     or the latest draft where it is not yet signed?
   answer: yes_no
   assumption: The projections take from the contract no more than the contract gives
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_CONT_001, is: true}
   look_in: [06.01.a, 03.02.b]
@@ -116,7 +116,7 @@ checks:
     the party's consent?
   answer: yes_no
   assumption: The other side is held to the contract, its price and its volume for the whole term
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_CONT_001, is: true}
   look_in: [06.01.a, 06.04.a, 06.05.a]
@@ -136,7 +136,7 @@ checks:
     its security over the party's shares or assets?
   answer: yes_no
   assumption: The contract survives a change of ownership of the party and the enforcement of the lender's security
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_CONT_001, is: true}
   look_in: [06.01.a, 08.01.a]
@@ -157,7 +157,7 @@ checks:
     the other side where the other side has its assets?
   answer: yes_no
   assumption: A claim under the contract can be decided and enforced against the other side
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_CONT_001, is: true}
   look_in: [08.01.a, 06.01.a]
@@ -174,9 +174,9 @@ checks:
     to the lender as security, or has the other side signed a direct agreement that gives the lender notice, time to cure
     and the right to step in or to put a new party in?'
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The lender can take over the contract, or keep it alive, when it enforces
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_CONT_003, against: true}
   look_in: [04.02.b, 06.01.a, 08.01.a]

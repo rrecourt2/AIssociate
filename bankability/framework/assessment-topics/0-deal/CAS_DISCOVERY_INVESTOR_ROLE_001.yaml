@@ -1,9 +1,9 @@
 id: CAS_DISCOVERY_INVESTOR_ROLE_001
 title: The request
-pillar: deal
-claim: The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already
+assessment_area: deal
+testable_statement: The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already
   in the business, and with the other sources it pays for the whole plan.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: screening
 applies_to: [deal]
@@ -12,7 +12,7 @@ matters_more_when:
     who are already in it'}
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: A new business that runs out of money before it is finished earns nothing
     to repay with}
-look_again_when:
+review_when:
 - {new_source: term_sheet, reason: 'A new term sheet can change the amount, the rank or the purpose'}
 - {new_source: investment_plan, reason: A new plan of sources and uses can change where the money goes and whether the plan
     is funded}
@@ -22,7 +22,7 @@ checks:
   answer: text
   why: Everything else is read against the request. The answer also puts the facility into the structure.
   calls_for:
-  - {answered: true, kind: facility}
+  - {answered: true, entity_kind: facility}
   look_in: [04.01.a, 01.02.a, 01.01.a]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -37,7 +37,7 @@ checks:
     or asset into the structure, linked to the facility. A no means that the money goes into the business as a whole.
   calls_for:
   - is: true
-    link: [finances]
+    relationship: [finances]
   look_in: [01.02.a, 04.01.a, 01.01.a]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -49,7 +49,7 @@ checks:
     the money pays for several, link each of them. Working capital, a refinancing and general purposes are a no. Other projects
     of the business are described in facts and on pages. They get no such link and are not checked.
   leads_to:
-  - {indicator: CAS_FEASIBILITY_001, is: true, reason: 'What the loan pays for is described there, and examined for whether
+  - {assessment_topic_id: CAS_FEASIBILITY_001, is: true, reason: 'What the loan pays for is described there, and examined for whether
       it can be built or bought and run as planned'}
 - id: OBS_INVESTOR_ROLE_001
   question: Where would the lender rank against the others who have put money into the business?
@@ -75,7 +75,7 @@ checks:
     the registry under existing debt.
   calls_for:
   - is: true
-    link: [lends_to, ranks_behind]
+    relationship: [lends_to, ranks_behind]
   look_in: [03.01.a, 04.03.a]
   evidence:
     best: [audited_annual_report, facility_agreement]
@@ -83,9 +83,9 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Does the business already have loans, bonds, leases or shareholder loans? A yes or no is enough to start with.
   leads_to:
-  - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: 'Each lender that is already there can rank ahead, hold security
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: 'Each lender that is already there can rank ahead, hold security
       or call its loan first'}
-  - {indicator: CAS_DEBT_001, is: true, reason: 'What is already owed, and how it has been paid, is examined there'}
+  - {assessment_topic_id: CAS_DEBT_001, is: true, reason: 'What is already owed, and how it has been paid, is examined there'}
 - id: OBS_INVESTOR_ROLE_003
   question: 'What does the financing of the business consist of: for each loan or other financing the provider, the amount,
     the rank, the security and the final maturity, and the equity the owners have paid in?'
@@ -107,7 +107,7 @@ checks:
     and limits allow for this country, this sector and this client?
   answer: yes_no
   assumption: The lender can provide what is asked for under its own policies and limits
-  disproved_by: 'no'
+  contradicted_by: 'no'
   evidence:
     best: [internal_memo]
     stated: [analyst_note, call]
@@ -120,7 +120,7 @@ checks:
     an invoice, a contract or a payment?
   answer: yes_no
   assumption: The use of the money is specific enough to be checked after it is paid out
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [01.02.a, 04.01.a]
   evidence:
@@ -137,10 +137,10 @@ checks:
     pay a dividend or settle an amount owed to them)?
   answer: yes_no
   assumption: All of the money goes into the business, and none of it pays out someone who is already in it
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   calls_for:
   - is: true
-    link: [lends_to, owns]
+    relationship: [lends_to, owns]
   look_in: [01.02.a, 04.01.a, 03.01.a]
   evidence:
     best: [facility_agreement, audited_annual_report]
@@ -156,16 +156,16 @@ checks:
     owners in the register of shareholders, and the related parties named in the accounts. Once the facility agreement is
     drafted, its purpose clause should say the same. A purpose that cannot be set against them is unknown, not no.
   leads_to:
-  - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: A lender that is repaid may know the business better than the lender
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: A lender that is repaid may know the business better than the lender
       that replaces it}
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: Money that goes to owners or related parties leaves the business
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: Money that goes to owners or related parties leaves the business
       the loan is repaid from}
 - id: OBS_USE_003
   question: Do the committed sources of money (this loan, other loans and the owners' own money) cover the whole cost of
     what is planned, including an allowance for cost overruns and the working capital needed until the plan pays for itself?
   answer: yes_no
   assumption: The whole plan is funded from committed sources, with room for overruns and for working capital
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [01.02.a, 03.02.b, 04.03.b]
   evidence:
@@ -179,16 +179,16 @@ checks:
     intends to put in, or a loan still in another lender's approval process, is not committed. Say how much is still open
     and who is expected to provide it.
   leads_to:
-  - {indicator: CAS_COMPLETION_SUPPORT_001, is: false, reason: A gap in the funding has to be closed by someone who is bound
+  - {assessment_topic_id: CAS_COMPLETION_SUPPORT_001, is: false, reason: A gap in the funding has to be closed by someone who is bound
       to close it}
-  - {indicator: CAS_CONDITIONS_001, is: false, reason: Funding that is not yet committed is usually made a condition of
+  - {assessment_topic_id: CAS_CONDITIONS_001, is: false, reason: Funding that is not yet committed is usually made a condition of
       the first drawdown}
 - id: OBS_USE_004
   question: Is at least about a third of the cost of the plan paid in cash by the owners or from the business's own retained
     cash, before the lender's money or in step with it, and not in kind, by revaluing assets or with borrowed money?
   answer: yes_no
   assumption: The owners carry a share of the plan in cash and stand to lose it first
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_CAPEX_PLAN_001, is: true}
@@ -205,16 +205,16 @@ checks:
   note: A third is a guide. An institution can set its own share. Whatever the answer, record the owners' cash as a share
     of the cost of the plan, and the cost it was measured against.
   leads_to:
-  - {indicator: CAS_SOURCE_OF_FUNDS_001, reason: 'Where the owners'' money comes from, and whether it is theirs, is examined
+  - {assessment_topic_id: CAS_SOURCE_OF_FUNDS_001, reason: 'Where the owners'' money comes from, and whether it is theirs, is examined
       there'}
 - id: OBS_USE_MIT_001
   question: Is everything that is paid out owed to a lender that is neither a shareholder nor a related party, on a loan
     that was being paid as agreed (no missed payment, waiver or rescheduling in the last twelve months)?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Only outside lenders are repaid, on loans that were being paid as agreed, so the lender replaces a creditor
     and neither rescues one nor pays out an owner
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: diligence
   when:
   - {check: OBS_USE_002, against: true}

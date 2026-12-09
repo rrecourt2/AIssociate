@@ -1,4 +1,4 @@
-subject_kinds:
+entity_kinds:
 - id: party
   prefix: P
   title: Party

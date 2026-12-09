@@ -12,17 +12,17 @@ The lender relies on each development outcome agreed for the loan reaching its t
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as its baseline.
-- **Pillar:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Monitoring.
-- **Type:** outcome target, observed.
+- **Testable statement:** Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as its baseline.
+- **Assessment area:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Monitoring.
+- **Statement type:** outcome target, observed.
 - **Applies only when:** OBS_ESG_MANDATE_001 is `dfi_impact`.
-- **Checks:** 1 test, 1 question, 1 mitigant. With a condition of their own: 3 of 3.
+- **Checks:** 1 test, 1 question, 1 mitigation check. With a condition of their own: 3 of 3.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_OUTCOME_001 | test | yes/no | OBS_IMPACT_009 is yes | At its target date, measured on the same definition, boundary and method as its baseline, has every ... |
 | OBS_OUTCOME_002 | question | number | OBS_OUTCOME_001 is answered | For the outcome furthest from its target, what share of the change targeted from its baseline did the change ... |
-| OBS_OUTCOME_MIT_001 | mitigant | yes/no | OBS_OUTCOME_001 goes against its assumption | For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the ... |
+| OBS_OUTCOME_MIT_001 | mitigation check | yes/no | OBS_OUTCOME_001 goes against its assumption | For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the ... |
 <!-- build:end -->
 
 ## What we know

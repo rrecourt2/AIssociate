@@ -1,16 +1,16 @@
 id: CAS_PEP_001
 title: Political exposure
-pillar: governance
-claim: Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is
+assessment_area: governance
+testable_statement: Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is
   explained and the business does not depend on that person's office.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor, sponsor, shareholder, controller]
 matters_more_when:
 - {check: OBS_SECTOR_002, is: power, reason: The business lives on a licence and a tariff that the state grants}
 - {check: OBS_SECTOR_002, is: infrastructure, reason: The business lives on a concession or a contract that the state grants}
-look_again_when:
+review_when:
 - {new_source: aml_screening, reason: A new screening can show a person who has taken or left office}
 - {check: OBS_PEP_001, is: true, reason: A political tie that is newly found has not been examined}
 - {new_source: operational_license, reason: 'A new licence, permit or concession from the state can make the business depend
@@ -34,7 +34,7 @@ checks:
     official of a ruling party or the head of a state-owned company. How long a person counts after leaving office is set
     by the lender's own rule. Owners and controllers are parties of their own and get this check themselves.
   leads_to:
-  - {indicator: CAS_SOURCE_OF_FUNDS_001, is: true, reason: Where the person's money comes from is part of the closer look}
+  - {assessment_topic_id: CAS_SOURCE_OF_FUNDS_001, is: true, reason: Where the person's money comes from is part of the closer look}
 - id: OBS_PEP_002
   question: 'What is the tie: does the person hold the office, or is the person a close relative or a close associate of
     the one who does?'
@@ -55,7 +55,7 @@ checks:
     tie that the party had not declared?
   answer: yes_no
   assumption: The party has declared every political tie of its own, of its directors and of its senior managers
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   look_in: [02.06.b, 02.06.d]
   evidence:
@@ -73,7 +73,7 @@ checks:
     from a state bank that the person's office grants, renews or can influence?
   answer: yes_no
   assumption: The business does not depend on anything that the politically exposed person's office can give or take away
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   when:
   - {check: OBS_PEP_001, is: true}
@@ -87,13 +87,13 @@ checks:
   note: Look at who signed the licence or the contract, and who decides on its renewal. An office that the person left counts
     while the people the person appointed still decide.
   leads_to:
-  - {indicator: CAS_REGULATORY_001, is: true, reason: A licence that came through a political tie can go when the tie goes}
+  - {assessment_topic_id: CAS_REGULATORY_001, is: true, reason: A licence that came through a political tie can go when the tie goes}
 - id: OBS_PEP_003
   question: 'Has the lender examined the person more closely and put the result on file: where the person''s wealth comes
     from, what the person receives from the party, and the approval of the lender''s senior management?'
   answer: yes_no
   assumption: The lender has examined the person's wealth and role, and its senior management has approved the relationship
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_PEP_001, is: true}
   look_in: [02.06.d, 02.06.a]
@@ -110,7 +110,7 @@ checks:
     large enough to account for the person''s stake?'
   answer: yes_no
   assumption: The person's wealth behind the stake is accounted for by sources that are known and lawful
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: OBS_PEP_003 asks whether the lender has looked. This asks what it found. A stake that the person's known income and
     assets cannot account for may have been paid for with the proceeds of the office.
   when:
@@ -136,7 +136,7 @@ checks:
     the party's dealings with it?
   answer: yes_no
   assumption: The lender looks again at the political tie at least once a year
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: monitoring
   when:
   - {check: OBS_PEP_001, is: true}
@@ -152,9 +152,9 @@ checks:
   question: Was that licence, contract, subsidy or loan won in an open procedure (a public tender, or a published rule that
     applies to everyone), and has the lender seen the record of the award?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: What the business holds from the state was awarded in an open procedure, and the record shows it
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_PEP_005, against: true}
   look_in: [07.01.a, 08.01.a]

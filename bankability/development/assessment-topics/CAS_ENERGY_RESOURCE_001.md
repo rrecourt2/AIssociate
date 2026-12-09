@@ -12,13 +12,13 @@ The lender relies on a power project getting enough wind, sun, water or fuel to 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.
-- **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
-- **Type:** robustness claim, modelled.
+- **Testable statement:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.
+- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
 - **Checks:** 3 questions, 5 tests. With a condition of their own: 6 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_ERES_006 | question | yes/no |  | Does the plant draw its energy from a natural resource at its site (sun, wind, water or heat from the ground)? |
 | OBS_ERES_001 | test | yes/no | OBS_ERES_006 is yes | Is the yield estimate based on resource data for the site itself (measurements on site, or long-term records ... |

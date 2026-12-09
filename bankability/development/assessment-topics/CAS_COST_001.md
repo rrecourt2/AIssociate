@@ -12,13 +12,13 @@ The lender relies on the party earning its margin from its ordinary business, an
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party earns its margin from its ordinary business, and that margin has held through good years and bad.
-- **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
+- **Testable statement:** The party earns its margin from its ordinary business, and that margin has held through good years and bad.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Checks:** 4 questions, 3 tests. With a condition of their own: 1 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_COST_001 | question | number |  | What was the party's gross margin in the latest financial year (gross profit as a share of revenue)? |
 | OBS_COST_006 | question | number |  | What was the party's lowest gross margin in any of the last five financial years? |

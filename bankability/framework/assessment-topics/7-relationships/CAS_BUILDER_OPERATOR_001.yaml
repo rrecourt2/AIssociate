@@ -1,9 +1,9 @@
 id: CAS_BUILDER_OPERATOR_001
 title: Builder and operator
-pillar: links
-claim: The builder or operator has done this kind of work well before, is bound by contract to do it here, and can be made
+assessment_area: relationships
+testable_statement: The builder or operator has done this kind of work well before, is bound by contract to do it here, and can be made
   to pay or be replaced if it fails.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [builds, operates]
@@ -12,7 +12,7 @@ matters_more_when:
     on the builder'}
 - {check: OBS_BORROWER_001, is: spv, reason: 'A single-purpose company has no staff and no means of its own, so it can do
     only what its contractors do'}
-look_again_when:
+review_when:
 - {new_source: epc_contract, reason: 'A signed or amended construction contract changes the price, the date and what the
     builder answers for'}
 - {new_source: om_agreement, reason: A signed or amended operating contract changes the term and what the operator answers
@@ -23,7 +23,7 @@ checks:
     size as this job, on time and performing as specified?
   answer: yes_no
   assumption: The builder or operator has delivered comparable work on time and to specification
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [05.01.a, 10.03.a, 02.06.d]
   evidence:
@@ -45,7 +45,7 @@ checks:
     can owe under the contract (the cap on its liability)?
   answer: yes_no
   assumption: The builder or operator could pay the most it can owe under the contract and stay in business
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [03.01.a, 06.02.a, 06.03.a]
   evidence:
     best: [audited_annual_report, credit_rating_report, epc_contract, om_agreement]
@@ -61,7 +61,7 @@ checks:
     responsible for design, supply and construction?
   answer: yes_no
   assumption: One builder answers for the whole of the works, at a fixed price and by a fixed date
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   applies_to: [builds]
   look_in: [06.02.a, 05.01.a]
@@ -82,7 +82,7 @@ checks:
     to end it earlier at its own choice?
   answer: yes_no
   assumption: The operator is bound for the life of the loan
-  disproved_by: 'no'
+  contradicted_by: 'no'
   applies_to: [operates]
   look_in: [06.03.a]
   evidence:
@@ -97,7 +97,7 @@ checks:
     to be removed and another firm to take over the work?
   answer: yes_no
   assumption: A builder or operator that fails can be removed and replaced, by the project or by the lender
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [06.02.a, 06.03.a, 06.01.a]
   evidence:
     best: [epc_contract, om_agreement, material_contract, legal_opinion]
@@ -113,12 +113,12 @@ checks:
   answer: yes_no
   assumption: The builder or operator is independent of the sponsor and the borrower, so the contract will be enforced against
     it
-  disproved_by: 'yes'
-  tested_by: [OBS_BUILDOP_008]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_BUILDOP_008]
   due_by: concept
   calls_for:
   - is: true
-    link: [owns, controls, member_of]
+    relationship: [owns, controls, member_of]
   look_in: [02.01.c, 03.01.a, 02.03.a]
   evidence:
     best: [registry_extract, audited_annual_report]
@@ -131,15 +131,15 @@ checks:
     contract is ended. A yes is a reason to look closer, not by itself a finding against the claim. OBS_BUILDOP_008 then
     asks whether the lender can enforce the contract itself, and a no there goes against the claim.
   leads_to:
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: A contract with a related party needs the price and the terms an
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: A contract with a related party needs the price and the terms an
       outsider would get}
 - id: OBS_BUILDOP_007
   question: Is the performance of the builder or operator backed by security that can be called without its consent (a bank
     bond or letter of credit, money retained from its payments, or a guarantee from its parent)?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Security that can be called stands behind the performance of the builder or operator
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_BUILDOP_001, against: true}
   - {check: OBS_BUILDOP_002, against: true}
@@ -154,14 +154,14 @@ checks:
     of credit, name the issuing bank and its rating in the reason. Once it holds, set what it covers against what OBS_BUILDOP_001
     or OBS_BUILDOP_002 found, and keep the earlier answer to that test.
   leads_to:
-  - {indicator: CAS_GUARANTOR_CAPACITY_001, is: true, reason: 'Where the security is a parent''s guarantee, it is worth
+  - {assessment_topic_id: CAS_GUARANTOR_CAPACITY_001, is: true, reason: 'Where the security is a parent''s guarantee, it is worth
       what the parent can pay'}
 - id: OBS_BUILDOP_008
   question: Are the rights under the contract, and under its bonds and guarantees, assigned to the lender, so that the lender
     can claim damages and call the security without the sponsor or the borrower acting?
   answer: yes_no
   assumption: The lender can enforce the contract and call its security itself
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_BUILDOP_006, against: true}
   look_in: [04.02.b, 06.01.a, 08.01.a]

@@ -1,9 +1,9 @@
 id: CAS_RATE_PRICE_RISK_001
 title: Interest rate and price risk
-pillar: liquidity
-claim: A rise in interest rates, or a move in commodity prices against the party's stock and forward contracts, would not
+assessment_area: liquidity
+testable_statement: A rise in interest rates, or a move in commodity prices against the party's stock and forward contracts, would not
   stop the party from servicing its debt.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -17,7 +17,7 @@ matters_more_when:
     move in between'}
 - {check: OBS_VALUE_CHAIN_001, is: primary_producer, reason: A primary producer sells at the price the market gives on the
     day}
-look_again_when:
+review_when:
 - {new_source: debt_schedule, reason: 'New debt, or debt that has been refinanced, changes the share that follows the market
     rate'}
 - {new_source: hedge_document, reason: 'A new hedge, or one that has run off, changes what is covered'}
@@ -45,7 +45,7 @@ checks:
     any hedge?
   answer: yes_no
   assumption: The party can service its debt after a rise in interest rates of three percentage points
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [03.01.a, 04.03.a, 03.02.b]
   evidence:
     best: [audited_annual_report, facility_agreement]
@@ -60,7 +60,7 @@ checks:
     the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms are
     known.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cover for debt service is too thin to take a rise in rates}
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: The cover for debt service is too thin to take a rise in rates}
 - id: OBS_RATE_004
   question: In the case of OBS_RATE_002, how many times would the party's operating cash flow of the last full year cover
     the interest and the scheduled repayments on its debt after the rise in rates?
@@ -94,8 +94,8 @@ checks:
     it would cost more than the operating profit of the last full year?
   answer: yes_no
   assumption: A price move of a fifth against the party's open position would cost less than a year's operating profit
-  disproved_by: 'yes'
-  tested_by: [OBS_PRICE_006]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_PRICE_006]
   when:
   - {check: OBS_PRICE_001, is: true}
   look_in: [04.03.a, 03.01.a, 10.03.a]
@@ -111,14 +111,14 @@ checks:
     operating profit, the answer is no, and the reason records the open position, the loss and the operating profit it was
     measured against. A yes calls for OBS_PRICE_006, which asks whether the party could still pay after the loss.
   leads_to:
-  - {indicator: CAS_WORKING_CAP_001, is: true, reason: 'Stock that is not sold is also financed, usually with short-term
+  - {assessment_topic_id: CAS_WORKING_CAP_001, is: true, reason: 'Stock that is not sold is also financed, usually with short-term
       debt'}
 - id: OBS_PRICE_003
   question: Do the accounts or the party's position reports show futures, options or forward contracts that are larger than
     its physical purchases and sales, or in goods it does not deal in?
   answer: yes_no
   assumption: The party uses futures, options and forward contracts only to cover its physical business
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   look_in: [03.01.a, 04.03.a, 10.03.a]
   evidence:
@@ -135,8 +135,8 @@ checks:
     the party, or forced the party to renegotiate it, after the market price moved?
   answer: yes_no
   assumption: The party's buyers and suppliers have honoured their forward contracts when the price moved against them
-  disproved_by: 'yes'
-  tested_by: [OBS_PRICE_006]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_PRICE_006]
   due_by: concept
   when:
   - {check: OBS_PRICE_001, is: true}
@@ -156,7 +156,7 @@ checks:
     its operating cash flow of the last full year less the loss, its unrestricted cash and the lines it could still draw?
   answer: yes_no
   assumption: The party can service its debt after a price move of a fifth against its open position
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A large open position, or forward contracts that may not be honoured, say only that a price move would cost the party
     money. The test is whether, after that loss, the cash it has and earns still meets the debt service due.
   when:
@@ -179,14 +179,14 @@ checks:
     not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party owes today,
     record it now and say that it is before the new loan. Answer again when the terms are known.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt after the price move}
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt after the price move}
 - id: OBS_RATE_003
   question: Has the party fixed or capped the interest rate on enough of its floating-rate debt, by a swap, a cap or a switch
     to a fixed rate, that it could service its debt after a rise of three percentage points?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: An interest hedge or a fixed rate keeps the debt service within the party's cash flow after a rise in rates
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_RATE_002, against: true}
   look_in: [04.03.a, 04.01.b]
@@ -202,9 +202,9 @@ checks:
   question: Does the party have a written price-risk policy with position limits, and does someone who does not trade (finance,
     risk or the board) check the positions against those limits at least once a month?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Position limits are written down and are checked by someone outside trading
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_PRICE_002, against: true}
   - {check: OBS_PRICE_003, against: true}
@@ -221,5 +221,5 @@ checks:
     again on a new date, with the position at the limit. Where only OBS_PRICE_003 opened this check, answer that check again
     on a new date against the limit reports. Keep the earlier answers.
   leads_to:
-  - {indicator: CAS_INTERNAL_CONTROLS_001, is: false, reason: Trading without limits that someone else checks is a gap in
+  - {assessment_topic_id: CAS_INTERNAL_CONTROLS_001, is: false, reason: Trading without limits that someone else checks is a gap in
       control}

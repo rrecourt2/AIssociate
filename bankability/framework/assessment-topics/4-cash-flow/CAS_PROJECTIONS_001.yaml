@@ -1,9 +1,9 @@
 id: CAS_PROJECTIONS_001
 title: Projections and downside
-pillar: cash_flow
-claim: The projections rest on assumptions that can be checked against the party's own record, and debt service is still
+assessment_area: cash_flow
+testable_statement: The projections rest on assumptions that can be checked against the party's own record, and debt service is still
   paid when revenue, margin and timing are as bad as the party has seen.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -12,7 +12,7 @@ matters_more_when:
     is lending against'}
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: A new business has no record to hold the forecast against}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: Repayment counts on capacity that is not yet built}
-look_again_when:
+review_when:
 - {new_source: financial_model, reason: A new version of the model can change the assumptions and the downside}
 - {new_source: audited_annual_report, reason: A new year of actual figures shows whether the forecast was met}
 - {new_source: management_accounts, reason: Interim figures show whether the current year is on budget}
@@ -49,7 +49,7 @@ checks:
     prices, costs, capital spending, working capital, interest and exchange rates?'
   answer: yes_no
   assumption: The projections rest on assumptions that are written down and can be checked
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_PROJ_001, is: true}
@@ -67,7 +67,7 @@ checks:
     the model and the sources of its inputs?'
   answer: yes_no
   assumption: Someone independent of the party has tested the projections
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_PROJ_001, is: true}
   look_in: [03.02.b]
@@ -106,7 +106,7 @@ checks:
     for that year by more than about a tenth?
   answer: yes_no
   assumption: The party has met its own forecasts
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: The best test of a forecast is the forecaster's record. A party that missed its own budget by a wide margin last
     year is asking the lender to trust the next one.
   due_by: concept
@@ -125,7 +125,7 @@ checks:
     the worst the party has seen in the last five years?
   answer: yes_no
   assumption: Debt service is still paid in a downside case
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: The base case is what the party hopes for. The lender is repaid in the case that happens.
   look_in: [03.02.b]
   evidence:
@@ -142,7 +142,7 @@ checks:
     cash flow and debt service in each year, the model or spreadsheet with its version, and the date. If no such case has
     been run, the check stays open.
   leads_to:
-  - {indicator: CAS_TERM_SHEET_001, is: false, reason: The amount and the profile of the loan can still be changed}
+  - {assessment_topic_id: CAS_TERM_SHEET_001, is: false, reason: The amount and the profile of the loan can still be changed}
 - id: OBS_PROJ_007
   question: By what share can revenue fall below the base case, with costs behaving as they did in the party's past, before
     a payment of debt service is missed?

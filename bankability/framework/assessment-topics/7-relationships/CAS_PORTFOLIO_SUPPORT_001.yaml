@@ -1,9 +1,9 @@
 id: CAS_PORTFOLIO_SUPPORT_001
 title: Support between projects
-pillar: links
-claim: When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the
+assessment_area: relationships
+testable_statement: When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the
   owners.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [portfolio_support]
@@ -12,7 +12,7 @@ matters_more_when:
     to need the support}
 - {check: OBS_INVESTOR_ROLE_002, is: true, reason: 'Other financing is in place, and the supporting project''s own lenders
     have the first claim on its cash'}
-look_again_when:
+review_when:
 - {new_source: facility_agreement, reason: A signed or amended facility agreement can change the order of payments and the
     triggers}
 - {new_source: intercreditor_agreement, reason: An agreement between lenders decides whether cash may leave the supporting
@@ -22,7 +22,7 @@ checks:
   question: Is the support set out in a signed agreement that binds the supporting project?
   answer: yes_no
   assumption: The support is set out in a signed agreement that binds the supporting project
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: screening
   look_in: [04.01.b, 04.02.a, 04.02.c]
   evidence:
@@ -74,7 +74,7 @@ checks:
     whatever the cause of the shortfall?
   answer: yes_no
   assumption: The support becomes payable whenever the supported project cannot meet its debt service, whatever the cause
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A trigger can be clear and still miss the shortfall the lender relies on the support for. Support owed only on a
     construction delay or a cost overrun leaves a shortfall in operation uncovered.
   due_by: concept
@@ -102,7 +102,7 @@ checks:
     its owners?
   answer: yes_no
   assumption: The support is owed as soon as it is triggered, with no further decision
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [04.01.b, 04.02.a, 08.01.a]
   evidence:
@@ -128,14 +128,14 @@ checks:
   if_unknown: The owners of the supporting project may be paid first, and the support only from what they leave.
   note: The debt service meant in the options is the supporting project's own.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, reason: There is cash to pass on only if the supporting project has some left after
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, reason: There is cash to pass on only if the supporting project has some left after
       its own debt service}
 - id: OBS_PORTSUPPORT_007
   question: Can the supporting project pay the support without the consent of its own lenders (no bar on payments to affiliates,
     and no lock-up that would stop it)?
   answer: yes_no
   assumption: The supporting project's own lenders cannot stop the support from being paid
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.b, 04.02.c, 08.01.a]
   evidence:
     best: [facility_agreement, intercreditor_agreement, legal_opinion]
@@ -145,7 +145,7 @@ checks:
   note: Read the supporting project's own loan documents, not only the agreement that grants the support. Where the supporting
     project has no debt of its own, the answer is yes. Record that.
   leads_to:
-  - {indicator: CAS_OTHER_LENDERS_001, is: false, reason: The supporting project's lenders decide whether cash may leave
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: false, reason: The supporting project's lenders decide whether cash may leave
       it}
 - id: OBS_PORTSUPPORT_006
   question: Which events end the support?
@@ -170,7 +170,7 @@ checks:
   question: Does the obligation to pay the support last until the supported loan is repaid in full?
   answer: yes_no
   assumption: The support cannot end while any of the supported loan is outstanding
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A shortfall after the support has ended gets no cash from the supporting project. A release at completion leaves
     the operating years of the loan, often the longer part, without the support.
   when:
@@ -195,8 +195,8 @@ checks:
     tariff, so that one event would weaken both at once?
   answer: yes_no
   assumption: The two projects would not be weakened by the same event
-  disproved_by: 'yes'
-  tested_by: [OBS_PORTSUPPORT_009]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_PORTSUPPORT_009]
   look_in: [06.01.a, 05.01.a, 03.02.b]
   evidence:
     best: [offtake_agreement, technical_feasibility, regulatory_document]
@@ -213,7 +213,7 @@ checks:
     and reserves, to pay the support up to the shortfall?
   answer: yes_no
   assumption: Under the shock they share, the supporting project can still pay the support the supported project needs
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A shared driver says only that the two projects can fall short together. The test is whether the supporting project
     would still have cash to pass on when the shock that calls for the support hits it too.
   when:

@@ -12,20 +12,20 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party has paid its lenders as agreed, and what it already owes is all known to the lender.
-- **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
+- **Testable statement:** The party has paid its lenders as agreed, and what it already owes is all known to the lender.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 3 tests, 1 mitigant. With a condition of their own: 3 of 6.
+- **Checks:** 2 questions, 3 tests, 1 mitigation check. With a condition of their own: 3 of 6.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_DEBT_001 | question | yes/no |  | Does the party owe money to banks, other lenders, lessors or its shareholders? |
 | OBS_DEBT_002 | question | number | OBS_DEBT_001 is yes | What is the total debt outstanding, including leases and shareholder loans? |
 | OBS_DEBT_008 | test | yes/no | OBS_DEBT_001 is yes | In the last three years, has the party missed a payment, breached a covenant, asked a lender for a waiver or ... |
 | OBS_DEBT_007 | test | yes/no |  | Do the audited accounts, the security registry or a credit report show borrowings, leases or charges that the ... |
 | OBS_DEBT_009 | test | yes/no |  | Has the party guaranteed the debt of someone else, or given security for it, for amounts that together come ... |
-| OBS_DEBT_MIT_001 | mitigant | yes/no | OBS_DEBT_008 goes against its assumption | Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived? |
+| OBS_DEBT_MIT_001 | mitigation check | yes/no | OBS_DEBT_008 goes against its assumption | Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived? |
 <!-- build:end -->
 
 ## What we know

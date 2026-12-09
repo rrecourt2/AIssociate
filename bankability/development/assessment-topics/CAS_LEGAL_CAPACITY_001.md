@@ -12,12 +12,12 @@ The lender relies on each borrower and guarantor being a legal person that exist
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what it signs in this deal.
-- **Pillar:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
+- **Testable statement:** The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what it signs in this deal.
+- **Assessment area:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
 - **Checks:** 4 tests. With a condition of their own: 1 of 4.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LEGAL_001 | test | yes/no |  | Is the party incorporated and registered as a legal person? |
 | OBS_LEGAL_006 | test | yes/no |  | Is the party in insolvency proceedings, administration, receivership or a court-supervised restructuring, or ... |

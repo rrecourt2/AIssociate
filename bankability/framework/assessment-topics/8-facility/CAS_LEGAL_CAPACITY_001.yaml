@@ -1,9 +1,9 @@
 id: CAS_LEGAL_CAPACITY_001
 title: Legal standing
-pillar: facility
-claim: The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what
+assessment_area: facility
+testable_statement: The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what
   it signs in this deal.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, guarantor]
@@ -12,7 +12,7 @@ matters_more_when:
     petition or to have let its filings lapse}
 - {check: OBS_BORROWER_001, is: spv, reason: A company set up for the deal has no record to show that it exists and is kept
     in order}
-look_again_when:
+review_when:
 - {new_source: registry_extract, reason: A new extract shows the party's standing at a new date}
 - {new_source: memorandum_and_articles, reason: Amended articles can widen or narrow what the party may do}
 - {new_source: legal_opinion, reason: 'Counsel''s opinion can confirm the party''s existence and powers, or qualify them'}
@@ -23,7 +23,7 @@ checks:
   question: Is the party incorporated and registered as a legal person?
   answer: yes_no
   assumption: The party exists in law and can be held to what it signs
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: screening
   look_in: [02.01.a, 02.01.c]
   evidence:
@@ -42,7 +42,7 @@ checks:
     is a petition to wind it up pending?
   answer: yes_no
   assumption: The party is not in insolvency proceedings and no petition to wind it up is pending
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: screening
   look_in: [02.01.c, 02.06.d, 03.01.a]
   evidence:
@@ -59,14 +59,14 @@ checks:
     be undone. Whether a court process counts as insolvency proceedings is a classification; where it is not plain, counsel
     makes it.
   leads_to:
-  - {indicator: CAS_LITIGATION_001, is: true, reason: 'A petition is a claim in court, and it is seldom the only one'}
-  - {indicator: CAS_DEBT_001, is: true, reason: Proceedings follow from debts that were not paid}
+  - {assessment_topic_id: CAS_LITIGATION_001, is: true, reason: 'A petition is a claim in court, and it is seldom the only one'}
+  - {assessment_topic_id: CAS_DEBT_001, is: true, reason: Proceedings follow from debts that were not paid}
 - id: OBS_LEGAL_002
   question: 'Does the company registry show the party in good standing: annual returns filed, fees paid, and no notice of
     striking off or dissolution?'
   answer: yes_no
   assumption: The party is in good standing with the registry and is not about to be struck off
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_LEGAL_001, is: true}
@@ -82,13 +82,13 @@ checks:
   note: Record the date of the extract. Standing can lapse between diligence and signing, so a fresh extract is usual before
     the documents are signed.
   leads_to:
-  - {indicator: CAS_CONDITIONS_001, is: false, reason: A lapse that is not cured by approval has to become a condition precedent}
+  - {assessment_topic_id: CAS_CONDITIONS_001, is: false, reason: A lapse that is not cured by approval has to become a condition precedent}
 - id: OBS_LEGAL_003
   question: Do the party's constitutional documents give it the power to do its part in this deal (to borrow, to guarantee
     another party's debt, or to give security)?
   answer: yes_no
   assumption: The party has the power to take on the obligations it signs
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [02.01.b, 08.01.a]
   evidence:
     best: [memorandum_and_articles, legal_opinion]

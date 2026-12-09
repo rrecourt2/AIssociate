@@ -12,12 +12,12 @@ The lender relies on a forecast whose assumptions can be traced to the party's o
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.
-- **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** robustness claim, modelled.
+- **Testable statement:** The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, modelled.
 - **Checks:** 3 questions, 5 tests. With a condition of their own: 4 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_PROJ_001 | question | yes/no |  | Has the party prepared financial projections (a financial model, a business plan with figures, or a budget ... |
 | OBS_PROJ_002 | question | choice | OBS_PROJ_001 is yes | What period do the projections cover? |

@@ -1,9 +1,9 @@
 id: CAS_FI_EARNINGS_001
 title: 'Bank: earnings'
-pillar: cash_flow
-claim: The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its
+assessment_area: cash_flow
+testable_statement: The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its
   capital.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -13,7 +13,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: expanding, reason: A growing institution needs its profit as capital for the new lending}
 - {check: OBS_INVESTOR_ROLE_001, is: subordinated, reason: A subordinated lender is paid only while the institution earns
     enough to keep its capital whole}
-look_again_when:
+review_when:
 - {new_source: audited_annual_report, reason: A new year of earnings and loan-loss charges can be the new worst year}
 - {new_source: interim_financial_statements, reason: Half-year figures show a turn in the margin or in loan losses before
     the annual accounts do}
@@ -40,7 +40,7 @@ checks:
     charge as heavy, as a share of the loan book, as in the worst of its last five financial years?
   answer: yes_no
   assumption: The institution's earnings absorb a bad year of loan losses without a loss
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Profit before loan-loss charges is the first cushion. What it cannot absorb comes out of capital. The institution's
     own worst recent year is a bad year that has already happened.
   due_by: concept
@@ -58,7 +58,7 @@ checks:
     that the margin shows, and keep the calculation with its date. The profit is taken as reported here. OBS_FIE_007 takes
     out what need not come again.
   leads_to:
-  - {indicator: CAS_FI_CAPITAL_001, is: false, reason: A loss comes straight out of capital}
+  - {assessment_topic_id: CAS_FI_CAPITAL_001, is: false, reason: A loss comes straight out of capital}
 - id: OBS_FIE_003
   question: Over the last three financial years, has the institution's net interest margin (net interest income as a percentage
     of average earning assets) widened, held or narrowed?
@@ -74,7 +74,7 @@ checks:
   note: Stable means a change of less than about a quarter of a percentage point over the three years. Record the margin
     of each year.
   leads_to:
-  - {indicator: CAS_FI_LIQUIDITY_001, is: narrowed, reason: 'Dearer funding is a common cause of a narrowing margin, and
+  - {assessment_topic_id: CAS_FI_LIQUIDITY_001, is: narrowed, reason: 'Dearer funding is a common cause of a narrowing margin, and
       it shows which funding the institution has to pay up for'}
 - id: OBS_FIE_004
   question: What was the institution's cost-to-income ratio (operating costs before loan-loss charges, as a percentage of
@@ -94,8 +94,8 @@ checks:
     that need not come again: trading and revaluation gains, currency gains, the sale of assets, or the release of provisions?'
   answer: yes_no
   assumption: The profit comes from lending and fees, which come again each year
-  disproved_by: 'yes'
-  tested_by: [OBS_FIE_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FIE_007]
   why: Gains that need not come again do not pay for next year's loan losses. Where they make up much of the profit, the
     profit that lasts is smaller than the one reported, and OBS_FIE_007 asks whether it still does the job.
   look_in: [03.01.a, 03.01.i]
@@ -113,8 +113,8 @@ checks:
     received in cash (interest accrued on loans in arrears or under a grace period, or added to the loan balance)?
   answer: yes_no
   assumption: The interest the institution reports as income is paid to it in cash
-  disproved_by: 'yes'
-  tested_by: [OBS_FIE_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FIE_007]
   why: Interest that is booked and not paid is profit on paper. It raises capital in the accounts without adding any, and
     it grows fastest when borrowers are in trouble.
   look_in: [03.01.a, 10.03.a, 03.01.e]
@@ -134,7 +134,7 @@ checks:
     of the loan book, as in the worst of its last five financial years?
   answer: yes_no
   assumption: The earnings that last absorb a bad year of loan losses without a loss
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: OBS_FIE_002 takes the profit as reported. Where much of it is one-off gains or interest not paid in cash, that profit
     overstates what will be there to meet next year's losses. This test asks the same question of the profit that lasts.
   when:
@@ -156,4 +156,4 @@ checks:
     in, and whether the answer would differ without it. Record each amount taken off, the profit that is left and the charge
     it was set against, so that the margin shows, and keep the calculation with its date.
   leads_to:
-  - {indicator: CAS_FI_CAPITAL_001, is: false, reason: A loss comes straight out of capital}
+  - {assessment_topic_id: CAS_FI_CAPITAL_001, is: false, reason: A loss comes straight out of capital}

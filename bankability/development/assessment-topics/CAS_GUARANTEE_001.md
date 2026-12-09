@@ -12,12 +12,12 @@ The lender relies on being able to claim the guaranteed amount from the guaranto
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
-- **Pillar:** Links. **Asked of:** guarantees. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 7 tests, 1 question, 1 mitigant. With a condition of their own: 1 of 9.
+- **Testable statement:** If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
+- **Assessment area:** Relationships. **Asked of:** guarantees. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 7 tests, 1 question, 1 mitigation check. With a condition of their own: 1 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_GUARANTEE_KIND_001 | test | choice |  | What does the guarantor promise to do? |
 | OBS_GUARANTEE_CAP_001 | question | number |  | What is the most the guarantor can be made to pay? |
@@ -27,7 +27,7 @@ The lender relies on being able to claim the guaranteed amount from the guaranto
 | OBS_GUARANTEE_POWER_001 | test | yes/no |  | Does the guarantor receive a benefit of its own from the loan it guarantees, or has counsel confirmed that ... |
 | OBS_GUARANTEE_ENFORCE_001 | test | yes/no |  | Could the lender enforce a claim under the guarantee where the guarantor's assets are, and collect within ... |
 | OBS_GUARANTEE_SIGNED_001 | test | yes/no |  | Is the guarantee signed by the guarantor and in force? |
-| OBS_GUARANTEE_MIT_001 | mitigant | yes/no | OBS_GUARANTEE_KIND_001 or OBS_GUARANTEE_DEFENCES_001 or OBS_GUARANTEE_ENFORCE_001 goes against its assumption | Is the guarantee backed by something the lender can reach without going to court (cash collateral, a standby ... |
+| OBS_GUARANTEE_MIT_001 | mitigation check | yes/no | OBS_GUARANTEE_KIND_001 or OBS_GUARANTEE_DEFENCES_001 or OBS_GUARANTEE_ENFORCE_001 goes against its assumption | Is the guarantee backed by something the lender can reach without going to court (cash collateral, a standby ... |
 <!-- build:end -->
 
 ## What we know

@@ -1,8 +1,8 @@
 id: CAS_OWNERSHIP_001
 title: Shareholders
-pillar: governance
-claim: The party's shareholders are settled and agree on how it is run, and they take out no more than it earns.
-type: necessary
+assessment_area: governance
+testable_statement: The party's shareholders are settled and agree on how it is run, and they take out no more than it earns.
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -11,7 +11,7 @@ matters_more_when:
     by what they have agreed}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: 'Shareholders of a business in distress fall out, and some take out
     what they still can'}
-look_again_when:
+review_when:
 - {new_source: shareholder_agreement, reason: A new or amended agreement changes who decides what}
 - {new_source: audited_annual_report, reason: New accounts show what was paid out to shareholders in the year}
 - {check: OBS_OWN_009, is: true, reason: A change of ownership brings shareholders who are not yet examined}
@@ -36,7 +36,7 @@ checks:
     owners?'
   answer: yes_no
   assumption: No part of the party's shareholding is circular
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   look_in: [02.04.a, 02.01.c, 03.01.a]
   evidence:
@@ -45,14 +45,14 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: If the holdings cannot be drawn on one page with every line ending in a name, treat the answer as not known.
   leads_to:
-  - {indicator: CAS_BENEFICIAL_OWNERSHIP_001, is: true, reason: A chain of owners that runs in a circle does not end at
+  - {assessment_topic_id: CAS_BENEFICIAL_OWNERSHIP_001, is: true, reason: A chain of owners that runs in a circle does not end at
       a person}
 - id: OBS_OWN_003
   question: Have the shareholders agreed in writing how they decide together, how shares may change hands and how a deadlock
     is broken (in a shareholders' agreement or in the articles)?
   answer: yes_no
   assumption: The shareholders have written rules for deciding, for transfers of shares and for deadlock
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_OWN_006, is: true}
@@ -81,15 +81,15 @@ checks:
     stated: [correspondence, call, analyst_note]
   note: If yes, list the decisions that need the minority's consent, and see whether this financing is one of them.
   leads_to:
-  - {indicator: CAS_AUTHORIZATION_001, is: true, reason: The borrowing or the security may need the consent of a minority
+  - {assessment_topic_id: CAS_AUTHORIZATION_001, is: true, reason: The borrowing or the security may need the consent of a minority
       shareholder}
 - id: OBS_OWN_007
   question: Is there now, or has there been in the last five years, a dispute among the party's shareholders, or between
     a shareholder and the party, that went to a lawyer, a court or an arbitrator, or that left a decision blocked?
   answer: yes_no
   assumption: The shareholders have not been in dispute with each other or with the party in the last five years
-  disproved_by: 'yes'
-  tested_by: [OBS_OWN_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_OWN_011]
   due_by: concept
   when:
   - {check: OBS_OWN_006, is: true}
@@ -106,14 +106,14 @@ checks:
     calls for OBS_OWN_011, which asks whether each dispute has ended. Where a dispute is still open, answer OBS_OWN_011
     no at once.
   leads_to:
-  - {indicator: CAS_LITIGATION_001, is: true, reason: A dispute that reached a court or an arbitrator is a case with an
+  - {assessment_topic_id: CAS_LITIGATION_001, is: true, reason: A dispute that reached a court or an arbitrator is a case with an
       amount at stake}
 - id: OBS_OWN_011
   question: Has every dispute found under OBS_OWN_007 ended, with no claim between the parties still open, nothing left
     to carry out under a judgment, an award or a settlement, and no decision still blocked?
   answer: yes_no
   assumption: Every shareholder dispute of the last five years has ended, and none still blocks a decision
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A dispute that is over leaves the shareholders able to decide together, which is what the claim relies on. One that
     is still open, or a settlement not yet carried out, means that today they do not agree.
   when:
@@ -137,7 +137,7 @@ checks:
   question: Are any of the party's shares pledged, charged or under an option in favour of someone other than the lender?
   answer: yes_no
   assumption: No one else can take over the party's shares by enforcing a pledge or an option
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [02.01.c, 02.04.a, 04.02.b]
   evidence:
     best: [registry_extract, shareholder_register, legal_opinion]
@@ -152,14 +152,14 @@ checks:
     up the chain as well. Record a pledge over the owner's own shares in the reason, and answer OBS_OWN_009 on whether its
     enforcement would change who controls the party. If the search finds nothing, record what was searched, where and when.
   leads_to:
-  - {indicator: CAS_SOURCE_OF_FUNDS_001, is: true, reason: A pledge over the shares often means that the owner borrowed
+  - {assessment_topic_id: CAS_SOURCE_OF_FUNDS_001, is: true, reason: A pledge over the shares often means that the owner borrowed
       to pay for them}
 - id: OBS_OWN_009
   question: Is a sale of shares, the entry of a new investor, a listing, a merger or a handover between generations planned
     or under way that would change who controls the party?
   answer: yes_no
   assumption: Those who control the party today will control it for the life of the loan
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   look_in: [02.02.a, 02.02.b, 10.01.a]
   evidence:
@@ -175,14 +175,14 @@ checks:
     owner counts, and the reason says at which level the change sits. A no covers only the plans that exist or are known,
     and the reason names who was asked and which minutes and resolutions were read.
   leads_to:
-  - {indicator: CAS_COVENANT_DESIGN_001, is: true, reason: The terms have to give the lender the right to leave when control
+  - {assessment_topic_id: CAS_COVENANT_DESIGN_001, is: true, reason: The terms have to give the lender the right to leave when control
       changes}
 - id: OBS_OWN_010
   question: Over the last three financial years taken together, did dividends, share buy-backs and loans or advances to
     shareholders exceed the party's profit after tax?
   answer: yes_no
   assumption: Over the last three years the shareholders took out no more than the party earned
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [03.01.a, 02.02.c]
   evidence:
     best: [audited_annual_report]
@@ -193,7 +193,7 @@ checks:
   note: 'Take profit in cash terms: leave out gains on revaluation. Count fees and other payments to shareholders that are
     not the price of a service at market rates.'
   leads_to:
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: Money also leaves through contracts with the shareholders and their
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: Money also leaves through contracts with the shareholders and their
       other companies}
 - id: OBS_OWN_012
   question: Over the same three financial years, what share of the party's profit after tax did dividends, share buy-backs

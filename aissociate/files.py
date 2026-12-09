@@ -10,9 +10,9 @@ OLD_MEMORY = "Internal/memory/memory.json"  # where it was kept before; `upgrade
 WIKI = "Internal/wiki"
 OUTPUTS = "Internal/outputs"
 EXTRACTS = "Internal/sources/extracts"
-BASE = "Internal/record/base.json"  # the standard this deal uses, in three layers beside the record
+BASE = "Internal/record/base.json"  # the base framework of this deal; the adjustments are beside it, as is the record
 INSTITUTION = "Internal/record/institution.json"
-DEAL_LAYER = "Internal/record/deal.json"
+DEAL_ADJUSTMENTS = "Internal/record/deal.json"
 OLD_STANDARD = "Internal/standard"  # where the three were kept before; `upgrade` moves them
 INTERNAL_FOLDERS = ("sources", "record", "wiki", "outputs")
 
@@ -118,6 +118,6 @@ def packaged(name):
         return f.read()
 
 
-def packaged_standard():
-    """The standard that ships with the tool."""
-    return json.loads(packaged("standard.json"))
+def packaged_framework():
+    """The framework that ships with the tool."""
+    return json.loads(packaged("framework.json"))

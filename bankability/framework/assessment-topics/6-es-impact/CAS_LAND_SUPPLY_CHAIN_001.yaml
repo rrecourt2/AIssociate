@@ -1,9 +1,9 @@
 id: CAS_LAND_SUPPLY_CHAIN_001
 title: Land and supply chain
-pillar: es_impact
-claim: The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's
+assessment_area: es_impact
+testable_statement: The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's
   main raw materials and goods involves the clearing of natural forest or forced or child labour.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, financed_project]
@@ -17,7 +17,7 @@ matters_more_when:
     to object'}
 - {check: OBS_COLLATERAL_001, is: single_asset, reason: 'Where the land is the security, a flaw in the right to it is a
     flaw in the second way out'}
-look_again_when:
+review_when:
 - {new_source: lease_agreement, reason: 'A new or renewed lease changes how long, and on what terms, the land is held'}
 - {new_source: legal_opinion, reason: A review of title can find a competing right or a defect in how the land was acquired}
 - {new_source: adverse_media_screen, reason: Press and civil society reports are often the first sign of a land conflict
@@ -28,7 +28,7 @@ checks:
     name and runs beyond the final maturity of the loan?
   answer: yes_no
   assumption: The party holds the land it needs under a registered right that outlasts the loan
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [06.05.a, 02.01.c, 08.01.a]
   evidence:
@@ -45,15 +45,15 @@ checks:
     and the reason names the sites examined. Whether a right counts as a title or a lease here, and whether it is valid,
     is a judgement, made by counsel.
   leads_to:
-  - {indicator: CAS_SECURITY_ASSET_001, is: false, reason: Land that the party does not hold securely cannot be given as
+  - {assessment_topic_id: CAS_SECURITY_ASSET_001, is: false, reason: Land that the party does not hold securely cannot be given as
       good security}
 - id: OBS_LAND_002
   question: In the last ten years, was any land that the party now uses, or that the loan would pay for, acquired from people
     who lived on it, farmed it or earned their living from it, so that they had to move or lost that living?
   answer: yes_no
   assumption: No one had to give up a home or a living for the land the party uses
-  disproved_by: 'yes'
-  tested_by: [OBS_LAND_005]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LAND_005]
   due_by: concept
   look_in: [07.02.a, 10.03.a, 02.06.d]
   evidence:
@@ -72,7 +72,7 @@ checks:
     concession or a claim for restitution)?
   answer: yes_no
   assumption: No one contests the party's right to its land
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [08.01.a, 02.01.c, 02.06.d]
   evidence:
     best: [legal_opinion, registry_extract, adverse_media_screen]
@@ -85,15 +85,15 @@ checks:
     and when. The set is every site of the party. A no needs each of them searched, and the reason names the sites. A claim
     that counsel thinks weak is still a yes here. Its merits and its cost are weighed under CAS_LITIGATION_001.
   leads_to:
-  - {indicator: CAS_LITIGATION_001, is: true, reason: A claim to the land is a dispute whose cost and outcome are examined
+  - {assessment_topic_id: CAS_LITIGATION_001, is: true, reason: A claim to the land is a dispute whose cost and outcome are examined
       there}
 - id: OBS_LAND_004
   question: Do indigenous peoples, or people who farm, graze, fish or gather by custom without a registered right, live
     on or use the party's sites or the land and water that its operations affect?
   answer: yes_no
   assumption: No indigenous people and no customary users depend on the land or water that the operations use or affect
-  disproved_by: 'yes'
-  tested_by: [OBS_LAND_005]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LAND_005]
   look_in: [07.02.a, 07.02.d, 10.03.a]
   evidence:
     best: [esia_report, consultant_report]
@@ -113,7 +113,7 @@ checks:
   answer: yes_no
   assumption: Those who lost land or its use were consulted and compensated under a written plan, and someone independent
     has confirmed that it was carried out
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: People on the land, or a move away from it, do not by themselves make an acquisition unfair. How those people were
     consulted and compensated decides whether it was fair.
   when:
@@ -160,7 +160,7 @@ checks:
   answer: yes_no
   assumption: No natural forest or protected habitat was cleared after the lender's cut-off date for the party's land or
     for its main raw materials
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_SECTOR_002, is: agribusiness}
@@ -182,7 +182,7 @@ checks:
     labour or forced labour among the suppliers of the party's main raw materials or goods?
   answer: yes_no
   assumption: No child labour or forced labour has been found among the party's main suppliers
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_SECTOR_002, is: agribusiness}
@@ -204,10 +204,10 @@ checks:
     child and forced labour, with a certificate that is in force and an audit by an accredited third party in the last twelve
     months?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A certification that is in force, and audited by a third party within the last year, covers the raw materials
     concerned
-  disproved_by: 'no'
+  contradicted_by: 'no'
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_SUPPLYCHAIN_002, against: true}
@@ -226,10 +226,10 @@ checks:
   question: Does the party run a system that maps the suppliers concerned down to the place of production, checks them at
     least once a year against records of forest loss and findings on labour, and stops buying from those that fail?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The party traces the supply concerned, checks it at least once a year and stops buying from suppliers that
     fail
-  disproved_by: 'no'
+  contradicted_by: 'no'
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_SUPPLYCHAIN_002, against: true}

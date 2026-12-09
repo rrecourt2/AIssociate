@@ -12,23 +12,23 @@ Where the party is a bank or another lending institution, the lender relies on t
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
+- **Testable statement:** The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 5 tests, 2 signals, 2 mitigants. With a condition of their own: 4 of 9.
+- **Checks:** 5 tests, 2 risk signals, 2 mitigation checks. With a condition of their own: 4 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_FIG_001 | test | choice |  | What is the institution's standing with its prudential supervisor today? |
-| OBS_FIG_002 | signal | yes/no |  | In the last three years, has the supervisor (or, where there is none, the licensing authority) fined the ... |
+| OBS_FIG_002 | risk signal | yes/no |  | In the last three years, has the supervisor (or, where there is none, the licensing authority) fined the ... |
 | OBS_FIG_007 | test | yes/no | OBS_FIG_002 goes against its assumption | Is every fine, restriction and written order of the last three years now closed, as shown by the supervisor's ... |
 | OBS_FIG_003 | test | yes/no |  | Do the institution's loans and guarantees to its shareholders, directors and managers, and to parties ... |
-| OBS_FIG_004 | signal | yes/no |  | Does a risk committee of the board meet at least once a quarter and keep minutes, and does the head of risk ... |
+| OBS_FIG_004 | risk signal | yes/no |  | Does a risk committee of the board meet at least once a quarter and keep minutes, and does the head of risk ... |
 | OBS_FIG_008 | test | yes/no | OBS_FIG_004 goes against its assumption | Does the head of risk report directly to the board or to its risk committee, and not to anyone who makes or ... |
 | OBS_FIG_006 | test | yes/no |  | Can a shareholder, a director or the chief executive approve a loan alone, or overturn a refusal by the ... |
-| OBS_FIG_MIT_001 | mitigant | yes/no | OBS_FIG_001 or OBS_FIG_002 or OBS_FIG_007 goes against its assumption | Has the supervisor confirmed in writing that the measure is lifted or the finding closed, or that the ... |
-| OBS_FIG_MIT_002 | mitigant | yes/no | OBS_FIG_003 goes against its assumption | Has the institution brought its loans and guarantees to insiders back within the limit, as shown by its ... |
+| OBS_FIG_MIT_001 | mitigation check | yes/no | OBS_FIG_001 or OBS_FIG_002 or OBS_FIG_007 goes against its assumption | Has the supervisor confirmed in writing that the measure is lifted or the finding closed, or that the ... |
+| OBS_FIG_MIT_002 | mitigation check | yes/no | OBS_FIG_003 goes against its assumption | Has the institution brought its loans and guarantees to insiders back within the limit, as shown by its ... |
 <!-- build:end -->
 
 ## What we know

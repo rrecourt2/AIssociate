@@ -1,9 +1,9 @@
 id: CAS_FEASIBILITY_001
 title: Feasibility
-pillar: business
-claim: The project can be built on its site for the estimated cost and run as planned, with technology that already works
+assessment_area: business
+testable_statement: The project can be built on its site for the estimated cost and run as planned, with technology that already works
   at this scale.
-type: robustness
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [financed_project]
@@ -12,7 +12,7 @@ matters_more_when:
     on'}
 - {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: Repayment rests on cash flows that exist only if the project works
     as planned}
-look_again_when:
+review_when:
 - {new_source: technical_feasibility, reason: 'A new study or engineer''s report can change the design, the cost or the
     risks that are known'}
 - {new_source: epc_contract, reason: A signed construction contract replaces estimates with prices}
@@ -38,7 +38,7 @@ checks:
   question: Is there a written feasibility study for the project that covers its design, its site, its cost and its schedule?
   answer: yes_no
   assumption: The plan for the project rests on a written feasibility study
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: screening
   look_in: [05.01.a, 01.02.a]
   evidence:
@@ -53,7 +53,7 @@ checks:
     conditions like those it will meet?
   answer: yes_no
   assumption: The core technology already works in commercial operation at this scale
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [05.01.a, 10.03.a]
   evidence:
@@ -73,7 +73,7 @@ checks:
     its staff, already made each product the project adds, by the process the project will use, at a commercial scale?
   answer: yes_no
   assumption: Those who will run the project have made what it makes, by the same process, at a commercial scale
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: OBS_FEAS_002 asks whether the technology works elsewhere. It can work elsewhere and still fail in the hands of a
     company that has never run it. A company that builds and runs its own expansion has no builder or operator link, so
     Builder and operator is not asked.
@@ -98,14 +98,14 @@ checks:
     operator (OBS_BUILDOP_001): say so. Whether management has run a business like this through a bad year is asked in Management
     (OBS_MGMT_001).'
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: false, reason: A party that learns a new product as it goes needs a slower start
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: false, reason: A party that learns a new product as it goes needs a slower start
       of the new line in the lender's case}
 - id: OBS_FEAS_005
   question: Does the project hold the rights of way and the connections it needs (the way in to the site, and the connections
     to water and transport) under signed agreements that run beyond the final maturity of the loan?
   answer: yes_no
   assumption: The project holds its access and its connections for the life of the loan
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [06.05.a, 06.01.a, 08.01.a]
   evidence:
@@ -122,14 +122,14 @@ checks:
     and the date on which each ends. One that is missing or ends before the final maturity is a no. The land itself is asked
     under OBS_LAND_001, and the grid connection of a power project under OBS_EGEN_003.
   leads_to:
-  - {indicator: CAS_LAND_SUPPLY_CHAIN_001, is: false, reason: A right of way that is not yet secured may still have to be
+  - {assessment_topic_id: CAS_LAND_SUPPLY_CHAIN_001, is: false, reason: A right of way that is not yet secured may still have to be
       acquired from people who live on the land or use it}
 - id: OBS_FEAS_006
   question: Does the cost estimate rest on signed contracts or binding bids for the larger part of the cost, and carry a
     contingency for the part that is not fixed?
   answer: yes_no
   assumption: Most of the cost is fixed by contracts or binding bids, and a contingency covers the rest
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [01.02.a, 06.02.a, 05.01.a]
   evidence:
     best: [epc_contract, technical_feasibility]
@@ -141,14 +141,14 @@ checks:
     "The larger part" is a guide. Record the share of the cost that is fixed, with the contracts or bids that fix it, and
     the contingency as a share of the cost that is not fixed.
   leads_to:
-  - {indicator: CAS_ENERGY_CONSTRUCTION_001, is: false, reason: A cost that is not fixed has to be met from committed funding
+  - {assessment_topic_id: CAS_ENERGY_CONSTRUCTION_001, is: false, reason: A cost that is not fixed has to be met from committed funding
       or from support for overruns}
 - id: OBS_FEAS_003
   question: Has a technical expert who is independent of the sponsor, the builder and the equipment suppliers reviewed the
     project's design, cost and schedule, and confirmed that it can be built and run as planned?
   answer: yes_no
   assumption: An independent technical expert has confirmed that the project can be built and run as planned
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [05.01.a, 10.03.a]
   evidence:
     best: [technical_feasibility, consultant_report]
@@ -163,7 +163,7 @@ checks:
     no agreed fix, no party that bears it and no allowance in the cost or the schedule?
   answer: yes_no
   assumption: Every technical risk the studies found has a fix, a party that bears it or an allowance in the budget
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_FEAS_001, is: true}
   - {check: OBS_FEAS_003, is: true}
@@ -181,9 +181,9 @@ checks:
   question: Does the supplier of the technology warrant the plant's output and availability for at least two years after
     handover, in a signed contract, with damages if they are not reached?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The supplier must pay if the technology does not perform in its first years of operation
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_FEAS_002, against: true}
   look_in: [06.02.a, 06.04.a, 06.01.a]
@@ -196,4 +196,4 @@ checks:
     of the technology passes to the supplier, and its ability to pay becomes what counts. CAS_BUILDER_OPERATOR_001 examines
     it where the supplier also builds or runs the plant. The answer to OBS_FEAS_002 stays as it is.
   leads_to:
-  - {indicator: CAS_BUILDER_OPERATOR_001, is: true, reason: The warranty is worth what the supplier behind it can pay}
+  - {assessment_topic_id: CAS_BUILDER_OPERATOR_001, is: true, reason: The warranty is worth what the supplier behind it can pay}

@@ -1,9 +1,9 @@
 id: CAS_SUPPORT_UNDERTAKING_001
 title: Support undertaking
-pillar: links
-claim: The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the
+assessment_area: relationships
+testable_statement: The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the
   loan is repaid.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [supports]
@@ -11,7 +11,7 @@ matters_more_when:
 - {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the undertaking may be all that stands behind the
     borrower}
 - {check: OBS_BORROWER_001, is: spv, reason: A special-purpose borrower has only what its supporter is bound to put in}
-look_again_when:
+review_when:
 - {new_source: guarantee_agreement, reason: A new draft or the signed undertaking can change what is promised and to whom}
 - {new_source: legal_opinion, reason: The opinion says whether the undertaking binds}
 checks:
@@ -39,7 +39,7 @@ checks:
     name without going through the borrower?
   answer: yes_no
   assumption: The lender itself can hold the giver to the undertaking
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [04.02.a, 02.02.g, 08.01.a]
   evidence:
@@ -49,14 +49,14 @@ checks:
   if_unknown: Until the lender knows to whom the undertaking is given, it cannot count on demanding performance itself.
   note: An undertaking given only to the borrower, to its board or to its auditors leaves the claim with the borrower.
   leads_to:
-  - {indicator: CAS_REPAYMENT_THESIS_001, is: false, reason: An undertaking that the lender cannot enforce is not a second
+  - {assessment_topic_id: CAS_REPAYMENT_THESIS_001, is: false, reason: An undertaking that the lender cannot enforce is not a second
       way out}
 - id: OBS_SUPPORTLTR_003
   question: Can the giver withdraw the undertaking, or does it lapse, before the loan is repaid (an end date, a right to
     give notice, an end when the giver sells its shares in the borrower)?
   answer: yes_no
   assumption: The undertaking stays in force until the loan is repaid
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [04.02.a, 02.02.g]
   evidence:
     best: [guarantee_agreement, jv_agreement]
@@ -71,7 +71,7 @@ checks:
   options: [performed, refused_or_withdrew, never_asked]
   assumption: The giver has never walked away from an undertaking of this kind
   flag_when: is refused_or_withdrew
-  tested_by: [OBS_SUPPORTLTR_007]
+  follow_up_test_ids: [OBS_SUPPORTLTR_007]
   why: An undertaking is weaker than a guarantee, so the giver's record counts for more. A giver that was never asked has
     shown nothing either way, so that answer is recorded and does not count against it.
   look_in: [02.06.d, 03.01.a]
@@ -87,14 +87,14 @@ checks:
     which is asked of the same giver as guarantor. Answer there first, and here from the same search, counting only undertakings
     of this kind.
   leads_to:
-  - {indicator: CAS_GUARANTOR_CAPACITY_001, reason: 'The giver''s record with guarantees and with companies it stood behind
+  - {assessment_topic_id: CAS_GUARANTOR_CAPACITY_001, reason: 'The giver''s record with guarantees and with companies it stood behind
       is searched there, once, for the same giver'}
 - id: OBS_SUPPORTLTR_005
   question: Does a legal opinion confirm that the undertaking binds the giver under the law that governs it, as a duty that
     a court would enforce and not as a statement of intent?
   answer: yes_no
   assumption: The undertaking is a binding promise under the law that governs it
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: legal
   look_in: [08.01.a, 04.02.a]
   evidence:
@@ -109,7 +109,7 @@ checks:
   question: Has the giver's board, or the body that its articles require, approved the giving of the undertaking?
   answer: yes_no
   assumption: The giver has approved the undertaking as its own rules require
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: legal
   look_in: [02.02.a, 02.02.c, 08.01.a]
   evidence:
@@ -122,7 +122,7 @@ checks:
     before (a statement of intent only, a right to end it, a condition it controls, a sale of its shares)?
   answer: yes_no
   assumption: This undertaking closes the way out that the giver used before
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: A past refusal shows that the giver will look for a way out. For this claim, what matters is whether this undertaking
     leaves it the same one.
   due_by: legal
@@ -143,5 +143,5 @@ checks:
     the money), answer no and say so in the reason. Its means are asked in CAS_GUARANTOR_CAPACITY_001. A no shows that the
     same way out is closed. It does not show that the giver is willing to perform, and the lender may still have to sue.
   leads_to:
-  - {indicator: CAS_REPAYMENT_THESIS_001, is: true, reason: An undertaking that the giver can leave as it left one before
+  - {assessment_topic_id: CAS_REPAYMENT_THESIS_001, is: true, reason: An undertaking that the giver can leave as it left one before
       is not a second way out}

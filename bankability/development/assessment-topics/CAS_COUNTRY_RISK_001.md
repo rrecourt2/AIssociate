@@ -12,12 +12,12 @@ The lender relies on the country letting a sound business turn its earnings into
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Nothing in the country would stop a sound business from paying a foreign lender on time, or stop that lender from enforcing its claim there.
-- **Pillar:** Environment. **Asked of:** deal. **Ideally by:** Screening.
-- **Type:** necessary condition, observed.
-- **Checks:** 1 question, 5 tests, 2 mitigants. With a condition of their own: 2 of 8.
+- **Testable statement:** Nothing in the country would stop a sound business from paying a foreign lender on time, or stop that lender from enforcing its claim there.
+- **Assessment area:** Environment. **Asked of:** deal. **Ideally by:** Screening.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 1 question, 5 tests, 2 mitigation checks. With a condition of their own: 2 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_COUNTRY_001 | question | text |  | In which country is the borrower incorporated, in which are its main assets, and from which does it earn the ... |
 | OBS_COUNTRY_003 | test | yes/no |  | Is the government of the country from which the loan is serviced in default on its foreign debt, ... |
@@ -25,8 +25,8 @@ The lender relies on the country letting a sound business turn its earnings into
 | OBS_COUNTRY_004 | test | yes/no |  | In the last ten years, has the country delayed or blocked private payments abroad, frozen bank deposits, or ... |
 | OBS_FX_CAPITAL_CONTROLS_001 | test | yes/no |  | Under the rules and the practice of today, do exchange controls or a shortage of foreign currency delay or ... |
 | OBS_COUNTRY_005 | test | yes/no |  | Could a foreign lender obtain a judgment or an arbitral award against the borrower on the loan, have it ... |
-| OBS_COUNTRY_007 | mitigant | yes/no | OBS_COUNTRY_003 or OBS_COUNTRY_004 or OBS_FX_CAPITAL_CONTROLS_001 goes against its assumption | Is debt service paid from an account outside the country, into which buyers pay export proceeds or other ... |
-| OBS_COUNTRY_008 | mitigant | yes/no | OBS_COUNTRY_003 or OBS_COUNTRY_004 or OBS_FX_CAPITAL_CONTROLS_001 or OBS_COUNTRY_006 goes against its assumption | Is the lender protected against the event that the test found, by political risk insurance or a guarantee ... |
+| OBS_COUNTRY_007 | mitigation check | yes/no | OBS_COUNTRY_003 or OBS_COUNTRY_004 or OBS_FX_CAPITAL_CONTROLS_001 goes against its assumption | Is debt service paid from an account outside the country, into which buyers pay export proceeds or other ... |
+| OBS_COUNTRY_008 | mitigation check | yes/no | OBS_COUNTRY_003 or OBS_COUNTRY_004 or OBS_FX_CAPITAL_CONTROLS_001 or OBS_COUNTRY_006 goes against its assumption | Is the lender protected against the event that the test found, by political risk insurance or a guarantee ... |
 <!-- build:end -->
 
 ## What we know

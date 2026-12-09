@@ -150,19 +150,19 @@ def shown_state(row):
     return ", ".join([row["state"], *row["flags"], *["own word"] * bool(row.get("own_word"))])
 
 
-def by_stage(rows, std):
+def by_stage(rows, fw):
     """The open checks, counted by the stage each is ideally answered by: most are work for a later stage."""
     due = [row["due_by"] for row in rows if row["state"] == "open"]
-    return ", ".join(f"{std['stage_titles'][stage]} {due.count(stage)}" for stage in std["stage_ids"] if stage in due)
+    return ", ".join(f"{fw['stage_titles'][stage]} {due.count(stage)}" for stage in fw["stage_ids"] if stage in due)
 
 
-def check_lines(rows, memory, std):
+def check_lines(rows, memory, fw):
     """A table of checks with their state, their answer or what is missing, the assumption they test and what they rest on."""
     lines = ["| Check | For | State | Answer | Assumption | Rests on |", "|---|---|---|---|---|---|"]
     for row in rows:
-        check = std["checks"][row["check"]]
+        check = fw["checks"][row["check"]]
         state = shown_state(row) + (f", decision {row['action']}" if "action" in row else "")
-        tested = ("Mitigant: " if check.get("mitigant") else "Signal: " if "tested_by" in check else "") + check.get("assumption", "")
+        tested = ("Mitigant: " if check.get("is_mitigation_check") else "Signal: " if "follow_up_test_ids" in check else "") + check.get("assumption", "")
         if "against" in row:
             tested += " (**the answer goes against it**)" if row["against"] else " (**holds on this answer**)"
         rests = ", ".join(row.get("facts", [])) + (f" ({row['evidence']})" if "evidence" in row else "")
@@ -171,29 +171,29 @@ def check_lines(rows, memory, std):
     return lines
 
 
-def signals(claim, about, std, mark):
+def signals(claim, about, fw, mark):
     """One line for a claim with risk signals that no test has settled yet: what the answers show, and the tests they call for."""
     def said(ids):
-        return "; ".join(f"{std['checks'][cid]['assumption']} {mark.format(cid)}" for cid in ids)
+        return "; ".join(f"{fw['checks'][cid]['assumption']} {mark.format(cid)}" for cid in ids)
 
-    tests, one = list(dict.fromkeys(tid for cid in claim["signals"] for tid in std["checks"][cid]["tested_by"])), len(claim["signals"]) == 1
+    tests, one = list(dict.fromkeys(tid for cid in claim["signals"] for tid in fw["checks"][cid]["follow_up_test_ids"])), len(claim["signals"]) == 1
     shown = f"The answer goes against: {said(claim['signals'])}. That shows an exposure" if one else (
         f"{len(claim['signals'])} answers go against their assumptions: {', '.join(mark.format(cid) for cid in claim['signals'])}. That shows exposures")
     return [f"- **Risk signal{'' if one else 's'}:** {about}. {shown}, not that the claim fails. To test: {said(tests)}."
             + f" Decision: {', '.join(claim['actions'])}." * bool(claim["actions"])] * bool(claim["signals"])
 
 
-def claim_lines(found, memory, std):
+def claim_lines(found, memory, fw):
     """The claims that need attention, one per line, what goes against a claim first, and a count of the others."""
     lines, counts = [], {}
     for claim in found:
-        ind = std["by_id"][claim["indicator"]]
+        ind = fw["by_id"][claim["indicator"]]
         counts[claim["stands"]] = counts.get(claim["stands"], 0) + 1
         about, mine = f"{ind['title']} (\0)", []  # the name comes last: lines that differ only in whom they are about become one
         if claim["stands"] == "challenged":
-            tested = "; ".join(f"{std['checks'][cid]['assumption']} [{cid}]" for cid in claim["against"])
-            parts = [f"- **Challenged:** {about}. The claim: {ind['claim']} The answers go against: {tested}."]
-            known = [f"{std['checks'][cid]['assumption']} [{cid}]: {state}" for cid, state in claim["mitigants"].items()
+            tested = "; ".join(f"{fw['checks'][cid]['assumption']} [{cid}]" for cid in claim["against"])
+            parts = [f"- **Challenged:** {about}. The claim: {ind['testable_statement']} The answers go against: {tested}."]
+            known = [f"{fw['checks'][cid]['assumption']} [{cid}]: {state}" for cid, state in claim["mitigants"].items()
                      if state != "not known"]
             unknown = [cid for cid, state in claim["mitigants"].items() if state == "not known"]
             if known:
@@ -205,7 +205,7 @@ def claim_lines(found, memory, std):
             mine.append((0, " ".join(parts)))
         elif claim["stands"] == "contested":
             mine.append((1, f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}."))
-        mine += [(2, line) for line in signals(claim, about, std, "[{}]")]
+        mine += [(2, line) for line in signals(claim, about, fw, "[{}]")]
         mine += [(3, f"- **Look again:** {about}. {reason}.") for reason in claim["look_again"]]
         lines += [(rank, line, name_of(claim["for"], memory)) for rank, line in mine]
     merged = {}
@@ -229,21 +229,21 @@ def linked(rid, memory, where, here):
     return f"[{name}]({'../' * here.count('/')}{encoded(where[rid])})" if where.get(rid, here) != here else name
 
 
-def described(sid, memory, std, held):
+def described(sid, memory, fw, held):
     """The kind of a subject and the roles it holds, or that it has ended."""
-    kind = next(kind for kind in std["subject_kinds"] if kind["id"] == memory["subjects"][sid]["kind"])
+    kind = next(kind for kind in fw["entity_kinds"] if kind["id"] == memory["subjects"][sid]["kind"])
     ended = ["ended"] if memory["subjects"][sid].get("state") == "ended" else []
     return ", ".join([kind["id"], *filter(None, [kind.get("shown_as")]), *sorted(held.get(sid, ())), *ended]).replace("_", " ")
 
 
-def challenges(found, std, name):
+def challenges(found, fw, name):
     """One line per claim that is challenged or contested: the tests against it, its mitigants and any decision on it."""
     lines = []
     for claim in found:
-        about = f"{std['by_id'][claim['indicator']]['title']} ({name(claim['for'])})"
+        about = f"{fw['by_id'][claim['indicator']]['title']} ({name(claim['for'])})"
         if claim["stands"] == "challenged":
             states = sorted(claim["mitigants"].values())
-            tested = "; ".join(f"{std['checks'][cid]['assumption']} ({cid})" for cid in claim["against"])
+            tested = "; ".join(f"{fw['checks'][cid]['assumption']} ({cid})" for cid in claim["against"])
             parts = [f"The answers go against: {tested}"]
             if states:
                 parts.append("Mitigants: " + ", ".join(f"{states.count(state)} {state}" for state in dict.fromkeys(states)))
@@ -252,17 +252,17 @@ def challenges(found, std, name):
             lines.append(f"- **Challenged:** {about}. {'. '.join(parts)}.")
         elif claim["stands"] == "contested":
             lines.append(f"- **Contested:** {about}. Facts disagree on {', '.join(claim['contested'])}.")
-        lines += signals(claim, about, std, "({})")
+        lines += signals(claim, about, fw, "({})")
     return lines
 
 
-def about_line(ids, found, memory, std, name):
+def about_line(ids, found, memory, fw, name):
     """One line that names what a page is about. An indicator comes with where its claim stands, for each subject."""
     named = []
     for rid in ids:
-        if rid in std["by_id"]:
+        if rid in fw["by_id"]:
             stands = ", ".join(f"{claim['stands']} for {name(claim['for'])}" for claim in found if claim["indicator"] == rid)
-            named.append(f"{std['by_id'][rid]['title']} ({rid}): {stands or 'not asked yet'}")
+            named.append(f"{fw['by_id'][rid]['title']} ({rid}): {stands or 'not asked yet'}")
         else:
             known = rid == DEAL or table_of(memory, rid) in ("subjects", "links")
             named.append(name(rid) if known else f"{rid}, which the record does not hold")
@@ -274,23 +274,23 @@ def brief(ids, memory, here):
     return here.split("/")[0] in BRIEF or not all(rid == DEAL or rid in memory["subjects"] for rid in ids)
 
 
-def glance(ids, memory, std, rows, held, where, here):
+def glance(ids, memory, fw, rows, held, where, here):
     """What the record holds on what a page is about, kept short. Names link to their pages. The page of the deal gets
     the subjects at its centre and the claims, the page of a subject its links, questions and decisions, any other one
     line. Links and subjects that have ended are left out: `show` has them."""
     def name(rid):
         return linked(rid, memory, where, here)
 
-    found, lines = claims(rows, memory, std), []
+    found, lines = claims(rows, memory, fw), []
     if brief(ids, memory, here):
-        return about_line(ids, found, memory, std, name)
+        return about_line(ids, found, memory, fw, name)
     for rid in ids:
         near = [(lid, link) for lid, link in memory["links"].items()
                 if rid in (DEAL, link["from"], link["to"]) and holds_still(link, memory)]
         mine = [claim for claim in found if rid == DEAL or claim["for"] in (rid, *(lid for lid, _ in near))]
         if rid == DEAL:
             deal = memory["deal"]
-            lines.append(f"- **Stage:** {std['stage_titles'][deal['stage']]}. **Standard:** {deal['standard']}. "
+            lines.append(f"- **Stage:** {fw['stage_titles'][deal['stage']]}. **Standard:** {deal['standard']}. "
                          f"**Revision:** {memory['log'][-1]['n']}.")
             for sid, subject in live(memory).items():  # the loan and the main roles, each with the links that start there
                 if not central(sid, memory, held):
@@ -299,17 +299,17 @@ def glance(ids, memory, std, rows, held, where, here):
                                  + ("" if link["state"] == "confirmed" else f", {link['state']}") + ")"
                                  for lid, link in near if link["from"] == sid)
                 lines.append(f"- {sid} {name(sid) if subject.get('name') else 'not yet named'}: "
-                             f"{described(sid, memory, std, held)}" + (f". {does[0].upper()}{does[1:]}." if does else ""))
+                             f"{described(sid, memory, fw, held)}" + (f". {does[0].upper()}{does[1:]}." if does else ""))
         else:
-            lines.append(f"- **{rid}:** {described(rid, memory, std, held)}")
+            lines.append(f"- **{rid}:** {described(rid, memory, fw, held)}")
             lines += [f"- {lid}: {name(lid)} ({link['state']})" for lid, link in near]
         if rid == DEAL:
             lines.append(f"- Every other subject is on the [contents page]({'../' * here.count('/')}index.md).")
             lines += ["", "| Pillar | " + " | ".join(verdict.capitalize() for verdict in VERDICTS) + " |",
                       "|---|" + "---|" * len(VERDICTS)]
-            lines += [f"| {pillar['title']} | " + " | ".join(map(str, view(found, std)[pillar["id"]])) + " |"
-                      for pillar in std["pillars"]]
-        lines += ["", *challenges(mine, std, name)]
+            lines += [f"| {pillar['title']} | " + " | ".join(map(str, view(found, fw)[pillar["id"]])) + " |"
+                      for pillar in fw["assessment_areas"]]
+        lines += ["", *challenges(mine, fw, name)]
         if rid != DEAL:
             lines += [f"- **Open question** {qid} to {q['asked_of']}: {q['text']}" + f" Note: {q.get('note')}" * bool(q.get("note"))
                       for qid, q in memory["questions"].items() if q["state"] == "open" and q.get("about") == rid]
@@ -376,7 +376,7 @@ def source_lines(memory):
     return lines + [""]
 
 
-def check_page(memory, std, rows, todo, where):
+def check_page(memory, fw, rows, todo, where):
     """Every check of the standard as it stands for this deal: first what matters most, then each claim with its checks,
     what is to answer first. The view for a browser lets a reader choose which states to see."""
     def name(rid):
@@ -386,9 +386,9 @@ def check_page(memory, std, rows, todo, where):
         return " or ".join(f"`{cid}`" for cid in dict.fromkeys(ids))
 
     def cells(row):
-        check, waits = std["checks"][row["check"]], row.get("waits_for", [])
+        check, waits = fw["checks"][row["check"]], row.get("waits_for", [])
         if row["state"] in ("answered", "contested"):
-            mark = " (**a risk signal**)" if "tested_by" in check else " (**against the claim**)"
+            mark = " (**a risk signal**)" if "follow_up_test_ids" in check else " (**against the claim**)"
             note = f"{shown(row.get('value', ''))}{mark * bool(row.get('against'))} [{', '.join(row['facts'])}]"
         elif row["state"] == "not relevant":
             note = "given the answer to " + codes([cond["check"] for cond in check.get("when", [])] or check.get("after", []))
@@ -398,13 +398,13 @@ def check_page(memory, std, rows, todo, where):
             note += f"{'. ' * bool(note)}Missing: {row.get('missing')}" * ("missing" in row)
         elif row["for"] in memory["subjects"] and not memory["subjects"][row["for"]].get("name"):
             note = "until it is named"
-        elif check.get("mitigant") or not waits:
+        elif check.get("is_mitigation_check") or not waits:
             note = f"only if {codes(waits) or 'a test'} goes against its assumption"
         else:
-            note = f"until `{waits[0]}` is answered: {std['checks'][waits[0]]['question'][:80].rsplit(' ', 1)[0]} ..."
+            note = f"until `{waits[0]}` is answered: {fw['checks'][waits[0]]['question'][:80].rsplit(' ', 1)[0]} ..."
         found = [shown_state(row),
                  f"{'Mitigant: ' * bool(check.get('mitigant'))}{check['question']} `{row['check']}`"
-                 + f" *{check.get('matters')}*" * bool(check.get("matters")), name(row["for"]), note, std["stage_titles"][row["due_by"]]]
+                 + f" *{check.get('matters')}*" * bool(check.get("matters")), name(row["for"]), note, fw["stage_titles"][row["due_by"]]]
         return [" ".join(str(cell).replace("|", "/").split()) for cell in found]  # so that no cell ends early
 
     def table(mine):
@@ -414,12 +414,12 @@ def check_page(memory, std, rows, todo, where):
             merged.setdefault((state, check, *rest), []).append(whom)
         return ["| " + " | ".join([state, check, "; ".join(whom), *rest]) + " |" for (state, check, *rest), whom in merged.items()]
 
-    counts, found, stage_of, due = tally(rows), claims(rows, memory, std), std["stage_ids"].index, by_stage(rows, std)
+    counts, found, stage_of, due = tally(rows), claims(rows, memory, fw), fw["stage_ids"].index, by_stage(rows, fw)
     adverse = [row for row in rows if row.get("against")]
-    fired = sum("tested_by" in std["checks"][row["check"]] for row in adverse)
+    fired = sum("follow_up_test_ids" in fw["checks"][row["check"]] for row in adverse)
     head = ["| State | Check | For | Answer, or what it waits for | Ideally by |", "|---|---|---|---|---|"]
     lines = [f"# {memory['deal']['name']}: checks", "", "Every check of the standard as it stands for this opportunity, at the stage "
-             f"{std['stage_titles'][memory['deal']['stage']]}. Open: it can be answered now. Waiting: an earlier answer or a name "
+             f"{fw['stage_titles'][memory['deal']['stage']]}. Open: it can be answered now. Waiting: an earlier answer or a name "
              "comes first. Not relevant: an earlier answer made it so. Contested: two facts answer it differently. Off: a decision "
              "or an adjustment set it aside. Thin or old: the evidence is weaker or older than this stage asks for. Own word: the "
              "favourable answer to a test rests only on what a party says of itself, or only on evidence the check counts as "
@@ -429,7 +429,7 @@ def check_page(memory, std, rows, todo, where):
              + f" Open, by the stage each is ideally answered by: {due}." * bool(due)]
     marked = {}  # what was marked for this deal: one row for a check, with its reason, and each subject with its state
     for row in sorted(rows, key=lambda row: ORDER.index(row["state"])):  # what is to answer first
-        if std["checks"][row["check"]].get("matters"):
+        if fw["checks"][row["check"]].get("matters"):
             marked.setdefault(row["check"], []).append((row["state"], cells(row)))
     key = []
     for mine in marked.values():
@@ -440,16 +440,16 @@ def check_page(memory, std, rows, todo, where):
     screened = [sid for sid, subject in live(memory).items() if subject["kind"] in ("party", "person") and subject.get("name")]
     lines += ["", "## Names in the record", "", "The parties and people that the record names, for instance for a screening: "
               + ", ".join(map(name, screened)) + "; and the directors and managers that the facts about them name."] * bool(screened)
-    for pillar in std["pillars"]:
-        within = tally(row for row in rows if std["by_id"][row["indicator"]]["pillar"] == pillar["id"])
+    for pillar in fw["assessment_areas"]:
+        within = tally(row for row in rows if fw["by_id"][row["indicator"]]["assessment_area"] == pillar["id"])
         lines += ["", f"## {pillar['title']}", "",
                   ", ".join(f"{within[state]} {state}" for state in ORDER if state in within) + "."] * bool(within)
-        for ind in std["indicators"]:
+        for ind in fw["assessment_topics"]:
             mine = sorted((row for row in rows if row["indicator"] == ind["id"]),
                           key=lambda row: (ORDER.index(row["state"]), stage_of(row["due_by"])))
-            if ind["pillar"] == pillar["id"] and mine:
+            if ind["assessment_area"] == pillar["id"] and mine:
                 stands = "; ".join(f"{claim['stands']} for {name(claim['for'])}" for claim in found if claim["indicator"] == ind["id"])
-                lines += ["", f"### {ind['title']}", "", f"*{ind['claim']}*" + f" Where it stands: {stands}." * bool(stands), "",
+                lines += ["", f"### {ind['title']}", "", f"*{ind['testable_statement']}*" + f" Where it stands: {stands}." * bool(stands), "",
                           *head, *table(mine)]
     lines += ["", "## Documents that are not in the folder", "",
               *(f"- {doc['title']} ({doc['slot']}): {doc['why']}" for doc in todo["documents"])] * bool(todo["documents"])
@@ -494,14 +494,14 @@ def about(text):
     return [rid.strip() for rid in front(text).get("about", "").split(",") if rid.strip()]
 
 
-def documents(name, listed, std):
+def documents(name, listed, fw):
     """The index of the client folder: each document under its folder and sub-folder of the data room, with a link from
     the client folder, then the slots that are always expected and still empty."""
-    kinds = {kind["id"]: kind["title"] for kind in std["source_kinds"]}
+    kinds = {kind["id"]: kind["title"] for kind in fw["source_kinds"]}
     lines = [f"# {name}: documents", "", "Every document the client shared is in this folder. They are listed here by the "
              "folders of the data room.", ""]
     missing = []
-    for folder in std["dataroom"]["folders"]:
+    for folder in fw["dataroom"]["folders"]:
         held = []
         for sub in folder["sub_folders"]:
             docs = [f"- [{doc['title'].translate(ROUND)}]({encoded(doc['path'][len(files.CLIENT) + 1:])}): "
@@ -517,7 +517,7 @@ def documents(name, listed, std):
     return "\n".join([*lines, "## Always expected and not here yet", "", *(missing or ["*nothing*"]), ""])
 
 
-def refresh(deal, memory, std, rows, held):
+def refresh(deal, memory, fw, rows, held):
     """Create the pages the structure calls for, fill in the tool's parts of every page, and write the contents page and
     the browser view. Returns the pages it created, the other pages it changed and the number it left as they were."""
     pages, cut = all_pages(deal), len(files.WIKI) + 1
@@ -542,8 +542,8 @@ def refresh(deal, memory, std, rows, held):
     for path, ids in sorted(named, key=lambda page: page[0].split("/")[0] in BRIEF):  # what has no page of its own
         for rid in ids:  # is found on the first page that names it: a page about subjects before one about a topic
             where.setdefault(rid, path)
-    marks = " ".join(str(check.get("matters", "")) for check in std["checks"].values())  # the reason of a mark names facts too
-    heavy = set(ID.findall(marks)) | {fid for row in rows if row.get("against") or std["checks"][row["check"]].get("matters")
+    marks = " ".join(str(check.get("matters", "")) for check in fw["checks"].values())  # the reason of a mark names facts too
+    heavy = set(ID.findall(marks)) | {fid for row in rows if row.get("against") or fw["checks"][row["check"]].get("matters")
                                       for fid in row.get("facts", [])}
 
     def weight(page):
@@ -556,7 +556,7 @@ def refresh(deal, memory, std, rows, held):
 
     contents, ordered = {shelf: [] for shelf in SHELVES}, sorted(pages.items(), key=weight)
     for path, text in ordered:
-        new = fill(text, "glance", glance(about(text), memory, std, rows, held, where, path[cut:]))
+        new = fill(text, "glance", glance(about(text), memory, fw, rows, held, where, path[cut:]))
         values = key_values(about(text), memory, path[cut:])
         if values or BEGIN.format("values") in new:  # a page that has no key values gets no part for them
             new = fill(new, "values", values, "## Key values\n\n")
@@ -574,7 +574,7 @@ def refresh(deal, memory, std, rows, held):
     for shelf, lines in contents.items():
         if lines:
             index += [f"## {SHELVES.get(shelf, shelf.capitalize())}", "", *lines, ""]
-    others = [f"- {sid} {subject.get('name') or 'not yet named'}: {described(sid, memory, std, held)}"
+    others = [f"- {sid} {subject.get('name') or 'not yet named'}: {described(sid, memory, fw, held)}"
               + (f". {subject['note']}" if subject.get("note") else "")
               for sid, subject in live(memory).items() if sid not in where]
     if others:
@@ -582,8 +582,8 @@ def refresh(deal, memory, std, rows, held):
     index += ["## Checks", "", "- [The due diligence list](checks.md): every check of the standard for this opportunity, with what "
               "is answered, what is open and what it waits for.", ""]
     listed = files.read_json(deal, files.MANIFEST, {"documents": []})["documents"]
-    todo = next_list(memory, std, rows, in_folder={doc["slot"] for doc in listed})
-    sources, checks, log = "\n".join(source_lines(memory)), check_page(memory, std, rows, todo, where), {}
+    todo = next_list(memory, fw, rows, in_folder={doc["slot"] for doc in listed})
+    sources, checks, log = "\n".join(source_lines(memory)), check_page(memory, fw, rows, todo, where), {}
     if own_timeline(deal):  # never over a page of the analyst's of that name
         log = {"timeline.md": timeline(memory)}
         files.write(deal, f"{files.WIKI}/timeline.md", log["timeline.md"])
@@ -592,7 +592,7 @@ def refresh(deal, memory, std, rows, held):
     files.write(deal, f"{files.WIKI}/checks.md", checks)
     client = f"../../{files.CLIENT}/index.md"  # the index of the client folder, as a path from the wiki folder
     texts = {"index.md": "\n".join(index), "sources.md": sources, **{path[cut:]: pages[path] for path, _ in ordered},
-             client: documents(memory["deal"]["name"], listed, std), **log, "checks.md": checks}
+             client: documents(memory["deal"]["name"], listed, fw), **log, "checks.md": checks}
     notes = [row.get("missing", "") for row in rows]  # a note on what is missing cites what it names
     cited = set(ID.findall(" ".join([*(text for path, text in texts.items() if path not in ("sources.md", "checks.md")), *notes])))
     past = {"facts": "outdated", "sources": "replaced", "links": "ended"}  # history goes in only where a page cites it
@@ -664,7 +664,7 @@ def problems(deal, memory, checks):
         found += [f"{path}: cites {rid}, which does not exist" for rid in cited if not table_of(memory, rid)]
         if len(ID.sub("", body).split()) > 40 and not notes and not any(table_of(memory, rid) for rid in cited):
             found.append(f"{path}: has text and cites nothing")
-        known = {*checks, *(check["indicator"] for check in checks.values())}  # in a draft, outside a citation in square brackets
+        known = {*checks, *(check["assessment_topic_id"] for check in checks.values())}  # in a draft, outside a citation in square brackets
         named = sorted(set(re.findall(r"\b[A-Z]+_\w+", re.sub(r"\[[^\]]*\]", " ", body))) & known) if path.startswith(files.OUTPUTS + "/") else []
         found += [f"{path}: names {', '.join(named[:5])}" + f" and {len(named) - 5} more" * (len(named) > 5)
                   + ". Whoever reads a draft does not know a check or a claim by its ID: say what it asks"] * bool(named)

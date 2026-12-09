@@ -12,12 +12,12 @@ The lender to one project relies on cash from a second project to cover a shortf
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the owners.
-- **Pillar:** Links. **Asked of:** portfolio_support. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 9 tests, 1 question, 1 signal. With a condition of their own: 3 of 11.
+- **Testable statement:** When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the owners.
+- **Assessment area:** Relationships. **Asked of:** portfolio_support. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 9 tests, 1 question, 1 risk signal. With a condition of their own: 3 of 11.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_PORTSUPPORT_001 | test | yes/no |  | Is the support set out in a signed agreement that binds the supporting project? |
 | OBS_PORTSUPPORT_002 | question | choice |  | What form does the support take? |
@@ -28,7 +28,7 @@ The lender to one project relies on cash from a second project to cover a shortf
 | OBS_PORTSUPPORT_007 | test | yes/no |  | Can the supporting project pay the support without the consent of its own lenders (no bar on payments to ... |
 | OBS_PORTSUPPORT_006 | test | choice |  | Which events end the support? |
 | OBS_PORTSUPPORT_011 | test | yes/no | OBS_PORTSUPPORT_006 is `project_completion`; or OBS_PORTSUPPORT_006 is `financial_completion`; or OBS_PORTSUPPORT_006 is `commercial_operation_date`; or OBS_PORTSUPPORT_006 is `dsra_funded`; or OBS_PORTSUPPORT_006 is `lender_approval`; or OBS_PORTSUPPORT_006 is `other` | Does the obligation to pay the support last until the supported loan is repaid in full? |
-| OBS_PORTSUPPORT_008 | signal | yes/no |  | Do the supporting project and the supported project depend on the same customer, the same resource or the ... |
+| OBS_PORTSUPPORT_008 | risk signal | yes/no |  | Do the supporting project and the supported project depend on the same customer, the same resource or the ... |
 | OBS_PORTSUPPORT_009 | test | yes/no | OBS_PORTSUPPORT_008 goes against its assumption | If the event that would leave the supported project short of cash for its debt service struck the supporting ... |
 <!-- build:end -->
 

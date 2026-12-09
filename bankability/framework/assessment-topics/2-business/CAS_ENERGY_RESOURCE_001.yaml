@@ -1,9 +1,9 @@
 id: CAS_ENERGY_RESOURCE_001
 title: 'Power: resource'
-pillar: business
-claim: In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a
+assessment_area: business
+testable_statement: In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a
   year as poor as one in ten.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [financed_project]
@@ -15,7 +15,7 @@ matters_more_when:
     of the resource'}
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: A fixed price leaves the quantity generated as the main thing
     that can move revenue}
-look_again_when:
+review_when:
 - {new_source: technical_feasibility, reason: A new yield study or a longer measurement record can move the estimate and
     its uncertainty}
 - {new_source: supply_agreement, reason: A new or amended fuel contract changes the quantity and the term that are secured}
@@ -38,7 +38,7 @@ checks:
     calibrated to the site) that cover at least one full year?
   answer: yes_no
   assumption: The yield estimate rests on data for this site, not on regional averages
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_ERES_006, is: true}
@@ -57,7 +57,7 @@ checks:
     assessment?
   answer: yes_no
   assumption: The yield estimate was made or checked by an independent specialist
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_ERES_006, is: true}
   look_in: [05.01.a, 10.03.a]
@@ -92,7 +92,7 @@ checks:
     P90 instead of the P50?
   answer: yes_no
   assumption: The debt can be serviced in a year as poor as one in ten
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_ERES_006, is: true}
   look_in: [03.02.b, 05.01.a]
@@ -108,9 +108,9 @@ checks:
     yield used, the model or spreadsheet with its version, who ran it and the date. If no such case has been run, the check
     stays open.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: false, reason: The downside case has to show what a poor resource year does to
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: false, reason: The downside case has to show what a poor resource year does to
       debt service}
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: A debt service reserve or a sponsor's undertaking may carry the
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: A debt service reserve or a sponsor's undertaking may carry the
       project through a poor year}
 - id: OBS_ERES_010
   question: In the case run for OBS_ERES_008, what is the lowest yearly cover of debt service by cash flow available for
@@ -133,7 +133,7 @@ checks:
     warranty or an independent study supports?
   answer: yes_no
   assumption: The projections allow for the loss of output as the equipment ages
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [05.01.a, 03.02.b]
   evidence:
     best: [technical_feasibility, consultant_report]
@@ -149,12 +149,12 @@ checks:
     and until the final maturity of the loan?
   answer: yes_no
   assumption: A supplier is bound to deliver the fuel the projections count on, for the life of the loan
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_ERES_006, is: false}
   calls_for:
-  - {is: true, kind: contract}
+  - {is: true, entity_kind: contract}
   look_in: [06.04.a, 05.01.a]
   evidence:
     best: [supply_agreement]
@@ -165,5 +165,5 @@ checks:
   note: A contract that is shorter than the loan, or that covers less than the quantity the projections count on, is a no.
     Say what is missing. This covers fuel that is grown or collected, such as biomass, as well as gas, coal and oil.
   leads_to:
-  - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: The contract is worth what the supplier can deliver}
-  - {indicator: CAS_INPUT_CONC_001, is: false, reason: Fuel bought without a contract is exposed to price and to availability}
+  - {assessment_topic_id: CAS_SUPPLIER_LINK_001, is: true, reason: The contract is worth what the supplier can deliver}
+  - {assessment_topic_id: CAS_INPUT_CONC_001, is: false, reason: Fuel bought without a contract is exposed to price and to availability}

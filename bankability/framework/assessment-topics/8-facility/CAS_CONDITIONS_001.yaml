@@ -1,9 +1,9 @@
 id: CAS_CONDITIONS_001
 title: Conditions and follow-up
-pillar: facility
-claim: Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met
+assessment_area: facility
+testable_statement: Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met
   when it falls due, before the money moves or by its date after.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: disbursement
 applies_to: [facility]
@@ -13,7 +13,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: 'The money is drawn in stages while the project is built, and each
     drawing has conditions of its own'}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: A business in distress changes fast between approval and disbursement}
-look_again_when:
+review_when:
 - {new_source: conditions_precedent_checklist, reason: 'A new checklist shows which conditions are met, waived or still
     open'}
 - {new_source: facility_agreement, reason: 'The signed agreement fixes the conditions and the undertakings, and may differ
@@ -27,7 +27,7 @@ checks:
     or an agreed action with an owner and a date?
   answer: yes_no
   assumption: Nothing is left open at approval without a condition, a covenant or an agreed action
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: approval
   look_in: [04.01.a, 08.01.b]
   evidence:
@@ -46,7 +46,7 @@ checks:
     document or a fact that can be looked up shows whether it is met?
   answer: yes_no
   assumption: Each condition precedent can be checked against a document or a fact
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: approval
   look_in: [04.01.a, 04.01.b, 08.01.b]
   evidence:
@@ -76,7 +76,7 @@ checks:
     document that shows it on file?
   answer: yes_no
   assumption: No money moved while a condition was neither met nor formally let go
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [08.01.b, 08.01.a]
   evidence:
     best: [conditions_precedent_checklist, legal_opinion]
@@ -90,7 +90,7 @@ checks:
   question: Has any condition precedent been waived, or deferred to a date after disbursement?
   answer: yes_no
   assumption: No condition precedent was waived or deferred
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [08.01.b, 10.02.a]
   evidence:
     best: [conditions_precedent_checklist, internal_memo]
@@ -104,7 +104,7 @@ checks:
   question: Do payment records show that the money drawn so far was spent on the purposes named in the facility agreement?
   answer: yes_no
   assumption: The money was used for the agreed purpose
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: monitoring
   look_in: [03.01.b, 10.01.a, 10.03.a]
   evidence:
@@ -121,7 +121,7 @@ checks:
     last twelve months arrived complete and by their due dates?
   answer: yes_no
   assumption: The borrower reports in full and on time
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: monitoring
   look_in: [10.01.a, 03.01.a, 03.01.i]
   evidence:
@@ -136,7 +136,7 @@ checks:
     an undertaking with a date) complete?
   answer: yes_no
   assumption: Agreed actions are completed by their dates
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: monitoring
   look_in: [10.01.a, 07.02.c, 10.03.a]
   evidence:
@@ -152,10 +152,10 @@ checks:
   question: Was the waiver, the deferral or the change approved at the level that the lender's rules require for it, and
     does whatever it leaves open have an owner and a date?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The waiver, deferral or change was approved at the level the lender's rules require, and what it leaves open
     has an owner and a date
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_COND_003, is: true}
   - {check: OBS_COND_005, against: true}

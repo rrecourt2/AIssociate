@@ -12,12 +12,12 @@ The lender relies on a request it is allowed to meet, on uses it can check that 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already in the business, and with the other sources it pays for the whole plan.
-- **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Type:** necessary condition, observed.
-- **Checks:** 5 questions, 5 tests, 1 mitigant. With a condition of their own: 3 of 11.
+- **Testable statement:** The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already in the business, and with the other sources it pays for the whole plan.
+- **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 5 questions, 5 tests, 1 mitigation check. With a condition of their own: 3 of 11.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_REQUEST_001 | question | text |  | What is the lender asked for: how much, in which currency, for how long and for what purpose? |
 | OBS_REQUEST_003 | question | yes/no |  | Does the money pay for a project or an asset that can be named: something that is built, bought or expanded, ... |
@@ -29,7 +29,7 @@ The lender relies on a request it is allowed to meet, on uses it can check that 
 | OBS_USE_002 | test | yes/no |  | Does any part of the money go to shareholders, related parties or existing lenders (to repay a loan, buy ... |
 | OBS_USE_003 | test | yes/no |  | Do the committed sources of money (this loan, other loans and the owners' own money) cover the whole cost of ... |
 | OBS_USE_004 | test | yes/no | OBS_CAPEX_PLAN_001 is yes; or OBS_LIFECYCLE_001 is `greenfield` | Is at least about a third of the cost of the plan paid in cash by the owners or from the business's own ... |
-| OBS_USE_MIT_001 | mitigant | yes/no | OBS_USE_002 goes against its assumption | Is everything that is paid out owed to a lender that is neither a shareholder nor a related party, on a loan ... |
+| OBS_USE_MIT_001 | mitigation check | yes/no | OBS_USE_002 goes against its assumption | Is everything that is paid out owed to a lender that is neither a shareholder nor a related party, on a loan ... |
 <!-- build:end -->
 
 ## What we know

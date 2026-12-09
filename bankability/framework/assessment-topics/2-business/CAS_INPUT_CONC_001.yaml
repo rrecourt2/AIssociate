@@ -1,8 +1,8 @@
 id: CAS_INPUT_CONC_001
 title: Inputs and suppliers
-pillar: business
-claim: The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.
-type: robustness
+assessment_area: business
+testable_statement: The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -16,7 +16,7 @@ matters_more_when:
     principals}
 - {check: OBS_VALUE_CHAIN_001, is: trader, reason: A trader that buys from one source has nothing to sell when that source
     stops}
-look_again_when:
+review_when:
 - {check: OBS_INPUT_005, is: true, reason: 'An interruption has happened, so its length, its cause and the protections need
     a new look'}
 - {new_source: supply_agreement, reason: A new or changed supply contract changes the end date and the price terms}
@@ -30,7 +30,7 @@ checks:
   due_by: screening
   calls_for:
   - is: true
-    link: [supplies_to]
+    relationship: [supplies_to]
     end: to
   look_in: [03.01.a, 06.04.a]
   evidence:
@@ -42,9 +42,9 @@ checks:
   note: 'A fifth is a guide. The checks below call this input "the critical input". Where the critical input comes from
     many small suppliers, none of which provides a fifth, no single supplier is called for: say so in the reason.'
   leads_to:
-  - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: The supplier's own standing and the supply contract then need their
+  - {assessment_topic_id: CAS_SUPPLIER_LINK_001, is: true, reason: The supplier's own standing and the supply contract then need their
       own look}
-  - {indicator: CAS_RATE_PRICE_RISK_001, is: true, reason: Whether a rise in the price of the input can be passed on to
+  - {assessment_topic_id: CAS_RATE_PRICE_RISK_001, is: true, reason: Whether a rise in the price of the input can be passed on to
       customers is asked there}
 - id: OBS_INPUT_002
   question: What share of the party's cost of sales does its largest single bought-in input take?
@@ -68,8 +68,8 @@ checks:
     or more, did its gross margin fall by about a fifth of its level or more (for example from 20 percent to 16)?
   answer: yes_no
   assumption: The party has passed on rises in the price of its largest input, so that its margin held
-  disproved_by: 'yes'
-  tested_by: [OBS_INPUT_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_INPUT_011]
   why: What matters is not how large the input is in the costs but whether the gap between the selling price and the price
     of the input holds when the input costs more. A margin that fell shows that the price of the input can squeeze the party,
     not that the party cannot bear it. OBS_INPUT_011 tests whether its cash flow would still carry its debt.
@@ -93,7 +93,7 @@ checks:
     debt, the proposed loan included?
   answer: yes_no
   assumption: The party can service its debt after a rise in its largest input's price as steep as the worst in ten years
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A margin that fell once shows that the input can squeeze the party. The test is whether its cash flow carries a rise
     that has already happened once, so that the price stays one the party can bear.
   when:
@@ -119,7 +119,7 @@ checks:
     The test does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the
     party owes today, record it now and say that it is before the new loan. Answer again when the terms are known.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the price of the input
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the price of the input
       has risen}
 - id: OBS_INPUT_012
   question: In the case of OBS_INPUT_011, how many times would the party's cash flow cover the service of all its debt after
@@ -163,7 +163,7 @@ checks:
   question: Does a government body set the price of the critical input, or decide how much of it the party receives?
   answer: yes_no
   assumption: The price and the volume of the critical input do not depend on a decision of government
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_INPUT_001, is: true}
   look_in: [06.04.a, 07.01.a, 03.01.a]
@@ -178,14 +178,14 @@ checks:
   note: A price set by the state can be low today. The test is whether a decree, a budget or a change of policy can raise
     it or cut the allocation while the loan is outstanding.
   leads_to:
-  - {indicator: CAS_REGULATORY_001, is: true, reason: 'The rule that sets the price or the allocation, and how it can change,
+  - {assessment_topic_id: CAS_REGULATORY_001, is: true, reason: 'The rule that sets the price or the allocation, and how it can change,
       is examined there'}
 - id: OBS_INPUT_005
   question: Has the supply of the critical input been cut, reduced or suspended in the last 24 months, even for a short
     time?
   answer: yes_no
   assumption: The critical input has reached the party without interruption over the last 24 months
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_INPUT_001, is: true}
   look_in: [03.01.a, 05.01.a]
@@ -204,7 +204,7 @@ checks:
     change the price the party pays for the critical input or stop its supply?
   answer: yes_no
   assumption: No dispute or proceeding threatens the price or the supply of the critical input
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_INPUT_001, is: true}
   look_in: [03.01.a, 08.01.a, 07.01.a]
@@ -219,14 +219,14 @@ checks:
     of the countries where the party works and where it buys the input, and the press. If the search finds nothing, record
     what was searched, where and when.
   leads_to:
-  - {indicator: CAS_LITIGATION_001, is: true, reason: The amount at stake and the likely outcome are examined with the party's
+  - {assessment_topic_id: CAS_LITIGATION_001, is: true, reason: The amount at stake and the likely outcome are examined with the party's
       other disputes}
 - id: OBS_INPUT_MIT_001
   question: What limits the effect on the party of a rise in the price of the critical input?
   answer: choice
   options: [price_fixed_by_contract, price_passed_on_under_sales_contracts, hedged, none]
   many: true
-  mitigant: true
+  is_mitigation_check: true
   assumption: A contract or a hedge limits what a rise in the price of the critical input costs the party
   flag_when: is none
   why: With none of these, a rise in the price of the input reaches the party's margin at once and in full.
@@ -252,9 +252,9 @@ checks:
   question: Could the party keep producing within three months of losing the critical input, by switching to another input
     or to another plant?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The party can keep producing without the critical input by switching within three months
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_INPUT_010, against: true}
   - {check: OBS_INPUT_011, against: true}
@@ -276,7 +276,7 @@ checks:
     supplier?
   answer: number
   unit: percent
-  mitigant: true
+  is_mitigation_check: true
   assumption: Most of the party's earnings come from operations that do not need the critical input
   flag_when: below 50
   why: 'Where less than half of the earnings comes from elsewhere, what is left when the input stops is unlikely to carry

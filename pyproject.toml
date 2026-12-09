@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aissociate"
-description = "The tool of the AIssociate plugin: keeps the record of an investment deal against the Bankability DDQ."
+description = "The tool of the AIssociate plugin: keeps the record of an investment deal against the Bankability due diligence framework."
 requires-python = ">=3.9"
 license = {text = "Under discussion; MIT proposed"}
 dependencies = []
@@ -20,4 +20,4 @@ packages = ["aissociate"]
 version = {attr = "aissociate.__version__"}
 
 [tool.setuptools.package-data]
-aissociate = ["standard.json", "wiki.html"]
+aissociate = ["framework.json", "wiki.html"]

@@ -1,8 +1,8 @@
 id: CAS_OPERATIONS_001
 title: Operations
-pillar: business
-claim: The party can keep producing and delivering at the volume and quality its projections assume.
-type: robustness
+assessment_area: business
+testable_statement: The party can keep producing and delivering at the volume and quality its projections assume.
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -14,7 +14,7 @@ matters_more_when:
 - {check: OBS_COLLATERAL_001, is: single_asset, reason: The asset that secures the loan is also the one that earns the money
     to repay it}
 - {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: Repayment rests on a volume that the party has not yet reached}
-look_again_when:
+review_when:
 - {new_source: technical_feasibility, reason: An engineer's report can change the view of capacity and of the weak points}
 - {new_source: financial_model, reason: New projections can assume a different volume}
 checks:
@@ -38,7 +38,7 @@ checks:
     new capacity only where its cost and funding are in the same projections?
   answer: yes_no
   assumption: The capacity that the projections need is in place, or is paid for in the plan
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [05.01.a, 03.02.b, 03.02.a]
   evidence:
     best: [technical_feasibility]
@@ -49,7 +49,7 @@ checks:
   if_unknown: Whether the party can produce the projected volume at all rests on its own word.
   note: Compare with the best output reached in a full year, not with the capacity the plant was designed for.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: false, reason: 'The volumes in the projections then have to be cut, or the missing
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: false, reason: 'The volumes in the projections then have to be cut, or the missing
       investment added'}
 - id: OBS_OPS_009
   question: By what share does the output that the party can produce, as counted in OBS_OPS_002, exceed the highest yearly
@@ -75,10 +75,10 @@ checks:
     longer than a month?
   answer: yes_no
   assumption: No single site, line or machine carries most of the party's output
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   calls_for:
-  - {is: true, kind: asset}
+  - {is: true, entity_kind: asset}
   look_in: [05.01.a, 08.03.b]
   evidence:
     best: [technical_feasibility, consultant_report]
@@ -91,16 +91,16 @@ checks:
     or the engineer's report. A no needs each one set against output, and the reason names those examined. A yes is the
     usual answer for a party with one plant, and leads to the mitigants.
   leads_to:
-  - {indicator: CAS_ASSET_CONDITION_001, is: true, reason: The condition of that one asset then decides the party's output}
-  - {indicator: CAS_COVERAGE_001, is: true, reason: Cover for the asset and for lost profit counts most where everything
+  - {assessment_topic_id: CAS_ASSET_CONDITION_001, is: true, reason: The condition of that one asset then decides the party's output}
+  - {assessment_topic_id: CAS_COVERAGE_001, is: true, reason: Cover for the asset and for lost profit counts most where everything
       hangs on one asset}
 - id: OBS_OPS_004
   question: In the last 24 months, did a failure of power, water or transport (grid outages, a water shortage, a closed
     road, port or rail line) stop or cut the party's production or deliveries for more than a week in total?
   answer: yes_no
   assumption: Failures of power, water or transport have not cut the party's production or deliveries
-  disproved_by: 'yes'
-  tested_by: [OBS_OPS_008]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_OPS_008]
   look_in: [05.01.a, 03.01.a]
   evidence:
     best: [technical_feasibility, audited_annual_report]
@@ -119,8 +119,8 @@ checks:
     for that year by more than about a tenth?
   answer: yes_no
   assumption: The party has produced and delivered what it planned in each of the last three years
-  disproved_by: 'yes'
-  tested_by: [OBS_OPS_008]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_OPS_008]
   look_in: [03.01.a, 05.01.a]
   evidence:
     best: [audited_annual_report, technical_feasibility]
@@ -136,7 +136,7 @@ checks:
     the share it actually used on average over its last three full financial years?
   answer: yes_no
   assumption: The projections count on no better use of the party's capacity than it has achieved
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A party that has lost output to stoppages, or fallen short of its own budgets, can still meet its projections, but
     only if they count on no better use of its plant than it has shown. The average of three years is a guide, and an institution
     can set its own reference, such as the weakest of the years.
@@ -157,14 +157,14 @@ checks:
     the highest share assumed in the projections and the share used in each of the three years, with the model, its version
     and its date.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: false, reason: The volumes in the projections then have to be cut to what the party
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: false, reason: The volumes in the projections then have to be cut to what the party
       has shown it can produce}
 - id: OBS_OPS_006
   question: In the last three years, because of quality or safety, was a product of the party recalled, a whole batch or
     shipment rejected by a customer, the product taken off a customer's list, or its sale stopped by an authority?
   answer: yes_no
   assumption: The party's products have met the quality and safety that its customers and the authorities require
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [07.01.a, 03.01.a]
   evidence:
     best: [regulatory_document, audited_annual_report]
@@ -181,10 +181,10 @@ checks:
     a franchise that it uses under licence from someone else?
   answer: yes_no
   assumption: The party owns or controls the plant, the technology and the brands it produces with
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   calls_for:
   - is: true
-    link: [operates, supplies_to]
+    relationship: [operates, supplies_to]
     end: to
   look_in: [06.01.a, 06.03.a, 06.05.a]
   evidence:
@@ -198,15 +198,15 @@ checks:
     party is and when its contract or licence ends. A licence of software or know-how counts where only one party can supply
     it and production stops without it.'
   leads_to:
-  - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: 'The lease, the operating contract or the licence is then a contract
+  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: 'The lease, the operating contract or the licence is then a contract
       the party cannot afford to lose'}
 - id: OBS_OPS_MIT_001
   question: Does the party have a second site or line, or a back-up (stand-by power, a second water source, another route
     or a contract manufacturer), that could carry at least half of its normal output within a month of a failure?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A second site or a back-up can carry at least half of the party's output when the main one fails
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_OPS_003, against: true}
   - {check: OBS_OPS_004, against: true}
@@ -229,9 +229,9 @@ checks:
   question: Do property and business interruption policies in force cover the cost of rebuilding the site or line as new
     and the gross profit lost for as long as the rebuilding would take?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Insurance pays for rebuilding the site or line and for the profit lost meanwhile
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_OPS_003, against: true}
   look_in: [08.03.a, 08.03.b, 05.02.a]
@@ -249,5 +249,5 @@ checks:
     the party's operating assets, under OBS_INS_003 of CAS_COVERAGE_001. Answer there first, and here from the same figures
     for the site or line concerned, with the months of cover for lost profit set against the time to rebuild it.
   leads_to:
-  - {indicator: CAS_COVERAGE_001, is: true, reason: 'The cover counts only if the policies are in force, the peril is not
+  - {assessment_topic_id: CAS_COVERAGE_001, is: true, reason: 'The cover counts only if the policies are in force, the peril is not
       excluded and the insurer can pay'}

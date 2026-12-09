@@ -1,9 +1,9 @@
 id: CAS_SECTOR_MARKET_001
 title: Sector and market
-pillar: environment
-claim: For the life of the loan, the market the party sells into will take its output at a price that covers its costs and
+assessment_area: environment
+testable_statement: For the life of the loan, the market the party sells into will take its output at a price that covers its costs and
   its debt service.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: concept
 applies_to: [borrower, repayment_source]
@@ -15,7 +15,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: A new business has no record of selling through a downturn}
 - {check: OBS_VALUE_CHAIN_001, is: primary_producer, reason: 'A primary producer sells what buyers can get elsewhere, at
     the price the market gives'}
-look_again_when:
+review_when:
 - {new_source: market_study, reason: 'A new market study can change the view on demand, prices and competitors'}
 - {new_source: offtake_agreement, reason: A signed sales contract changes how much of the revenue is exposed to the market}
 checks:
@@ -35,7 +35,7 @@ checks:
   note: The main market is the product and the place that bring in the largest share of the party's revenue. Say which it
     is.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: falling, reason: A forecast of growth in a market that is falling needs a reason}
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: falling, reason: A forecast of growth in a market that is falling needs a reason}
 - id: OBS_MARKET_002
   question: In the worst downturn of the last ten years, by how much did the market price of the party's main product fall
     from its peak to its lowest point?
@@ -51,13 +51,13 @@ checks:
   note: Where the price is fixed and the market adjusts through volume (a regulated price, a service), give the fall in
     volume and say so. Give the years of the peak and of the low.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, reason: The downside case should be at least as hard as the last downturn}
+  - {assessment_topic_id: CAS_PROJECTIONS_001, reason: The downside case should be at least as hard as the last downturn}
 - id: OBS_MARKET_003
   question: Is the party's selling price set by a market or by its buyers, so that the party cannot raise it when its own
     costs rise?
   answer: yes_no
   assumption: The party has a say in its selling price and can pass on a rise in its costs
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [06.01.a, 01.03.a]
   evidence:
     best: [offtake_agreement, market_study]
@@ -67,7 +67,7 @@ checks:
   if_unknown: If it is not known who sets the price, it is not known whether a rise in the party's costs would eat into
     the cash that services the loan.
   leads_to:
-  - {indicator: CAS_RATE_PRICE_RISK_001, is: true, reason: A party that takes the market's price carries price risk on its
+  - {assessment_topic_id: CAS_RATE_PRICE_RISK_001, is: true, reason: A party that takes the market's price carries price risk on its
       stock and its forward sales}
 - id: OBS_MARKET_004
   question: 'At the lowest price of the last ten years (for a processor or a trader: in the year in which the gap between
@@ -76,7 +76,7 @@ checks:
   answer: yes_no
   assumption: The party covers its cash costs and its debt service at the lowest price, or the narrowest spread, of the
     last ten years
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: diligence
   look_in: [03.01.a, 01.03.a, 03.02.b]
   evidence:
@@ -116,8 +116,8 @@ checks:
     on its debt or had its debt restructured?
   answer: yes_no
   assumption: Businesses of this kind and size in this market have serviced their debt through the last five years
-  disproved_by: 'yes'
-  tested_by: [OBS_MARKET_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_MARKET_011]
   why: A base rate. What brought down a business of the same kind in the same market is the first thing to rule out for
     this one.
   look_in: [01.03.a, 10.03.a]
@@ -135,7 +135,7 @@ checks:
     loan?
   answer: yes_no
   assumption: The party does not share what made the competitor fail
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: A failure in the same market is a reason to look closer, not a finding against the party. The test is whether its
     cause reaches the party.
   due_by: diligence
@@ -160,8 +160,8 @@ checks:
     price that the government can change or end during the life of the loan?
   answer: yes_no
   assumption: The party's margin does not rest on a measure that the government can withdraw
-  disproved_by: 'yes'
-  tested_by: [OBS_MARKET_012]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_MARKET_012]
   look_in: [07.01.a, 03.01.a, 01.03.a]
   evidence:
     best: [regulatory_document, tax_clearance, audited_annual_report]
@@ -176,14 +176,14 @@ checks:
     reduced rate is asked under OBS_TAX_008. A yes does not by itself go against the claim. OBS_MARKET_012 asks whether
     the party still covers its costs and its debt service without the measure.
   leads_to:
-  - {indicator: CAS_REGULATORY_001, is: true, reason: A measure the margin rests on should be checked for any change that
+  - {assessment_topic_id: CAS_REGULATORY_001, is: true, reason: A measure the margin rests on should be checked for any change that
       is pending}
 - id: OBS_MARKET_012
   question: If the measure named under OBS_MARKET_006 were taken away during the life of the loan, would the party's revenue
     still cover its cash operating costs and its debt service, the proposed loan included?
   answer: yes_no
   assumption: The party covers its cash costs and its debt service without the government measure its margin rests on
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A measure the government can change says only that the margin is exposed to a decision the party does not control.
     The test is whether the party still pays without it.
   due_by: diligence
@@ -210,7 +210,7 @@ checks:
     that would take sales from the party or force its price down during the life of the loan?
   answer: yes_no
   assumption: No substitute, import or new capacity now in sight would take the party's sales or force its price down
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [01.03.a, 10.03.a]
   evidence:
     best: [market_study, consultant_report]
@@ -227,7 +227,7 @@ checks:
     market's, or fell faster)?
   answer: yes_no
   assumption: The party has held its place against its competitors over the last three years
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [01.03.a, 03.01.a]
   evidence:
     best: [market_study, consultant_report, audited_annual_report]
@@ -244,9 +244,9 @@ checks:
   question: Does the party hold signed sales contracts, at a fixed or floor price and for volumes the buyer must take or
     pay for, that cover its debt service in each year of the loan?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Sales under contract cover the debt service in each year of the loan
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: diligence
   when:
   - {check: OBS_MARKET_003, against: true}
@@ -254,7 +254,7 @@ checks:
   - {check: OBS_MARKET_007, against: true}
   calls_for:
   - is: true
-    link: [sells_to]
+    relationship: [sells_to]
     end: from
   look_in: [06.01.a]
   evidence:
@@ -265,4 +265,4 @@ checks:
     the price risk to the buyer, whose ability to pay and record of keeping to its terms are checked under CAS_OFFTAKER_CREDIT_001.
     The answer to the test that opened this check stands.
   leads_to:
-  - {indicator: CAS_OFFTAKER_CREDIT_001, is: true, reason: A sales contract is worth what the buyer behind it can pay}
+  - {assessment_topic_id: CAS_OFFTAKER_CREDIT_001, is: true, reason: A sales contract is worth what the buyer behind it can pay}

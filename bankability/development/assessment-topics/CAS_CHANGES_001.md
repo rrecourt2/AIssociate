@@ -12,13 +12,13 @@ The lender relies on knowing why the party's figures moved: every large change o
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Every large change in the party's figures over the last three years has a cause that is known and that a document supports.
-- **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
+- **Testable statement:** Every large change in the party's figures over the last three years has a cause that is known and that a document supports.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Checks:** 6 tests. With a condition of their own: 0 of 6.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_CHG_001 | test | yes/no |  | Did the party's revenue rise or fall by about a fifth or more in any of the last three years, without a cause ... |
 | OBS_CHG_002 | test | yes/no |  | Did the party's gross or operating margin move by about three percentage points or more in any of the last ... |

@@ -12,12 +12,12 @@ The lender relies on a map of the deal that leaves out no party, asset or contra
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party it is said to be.
-- **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Type:** necessary condition, observed.
+- **Testable statement:** Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party it is said to be.
+- **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
+- **Statement type:** necessary condition, observed.
 - **Checks:** 6 questions, 3 tests. With a condition of their own: 2 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_BORROWER_001 | question | choice |  | What kind of party is the borrower: a company that runs a business itself, a holding company that owns other ... |
 | OBS_BORROWER_003 | question | yes/no |  | Is the borrower part of a larger group, with a parent, subsidiaries or sister companies under the same owners? |

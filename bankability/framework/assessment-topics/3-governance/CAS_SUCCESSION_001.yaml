@@ -1,8 +1,8 @@
 id: CAS_SUCCESSION_001
 title: Management
-pillar: governance
-claim: The people who run the party have run a business like this before, and it would survive the loss of any one of them.
-type: robustness
+assessment_area: governance
+testable_statement: The people who run the party have run a business like this before, and it would survive the loss of any one of them.
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -10,7 +10,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: 'A new business has no record of its own: the only record is that of
     its managers'}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: A turnaround asks more of management than the years that led to it}
-look_again_when:
+review_when:
 - {new_source: organizational_chart, reason: A new chart can show that a key person has left or that a function has changed
     hands}
 - {new_source: registry_extract, reason: A new extract can show a change of directors}
@@ -20,7 +20,7 @@ checks:
     bad year: a fall in sales, a collapse in prices or a crisis in its market?'
   answer: yes_no
   assumption: Management has been tested by a bad year in a business like this one
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [02.05.b, 03.01.a, 10.03.a]
   evidence:
@@ -55,16 +55,16 @@ checks:
     charts of the two years. A post that stood empty before its present holder came is not a planned handover: say how long
     it was empty, and answer reason_not_known where nobody says why it stood empty.'
   leads_to:
-  - {indicator: CAS_ACCOUNTS_001, is: unplanned_departure, reason: An unplanned change at the top often comes before bad
+  - {assessment_topic_id: CAS_ACCOUNTS_001, is: unplanned_departure, reason: An unplanned change at the top often comes before bad
       news in the accounts}
-  - {indicator: CAS_ACCOUNTS_001, is: dismissal_or_dispute, reason: A dismissal or a dispute at the top often comes before
+  - {assessment_topic_id: CAS_ACCOUNTS_001, is: dismissal_or_dispute, reason: A dismissal or a dispute at the top often comes before
       bad news in the accounts}
 - id: OBS_MGMT_003
   question: In the last ten years, has the chief executive, the head of finance or the controlling owner led a business
     that became insolvent or defaulted on its lenders?
   answer: yes_no
   assumption: None of those in charge has led a business into insolvency or default in the last ten years
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [10.03.a, 02.06.d, 02.05.b]
   evidence:
     best: [credit_rating_report, adverse_media_screen, registry_extract]
@@ -81,7 +81,7 @@ checks:
     about six months: its main customers, its know-how, its licences or its bank lines?'
   answer: yes_no
   assumption: The business would carry on if any one person left
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   look_in: [02.03.a, 02.05.b, 10.03.a]
   evidence:
@@ -100,9 +100,9 @@ checks:
   question: Is there a second line of managers who already run finance, operations and sales day to day, without the key
     person signing off each decision?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A second line of managers already runs the main functions
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SUCC_001, against: true}
   look_in: [02.03.a, 02.05.b, 10.03.a]
@@ -117,9 +117,9 @@ checks:
   question: Is there a written succession plan, approved by the board or the owners, that names who would take over from
     each key person?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A named successor stands ready for each key role
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SUCC_001, against: true}
   look_in: [02.02.a, 02.02.c]
@@ -134,9 +134,9 @@ checks:
 - id: OBS_SUCC_003
   question: Is the life and the ability to work of each key person insured, with the party or the lender as beneficiary?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Insurance would pay the party, or the lender, if a key person died or could no longer work
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SUCC_001, against: true}
   look_in: [08.03.a, 08.03.b]
@@ -148,4 +148,4 @@ checks:
     the year it takes to find someone else. It is a transfer to the insurer, and it pays only on death or loss of the ability
     to work, never when a person leaves. OBS_SUCC_001 stays as it was answered.'
   leads_to:
-  - {indicator: CAS_COVERAGE_001, is: true, reason: Whether the policy is in force and the insurer would pay is tested there}
+  - {assessment_topic_id: CAS_COVERAGE_001, is: true, reason: Whether the policy is in force and the insurer would pay is tested there}

@@ -12,13 +12,13 @@ The lender relies on every point left open at approval being tied to a condition
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.
-- **Pillar:** The facility. **Asked of:** facility. **Ideally by:** Disbursement.
-- **Type:** necessary condition, observed.
+- **Testable statement:** Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.
+- **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Disbursement.
+- **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_TS_011 is answered.
-- **Checks:** 7 tests, 1 question, 1 mitigant. With a condition of their own: 1 of 9.
+- **Checks:** 7 tests, 1 question, 1 mitigation check. With a condition of their own: 1 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_COND_001 | test | yes/no |  | Does every claim that is challenged or not tested at approval have against it a condition precedent, a ... |
 | OBS_COND_002 | test | yes/no |  | Are the conditions precedent listed in the term sheet or the facility agreement, each worded so that a named ... |
@@ -28,7 +28,7 @@ The lender relies on every point left open at approval being tied to a condition
 | OBS_COND_006 | test | yes/no |  | Do payment records show that the money drawn so far was spent on the purposes named in the facility agreement? |
 | OBS_COND_007 | test | yes/no |  | Have all accounts, compliance certificates and other reports that fell due under the facility agreement in ... |
 | OBS_COND_008 | test | yes/no |  | Is every agreed action whose date has passed (a condition deferred to after disbursement, an action plan ... |
-| OBS_COND_009 | mitigant | yes/no | OBS_COND_003 is yes; or OBS_COND_005 goes against its assumption | Was the waiver, the deferral or the change approved at the level that the lender's rules require for it, and ... |
+| OBS_COND_009 | mitigation check | yes/no | OBS_COND_003 is yes; or OBS_COND_005 goes against its assumption | Was the waiver, the deferral or the change approved at the level that the lender's rules require for it, and ... |
 <!-- build:end -->
 
 ## What we know

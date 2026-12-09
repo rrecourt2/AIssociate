@@ -1,9 +1,9 @@
 id: CAS_ENERGY_CONSTRUCTION_001
 title: Construction
-pillar: business
-claim: The project will be complete and performing as designed before the first repayment falls due, for no more money than
+assessment_area: business
+testable_statement: The project will be complete and performing as designed before the first repayment falls due, for no more money than
   is committed.
-type: robustness
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [financed_project]
@@ -13,7 +13,7 @@ applies_when:
 matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: There is no cash flow at all until the project is complete}
 - {check: OBS_BORROWER_001, is: spv, reason: A single-purpose company has no other business to carry a delay or an overrun}
-look_again_when:
+review_when:
 - {new_source: epc_contract, reason: 'A signed or amended construction contract changes the price, the date and the remedies'}
 - {new_source: technical_feasibility, reason: A progress report from the independent engineer shows cost and schedule at
     a new date}
@@ -23,13 +23,13 @@ checks:
     it?
   answer: yes_no
   assumption: A builder is bound by contract to carry out all the works
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Without a contract that binds a builder to the whole of the works, the price and the completion date are not fixed,
     and any work that falls between contracts falls on the project.
   due_by: screening
   calls_for:
   - is: true
-    link: [builds]
+    relationship: [builds]
   look_in: [06.02.a, 05.01.a]
   evidence:
     best: [epc_contract]
@@ -47,7 +47,7 @@ checks:
     output or efficiency), with damages or a right to reject the works if the figures are not met?
   answer: yes_no
   assumption: The builder must hand over works that pass stated performance tests, or pay
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Without performance tests at handover, nothing in the contract shows that the works perform as designed, and a shortfall
     in output falls on the project for the life of the loan.
   when:
@@ -67,7 +67,7 @@ checks:
   answer: yes_no
   assumption: Damages for delay cover the debt service that falls due while the project is late and that the existing business
     cannot pay
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A delay postpones the revenue but not the interest and the repayments. Damages for delay are what the project has
     to pay them with while it is late.
   when:
@@ -130,7 +130,7 @@ checks:
     to be complete?
   answer: yes_no
   assumption: The first repayment falls due only after the project is complete and earning, with room for a delay
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.a, 06.02.a, 05.01.a]
   evidence:
     best: [facility_agreement, epc_contract, technical_feasibility]
@@ -144,9 +144,9 @@ checks:
 - id: OBS_ECON_008
   question: Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A party other than the project is bound to pay for overruns or to complete the project
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_ECON_001, against: true}
   - {check: OBS_ECON_004, against: true}
@@ -154,7 +154,7 @@ checks:
   - {check: OBS_ECON_007, against: true}
   calls_for:
   - is: true
-    link: [completion_support]
+    relationship: [completion_support]
   look_in: [04.02.a, 02.02.g, 04.01.b]
   evidence:
     best: [guarantee_agreement, jv_agreement, facility_agreement]
@@ -165,5 +165,5 @@ checks:
     the delay found, and whether its giver can pay, is examined in CAS_COMPLETION_SUPPORT_001 and the indicators it leads
     to.
   leads_to:
-  - {indicator: CAS_COMPLETION_SUPPORT_001, is: true, reason: 'The undertaking is worth what its triggers, its cap and its
+  - {assessment_topic_id: CAS_COMPLETION_SUPPORT_001, is: true, reason: 'The undertaking is worth what its triggers, its cap and its
       giver are worth'}

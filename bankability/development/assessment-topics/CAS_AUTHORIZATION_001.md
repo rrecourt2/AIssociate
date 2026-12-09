@@ -12,12 +12,12 @@ The lender relies on the party having given every approval that its own rules an
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has been given as its own rules and the law require, and those who sign have the power to bind it.
-- **Pillar:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Legal documentation.
-- **Type:** necessary condition, observed.
+- **Testable statement:** Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has been given as its own rules and the law require, and those who sign have the power to bind it.
+- **Assessment area:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Legal documentation.
+- **Statement type:** necessary condition, observed.
 - **Checks:** 6 tests. With a condition of their own: 1 of 6.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_AUTH_001 | test | yes/no |  | Has the party's board passed a resolution that approves its part in this transaction, the documents it will ... |
 | OBS_AUTH_004 | test | yes/no |  | Do the party's articles, as they stand today, allow its directors to commit it to this transaction at this ... |

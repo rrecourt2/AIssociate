@@ -1,44 +1,44 @@
-pillars:
+assessment_areas:
 - id: deal
   title: The opportunity
-  layer: deal
-  description: The request, the two ways out, who is in the deal and the kind of business.
+  analysis_level: deal
+  description: The request, the primary and secondary sources of repayment, who is in the deal and the kind of business.
 - id: environment
   title: Environment
-  layer: party
-  asked_of: perimeter
+  analysis_level: party
+  asked_of: repayment_scope
   description: Country, sector and market, licences and regulation.
 - id: business
   title: Business
-  layer: party
-  asked_of: perimeter
+  analysis_level: party
+  asked_of: repayment_scope
   description: Customers, inputs, operations and assets.
 - id: governance
   title: People and governance
-  layer: party
-  asked_of: entity
+  analysis_level: party
+  asked_of: legal_entity
   description: Owners and control, integrity, board and controls, management.
 - id: cash_flow
   title: Cash flow and debt
-  layer: party
-  asked_of: perimeter
+  analysis_level: party
+  asked_of: repayment_scope
   description: The accounts, profitability, cash flow against debt service, existing debt.
 - id: liquidity
   title: Liquidity and financial risks
-  layer: party
-  asked_of: perimeter
+  analysis_level: party
+  asked_of: repayment_scope
   description: Liquidity and working capital, currency, interest rate and price risk.
 - id: es_impact
   title: Environmental, social and impact
-  layer: party
-  asked_of: perimeter
+  analysis_level: party
+  asked_of: repayment_scope
   description: E&S risk and its management, land and supply chain, impact and additionality.
-- id: links
-  title: Links
-  layer: link
-  asked_of: perimeter
+- id: relationships
+  title: Relationships
+  analysis_level: relationship
+  asked_of: repayment_scope
   description: Guarantee, group, key customer, key supplier, builder and operator, other lenders.
 - id: facility
   title: The facility
-  layer: facility
+  analysis_level: facility
   description: Terms, covenants, security, legal standing, conditions.

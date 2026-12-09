@@ -12,18 +12,18 @@ The lender relies on the guarantor having means of its own to pay the guaranteed
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The guarantor can pay the guaranteed amount when it is called, and would not fail for the same reason as the borrower.
-- **Pillar:** Links. **Asked of:** guarantor. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
-- **Checks:** 3 questions, 6 tests, 1 signal. With a condition of their own: 4 of 10.
+- **Testable statement:** The guarantor can pay the guaranteed amount when it is called, and would not fail for the same reason as the borrower.
+- **Assessment area:** Relationships. **Asked of:** guarantor. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
+- **Checks:** 3 questions, 6 tests, 1 risk signal. With a condition of their own: 4 of 10.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_GTOR_001 | question | choice |  | What kind of guarantor is this: a company, a natural person, a bank or insurer, or a government or public ... |
 | OBS_GTOR_002 | question | number |  | What is the guarantor's net worth (all it owns less all it owes), leaving out its shares in the borrower and ... |
 | OBS_GTOR_003 | test | yes/no |  | Could the guarantor pay the full guaranteed amount within 90 days of a demand, from cash, committed credit ... |
 | OBS_GTOR_004 | test | yes/no |  | Do the guarantees, sureties and other contingent liabilities that the guarantor has already given, added to ... |
-| OBS_GTOR_005 | signal | yes/no |  | Leaving out everything that comes from the borrower and the companies the borrower controls (dividends, fees, ... |
+| OBS_GTOR_005 | risk signal | yes/no |  | Leaving out everything that comes from the borrower and the companies the borrower controls (dividends, fees, ... |
 | OBS_GTOR_006 | test | yes/no | OBS_GTOR_001 is `company`; or OBS_GTOR_001 is `person`; or OBS_GTOR_001 is `public_body` | Do the guarantor's latest accounts (for a person: a list of assets with the register or account that shows ... |
 | OBS_GTOR_007 | test | choice |  | When a guarantee given by the guarantor was called in the past, or a company it stood behind ran short of ... |
 | OBS_GTOR_008 | test | yes/no | OBS_GTOR_001 is `person` | Are the assets that the guarantor has named as its means to pay held in the guarantor's own name alone, and ... |

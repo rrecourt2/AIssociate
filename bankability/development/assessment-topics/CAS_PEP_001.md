@@ -12,12 +12,12 @@ The lender relies on any politically exposed person behind the party having weal
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is explained and the business does not depend on that person's office.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 2 questions, 5 tests, 1 mitigant. With a condition of their own: 6 of 8.
+- **Testable statement:** Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is explained and the business does not depend on that person's office.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 2 questions, 5 tests, 1 mitigation check. With a condition of their own: 6 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_PEP_001 | question | yes/no |  | Is the party, or any of its directors or senior managers, a politically exposed person: someone who holds or ... |
 | OBS_PEP_002 | question | choice | OBS_PEP_001 is yes | What is the tie: does the person hold the office, or is the person a close relative or a close associate of ... |
@@ -26,7 +26,7 @@ The lender relies on any politically exposed person behind the party having weal
 | OBS_PEP_003 | test | yes/no | OBS_PEP_001 is yes | Has the lender examined the person more closely and put the result on file: where the person's wealth comes ... |
 | OBS_PEP_008 | test | yes/no | OBS_PEP_001 is yes | Does the lender's closer look show where the person's wealth comes from: sources that are known, lawful and ... |
 | OBS_PEP_004 | test | yes/no | OBS_PEP_001 is yes | While the loan is outstanding, does the lender look again at least once a year at the person's office and at ... |
-| OBS_PEP_007 | mitigant | yes/no | OBS_PEP_005 goes against its assumption | Was that licence, contract, subsidy or loan won in an open procedure (a public tender, or a published rule ... |
+| OBS_PEP_007 | mitigation check | yes/no | OBS_PEP_005 goes against its assumption | Was that licence, contract, subsidy or loan won in an open procedure (a public tender, or a published rule ... |
 <!-- build:end -->
 
 ## What we know

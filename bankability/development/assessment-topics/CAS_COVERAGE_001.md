@@ -12,23 +12,23 @@ The lender relies on insurance to pay for a loss too large for the party to carr
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** A loss the party could not absorb is insured, and the insurer would pay.
-- **Pillar:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
+- **Testable statement:** A loss the party could not absorb is insured, and the insurer would pay.
+- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 3 questions, 4 tests, 3 signals. With a condition of their own: 8 of 10.
+- **Checks:** 3 questions, 4 tests, 3 risk signals. With a condition of their own: 8 of 10.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_INS_001 | question | yes/no |  | Does the party hold insurance? |
 | OBS_INS_002 | question | choice | OBS_INS_001 is yes | Which kinds of insurance does the party hold? |
 | OBS_INS_005 | test | yes/no |  | Do the policy schedules, or a confirmation from the insurer or the broker, show that the party's policies are ... |
-| OBS_INS_003 | signal | yes/no | OBS_INS_001 is yes | Do the sums insured cover the cost of replacing the party's operating assets as new, and at least twelve ... |
-| OBS_INS_004 | signal | yes/no | OBS_INS_001 is yes | Do the policies exclude, or leave uninsured, a peril that could stop the party's operations at its sites (for ... |
+| OBS_INS_003 | risk signal | yes/no | OBS_INS_001 is yes | Do the sums insured cover the cost of replacing the party's operating assets as new, and at least twelve ... |
+| OBS_INS_004 | risk signal | yes/no | OBS_INS_001 is yes | Do the policies exclude, or leave uninsured, a peril that could stop the party's operations at its sites (for ... |
 | OBS_INS_008 | test | yes/no | OBS_INS_003 or OBS_INS_004 goes against its assumption | If the party's largest site, or the sites that one event of a peril left uninsured could strike, suffered a ... |
 | OBS_INS_010 | question | number | OBS_INS_008 is answered | In the case of OBS_INS_008, what is the largest uninsured loss the party could carry and still pay its debt ... |
 | OBS_INS_006 | test | yes/no | OBS_INS_001 is yes | Is the insurer that carries the property and business interruption cover rated investment grade for financial ... |
-| OBS_INS_007 | signal | yes/no | OBS_INS_001 is yes | In the last five years, has an insurer refused a claim by the party, paid less than was claimed after a ... |
+| OBS_INS_007 | risk signal | yes/no | OBS_INS_001 is yes | In the last five years, has an insurer refused a claim by the party, paid less than was claimed after a ... |
 | OBS_INS_009 | test | yes/no | OBS_INS_007 goes against its assumption | For each refusal, reduction, cancellation or refusal to renew found in OBS_INS_007, do the policies in force ... |
 <!-- build:end -->
 

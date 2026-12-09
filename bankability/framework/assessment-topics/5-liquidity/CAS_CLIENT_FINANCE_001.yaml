@@ -1,9 +1,9 @@
 id: CAS_CLIENT_FINANCE_001
 title: Financing given to customers and suppliers
-pillar: liquidity
-claim: The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came
+assessment_area: liquidity
+testable_statement: The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came
   back as late and short as in its worst recent year, and the one owing most paid nothing.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -15,7 +15,7 @@ matters_more_when:
 - {check: OBS_SECTOR_002, is: agribusiness, reason: 'Advances to farmers come back from a single harvest, and a bad season
     stops many of them at once'}
 - {check: OBS_LIFECYCLE_001, is: expanding, reason: 'A book that grows fast is young, and its bad loans have not yet shown'}
-look_again_when:
+review_when:
 - {new_source: audited_annual_report, reason: 'New accounts show the loans and advances, what is overdue and the provisions
     at a new date'}
 - {new_source: management_accounts, reason: 'Monthly figures show the book at its seasonal peak, which a year-end balance
@@ -28,7 +28,7 @@ checks:
   unit: percent
   assumption: The loans and advances are small against the party's own equity
   flag_when: above 25
-  tested_by: [OBS_CLIENTFIN_005]
+  follow_up_test_ids: [OBS_CLIENTFIN_005]
   why: The size of the book against the party's own equity says how much of what the party owns rests on others repaying
     it, and how much of its cash is tied up there. A large book is not a finding, since it may be repaid in full. A quarter
     is a guide set for this list, not taken from a standard. An institution can set its own figure.
@@ -59,8 +59,8 @@ checks:
     returned?
   answer: yes_no
   assumption: Advances to suppliers and farmers come back as goods or as cash within the season
-  disproved_by: 'yes'
-  tested_by: [OBS_CLIENTFIN_005]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_CLIENTFIN_005]
   why: An advance that has not come back as goods or as cash after a season is a loan that has gone bad, or is going bad.
     It shows an exposure, not yet a finding, because the party may still pay its own debts without that money. OBS_CLIENTFIN_005
     tests whether it can.
@@ -79,7 +79,7 @@ checks:
     of the last three seasons. Unrecovered advances above about a tenth of those given are a pattern. A yes calls for OBS_CLIENTFIN_005,
     which takes the worst of those seasons into its case.
   leads_to:
-  - {indicator: CAS_SUPPLIER_LINK_001, is: true, reason: A supplier that holds the party's money and has not delivered is
+  - {assessment_topic_id: CAS_SUPPLIER_LINK_001, is: true, reason: A supplier that holds the party's money and has not delivered is
       a credit risk of its own}
 - id: OBS_CLIENTFIN_002
   question: What share of the loans and advances, by value, is more than ninety days past its due date, or was rescheduled
@@ -88,7 +88,7 @@ checks:
   unit: percent
   assumption: Only a small part of the loans and advances is long overdue or rescheduled
   flag_when: above 10
-  tested_by: [OBS_CLIENTFIN_005]
+  follow_up_test_ids: [OBS_CLIENTFIN_005]
   why: Ninety days overdue is where the accounting standards presume a debt to be in default, and a loan rescheduled or
     rolled over because the borrower could not pay is a bad loan counted as a good one. Once about a tenth of the book is
     in that state, late payment is a pattern rather than a few disputes. The tenth is the guide OBS_WC_005 uses for trade
@@ -114,8 +114,8 @@ checks:
     of one group), owe the party more than about a tenth of its tangible equity in loans and advances?
   answer: yes_no
   assumption: No one borrower or linked group owes the party a large part of its equity
-  disproved_by: 'yes'
-  tested_by: [OBS_CLIENTFIN_005]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_CLIENTFIN_005]
   why: Where one borrower owes that much, its default alone takes a part of the party's equity that matters, whatever the
     rest of the book is like. The Basel Committee's framework for large exposures calls a bank's exposure to one counterparty,
     or to a group of connected counterparties, large at a tenth of its capital. The party is not a bank and is not bound
@@ -142,7 +142,7 @@ checks:
     pay all its debts in every month as they fall due, the proposed loan included?
   answer: yes_no
   assumption: The party pays its debts when due even if its own borrowers repay as badly as in its worst recent year
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A large book, advances that have not come back, loans long overdue or one large borrower show that the party's cash
     depends on its own borrowers. The test is whether its debts are still paid when they repay as badly as they already
     have once, and the largest of them defaults.
@@ -175,7 +175,7 @@ checks:
     of the loan. If the answer already goes against the assumption on the debt the party owes today, record it now and say
     that it is before the new loan. Answer again when the terms are known.
   leads_to:
-  - {indicator: CAS_TERM_SHEET_001, is: false, reason: 'The amount, the repayment profile and the dates of the loan can
+  - {assessment_topic_id: CAS_TERM_SHEET_001, is: false, reason: 'The amount, the repayment profile and the dates of the loan can
       still be set to when the book comes back'}
 - id: OBS_CLIENTFIN_MIT_001
   question: 'What would recover the loans and advances if the borrowers did not repay: deduction from what the party pays
@@ -184,7 +184,7 @@ checks:
   answer: choice
   options: [deduction_from_payments, security, guarantee, credit_insurance, none]
   many: true
-  mitigant: true
+  is_mitigation_check: true
   assumption: What the borrowers owe can be recovered from what the party pays them, from security, or from a third party
   flag_when: is none
   why: Advances to farmers are often recovered by deducting them from the price of the crop they deliver, and loans to dealers
@@ -212,4 +212,4 @@ checks:
     any deductible or waiting period, and only for the borrowers and the events it names. Once a protection holds, run the
     case of OBS_CLIENTFIN_005 again with what it would recover and when, counting nothing twice, and keep the earlier answer.'
   leads_to:
-  - {indicator: CAS_COVERAGE_001, is: credit_insurance, reason: The party now relies on the insurer to pay}
+  - {assessment_topic_id: CAS_COVERAGE_001, is: credit_insurance, reason: The party now relies on the insurer to pay}

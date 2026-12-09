@@ -1,9 +1,9 @@
 id: CAS_ENERGY_REGULATORY_001
 title: 'Power: tariff and regulation'
-pillar: environment
-claim: The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules
+assessment_area: environment
+testable_statement: The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules
   change.
-type: robustness
+statement_type: resilience_assumption
 basis: observed
 due_by: concept
 applies_to: [financed_project]
@@ -13,7 +13,7 @@ applies_when:
 matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: Repayment rests on a tariff or a contract that the state granted
     and can change}
-look_again_when:
+review_when:
 - {new_source: regulatory_document, reason: 'A tariff order, a licence or a notice from the regulator bears directly on
     the claim'}
 - {new_source: offtake_agreement, reason: A new draft or the signed purchase agreement can change the price and the protection
@@ -40,15 +40,15 @@ checks:
   note: bilateral_contract is a price negotiated with the buyer. hybrid means part of the output is sold at market prices.
     Say what share.
   leads_to:
-  - {indicator: CAS_RATE_PRICE_RISK_001, is: merchant, reason: The project is exposed to the market price of power}
-  - {indicator: CAS_RATE_PRICE_RISK_001, is: hybrid, reason: Part of the output is exposed to the market price of power}
+  - {assessment_topic_id: CAS_RATE_PRICE_RISK_001, is: merchant, reason: The project is exposed to the market price of power}
+  - {assessment_topic_id: CAS_RATE_PRICE_RISK_001, is: hybrid, reason: Part of the output is exposed to the market price of power}
 - id: OBS_EREG_008
   question: Is the tariff, or the formula that sets it, fixed until the final maturity of the loan, with no review before
     then that could lower it?
   answer: yes_no
   assumption: The tariff or its formula is fixed until the loan is repaid
-  disproved_by: 'no'
-  tested_by: [OBS_EREG_007]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_EREG_007]
   due_by: diligence
   look_in: [06.01.a, 07.01.a, 08.01.a]
   evidence:
@@ -66,8 +66,8 @@ checks:
     been proposed, or passed but not yet brought into force, that would lower the project's revenue or raise its costs?
   answer: yes_no
   assumption: No change now proposed or passed would lower the project's revenue or raise its costs
-  disproved_by: 'yes'
-  tested_by: [OBS_EREG_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_EREG_007]
   look_in: [07.01.a, 08.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, legal_opinion, consultant_report]
@@ -84,8 +84,8 @@ checks:
     that had been granted, reopened signed power contracts, or stopped paying under them?
   answer: yes_no
   assumption: The country has kept to the tariffs and the power contracts it granted
-  disproved_by: 'yes'
-  tested_by: [OBS_EREG_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_EREG_007]
   look_in: [10.03.a, 08.01.a, 01.03.a]
   evidence:
     best: [legal_opinion, consultant_report, market_study]
@@ -98,13 +98,13 @@ checks:
     that stopped paying under unchanged terms bears on its credit as the project's customer (CAS_OFFTAKER_CREDIT_001), not
     on whether a protection makes good a change.
   leads_to:
-  - {indicator: CAS_COUNTRY_RISK_001, is: true, reason: A state that has reopened power contracts before may do so again}
+  - {assessment_topic_id: CAS_COUNTRY_RISK_001, is: true, reason: A state that has reopened power contracts before may do so again}
 - id: OBS_EREG_009
   question: Has the project's own tariff, or the price or terms of its own power contract, already been cut or reopened
     by the government, the regulator or the state power buyer, without the loss being made good?
   answer: yes_no
   assumption: The project has kept the tariff and the contract terms it was granted, or was made whole for any cut
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: A record of cuts in the country is a reason to look closer. A cut to this project's own tariff that nobody made good
     shows the claim already false.
   due_by: diligence
@@ -130,8 +130,8 @@ checks:
   answer: yes_no
   assumption: The project can service its debt without a subsidy, a tax incentive or a tariff above what other power costs
     the buyer
-  disproved_by: 'yes'
-  tested_by: [OBS_EREG_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_EREG_007]
   look_in: [03.02.b, 06.01.a, 07.01.a]
   evidence:
     best: [consultant_report, regulatory_document, offtake_agreement]
@@ -146,13 +146,13 @@ checks:
     a state is most tempted to cut, so it asks OBS_EREG_007 whether the project is made whole if the support is cut or ends
     before the loan is repaid.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: true, reason: The downside case should show the project without the support}
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: true, reason: The downside case should show the project without the support}
 - id: OBS_EREG_007
   question: Does a signed agreement or a law protect the project if the tariff or the rules change, through a clause that
     makes good the loss from a change in law, a stabilisation clause, or a government undertaking?
   answer: yes_no
   assumption: A signed agreement or a law makes good the project's loss if the tariff or the rules change
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: The claim names compensation. Where the tariff or the rules can change, it holds only if someone is bound to make
     good the loss.
   due_by: diligence
@@ -177,5 +177,5 @@ checks:
     Say until when the protection runs; it counts only up to that date, set against the final maturity of the loan. Whether
     a clause covers an exposure is a reading of the contract that counsel makes.
   leads_to:
-  - {indicator: CAS_SUPPORT_UNDERTAKING_001, is: true, reason: A government undertaking is worth what it binds the government
+  - {assessment_topic_id: CAS_SUPPORT_UNDERTAKING_001, is: true, reason: A government undertaking is worth what it binds the government
       to do}

@@ -12,20 +12,20 @@ The lender relies on managers who have led a business like this one before, and 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The people who run the party have run a business like this before, and it would survive the loss of any one of them.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
-- **Checks:** 4 tests, 3 mitigants. With a condition of their own: 3 of 7.
+- **Testable statement:** The people who run the party have run a business like this before, and it would survive the loss of any one of them.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
+- **Checks:** 4 tests, 3 mitigation checks. With a condition of their own: 3 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_MGMT_001 | test | yes/no |  | Has the present management run this business, or one of the same kind and at least the same size, through a ... |
 | OBS_MGMT_002 | test | choice |  | Has the chief executive or the head of finance changed in the last two years, and if so, how? |
 | OBS_MGMT_003 | test | yes/no |  | In the last ten years, has the chief executive, the head of finance or the controlling owner led a business ... |
 | OBS_SUCC_001 | test | yes/no |  | Does the business depend on one or two people for something nobody else at the party could take over within ... |
-| OBS_SUCC_004 | mitigant | yes/no | OBS_SUCC_001 goes against its assumption | Is there a second line of managers who already run finance, operations and sales day to day, without the key ... |
-| OBS_SUCC_002 | mitigant | yes/no | OBS_SUCC_001 goes against its assumption | Is there a written succession plan, approved by the board or the owners, that names who would take over from ... |
-| OBS_SUCC_003 | mitigant | yes/no | OBS_SUCC_001 goes against its assumption | Is the life and the ability to work of each key person insured, with the party or the lender as beneficiary? |
+| OBS_SUCC_004 | mitigation check | yes/no | OBS_SUCC_001 goes against its assumption | Is there a second line of managers who already run finance, operations and sales day to day, without the key ... |
+| OBS_SUCC_002 | mitigation check | yes/no | OBS_SUCC_001 goes against its assumption | Is there a written succession plan, approved by the board or the owners, that names who would take over from ... |
+| OBS_SUCC_003 | mitigation check | yes/no | OBS_SUCC_001 goes against its assumption | Is the life and the ability to work of each key person insured, with the party or the lender as beneficiary? |
 <!-- build:end -->
 
 ## What we know

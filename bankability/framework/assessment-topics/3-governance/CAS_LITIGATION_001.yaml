@@ -1,8 +1,8 @@
 id: CAS_LITIGATION_001
 title: Litigation and disputes
-pillar: governance
-claim: No lawsuit or investigation could take away the cash or the assets the lender counts on.
-type: robustness
+assessment_area: governance
+testable_statement: No lawsuit or investigation could take away the cash or the assets the lender counts on.
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
@@ -10,7 +10,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: The creditors of a business in distress go to court before they come
     to the table}
 - {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the lender stands in line beside whoever wins a claim}
-look_again_when:
+review_when:
 - {new_source: audited_annual_report, reason: New accounts can show a new provision or a new contingent liability}
 - {new_source: legal_opinion, reason: A new letter from the lawyers can change the amounts and the odds}
 - {check: OBS_LIT_001, is: true, reason: A new case has to be measured against what the party can pay}
@@ -29,7 +29,7 @@ checks:
   ask: Is anyone suing you, or has anyone sent you a written claim? Please include arbitrations and cases you expect to
     win.
   leads_to:
-  - {indicator: CAS_SECURITY_ASSET_001, is: true, reason: See whether a claim touches an asset that is to be given as security}
+  - {assessment_topic_id: CAS_SECURITY_ASSET_001, is: true, reason: See whether a claim touches an asset that is to be given as security}
 - id: OBS_LIT_002
   question: What is the total amount claimed against the party in all pending cases, with interest and costs?
   answer: number
@@ -51,7 +51,7 @@ checks:
     (and, for a guarantor, what it has guaranteed)?
   answer: yes_no
   assumption: The party could lose every pending case and still pay its lenders
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_LIT_001, is: true}
   - {check: OBS_LIT_003, against: true}
@@ -75,8 +75,8 @@ checks:
     amount they expect?
   answer: yes_no
   assumption: The accounts already carry the losses that the party's own lawyers expect
-  disproved_by: 'no'
-  tested_by: [OBS_LIT_006]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_LIT_006]
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_LIT_001, is: true}
@@ -97,8 +97,8 @@ checks:
     it will?
   answer: yes_no
   assumption: No authority has an inquiry open that could end in a penalty or the loss of a licence
-  disproved_by: 'yes'
-  tested_by: [OBS_LIT_009]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LIT_009]
   due_by: concept
   look_in: [07.01.a, 08.01.a, 03.01.a]
   evidence:
@@ -112,9 +112,9 @@ checks:
   note: This check does not hang on OBS_LIT_001. Tax audits and tax disputes are asked under OBS_TAX_005. A yes shows an
     exposure and does not by itself mean that the party cannot pay. OBS_LIT_009 asks whether it could bear the worst outcome.
   leads_to:
-  - {indicator: CAS_KYC_AML_001, is: true, reason: 'An inquiry into fraud, bribery or money laundering is also a matter
+  - {assessment_topic_id: CAS_KYC_AML_001, is: true, reason: 'An inquiry into fraud, bribery or money laundering is also a matter
       of integrity'}
-  - {indicator: CAS_REGULATORY_001, is: true, reason: An inquiry by a regulator can put a licence at risk}
+  - {assessment_topic_id: CAS_REGULATORY_001, is: true, reason: An inquiry by a regulator can put a licence at risk}
 - id: OBS_LIT_009
   question: If each inquiry found under OBS_LIT_004 ended in the heaviest penalty or sanction that counsel thinks open to
     the authority on the facts known, and every pending case were lost at the amount claimed, could the party pay and still
@@ -122,7 +122,7 @@ checks:
   answer: yes_no
   assumption: The party could bear the worst outcome of every open inquiry, with its pending cases lost, and still pay its
     lenders
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: An open inquiry shows an exposure and does not by itself mean that the party cannot pay. The test is whether the
     worst outcome counsel sees, added to the cases, still leaves the lenders paid. OBS_LIT_006 counts the cases alone.
   when:
@@ -165,7 +165,7 @@ checks:
     a case, a judgment or an attachment against the party that it had not mentioned?
   answer: yes_no
   assumption: The party has told the lender of every case, judgment and attachment against it
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [08.01.a, 10.03.a, 02.06.d]
   evidence:
     best: [legal_opinion, credit_rating_report, adverse_media_screen]
@@ -179,9 +179,9 @@ checks:
   question: Is the amount at stake covered by insurance, or by an indemnity from someone able to pay it, and has the insurer
     or the giver of the indemnity confirmed cover for these cases in writing?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Someone other than the party will pay if the cases are lost, and has said so in writing
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_LIT_006, against: true}
   look_in: [08.03.a, 10.02.a, 06.01.a]

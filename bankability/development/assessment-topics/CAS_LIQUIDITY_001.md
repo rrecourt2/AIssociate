@@ -12,13 +12,13 @@ The lender relies on the party having the cash to pay all it owes over the next 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.
-- **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
-- **Type:** robustness claim, modelled.
+- **Testable statement:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 6 tests, 1 signal, 1 mitigant. With a condition of their own: 4 of 10.
+- **Checks:** 2 questions, 6 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 4 of 10.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LIQ_006 | question | number |  | How much cash and bank deposits does the party hold today that it is free to use to pay its own debts? |
 | OBS_LIQ_007 | test | yes/no |  | Does a month-by-month cash forecast for the next twelve months show the party paying everything that falls ... |
@@ -27,9 +27,9 @@ The lender relies on the party having the cash to pay all it owes over the next 
 | OBS_LIQ_003 | test | yes/no |  | Is every undrawn credit line that the party counts on for the next twelve months committed: the bank is bound ... |
 | OBS_DEBT_010 | test | yes/no | OBS_DEBT_001 is yes | Is the party's debt that falls due within twelve months larger than its stock and trade receivables together, ... |
 | OBS_LIQ_004 | test | yes/no |  | In the last two years, has the party paid wages, taxes or suppliers late for lack of cash, or needed money ... |
-| OBS_LIQ_010 | signal | yes/no |  | Could the party have to pay back a customs duty or a tax it was exempted from, or a grant or an incentive it ... |
+| OBS_LIQ_010 | risk signal | yes/no |  | Could the party have to pay back a customs duty or a tax it was exempted from, or a grant or an incentive it ... |
 | OBS_LIQ_011 | test | yes/no | OBS_LIQ_010 goes against its assumption | If the amounts found under OBS_LIQ_010 that could fall due within the next twelve months fell due in full, ... |
-| OBS_LIQ_MIT_001 | mitigant | yes/no | OBS_LIQ_007 or OBS_REV_009 goes against its assumption | Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking ... |
+| OBS_LIQ_MIT_001 | mitigation check | yes/no | OBS_LIQ_007 or OBS_REV_009 goes against its assumption | Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking ... |
 <!-- build:end -->
 
 ## What we know

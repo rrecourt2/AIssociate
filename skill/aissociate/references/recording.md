@@ -32,7 +32,7 @@ Where an answer does not count, `add` prints a `Note:` and records it all the sa
 
 One per document, call, email or note. `title` and `kind` are required.
 
-- `kind`: a kind of source, from `show <deal> kinds`. It decides the folder the document is filed in and how strong its evidence counts. See [standard](standard.md).
+- `kind`: a kind of source, from `show <deal> kinds`. It decides the folder the document is filed in and how strong its evidence counts. See [standard](framework.md).
 - `where`: the path of the original in the deal folder.
 - `extract`: the path of a text extract of the original, if there is one.
 - `page_offset`: the page of the PDF less the page number printed on it. See "Quotations and places".
@@ -152,7 +152,7 @@ A subject is a party, a person, a facility, a contract, an asset, a project or a
 
 Link the facility to the party or the group whose cash repays the loan: `{"from": "L-001", "type": "relies_on", "to": "G-001"}`. The business and its money are examined once, there. A company that is a `member_of` the group is asked only what belongs to a legal entity: its owners, its integrity, its board, its legal standing. So make a member only of a company that borrows, guarantees, holds the main assets or earns much of the cash. A small subsidiary stays a fact about the group. So an answer on revenue, cash flow, debt, currency or related parties goes to the group, and an answer on owners or the board to the company. A customer's `sells_to` link and a supplier's `supplies_to` link run from or to the group as well: the checks on customers and suppliers are asked there. If you add the group later, `status` lists the answers that no longer count. Move each with `"for": "G-001"`.
 
-**Where a check is asked of one company in a group, what the group says does not answer it**, even where it names that company inside its scope, unless it gives something of that company's own: a figure, a document, a named site. A group report that counts Cedar Foods Ltd among the companies it covers, and gives emissions for the group as a whole, does not answer whether Cedar Foods Ltd measures its own. Record what the group says as a fact about the group, leave the company's check open, and put on the check what is missing: see [standard](standard.md).
+**Where a check is asked of one company in a group, what the group says does not answer it**, even where it names that company inside its scope, unless it gives something of that company's own: a figure, a document, a named site. A group report that counts Cedar Foods Ltd among the companies it covers, and gives emissions for the group as a whole, does not answer whether Cedar Foods Ltd measures its own. Record what the group says as a fact about the group, leave the company's check open, and put on the check what is missing: see [standard](framework.md).
 
 ### Debt that already exists
 
@@ -181,6 +181,6 @@ Existing debt is never a facility. Record the lender as a party and link it to t
                 "about": "P-001", "asked": "2026-11-12", "via": "S-003", "checks": ["OBS_INPUT_MIT_001"]}]}
 ```
 
-**A decision** needs a `decision` and a `reason`, and names in `rests_on` the facts or the source it rests on. Use one to say why something is left out, such as a customer that gets no page. One that `covers` checks takes them off the list of checks to answer: with an `owner` or a `due` date, or both, as a gap with an agreed action; with neither, as settled for the subject it names in `about`. Name there the subject or the link the check is asked of. See [standard](standard.md).
+**A decision** needs a `decision` and a `reason`, and names in `rests_on` the facts or the source it rests on. Use one to say why something is left out, such as a customer that gets no page. One that `covers` checks takes them off the list of checks to answer: with an `owner` or a `due` date, or both, as a gap with an agreed action; with neither, as settled for the subject it names in `about`. Name there the subject or the link the check is asked of. See [standard](framework.md).
 
 **A question** needs `asked_of` and `text`. Record it as soon as it is worth asking, so that a page can cite it, and name the `checks` its answer would close. Without a date it is a draft. Give it the date it was `asked` only when it has gone out, with the source it went out `via`. When it is answered: `{"id": "Q-001", "state": "answered", "answered_by": ["F-020"]}`. A question that will not be sent is `withdrawn`. Where you reword or narrow a question, say why in a short `note`, such as `"note": "The annual report answered the part on the group (F-031)."`: it is shown in `show <ID>`, on the question in the browser view and, while the question is open, beside it on the page of its subject (a question about `DEAL` is on no page), and the records it names count as cited in the view and in `show <ID>`, but not in `show <deal> uncited`, which is about the wiki's pages.

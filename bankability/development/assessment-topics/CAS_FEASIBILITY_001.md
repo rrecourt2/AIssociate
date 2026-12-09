@@ -12,12 +12,12 @@ The lender relies on the project it pays for being built for its estimated cost 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.
-- **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
-- **Checks:** 1 question, 7 tests, 1 mitigant. With a condition of their own: 3 of 9.
+- **Testable statement:** The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.
+- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
+- **Checks:** 1 question, 7 tests, 1 mitigation check. With a condition of their own: 3 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_FEAS_008 | question | text |  | What is the project: what is built or bought, where, for how much, by when, who pays for it, and what does it ... |
 | OBS_FEAS_001 | test | yes/no |  | Is there a written feasibility study for the project that covers its design, its site, its cost and its ... |
@@ -27,7 +27,7 @@ The lender relies on the project it pays for being built for its estimated cost 
 | OBS_FEAS_006 | test | yes/no |  | Does the cost estimate rest on signed contracts or binding bids for the larger part of the cost, and carry a ... |
 | OBS_FEAS_003 | test | yes/no |  | Has a technical expert who is independent of the sponsor, the builder and the equipment suppliers reviewed ... |
 | OBS_FEAS_004 | test | yes/no | OBS_FEAS_001 or OBS_FEAS_003 is yes | Does the feasibility study or the independent expert's review name a technical risk that is still open, with ... |
-| OBS_FEAS_007 | mitigant | yes/no | OBS_FEAS_002 goes against its assumption | Does the supplier of the technology warrant the plant's output and availability for at least two years after ... |
+| OBS_FEAS_007 | mitigation check | yes/no | OBS_FEAS_002 goes against its assumption | Does the supplier of the technology warrant the plant's output and availability for at least two years after ... |
 <!-- build:end -->
 
 ## What we know

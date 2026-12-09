@@ -1,9 +1,9 @@
 id: CAS_DISCOVERY_LIFECYCLE_001
 title: Stage of the business
-pillar: deal
-claim: Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure
+assessment_area: deal
+testable_statement: Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure
   as a project.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: screening
 applies_to: [deal]
@@ -11,7 +11,7 @@ matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: Repayment then rests wholly on the step from today's business to
     the projected one}
 - {check: OBS_SECTOR_001, is: project, reason: A project has no other business to fall back on if it is late or over budget}
-look_again_when:
+review_when:
 - {new_source: financial_model, reason: A new model can move repayment from today's business to the business that is planned}
 - {new_source: management_accounts, reason: New management accounts can show that the business has slipped into losses or
     late payment}
@@ -25,7 +25,7 @@ checks:
   options: [greenfield, expanding, established, distressed]
   why: The stage says how much of the repayment story has already happened and how much is still a plan.
   calls_for:
-  - {is: greenfield, kind: project}
+  - {is: greenfield, entity_kind: project}
   look_in: [03.01.a, 01.01.b, 03.01.b]
   evidence:
     best: [audited_annual_report, technical_feasibility]
@@ -38,8 +38,8 @@ checks:
     no such programme is planned. Choose distressed where the business is in default, is being restructured, or does not
     pay suppliers, lenders, staff or taxes on time. Where distressed applies together with another stage, choose distressed.
   leads_to:
-  - {indicator: CAS_FEASIBILITY_001, is: greenfield, reason: A business that does not operate yet rests on its feasibility}
-  - {indicator: CAS_LIQUIDITY_001, is: distressed, reason: A business in distress fails first for lack of cash}
+  - {assessment_topic_id: CAS_FEASIBILITY_001, is: greenfield, reason: A business that does not operate yet rests on its feasibility}
+  - {assessment_topic_id: CAS_LIQUIDITY_001, is: distressed, reason: A business in distress fails first for lack of cash}
 - id: OBS_CAPEX_PLAN_001
   question: Is a capital spending programme planned or under way that the business cannot pay for from one year of its own
     operating cash flow, or that the projected revenue depends on?
@@ -47,7 +47,7 @@ checks:
   why: Such a programme has to be finished on time and on budget before the projected business exists, so it is examined
     as a project.
   calls_for:
-  - {is: true, kind: project}
+  - {is: true, entity_kind: project}
   look_in: [01.02.a, 03.02.b, 05.01.a]
   evidence:
     best: [technical_feasibility, epc_contract, audited_annual_report]
@@ -65,14 +65,14 @@ checks:
   options: [current_state, future_state, blended]
   assumption: Repayment is shown on the business as it is today
   flag_when: is future_state
-  tested_by: [OBS_LIFECYCLE_MIT_001]
+  follow_up_test_ids: [OBS_LIFECYCLE_MIT_001]
   why: Projections for the business as it is can be checked against its accounts. Projections for the business as it will
     be hold only if the plan is finished on time, on budget and at the planned output, so the plan has to be examined as
     a project.
   due_by: concept
   calls_for:
-  - {is: future_state, kind: project}
-  - {is: blended, kind: project}
+  - {is: future_state, entity_kind: project}
+  - {is: blended, entity_kind: project}
   look_in: [03.02.b, 03.02.a, 03.01.a]
   evidence:
     best: [audited_annual_report]
@@ -88,15 +88,15 @@ checks:
     from. A future_state answer does not by itself go against the claim. It calls for OBS_LIFECYCLE_MIT_001, which asks
     whether the step to the planned business is a defined project.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: future_state, reason: The projections describe a business that does not exist yet}
-  - {indicator: CAS_FEASIBILITY_001, is: future_state, reason: Whether the planned business can be built and run as projected
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: future_state, reason: The projections describe a business that does not exist yet}
+  - {assessment_topic_id: CAS_FEASIBILITY_001, is: future_state, reason: Whether the planned business can be built and run as projected
       is examined there}
 - id: OBS_LIFECYCLE_003
   question: Did the business make a loss in its latest financial year or in the current year to date, or is it paying suppliers,
     lenders, staff or taxes late today?
   answer: yes_no
   assumption: The business makes a profit and pays what it owes on time today
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: Where a business loses money or pays late today, what it earns today does not show that it can carry its debt, whatever
     stage it was recorded in.
   due_by: concept
@@ -116,22 +116,22 @@ checks:
     word. Name in the reason the accounts, the ageing list and the tax clearance or bank statements that were read, and
     their dates.
   leads_to:
-  - {indicator: CAS_LIQUIDITY_001, is: true, reason: Late payment is the first sign that cash is short}
-  - {indicator: CAS_DEBT_001, is: true, reason: A business that pays late has often already missed a payment to a lender}
+  - {assessment_topic_id: CAS_LIQUIDITY_001, is: true, reason: Late payment is the first sign that cash is short}
+  - {assessment_topic_id: CAS_DEBT_001, is: true, reason: A business that pays late has often already missed a payment to a lender}
 - id: OBS_LIFECYCLE_MIT_001
   question: Is the step from today's business to the projected business set out as a project, with a budget, a timetable
     and a named party that answers for its completion?
   answer: yes_no
   assumption: The step from today's business to the projected one is a defined project, with a budget, a timetable and a
     party that answers for completion
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Where repayment needs the business as it will be, the lender relies on the step to it. A step with a budget, a timetable
     and a party that answers for it can be examined and monitored as a project. A plan without them cannot.
   due_by: diligence
   when:
   - {check: OBS_LIFECYCLE_CONFIRM_002, against: true}
   calls_for:
-  - {is: true, kind: project}
+  - {is: true, entity_kind: project}
   look_in: [05.01.a, 06.02.a, 01.02.a]
   evidence:
     best: [technical_feasibility, epc_contract]

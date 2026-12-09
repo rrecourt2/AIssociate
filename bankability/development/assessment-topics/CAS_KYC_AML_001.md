@@ -12,12 +12,12 @@ The lender relies on the party and the people who direct and manage it having no
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** Nothing in the record of the party or of the people who direct and manage it points to fraud, corruption or money laundering, and the party has its own rules against bribery.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 7 tests, 1 mitigant. With a condition of their own: 3 of 8.
+- **Testable statement:** Nothing in the record of the party or of the people who direct and manage it points to fraud, corruption or money laundering, and the party has its own rules against bribery.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 7 tests, 1 mitigation check. With a condition of their own: 3 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_KYC_003 | test | yes/no |  | In the last ten years, has a court or an authority fined or penalised the party, or debarred it from public ... |
 | OBS_KYC_008 | test | yes/no |  | Has any director or senior manager of the party, or the party itself where it is a person, been convicted of ... |
@@ -26,7 +26,7 @@ The lender relies on the party and the people who direct and manage it having no
 | OBS_KYC_009 | test | yes/no |  | Does the party have a written code of conduct or policy against bribery, approved by its board or its owners, ... |
 | OBS_KYC_004 | test | yes/no | OBS_SECTOR_001 is `financial_institution`; or OBS_SECTOR_003 is yes | Does the party have a written policy against money laundering, approved by its board or its owners, that says ... |
 | OBS_KYC_002 | test | yes/no | OBS_SECTOR_001 is `financial_institution`; or OBS_SECTOR_003 is yes | Does the party check who its customers, agents and other main counterparties are before it deals with them, ... |
-| OBS_KYC_005 | mitigant | choice | OBS_KYC_003 or OBS_KYC_008 or OBS_KYC_007 goes against its assumption | How far has the matter been dealt with: closed by the authority or by an independent inquiry, those ... |
+| OBS_KYC_005 | mitigation check | choice | OBS_KYC_003 or OBS_KYC_008 or OBS_KYC_007 goes against its assumption | How far has the matter been dealt with: closed by the authority or by an independent inquiry, those ... |
 <!-- build:end -->
 
 ## What we know

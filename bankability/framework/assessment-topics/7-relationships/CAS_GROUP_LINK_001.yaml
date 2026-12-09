@@ -1,9 +1,9 @@
 id: CAS_GROUP_LINK_001
 title: Owner and group
-pillar: links
-claim: 'The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner''s
+assessment_area: relationships
+testable_statement: 'The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner''s
   debt depends on can come up, and none is taken up at the lender''s cost.'
-type: robustness
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [owns, sponsors]
@@ -12,7 +12,7 @@ matters_more_when:
 - {check: OBS_BORROWER_001, is: spv, reason: A special-purpose borrower has only what its sponsor puts in}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: In distress an owner decides whether to put money in or to take it
     out}
-look_again_when:
+review_when:
 - {new_source: shareholder_agreement, reason: A new or changed shareholder agreement can change who must put money in and
     who can block a dividend}
 - {new_source: audited_annual_report, reason: 'New accounts show dividends, loans to the owner and the owner''s own means
@@ -79,7 +79,7 @@ checks:
     to put money in?'
   answer: yes_no
   assumption: The owner is bound in writing to support the company
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Support that rests on the owner's goodwill is given when it suits the owner. Only a signed promise can be claimed.
   due_by: concept
   when:
@@ -87,7 +87,7 @@ checks:
   - {check: OBS_GROUP_001, is: both}
   calls_for:
   - is: true
-    link: [guarantees, supports, completion_support]
+    relationship: [guarantees, supports, completion_support]
   look_in: [04.02.a, 02.02.g]
   evidence:
     best: [guarantee_agreement, jv_agreement]
@@ -101,7 +101,7 @@ checks:
     or revenue, see its own loans fall due through a cross-default, or have its own name or licence damaged?'
   answer: yes_no
   assumption: The company's failure would cost the owner more than supporting it
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_GROUP_001, is: support_from_owner}
@@ -141,7 +141,7 @@ checks:
     next twelve months, cover one year of the company's debt service?
   answer: yes_no
   assumption: The owner has the means to support the company when the company is short
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_GROUP_001, is: support_from_owner}
   - {check: OBS_GROUP_001, is: both}
@@ -162,8 +162,8 @@ checks:
     or a covenant or lock-up in the company''s own loans?'
   answer: yes_no
   assumption: Nothing stands between the company's spare cash and the owner
-  disproved_by: 'yes'
-  tested_by: [OBS_GROUP_013]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_GROUP_013]
   due_by: concept
   when:
   - {check: OBS_GROUP_001, is: cash_from_owned}
@@ -186,8 +186,8 @@ checks:
     and assets before anything reaches the owner?
   answer: yes_no
   assumption: No lender of the company stands between the company's cash and the owner
-  disproved_by: 'yes'
-  tested_by: [OBS_GROUP_013]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_GROUP_013]
   why: A lender to the owner is paid from what is left after the company's own lenders. If the company fails, they take
     its assets first.
   due_by: concept
@@ -206,14 +206,14 @@ checks:
     the claim. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's
     debt needs.
   leads_to:
-  - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: 'The company''s lenders are paid before the owner, and so before
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: 'The company''s lenders are paid before the owner, and so before
       a lender to the owner'}
 - id: OBS_GROUP_008
   question: In the last five years, did the owner take cash out of the company (dividends, loans to itself, fees, or purchases
     at prices above the market) in a year in which the company made a loss, breached a covenant or paid its creditors late?
   answer: yes_no
   assumption: The owner leaves cash in the company when the company is weak
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: An owner that drew cash from a weak company has shown whose interest comes first. For a lender to the company it
     is cash gone. For a lender to the owner it is the source of repayment being run down.
   when:
@@ -232,14 +232,14 @@ checks:
     the board minutes, and the reason names the years examined. Where the company had no such year, the answer is no and
     the reason says so.
   leads_to:
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: 'Cash taken out by the owner is a dealing with a related party,
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: 'Cash taken out by the owner is a dealing with a related party,
       and there may be more'}
 - id: OBS_GROUP_009
   question: Is the company's cash swept into, or mixed with, the cash of the owner or the group (a cash pool, a common treasury,
     shared bank accounts), so that its balance is a claim on the group and not money in its own account?
   answer: yes_no
   assumption: The company's cash is in its own accounts and under its own control
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_GROUP_001, is: support_from_owner}
   - {check: OBS_GROUP_001, is: cash_from_owned}
@@ -261,8 +261,8 @@ checks:
     dividends, fees or loans from the company?
   answer: yes_no
   assumption: The owner does not need the company's cash to service its own debt
-  disproved_by: 'yes'
-  tested_by: [OBS_GROUP_013]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_GROUP_013]
   why: An owner that needs the company's cash to pay its own lenders takes it out whatever state the company is in. That
     is how a sound company is weakened from above.
   look_in: [03.01.a, 04.03.a, 02.03.a]
@@ -284,7 +284,7 @@ checks:
     the owner's own debt in the same months, counting only what the company may pay up to the owner?
   answer: yes_no
   assumption: After its own lenders are paid, the company has enough cash that it may pay up for what the owner's debt needs
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: OBS_GROUP_006, OBS_GROUP_007 and OBS_GROUP_010 show only that something limits what the company may pay up, that
     the company's lenders come first and that the owner needs the company's cash. The test is whether the company can pay
     both in a weak year without running down the cash that its own lenders rely on. The weakest of three years is a default,
@@ -340,9 +340,9 @@ checks:
   question: Do the lender's loan terms bind the company itself to limits on dividends, on loans and guarantees to the owner
     and the group, and on taking part in a cash pool?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The loan terms limit what the owner can take out of the company
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_GROUP_008, against: true}
   - {check: OBS_GROUP_009, against: true}
@@ -359,22 +359,22 @@ checks:
     leaves a cash pool, answer OBS_GROUP_009 again on that date. Keep the earlier answers. For a lender to the owner the
     limits do not help, as they hold back the cash it relies on.
   leads_to:
-  - {indicator: CAS_COVENANT_DESIGN_001, is: false, reason: Limits on dividends and on loans to the group belong in the
+  - {assessment_topic_id: CAS_COVENANT_DESIGN_001, is: false, reason: Limits on dividends and on loans to the group belong in the
       covenants}
 - id: OBS_GROUP_MIT_002
   question: 'Does the lender hold a direct claim on the company: a guarantee from it, security over its assets, or the company
     as a co-borrower?'
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The lender can claim against the company itself, beside the company's own lenders
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_GROUP_006, against: true}
   - {check: OBS_GROUP_007, against: true}
   - {check: OBS_GROUP_013, against: true}
   calls_for:
   - is: true
-    link: [guarantees, secures, borrows]
+    relationship: [guarantees, secures, borrows]
   look_in: [04.02.a, 04.02.b, 04.01.a]
   evidence:
     best: [guarantee_agreement, security_agreement, facility_agreement]

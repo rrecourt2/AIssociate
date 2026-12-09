@@ -12,12 +12,12 @@ The lender relies on a contract that the business cannot do without giving the p
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The contract gives the party that the lender counts on what the projections assume, and it stays in force until the loan is repaid.
-- **Pillar:** Links. **Asked of:** contract. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 3 questions, 5 tests, 1 mitigant. With a condition of their own: 8 of 9.
+- **Testable statement:** The contract gives the party that the lender counts on what the projections assume, and it stays in force until the loan is repaid.
+- **Assessment area:** Relationships. **Asked of:** contract. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 3 questions, 5 tests, 1 mitigation check. With a condition of their own: 8 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_CONT_001 | question | yes/no |  | Would the party be unable to service the loan if this contract ended or was not performed? |
 | OBS_CONT_002 | question | text | OBS_CONT_001 is yes | What does the contract give the party and what does it ask of it: who the parties are, the term, the volume, ... |
@@ -27,7 +27,7 @@ The lender relies on a contract that the business cannot do without giving the p
 | OBS_CONT_006 | test | yes/no | OBS_CONT_001 is yes | Can the other side end the contract without a breach by the party, or change the price or the volume without ... |
 | OBS_CONT_003 | test | yes/no | OBS_CONT_001 is yes | Can the other side end or change the contract if the ownership of the party changes, or if the lender ... |
 | OBS_CONT_007 | test | yes/no | OBS_CONT_001 is yes | Does the contract name a governing law, and a court or arbitral tribunal, whose decision could be enforced ... |
-| OBS_CONT_MIT_001 | mitigant | yes/no | OBS_CONT_003 goes against its assumption | Can the lender keep the contract alive when it enforces: are the party's rights under the contract assigned ... |
+| OBS_CONT_MIT_001 | mitigation check | yes/no | OBS_CONT_003 goes against its assumption | Can the lender keep the contract alive when it enforces: are the party's rights under the contract assigned ... |
 <!-- build:end -->
 
 ## What we know

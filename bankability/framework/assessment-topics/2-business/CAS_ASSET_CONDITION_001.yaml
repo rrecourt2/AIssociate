@@ -1,8 +1,8 @@
 id: CAS_ASSET_CONDITION_001
 title: Operating assets
-pillar: business
-claim: The asset can do its work until the loan is repaid without spending that the projections do not show.
-type: robustness
+assessment_area: business
+testable_statement: The asset can do its work until the loan is repaid without spending that the projections do not show.
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [asset]
@@ -13,7 +13,7 @@ matters_more_when:
     the rent and the value'}
 - {check: OBS_SECTOR_002, is: infrastructure, reason: An infrastructure asset has to stay available to earn its payments
     and to keep its concession}
-look_again_when:
+review_when:
 - {new_source: technical_feasibility, reason: 'An engineer''s report can change the view of the condition, the remaining
     life and the spending needed'}
 - {new_source: valuation_report, reason: A valuer who has inspected the asset reports on its condition and its remaining
@@ -28,7 +28,7 @@ checks:
   due_by: screening
   calls_for:
   - answered: true
-    link: [owns]
+    relationship: [owns]
   look_in: [04.02.b, 06.05.a, 05.02.a]
   evidence:
     best: [security_agreement, lease_agreement, valuation_report]
@@ -58,7 +58,7 @@ checks:
   options: [new, good, fair, poor, end_of_life]
   assumption: The asset is in working condition and needs no major repair or replacement now
   flag_when: is poor or end_of_life
-  tested_by: [OBS_ASSET_MIT_001]
+  follow_up_test_ids: [OBS_ASSET_MIT_001]
   why: An asset in poor condition or at the end of its life needs repair or replacement that takes cash from debt service,
     and it can stop without warning.
   due_by: concept
@@ -81,7 +81,7 @@ checks:
     on its condition in the last three years?
   answer: yes_no
   assumption: Someone independent of the party has inspected the asset and reported on its condition
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_ASSET_007, is: true}
   look_in: [05.01.a, 05.02.a]
@@ -98,7 +98,7 @@ checks:
   question: Is there a written maintenance plan for the asset, with a budget that is carried into the projections?
   answer: yes_no
   assumption: Maintenance of the asset is planned, and its cost is in the projections
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_ASSET_007, is: true}
   look_in: [05.01.a, 06.03.a, 03.02.a]
@@ -115,8 +115,8 @@ checks:
   question: Has maintenance that was due on the asset been put off, so that a backlog has built up?
   answer: yes_no
   assumption: The maintenance that was due on the asset has been done
-  disproved_by: 'yes'
-  tested_by: [OBS_ASSET_MIT_001]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_ASSET_MIT_001]
   when:
   - {check: OBS_ASSET_007, is: true}
   look_in: [05.01.a, 05.02.a]
@@ -132,8 +132,8 @@ checks:
   question: Is the remaining useful life of the asset shorter than the time until the final repayment of the proposed loan?
   answer: yes_no
   assumption: The asset will last until the loan is repaid
-  disproved_by: 'yes'
-  tested_by: [OBS_ASSET_MIT_001]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_ASSET_MIT_001]
   when:
   - {check: OBS_ASSET_007, is: true}
   look_in: [05.01.a, 05.02.a]
@@ -151,7 +151,7 @@ checks:
     funding named?
   answer: yes_no
   assumption: The spending that the asset needs is in the projections and is funded
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Poor condition, a backlog or a life shorter than the loan each call for spending. The claim holds only where the
     projections carry that spending, so a no is spending the projections do not show.
   when:

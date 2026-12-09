@@ -12,20 +12,20 @@ The lender relies on the firm that builds or runs the project to have done such 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The builder or operator has done this kind of work well before, is bound by contract to do it here, and can be made to pay or be replaced if it fails.
-- **Pillar:** Links. **Asked of:** builds, operates. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 6 tests, 1 signal, 1 mitigant. With a condition of their own: 2 of 8.
+- **Testable statement:** The builder or operator has done this kind of work well before, is bound by contract to do it here, and can be made to pay or be replaced if it fails.
+- **Assessment area:** Relationships. **Asked of:** builds, operates. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 6 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 2 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_BUILDOP_001 | test | yes/no |  | In the last five years, has the builder or operator delivered work of the same technology and of about the ... |
 | OBS_BUILDOP_002 | test | yes/no |  | Is the net worth of the builder or operator, in its latest audited accounts, at least three times the most it ... |
 | OBS_BUILDOP_003 | test | yes/no |  | Does the builder take on the whole of the works for a fixed price and a fixed completion date, as the one ... |
 | OBS_BUILDOP_004 | test | yes/no |  | Does the operator's contract run at least until the final maturity of the loan, with no right for the ... |
 | OBS_BUILDOP_005 | test | yes/no |  | If the builder or operator fails to perform, do the contract and a direct agreement with the lender allow it ... |
-| OBS_BUILDOP_006 | signal | yes/no |  | Is the builder or operator owned or controlled by the sponsor, the borrower or their owners? |
-| OBS_BUILDOP_007 | mitigant | yes/no | OBS_BUILDOP_001 or OBS_BUILDOP_002 goes against its assumption | Is the performance of the builder or operator backed by security that can be called without its consent (a ... |
+| OBS_BUILDOP_006 | risk signal | yes/no |  | Is the builder or operator owned or controlled by the sponsor, the borrower or their owners? |
+| OBS_BUILDOP_007 | mitigation check | yes/no | OBS_BUILDOP_001 or OBS_BUILDOP_002 goes against its assumption | Is the performance of the builder or operator backed by security that can be called without its consent (a ... |
 | OBS_BUILDOP_008 | test | yes/no | OBS_BUILDOP_006 goes against its assumption | Are the rights under the contract, and under its bonds and guarantees, assigned to the lender, so that the ... |
 <!-- build:end -->
 

@@ -1,9 +1,9 @@
 id: CAS_TAX_STRUCTURE_001
 title: Tax
-pillar: cash_flow
-claim: The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken
+assessment_area: cash_flow
+testable_statement: The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken
   away before the loan is repaid.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -14,7 +14,7 @@ matters_more_when:
     the tax authorities'' attention'}
 - {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: Projected cash flow may count on a tax holiday or a reduced rate
     that does not last}
-look_again_when:
+review_when:
 - {new_source: tax_clearance, reason: A clearance certificate is good for a short time only}
 - {new_source: regulatory_document, reason: A notice or an assessment from the tax authority changes what is owed}
 - {new_source: audited_annual_report, reason: New accounts show new tax provisions and contingent liabilities}
@@ -26,7 +26,7 @@ checks:
     tax, and payroll taxes?'
   answer: yes_no
   assumption: The party has filed its tax returns when due
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [02.06.c, 03.01.d]
   evidence:
@@ -42,7 +42,7 @@ checks:
     tax authority?
   answer: yes_no
   assumption: The party has paid its taxes when due
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: Unpaid tax is borrowing from the state without its consent. A business that falls behind on tax is usually short
     of cash, and the tax authority can often collect faster than a lender.
   due_by: screening
@@ -56,7 +56,7 @@ checks:
   note: Look for tax payable in the balance sheet that grows from year to year, and for penalties and interest on tax in
     the income statement. Whether the tax authority ranks ahead of the lender is a question for counsel in the country concerned.
   leads_to:
-  - {indicator: CAS_LIQUIDITY_001, is: true, reason: Tax arrears are a sign that cash is short}
+  - {assessment_topic_id: CAS_LIQUIDITY_001, is: true, reason: Tax arrears are a sign that cash is short}
 - id: OBS_TAX_005
   question: In the last three years, has the tax authority raised an additional assessment against the party, or is a tax
     dispute open now, for an amount (with penalties and interest) above about a tenth of the party's yearly profit before
@@ -64,8 +64,8 @@ checks:
   answer: yes_no
   assumption: The tax authority claims no amount from the party, beyond what the party declared, that would take more than
     about a tenth of a year's profit
-  disproved_by: 'yes'
-  tested_by: [OBS_TAX_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_TAX_007]
   look_in: [07.01.a, 03.01.a]
   evidence:
     best: [regulatory_document, audited_annual_report, legal_opinion]
@@ -80,14 +80,14 @@ checks:
     authority claims is paid or provided for. The notes on contingent liabilities in the audited accounts list open tax
     claims. If a search of court or tax registers finds nothing, record what was searched, where and when.
   leads_to:
-  - {indicator: CAS_LITIGATION_001, is: true, reason: An open tax dispute is a claim against the party like any other}
+  - {assessment_topic_id: CAS_LITIGATION_001, is: true, reason: An open tax dispute is a claim against the party like any other}
 - id: OBS_TAX_008
   question: Does the party save more than about a tenth of a year's profit through a tax holiday, an exemption or a reduced
     rate that ends before this loan is repaid, or that depends on conditions the party is not meeting now (a level of investment,
     jobs or exports)?
   answer: yes_no
   assumption: The tax savings that matter to the party's cash flow last as long as the loan
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: When a tax holiday ends, tax takes a share of the cash flow that the loan was sized on. A regime that is granted
     on conditions is lost when the conditions are not kept.
   look_in: [02.06.c, 07.01.a, 03.02.b]
@@ -103,7 +103,7 @@ checks:
     charge the full rate from the day the regime ends. Where the party does not meet the conditions now, the answer is yes
     whatever the tenor of the loan turns out to be: record it now.'
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: true, reason: The projections have to charge tax in full from the day the regime
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: true, reason: The projections have to charge tax in full from the day the regime
       ends}
 - id: OBS_TAX_003
   question: 'Does tax arise across a border in the party''s dealings: tax withheld on interest, dividends or fees, prices
@@ -121,16 +121,16 @@ checks:
   note: Where interest on this loan will be paid across a border, find out whether tax is withheld on it, at what rate,
     and whether the loan terms make the party pay it on top.
   leads_to:
-  - {indicator: CAS_TERM_SHEET_001, is: true, reason: Who bears tax withheld on interest paid to the lender is a term of
+  - {assessment_topic_id: CAS_TERM_SHEET_001, is: true, reason: Who bears tax withheld on interest paid to the lender is a term of
       the loan}
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: Prices and loans between the party and related parties abroad are
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: Prices and loans between the party and related parties abroad are
       tested there}
 - id: OBS_TAX_007
   question: Is the full amount that the tax authority claims, with penalties and interest, either paid or provided for in
     the latest audited accounts?
   answer: yes_no
   assumption: What the tax authority claims is already paid or counted in the accounts
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: An assessment that is paid or provided for is already in the figures the loan is sized on. One that is not is a debt
     that the analysis does not see.
   when:

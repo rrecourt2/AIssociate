@@ -12,12 +12,12 @@ The lender relies on the business being what it is described as, because the des
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The business earns its revenue and its profit from the activity it is described as, and not mainly from something else.
-- **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Type:** necessary condition, observed.
+- **Testable statement:** The business earns its revenue and its profit from the activity it is described as, and not mainly from something else.
+- **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
+- **Statement type:** necessary condition, observed.
 - **Checks:** 8 questions, 2 tests. With a condition of their own: 3 of 10.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_SECTOR_001 | question | choice |  | What kind of credit is this: a company repaid from its business as a whole, a project or single asset repaid ... |
 | OBS_SECTOR_002 | question | choice |  | Which sector is the business in? |

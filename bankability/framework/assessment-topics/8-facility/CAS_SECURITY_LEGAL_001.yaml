@@ -1,8 +1,8 @@
 id: CAS_SECURITY_LEGAL_001
 title: Security in law
-pillar: facility
-claim: The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.
-type: necessary
+assessment_area: facility
+testable_statement: The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [facility]
@@ -19,7 +19,7 @@ matters_more_when:
     holds in law}
 - {check: OBS_COLLATERAL_001, is: enterprise, reason: 'Security over a whole business is made of several kinds of charge,
     and each must hold'}
-look_again_when:
+review_when:
 - {new_source: legal_opinion, reason: A new or final opinion can add a qualification}
 - {new_source: security_agreement, reason: A new draft can change what is created and under which law}
 checks:
@@ -28,7 +28,7 @@ checks:
     lender or its security agent?
   answer: yes_no
   assumption: Each kind of security in the package can be validly created in favour of the lender
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [08.01.a, 04.02.b]
   evidence:
@@ -47,7 +47,7 @@ checks:
     of this kind through to a sale and received the proceeds?
   answer: yes_no
   assumption: Lenders have in practice enforced this kind of security in the country where the assets are, and been paid
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [08.01.a, 10.03.a]
   evidence:
@@ -64,8 +64,8 @@ checks:
     (unpaid taxes or wages) or a court attachment that would rank ahead of the package?
   answer: yes_no
   assumption: No earlier charge, lien or attachment over the giver's assets as a whole ranks ahead of the package
-  disproved_by: 'yes'
-  tested_by: [OBS_SECLG_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_SECLG_007]
   look_in: [02.01.c, 08.01.a, 03.01.a]
   evidence:
     best: [registry_extract, legal_opinion, tax_clearance]
@@ -84,7 +84,7 @@ checks:
     leave the lender free to enforce the security?
   answer: yes_no
   assumption: What ranks ahead of the package will be discharged before the first drawing, or cannot stop enforcement
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: An earlier general charge, lien or attachment goes against the claim only if it stays and can stop the lender from
     enforcing. Many are paid off from the loan when it is first drawn. What one that stays takes from the proceeds is a
     matter of value, deducted under OBS_SECPKG_006. This test settles whether the one found stops enforcement.
@@ -110,7 +110,7 @@ checks:
     against a liquidator?
   answer: yes_no
   assumption: The security can be registered, and then holds against other creditors and in an insolvency
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [08.01.a, 07.01.a]
   evidence:
     best: [legal_opinion, regulatory_document]
@@ -129,8 +129,8 @@ checks:
     from enforcing or from taking the proceeds out of the country?
   answer: yes_no
   assumption: On default the lender can enforce the security and take the proceeds, with no claim put ahead of it by law
-  disproved_by: 'yes'
-  tested_by: [OBS_SECLG_008]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_SECLG_008]
   look_in: [08.01.a]
   evidence:
     best: [legal_opinion]
@@ -141,14 +141,14 @@ checks:
     CAS_SECURITY_ASSET_001. A yes does not by itself go against the claim. Claims put ahead by law reduce what the lender
     receives but do not stop it from enforcing. OBS_SECLG_008 then asks whether the obstacle found stops enforcement.
   leads_to:
-  - {indicator: CAS_COUNTRY_RISK_001, is: true, reason: 'Where the obstacle is a limit on taking money out of the country,
+  - {assessment_topic_id: CAS_COUNTRY_RISK_001, is: true, reason: 'Where the obstacle is a limit on taking money out of the country,
       it is a transfer risk and is examined there'}
 - id: OBS_SECLG_008
   question: Does the obstacle found under OBS_SECLG_004 suspend the lender's enforcement with no fixed end, or stop a foreign
     lender from enforcing or from taking the proceeds out of the country?
   answer: yes_no
   assumption: Nothing in the law stops the lender from enforcing and taking the proceeds, or suspends it without end
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: Wages, taxes and the costs of an insolvency ranked ahead reduce what the lender receives. A suspension without end
     or a bar on a foreign lender means the security cannot be enforced at all.
   when:
@@ -168,7 +168,7 @@ checks:
     creditors and can be enforced, and which leaves out none of the assets the lender counts on?
   answer: yes_no
   assumption: A signed legal opinion confirms the whole security package
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: legal
   look_in: [08.01.a, 08.01.b]
   evidence:
@@ -182,9 +182,9 @@ checks:
   question: Does the lender hold security that can be enforced outside the country and under another law (a pledge over
     shares in a holding company abroad, or over accounts abroad into which the revenue is paid)?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Part of the security can be enforced outside the country, under another law
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SECLG_001, against: true}
   - {check: OBS_SECLG_003, against: true}

@@ -1,4 +1,4 @@
-link_types:
+relationship_types:
 - id: borrows
   title: Borrows under
   description: The party borrows under the facility.

@@ -1,9 +1,9 @@
 id: CAS_FI_LIQUIDITY_001
 title: 'Bank: funding and liquidity'
-pillar: liquidity
-claim: The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling
+assessment_area: liquidity
+testable_statement: The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling
   assets at a loss.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -14,7 +14,7 @@ matters_more_when:
     bank fails on the day it cannot pay them'}
 - {check: OBS_INVESTOR_ROLE_001, is: senior_unsecured, reason: An unsecured lender is repaid from the same liquid assets
     that depositors draw on}
-look_again_when:
+review_when:
 - {new_source: regulatory_document, reason: A new prudential return shows the liquidity ratios and the open currency position
     at a new date}
 - {new_source: audited_annual_report, reason: The maturity table and the funding notes show who funds the institution and
@@ -45,7 +45,7 @@ checks:
     coverage ratio and the reserve requirement) at every reporting date of the last twelve months?
   answer: yes_no
   assumption: The institution has kept its liquidity above the regulatory minimum throughout the year
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [07.01.a, 03.01.a, 03.01.b]
   evidence:
@@ -63,8 +63,8 @@ checks:
   question: Do the twenty largest depositors hold more than about a quarter of the institution's deposits?
   answer: yes_no
   assumption: No small group of depositors could drain the institution by leaving
-  disproved_by: 'yes'
-  tested_by: [OBS_FIL_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FIL_011]
   look_in: [07.01.a, 03.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, audited_annual_report]
@@ -82,8 +82,8 @@ checks:
     and its equity taken together?
   answer: yes_no
   assumption: The loans are funded by money that stays, namely deposits, long-term funding and equity
-  disproved_by: 'yes'
-  tested_by: [OBS_FIL_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FIL_011]
   why: Loans cannot be called in when funding leaves. Where loans exceed the funding that stays, the difference is financed
     by money that must be renewed within a year, and the institution depends on its lenders being willing every time.
   look_in: [03.01.a, 07.01.a, 03.01.b]
@@ -100,8 +100,8 @@ checks:
     bonds and money-market borrowing, at home and abroad) exceed the institution's unpledged liquid assets?
   answer: yes_no
   assumption: The institution could repay the wholesale funding that falls due within a year even if none of it were renewed
-  disproved_by: 'yes'
-  tested_by: [OBS_FIL_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FIL_011]
   why: Wholesale lenders are few, well informed and quick. They do not renew when there is doubt, and funding from abroad
     can stop for reasons that have nothing to do with the institution, such as a downgrade of the country or a shortage
     of foreign currency.
@@ -123,7 +123,7 @@ checks:
     due on its performing loans cover what falls due at one, three and twelve months, in each currency it owes?
   answer: yes_no
   assumption: The institution can pay what falls due within a year, in each currency it owes, if its funding leaves as assumed
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Each signal shows one way that funding can leave. Only setting what comes in against what must be paid, over time
     and by currency, shows whether the institution can pay without selling assets at a loss. The run-off is a guide, and
     an institution can set its own.
@@ -189,7 +189,7 @@ checks:
     the balance sheet, above the limit its regulator sets or, where there is none, above about a fifth of its capital?
   answer: yes_no
   assumption: A move in the exchange rate would cost the institution only a small part of its capital
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: An open position turns a move in the exchange rate straight into a gain or a loss. A position that is closed in the
     accounts can still be open in fact, where loans in foreign currency went to borrowers who earn local currency. They
     stop paying when the local currency falls.
@@ -209,7 +209,7 @@ checks:
     a loan agreement, or asked a lender for a waiver or an extension?
   answer: yes_no
   assumption: The institution has paid and performed as agreed under its own borrowings
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   look_in: [03.01.a, 04.03.a, 10.03.a]
   evidence:
@@ -225,9 +225,9 @@ checks:
   question: Is the institution admitted to a standing lending facility of its central bank, and does it hold unpledged assets
     today that the central bank accepts as collateral?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The central bank would lend to the institution against assets it holds today
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_FIL_006, against: true}
   - {check: OBS_FIL_002, against: true}
@@ -249,9 +249,9 @@ checks:
 - id: OBS_FIL_010
   question: Have the lenders concerned confirmed in writing that the breach is cured or waived?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The lenders concerned have confirmed that the breach is cured or waived
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_FIL_009, against: true}
   look_in: [10.02.a, 04.03.a]

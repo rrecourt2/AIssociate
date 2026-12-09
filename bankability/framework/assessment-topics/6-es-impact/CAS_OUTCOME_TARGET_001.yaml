@@ -1,15 +1,15 @@
 id: CAS_OUTCOME_TARGET_001
 title: Development outcomes reached
-pillar: es_impact
-claim: Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as
+assessment_area: es_impact
+testable_statement: Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as
   its baseline.
-type: outcome
+statement_type: outcome_target
 basis: observed
 due_by: monitoring
 applies_to: [deal]
 applies_when:
 - {check: OBS_ESG_MANDATE_001, is: dfi_impact}
-look_again_when:
+review_when:
 - {new_source: facility_agreement, reason: 'An amendment can change the outcomes agreed, their targets or their dates'}
 checks:
 - id: OBS_OUTCOME_001
@@ -17,7 +17,7 @@ checks:
     outcome agreed for the loan reached its target?
   answer: yes_no
   assumption: Every outcome agreed for the loan reached its target by its date, measured as its baseline was
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: This is the outcome the lender set out to reach with the loan. A target is met or missed only when the result is
     measured as the baseline was, so that the change shows what happened and not a change of method.
   when:
@@ -62,10 +62,10 @@ checks:
   question: For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the
     actions, the party responsible for each and a new date by which the target is to be reached?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A corrective plan agreed with the lender sets, for each outcome missed, the actions, who is responsible and
     a new date
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A missed target is a finding. A plan with a new date is what lets the lender expect the outcome later and test it
     again then.
   when:

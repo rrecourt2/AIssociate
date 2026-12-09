@@ -6,7 +6,7 @@ import re
 import sys
 import unicodedata
 
-from . import __version__, assess, files, pages, standard, store
+from . import __version__, assess, files, framework, pages, store
 from .files import Refused
 
 TEXT = re.compile(r"\.(md|txt|html?)$", re.I)  # an original that is a text itself
@@ -30,7 +30,7 @@ def load(deal):
     if memory is None:
         raise Refused(f"{deal} holds no deal. The deal folder comes right after the command, as in: show <folder> facts. "
                       "To start a deal there: start <folder> --name <name>")
-    return memory, standard.effective(deal)
+    return memory, framework.effective(deal)
 
 
 def given(path):
@@ -41,17 +41,17 @@ def given(path):
 def start(args):
     if any(files.read(args.deal, path) is not None for path in (files.MEMORY, files.OLD_MEMORY)):
         raise Refused(f"{args.deal} already holds a deal")
-    std = files.packaged_standard()
-    if args.stage not in [stage["id"] for stage in std["stages"]]:
+    fw = files.packaged_framework()
+    if args.stage not in [stage["id"] for stage in fw["stages"]]:
         raise Refused(f"unknown stage {args.stage!r}")
     for name in files.INTERNAL_FOLDERS:  # the client folder comes with its manifest. The data room is an index, not folders
         files.make_folder(args.deal, f"Internal/{name}")
-    files.write_json(args.deal, files.BASE, std)
+    files.write_json(args.deal, files.BASE, fw)
     if args.institution:
         files.write_json(args.deal, files.INSTITUTION, files.read_input(args.institution))
     files.write_json(args.deal, files.MANIFEST, {"documents": []})
-    files.write_json(args.deal, files.MEMORY, store.new(args.name, args.stage, std["version"]))
-    print(f"Started {args.name} at stage {args.stage}, with standard {std['version']}.")
+    files.write_json(args.deal, files.MEMORY, store.new(args.name, args.stage, fw["version"]))
+    print(f"Started {args.name} at stage {args.stage}, with standard {fw['version']}.")
 
 
 def group(title, lines, limit):
@@ -62,10 +62,10 @@ def group(title, lines, limit):
         print(f"- and {len(lines) - limit} more: use --all")
 
 
-def structure(memory, std, scope=None):
+def structure(memory, fw, scope=None):
     """The subjects with their roles, and the links. With a scope: only the subject or link looked at, and what touches it."""
-    held = assess.roles(memory, std)
-    shown_as = {kind["id"]: f", {kind['shown_as']}" for kind in std["subject_kinds"] if "shown_as" in kind}
+    held = assess.roles(memory, fw)
+    shown_as = {kind["id"]: f", {kind['shown_as']}" for kind in fw["entity_kinds"] if "shown_as" in kind}
     print("\n## Structure")
     ended = [rid for table in ("subjects", "links") for rid, entry in memory[table].items() if entry.get("state") == "ended"]
     for sid, subject in store.live(memory).items():
@@ -75,52 +75,52 @@ def structure(memory, std, scope=None):
                   + "".join(f", {role}" for role in sorted(held.get(sid, ()))))
     for lid, link in memory["links"].items():
         if (scope is None or lid in scope) and lid not in ended:
-            towards = " or ".join(standard.find(std, "link:" + link["type"]).get("counts_for", []))
+            towards = " or ".join(framework.find(fw, "relationship:" + link["type"]).get("counts_for", []))
             why = "one of its ends has ended" if {link["from"], link["to"]} & set(ended) else f"it does not point at a {towards}"
             print(f"- {lid} {pages.name_of(lid, memory)} ({link['state']}"
-                  + ("" if assess.counts(link, memory, std) else f"; it gives no role and no checks, because {why}") + ")")
+                  + ("" if assess.counts(link, memory, fw) else f"; it gives no role and no checks, because {why}") + ")")
     past = [rid for rid in ended if scope is None or rid in scope]
     if past:
         print(f"- Ended, and kept in the record: {', '.join(past)}")
 
 
-def marked_lines(rows, memory, std):
+def marked_lines(rows, memory, fw):
     """One line for each check marked as what matters for this deal: its reason, and for whom it is open, answered or in
     another state. Its question is in the list of checks below, and in show <ID>."""
     found = {}
     for row in sorted(rows, key=lambda row: pages.ORDER.index(row["state"])):
-        if std["checks"][row["check"]].get("matters"):
+        if fw["checks"][row["check"]].get("matters"):
             found.setdefault(row["check"], {}).setdefault(row["state"], []).append(  # a link by its ID, to keep the line short
                 row["for"] if row["for"] in memory["links"] else pages.name_of(row["for"], memory))
     lines = []
     for cid, states in found.items():
         whom = "; ".join(f"{state} for {', '.join(names[:3])}" + f" and {len(names) - 3} more" * (len(names) > 3)
                          for state, names in states.items())
-        lines.append(f"{cid}: {std['checks'][cid]['matters']} {whom[0].upper()}{whom[1:]}.")
+        lines.append(f"{cid}: {fw['checks'][cid]['matters']} {whom[0].upper()}{whom[1:]}.")
     return lines
 
 
 def status(args):
-    memory, std = load(args.deal)
-    rows, scope = assess.assess(memory, std), None
-    part = {pillar["id"]: pillar["title"] for pillar in std["pillars"]}.get(args.about)
+    memory, fw = load(args.deal)
+    rows, scope = assess.assess(memory, fw), None
+    part = {pillar["id"]: pillar["title"] for pillar in fw["assessment_areas"]}.get(args.about)
     if part:  # only the checks of one pillar, and whom they are asked of
-        rows = [row for row in rows if std["by_id"][row["indicator"]]["pillar"] == args.about]
+        rows = [row for row in rows if fw["by_id"][row["indicator"]]["assessment_area"] == args.about]
         scope = {row["for"] for row in rows}
     elif args.about:  # only what concerns one subject or link, and for a subject the links that touch it
         if args.about != store.DEAL and store.table_of(memory, args.about) not in ("subjects", "links"):
             raise Refused(f"--for takes the ID of a subject or a link, {store.DEAL} or a pillar "
-                          f"({', '.join(pillar['id'] for pillar in std['pillars'])}), and {args.about!r} is none of them")
+                          f"({', '.join(pillar['id'] for pillar in fw['assessment_areas'])}), and {args.about!r} is none of them")
         scope = {args.about} | {lid for lid, link in memory["links"].items() if args.about in (link["from"], link["to"])}
         rows = [row for row in rows if row["for"] in scope]
     listed = files.read_json(args.deal, files.MANIFEST, {"documents": []})["documents"]
-    todo = assess.next_list(memory, std, rows, in_folder={doc["slot"] for doc in listed}, scope=scope)
-    found = assess.claims(rows, memory, std)
+    todo = assess.next_list(memory, fw, rows, in_folder={doc["slot"] for doc in listed}, scope=scope)
+    found = assess.claims(rows, memory, fw)
     if args.json:
         print(json.dumps({"deal": memory["deal"], "revision": store.revision(memory), "checks": rows,
                           "claims": found, "next": todo}, indent=1, ensure_ascii=False))
         return
-    deal, titles = memory["deal"], std["stage_titles"]
+    deal, titles = memory["deal"], fw["stage_titles"]
     print(f"# {deal['name']}: stage {titles[deal['stage']]}, revision {store.revision(memory)}, standard {deal['standard']}")
     if scope is None:
         print("\nThe record holds: " + ", ".join(f"{table} {len(memory[table])}" for table in store.TABLES) + ".")
@@ -136,7 +136,7 @@ def status(args):
             print(f"Facts that no page cites: {loose}. List them with: show <deal> uncited")
     if scope:
         print(f"\nOnly what concerns {part or pages.name_of(args.about, memory)} ({args.about}).")
-    structure(memory, std, None if args.about == store.DEAL else scope)
+    structure(memory, fw, None if args.about == store.DEAL else scope)
     entries = memory["log"][-5:] if args.since is None else [entry for entry in memory["log"] if entry["n"] > args.since]
     if scope is None or args.since is not None:
         print("\n## What changed")
@@ -145,36 +145,36 @@ def status(args):
             print(f"- {entry['n']}. {entry['at'][:10]} {entry['by']}: {entry['note']} ({touched} record{'s' * (touched != 1)})")
     print("\n## Next\n\nChecks: " + (", ".join(f"{count} {state}" for state, count in assess.tally(rows).items())
                                     or "none apply yet") + ".")
-    due = pages.by_stage(rows, std)
+    due = pages.by_stage(rows, fw)
     if due:
         print(f"Open, by the stage each is ideally answered by: {due}.")
     waits = [row for row in rows if row["state"] == "waiting"]
     if waits:  # a check that waits needs no work now
-        others = [row["for"] for row in waits if not std["checks"][row["check"]].get("mitigant")]
+        others = [row["for"] for row in waits if not fw["checks"][row["check"]].get("is_mitigation_check")]
         seats = sum(sid in memory["subjects"] and not memory["subjects"][sid].get("name") for sid in others)
         mitigants = len(waits) - len(others)
         parts = [(mitigants, f"mitigant{'s' * (mitigants != 1)}, asked only if a signal or a test goes against its assumption"),
                  (seats, "for a party that is not yet named"), (len(others) - seats, "for an earlier answer")]
         print("Waiting: " + "; ".join(f"{count} {why}" for count, why in parts if count) + ".")
     print("\n## Where the claims stand\n")
-    for pillar in std["pillars"]:
-        counts = assess.view(found, std)[pillar["id"]]
+    for pillar in fw["assessment_areas"]:
+        counts = assess.view(found, fw)[pillar["id"]]
         if scope is None or any(counts):
             print(f"- {pillar['title']}: " + (", ".join(f"{count} {name}" for name, count in zip(assess.VERDICTS, counts)
                                                         if count) or "no claim applies yet"))
-    urgent = [line[2:] for line in pages.claim_lines(found, memory, std) if not line.startswith("- **Claims:**")]
+    urgent = [line[2:] for line in pages.claim_lines(found, memory, fw) if not line.startswith("- **Claims:**")]
     lines = {}  # one line for a check that stands the same for several subjects
     for row in todo["checks"]:
         waits = f"; {row['unlocks']} check{'s wait' if row['unlocks'] > 1 else ' waits'} on it" if row["unlocks"] else ""
         rest = f"ideally by {titles[row['due_by']]}; {pages.shown_state(row)}{waits}"
         rest += f"; missing: {row.get('missing')}" * ("missing" in row)
         lines.setdefault((row["check"], rest), []).append(pages.name_of(row["for"], memory))
-    lines = [f"{std['checks'][cid]['question']} ({'; '.join(names)}; {rest}) [{cid}: {standard.takes(std['checks'][cid])}]"
+    lines = [f"{fw['checks'][cid]['question']} ({'; '.join(names)}; {rest}) [{cid}: {framework.takes(fw['checks'][cid])}]"
              for (cid, rest), names in lines.items()]
     limit = None if args.all else 15
     group("Claims that are challenged, contested, under a risk signal or to look at again", urgent, limit)
     group("Structure still open", todo["structure"], limit)
-    group("What matters most", marked_lines(rows, memory, std), limit)
+    group("What matters most", marked_lines(rows, memory, fw), limit)
     group("Checks to answer or strengthen", lines, limit)
     group("Gaps with an agreed action", todo["actions"], limit)
     if scope is None:
@@ -192,12 +192,12 @@ def status(args):
         group("System fields without a value", todo["fields"], limit)
     if todo["stray"]:
         group("Answers and decisions for a check that is not asked or not relevant there", todo["stray"], limit)
-    if std["notes"] and scope is None:
-        group("Notes on the standard", std["notes"], limit)
+    if fw["notes"] and scope is None:
+        group("Notes on the standard", fw["notes"], limit)
 
 
 def add(args):
-    memory, std = load(args.deal)
+    memory, fw = load(args.deal)
     change = given(args.changes)
     if not isinstance(change, dict):
         raise Refused("a set of changes is one JSON object")
@@ -211,10 +211,10 @@ def add(args):
                 source.setdefault("fingerprint", mark)
             else:
                 missing.append(source["where"])
-    before = assess.assess(memory, std)
-    was, wanted = assess.tally(before), assess.called_for(before, memory, std)
+    before = assess.assess(memory, fw)
+    was, wanted = assess.tally(before), assess.called_for(before, memory, fw)
     try:
-        entry, names = store.apply(memory, change, std)
+        entry, names = store.apply(memory, change, fw)
     except (TypeError, KeyError, AttributeError) as error:  # nothing is written before apply returns
         raise Refused(f"Nothing was recorded. A value in this set of changes has the wrong shape: {error!r}")
     if entry is None:
@@ -229,19 +229,19 @@ def add(args):
         print(f"{name} -> {rid}")
     for path in missing:
         print(f"Note: {path} was not found in this copy of the folder, so it has no fingerprint.")
-    rows = assess.assess(memory, std)
+    rows = assess.assess(memory, fw)
     now = assess.tally(rows)
     moved = [f"{now.get(state, 0) - was.get(state, 0):+d} {state}" for state in {**was, **now} if now.get(state) != was.get(state)]
     if moved:
         print(f"Checks: {', '.join(moved)}.")
-    for line in assess.stray(memory, std, rows, [*entry["added"], *entry["changed"]]):
+    for line in assess.stray(memory, fw, rows, [*entry["added"], *entry["changed"]]):
         print(f"Note: {line}. It is recorded all the same.")
     favourable = [{(row["check"], row["for"]): row["value"] for row in found if row["state"] == "answered" and not row.get("against")}
                   for found in (before, rows)]  # what was answered in favour before this set, and what is now
     held = {cid for (cid, who), value in favourable[1].items() if favourable[0].get((cid, who), not value) != value}
-    for cid in [cid for cid in std["checks"] if cid in held and "assumption" in std["checks"][cid] and std["checks"][cid].get("note")]:
-        print(f"Note: {cid} is answered in favour. Hold the answer against what its note asks: {std['checks'][cid]['note']}")
-    for call in assess.called_for(rows, memory, std):
+    for cid in [cid for cid in fw["checks"] if cid in held and "assumption" in fw["checks"][cid] and fw["checks"][cid].get("note")]:
+        print(f"Note: {cid} is answered in favour. Hold the answer against what its note asks: {fw['checks'][cid]['note']}")
+    for call in assess.called_for(rows, memory, fw):
         if call not in wanted:
             print(f"Note: the answer to {call['check']} for {call['for']} calls for {call['wanted']}, and there is none.")
     for line in quote_problems(args.deal, memory, [*entry["added"], *entry["changed"]]):  # before a trial run is made real
@@ -270,32 +270,32 @@ def summary(record):
     return ""
 
 
-def folders(std):
+def folders(fw):
     """Where a document of each data-room slot is filed: the client folder, and the slot its index lists it under."""
-    return {slot["id"]: f"{files.CLIENT}, listed under {slot['id']} {slot['title']}" for slot in standard.slots_of(std)}
+    return {slot["id"]: f"{files.CLIENT}, listed under {slot['id']} {slot['title']}" for slot in framework.slots_of(fw)}
 
 
-def show_kinds(std):
+def show_kinds(fw):
     """The kinds of source with the folder each is filed in, the kinds of subject, and the kinds of link with their roles."""
-    place = folders(std)
+    place = folders(fw)
     print("## Kinds of source, and the folder each is filed in when the client supplied it\n")
-    for kind in std["source_kinds"]:
+    for kind in fw["source_kinds"]:
         print(f"- {kind['id']}: {kind['title']}. Folder: {place.get(kind.get('slot'), 'Internal/sources')}. {kind['description']}")
     print("\n## Kinds of subject, and the letter its IDs start with\n")
-    for kind in std["subject_kinds"]:
+    for kind in fw["entity_kinds"]:
         print(f"- {kind['id']} ({kind['prefix']}): {kind['description']}")
     print("\n## Kinds of link, and the role each gives\n")
-    for link in std["link_types"]:
+    for link in fw["relationship_types"]:
         gives = " and ".join(f"{link['role_' + end]} to its '{end}' end" for end in ("from", "to") if "role_" + end in link)
         only = f" It counts only when it points at a {' or '.join(link['counts_for'])}." if "counts_for" in link else ""
         print(f"- {link['id']}: {link['description']} " + (f"Gives the role {gives}." if gives else "Gives no role.") + only)
 
 
-def show_claims(memory, std, rows):
+def show_claims(memory, fw, rows):
     """Every claim, by pillar, one line each: where it stands and what that rests on."""
-    found = assess.claims(rows, memory, std)
-    for pillar in std["pillars"]:
-        mine = [claim for claim in found if std["by_id"][claim["indicator"]]["pillar"] == pillar["id"]]
+    found = assess.claims(rows, memory, fw)
+    for pillar in fw["assessment_areas"]:
+        mine = [claim for claim in found if fw["by_id"][claim["indicator"]]["assessment_area"] == pillar["id"]]
         if mine:
             print(f"## {pillar['title']}\n")
         for claim in mine:
@@ -309,22 +309,22 @@ def show_claims(memory, std, rows):
                      claim["to_strengthen"] and f"answers on evidence to strengthen {claim['to_strengthen']}",
                      states and "mitigants " + ", ".join(f"{states.count(state)} {state}" for state in dict.fromkeys(states)),
                      claim["actions"] and f"decision {', '.join(claim['actions'])}"]
-            print(f"- {std['by_id'][claim['indicator']]['title']} ({pages.name_of(claim['for'], memory)}): "
+            print(f"- {fw['by_id'][claim['indicator']]['title']} ({pages.name_of(claim['for'], memory)}): "
                   f"{'; '.join(filter(None, parts))} [{claim['indicator']}]")
         if mine:
             print()
 
 
-def show_memo(memory, std, rows, only):
+def show_memo(memory, fw, rows, only):
     """The deal by the parts of a memo. Under each part come the claims that belong there, each with where it stands, what
     its answers rest on and what is left to test, and what the part draws together. Last come the values the record holds
     under a label, by date. An index decides nothing: which claims apply, and where each stands, is as everywhere else."""
-    parts = (std.get("memo") or {}).get("parts")
+    parts = (fw.get("memo") or {}).get("parts")
     if not parts:
         raise Refused("The standard of this deal holds no index of a memo. Bring it in with: upgrade <folder>")
-    found, by_key = assess.claims(rows, memory, std), {(row["check"], row["for"]): row for row in rows}
-    spare = list(dict.fromkeys(claim["indicator"] for claim in found if not any(claim["indicator"] in part.get("claims", []) for part in parts)))
-    parts = parts + [{"id": "none", "title": "In no part of the memo", "claims": spare}] * bool(spare) + [
+    found, by_key = assess.claims(rows, memory, fw), {(row["check"], row["for"]): row for row in rows}
+    spare = list(dict.fromkeys(claim["indicator"] for claim in found if not any(claim["indicator"] in part.get("assessment_topic_ids", []) for part in parts)))
+    parts = parts + [{"id": "none", "title": "In no part of the memo", "assessment_topic_ids": spare}] * bool(spare) + [
         {"id": "values", "title": "Values by date", "holds": "What the record holds under a label, for the tables of the memo.", "draws": "values"}]
     if only and only[0] not in [part.get("id") for part in parts]:
         raise Refused(f"show memo takes no part, or one of: {', '.join(str(part.get('id')) for part in parts)}")
@@ -333,7 +333,7 @@ def show_memo(memory, std, rows, only):
         """Each check as what it assumes or asks, with the number it was answered with, its ID and the facts it rests on."""
         said = []
         for cid in cids:
-            check, row = std["checks"][cid], by_key.get((cid, who), {})
+            check, row = fw["checks"][cid], by_key.get((cid, who), {})
             text, unit = check.get("assumption", check["question"]), check.get("unit", "")
             unit = memory["facts"][row["facts"][0]].get("unit", "") if unit == "currency" and row.get("facts") else unit  # an amount: as its fact gives it
             value = f"{':' * (text[-1] != '?')} {pages.shown(row.get('value'))} {unit}".rstrip() * (check["answer"] == "number" and "value" in row)
@@ -350,11 +350,11 @@ def show_memo(memory, std, rows, only):
 
     at_risk, stops, printed = [], [], {}
     for number, part in enumerate(parts, 1):  # first the parts with claims, in whatever order: what they find goes to the other parts
-        blocks, quiet, mine = [], {}, [claim for iid in part.get("claims", []) for claim in found if claim["indicator"] == iid]
+        blocks, quiet, mine = [], {}, [claim for iid in part.get("assessment_topic_ids", []) for claim in found if claim["indicator"] == iid]
         for claim in mine:
-            ind, who, name = std["by_id"][claim["indicator"]], claim["for"], pages.name_of(claim["for"], memory)
-            own = [(row, std["checks"][row["check"]]) for row in rows if row["indicator"] == ind["id"] and row["for"] == who]
-            tests = [(row, check) for row, check in own if "assumption" in check and not check.get("mitigant")]
+            ind, who, name = fw["by_id"][claim["indicator"]], claim["for"], pages.name_of(claim["for"], memory)
+            own = [(row, fw["checks"][row["check"]]) for row in rows if row["indicator"] == ind["id"] and row["for"] == who]
+            tests = [(row, check) for row, check in own if "assumption" in check and not check.get("is_mitigation_check")]
             flagged = claim["against"] + claim["signals"] + claim["contested"]
             groups = [("Against", claim["against"], False), ("Risk signal", claim["signals"], False), ("Facts disagree on", claim["contested"], False),
                       ("Exposure that its test has settled", [row["check"] for row, _ in tests if row["state"] == "answered"
@@ -366,11 +366,11 @@ def show_memo(memory, std, rows, only):
             state = claim["stands"] if claim["against"] or claim["contested"] else "under a risk signal" * bool(claim["signals"])
             at_risk += [(f"- {ind['title']} (\0): {state}, in part {number}.", name)] * bool(state)
             stops += [(f"- A necessary condition is challenged: {ind['title']} (\0). The deal cannot go ahead as specified unless that changes.",
-                       name)] * (bool(claim["against"]) and ind.get("type") == "necessary")
+                       name)] * (bool(claim["against"]) and ind.get("statement_type") == "necessary_condition")
             if claim["stands"] == "not tested" and not any(cids for _, cids, _ in groups) and not claim["actions"]:
                 quiet.setdefault(name, []).append(ind["title"])
                 continue
-            lines = [f"- **{ind['title']} (\0)**" + "".join(f", {kind}" for kind in [standard.TYPES.get(ind.get("type"))] if kind) + f": {claim['stands']}, with "
+            lines = [f"- **{ind['title']} (\0)**" + "".join(f", {kind}" for kind in [framework.STATEMENT_TYPES.get(ind.get("statement_type"))] if kind) + f": {claim['stands']}, with "
                      f"{claim['tests'] + len(claim['against']) + len(claim['contested'])} of its {claim['asked']} tests answered."]
             lines += [f"  - {word}: {rests(cids, who, strength)}." for word, cids, strength in groups if cids]
             unknown = [cid for cid, state in claim["mitigants"].items() if state == "not known"]
@@ -382,9 +382,9 @@ def show_memo(memory, std, rows, only):
                       + f"; {waits} more wait{'s' * (waits == 1)} for an earlier answer" * bool(waits) + "."] * bool(left or waits)
             blocks.append(("\n".join(lines), name))
         printed[number] = joined(blocks) + ["- Not tested: " + ". ".join(joined((f"for \0: {', '.join(titles)}", name) for name, titles in quiet.items()))
-                                            + "."] * bool(quiet) + ["- No claim of this part is asked of this deal."] * ("claims" in part and not mine)
-    todo = assess.next_list(memory, std, rows)
-    drawn = {"risks": joined(at_risk) + [f"- Marked as what matters: {line}" for line in marked_lines(rows, memory, std)],
+                                            + "."] * bool(quiet) + ["- No claim of this part is asked of this deal."] * ("assessment_topic_ids" in part and not mine)
+    todo = assess.next_list(memory, fw, rows)
+    drawn = {"risks": joined(at_risk) + [f"- Marked as what matters: {line}" for line in marked_lines(rows, memory, fw)],
              "decision": joined(stops) + [f"- Agreed action: {line}" for line in todo["actions"]] + [f"- Structure still open: {line}" for line in todo["structure"]]
              + joined((f"- Questions without an answer, to {question['asked_of']}: \0.", question["id"]) for question in todo["questions"]),
              "values": pages.values_by_date(memory)}
@@ -472,8 +472,8 @@ def show_text(deal, memory, terms, search=False):
 
 
 def show(args):
-    memory, std = load(args.deal)
-    what, rows = " ".join(args.what), assess.assess(memory, std)
+    memory, fw = load(args.deal)
+    what, rows = " ".join(args.what), assess.assess(memory, fw)
     if what == "log":
         if len(memory["log"]) > 30:
             print(f"The last 30 of {len(memory['log'])} entries.")
@@ -481,13 +481,13 @@ def show(args):
             print(f"{entry['n']}. {entry['at']} {entry['by']}: {entry['note']} "
                   f"added {entry['added']} changed {list(entry['changed'])}")
     elif what == "sheet":
-        print("\n".join(assess.sheet(memory, std)) or "The institution's layer lists no systems.")
+        print("\n".join(assess.sheet(memory, fw)) or "The institution's layer lists no systems.")
     elif what == "kinds":
-        show_kinds(std)
+        show_kinds(fw)
     elif what == "claims":
-        show_claims(memory, std, rows)
+        show_claims(memory, fw, rows)
     elif args.what[0] == "memo":
-        show_memo(memory, std, rows, args.what[1:])
+        show_memo(memory, fw, rows, args.what[1:])
     elif what == "uncited":  # what the pages have not taken in yet, by source in the order of their IDs
         found = uncited(args.deal, memory)
         print("\n\n".join(f"## {sid} {source['title']} ({len(found[sid])})\n" + "\n".join(found[sid])
@@ -512,13 +512,13 @@ def show(args):
         print("\n".join(f"- {rid}: {pages.name_of(rid, memory) if what == 'links' else summary(record)}"
                         + f" ({record.get('state')})" * (record.get("state", "current") != "current")
                         for rid, record in memory[what].items()) or "Nothing found.")
-    elif what in std["checks"] or what in std["by_id"]:
-        entry = std["checks"].get(what) or std["by_id"][what]
+    elif what in fw["checks"] or what in fw["by_id"]:
+        entry = fw["checks"].get(what) or fw["by_id"][what]
         shown = {key: value for key, value in entry.items() if key not in ("checks", "missing")}  # a note shows with the rows
         print(json.dumps(shown, indent=1, ensure_ascii=False))
-        print("\n".join(f"- {cid}: {check['question']} [{standard.takes(check)}]" for cid, check in std["checks"].items()
-                        if check["indicator"] == what))
-        print("\n".join(pages.check_lines([row for row in rows if what in (row["check"], row["indicator"])], memory, std)))
+        print("\n".join(f"- {cid}: {check['question']} [{framework.takes(check)}]" for cid, check in fw["checks"].items()
+                        if check["assessment_topic_id"] == what))
+        print("\n".join(pages.check_lines([row for row in rows if what in (row["check"], row["indicator"])], memory, fw)))
     elif store.table_of(memory, what):
         print(json.dumps(memory[store.table_of(memory, what)][what], indent=1, ensure_ascii=False))
         print("\nUsed by:")
@@ -531,7 +531,7 @@ def show(args):
                 print(f"- page {path}")
         used = [row for row in rows if row["for"] == what or what in row.get("facts", []) + pages.ID.findall(row.get("missing", ""))]
         if used:
-            print("\n" + "\n".join(pages.check_lines([row for row in used if row["state"] != "not relevant"], memory, std)))
+            print("\n" + "\n".join(pages.check_lines([row for row in used if row["state"] != "not relevant"], memory, fw)))
     else:
         hits = []
         for table in store.TABLES:
@@ -540,7 +540,7 @@ def show(args):
                 if keys:
                     hits.append(f"- {rid}: {summary(record)}" + f" ({record.get('state')})" * (record.get("state", "current")
                                                                                               != "current") + f" [in {', '.join(keys)}]")
-        hits += [f"- {cid}: {check['question']}" for cid, check in std["checks"].items()  # and the checks of the standard
+        hits += [f"- {cid}: {check['question']}" for cid, check in fw["checks"].items()  # and the checks of the standard
                  if what.lower() in f"{check['question']} {check.get('assumption', '')}".lower()]
         print("\n".join(hits) or "Nothing found.")
 
@@ -549,9 +549,9 @@ def refresh(args):
     def counted(number):
         return f"{number} page" + ("" if number == 1 else "s")
 
-    memory, std = load(args.deal)
-    rows = assess.assess(memory, std)
-    created, changed, same = pages.refresh(args.deal, memory, std, rows, assess.roles(memory, std))
+    memory, fw = load(args.deal)
+    rows = assess.assess(memory, fw)
+    created, changed, same = pages.refresh(args.deal, memory, fw, rows, assess.roles(memory, fw))
     if created:
         print(f"Created {counted(len(created))} for you to write: {', '.join(created)}.")
     if changed or same:
@@ -649,22 +649,22 @@ def copied_quotes(deal, memory):
 
 
 def check(args):
-    memory, std = load(args.deal)
+    memory, fw = load(args.deal)
     if args.page:  # one page or draft, and nothing else
         given, known = args.page.replace("\\", "/"), [*pages.all_pages(args.deal), *pages.drafts(args.deal)]
         known = {files.inside(args.deal, path): path for path in known}  # a path in any form: relative, with ./, or whole
         page = next(filter(None, (known.get(files.inside(args.deal, path)) for path in (given, f"{files.WIKI}/{given}"))), None)
         if page is None:
             raise Refused(f"{args.page} is no page of the wiki and no draft. Give its path as check prints it.")
-        print("\n".join(f"- {line}" for line in pages.problems(args.deal, memory, std["checks"]) if line.startswith(page + ":")) or "No problems found.")
+        print("\n".join(f"- {line}" for line in pages.problems(args.deal, memory, fw["checks"]) if line.startswith(page + ":")) or "No problems found.")
         return
-    found = store.verify(memory) + std["notes"] + file_problems(args.deal, memory) + pages.problems(args.deal, memory, std["checks"])
+    found = store.verify(memory) + fw["notes"] + file_problems(args.deal, memory) + pages.problems(args.deal, memory, fw["checks"])
     found += quote_problems(args.deal, memory)
     found += [f"{did}: the decision names nothing it rests on" for did, decision in memory["decisions"].items()
               if not decision.get("rests_on")]
-    still = {(row["check"], row["for"]) for row in assess.assess(memory, std) if row["state"] == "open"}  # a note shows while its check is open
+    still = {(row["check"], row["for"]) for row in assess.assess(memory, fw) if row["state"] == "open"}  # a note shows while its check is open
     notes = {cid: {"note": " ".join([*(text for target, text in check.get("missing", {}).items() if (cid, target) in still),
-                                     str(check.get("matters") or "")])} for cid, check in std["checks"].items()}
+                                     str(check.get("matters") or "")])} for cid, check in fw["checks"].items()}
     for records, keys in ((memory["facts"], ["statement"]), (memory["decisions"], ["decision", "reason"]), (memory["links"], ["why"]),
                           (memory["subjects"], ["note"]), (memory["questions"], ["note"]), (notes, ["note"])):  # notes: on what is missing or matters
         for rid, record in records.items():  # still in use, and names a fact that was replaced
@@ -676,7 +676,7 @@ def check(args):
 
 
 def adjust(args):
-    memory, std = load(args.deal)
+    memory, fw = load(args.deal)
     items = given(args.adjustment)
     items = items if isinstance(items, list) else [items]
     if not items or not all(isinstance(item, dict) for item in items):
@@ -686,18 +686,18 @@ def adjust(args):
         raise Refused("a note names in 'for' the subject or the link the check is asked of, or DEAL: the standard was not changed")
     stamp = {"date": datetime.date.today().isoformat(), "rev": store.revision(memory), "stage": memory["deal"]["stage"]}
     items = [{**item, **stamp} for item in items]
-    new = [note for note in standard.effective(args.deal, extra=items)["notes"] if note not in std["notes"]]
+    new = [note for note in framework.effective(args.deal, extra=items)["notes"] if note not in fw["notes"]]
     if new:
         raise Refused("The standard was not changed.\n" + "\n".join(new))
-    layer = files.read_json(args.deal, files.DEAL_LAYER, {"layer": "deal", "adjustments": []})
+    layer = files.read_json(args.deal, files.DEAL_ADJUSTMENTS, {"layer": "deal", "adjustments": []})
     layer["adjustments"] += items
-    files.write_json(args.deal, files.DEAL_LAYER, layer)
-    done = "; ".join(f"{item['do']} {item.get('target') or (item.get('check') or item.get('indicator'))['id']}" for item in items)
+    files.write_json(args.deal, files.DEAL_ADJUSTMENTS, layer)
+    done = "; ".join(f"{item['do']} {item.get('target') or (item.get('check') or item.get('assessment_topic'))['id']}" for item in items)
     store.note_outside_change(memory)
     store.record(memory, ", ".join(dict.fromkeys(str(item.get("by", "unknown")) for item in items)), f"Adjusted the standard: {done}")
     files.write_json(args.deal, files.MEMORY, memory)
     print(f"Adjusted the standard for this deal: {done}.")
-    opened = {(row["check"], row["for"]) for row in assess.assess(memory, standard.effective(args.deal)) if row["state"] == "open"}
+    opened = {(row["check"], row["for"]) for row in assess.assess(memory, framework.effective(args.deal)) if row["state"] == "open"}
     print("".join(f"Note: {item['target']} is not open for {item['for']}, so its note shows only while it is.\n" for item in items
                   if item["do"] == "note" and (item["target"], item["for"]) not in opened), end="")
 
@@ -705,8 +705,8 @@ def adjust(args):
 def file_documents(args):
     """Move each document to its place: the client folder if the client supplied it and its kind has a slot in the data
     room, the internal sources if not. A text extract made from it goes to the extracts. Then write the index of the client folder."""
-    memory, std = load(args.deal)
-    kinds = {kind["id"]: kind for kind in std["source_kinds"]}
+    memory, fw = load(args.deal)
+    kinds = {kind["id"]: kind for kind in fw["source_kinds"]}
     items, refused = given(args.filing), []
     items = items if isinstance(items, list) else [items]
     for item in items:
@@ -741,7 +741,7 @@ def file_documents(args):
         print(f"{item['file']} -> {target}" + (f", with its extract {files.EXTRACTS}/{extract}" if extract else ""))
         made.append({"ref": f"s{len(made) + 1}", "title": item.get("title", name), "kind": item["kind"], "where": target,
                      **({"extract": f"{files.EXTRACTS}/{extract}"} if extract else {})})
-    files.write(args.deal, f"{files.CLIENT}/index.md", pages.documents(memory["deal"]["name"], manifest["documents"], std))
+    files.write(args.deal, f"{files.CLIENT}/index.md", pages.documents(memory["deal"]["name"], manifest["documents"], fw))
     if made:  # filing records nothing: the documents become sources with the next `add`
         print("Filed, not yet recorded. As sources for `add`, each with its date, what was read and a note:\n"
               + ",\n".join(json.dumps(source, ensure_ascii=False) for source in made))
@@ -779,7 +779,7 @@ def upgrade(args):
     if files.read(args.deal, files.MEMORY) is None and files.read(args.deal, files.OLD_MEMORY) is not None:
         files.move(args.deal, files.OLD_MEMORY, files.MEMORY)
         print(f"Moved the record to {files.MEMORY}. It was in {files.OLD_MEMORY}.")
-    moved = [path for path in (files.BASE, files.INSTITUTION, files.DEAL_LAYER) if files.read(args.deal, path) is None
+    moved = [path for path in (files.BASE, files.INSTITUTION, files.DEAL_ADJUSTMENTS) if files.read(args.deal, path) is None
              and files.read(args.deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}") is not None]
     for path in moved:  # the standard, beside the record
         files.move(args.deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}", path)
@@ -789,13 +789,13 @@ def upgrade(args):
               + (f"still holds {', '.join(left)}." if left else "is empty now. The tool deletes nothing: remove that folder yourself."))
     reshelve(args.deal)
     memory, was = load(args.deal)
-    new, old = files.packaged_standard(), memory["deal"]["standard"]
+    new, old = files.packaged_framework(), memory["deal"]["standard"]
     if files.read_json(args.deal, files.BASE) == new:
         print(f"The deal already uses the standard that comes with the tool: {old}.")
         refresh(args)
         return
     files.write_json(args.deal, files.BASE, new)
-    std = standard.effective(args.deal)  # with the layers of the institution and the deal on top
+    fw = framework.effective(args.deal)  # with the layers of the institution and the deal on top
     store.note_outside_change(memory)
     memory["deal"]["standard"] = new["version"]
     names, before = new.get("renamed", {}), {store.DEAL: {"standard": old}}
@@ -810,42 +810,42 @@ def upgrade(args):
         print(f"Records taken to the names the standard now uses ({', '.join(was + ' to ' + now for was, now in names.items())}): "
               f"{len(before) - 1}.")
     gone = [f"{fid}: {answer['check']}" for fid, fact in memory["facts"].items() if fact["state"] != "outdated"
-            for answer in fact.get("answers", []) if answer["check"] not in std["checks"]]
+            for answer in fact.get("answers", []) if answer["check"] not in fw["checks"]]
     print("Answers that name a check that no longer exists. They stay in the facts and no longer count:\n- "
           + "\n- ".join(gone) if gone else "Every recorded answer still names a check of the standard.")
-    older, was, now = was, was["checks"], std["checks"]
+    older, was, now = was, was["checks"], fw["checks"]
 
     def asked(check):  # what an answer depends on: not the evidence a check lists, nor the settled_by of a standard before 4.4.0
         return {key: value for key, value in check.items() if key not in ("settled_by", "ask_whom", "evidence")}
 
     def differs(cid):  # the fields of a check that changed: where to read it again
         both = (asked(now[cid]), asked(was[cid])) if cid in now and cid in was else ({}, {})
-        moved = f", moved from {both[1].get('indicator')}" * (both[0].get("indicator") != both[1].get("indicator"))
-        return moved + "".join(f", {key}" for key in sorted({*both[0], *both[1]} - {"indicator"}) if both[0].get(key) != both[1].get(key))
+        moved = f", moved from {both[1].get('assessment_topic_id')}" * (both[0].get("assessment_topic_id") != both[1].get("assessment_topic_id"))
+        return moved + "".join(f", {key}" for key in sorted({*both[0], *both[1]} - {"assessment_topic_id"}) if both[0].get(key) != both[1].get(key))
 
     for title, ids in (("New checks", now.keys() - was.keys()), ("Checks that are gone", was.keys() - now.keys()),
                        ("Checks that changed", [cid for cid in now.keys() & was.keys() if asked(now[cid]) != asked(was[cid])])):
         if ids:  # with the indicator of each, where the check that took the place of a removed one is found
             print(f"{title}: " + (f"{len(ids)} checks. `show <check>` has each." if len(ids) > 40 else ", ".join(
-                f"{cid} ({(now.get(cid) or was[cid])['indicator']}{differs(cid)})" for cid in sorted(ids)) + "."))
+                f"{cid} ({(now.get(cid) or was[cid])['assessment_topic_id']}{differs(cid)})" for cid in sorted(ids)) + "."))
     answered = {answer["check"] for fact in memory["facts"].values() if fact["state"] != "outdated" for answer in fact.get("answers", [])}
     again = sorted(cid for cid in answered & now.keys() & was.keys() if asked(now[cid]) != asked(was[cid]))
     if again:  # an answer given under the earlier wording of a note may no longer fit it
         print(f"The deal holds answers to these changed checks. Read each again with show: {', '.join(again)}.")
     counts = [cid for cid in now.keys() & was.keys() if any(now[cid].get(key) != was[cid].get(key) for key in (
-        "question", "answer", "options", "unit", "assumption", "disproved_by", "flag_when", "tested_by", "mitigant", "when", "applies_to", "indicator"))
-        or any(std["by_id"][now[cid]["indicator"]].get(key) != older["by_id"][was[cid]["indicator"]].get(key) for key in ("applies_when", "applies_to"))]
+        "question", "answer", "options", "unit", "assumption", "contradicted_by", "flag_when", "follow_up_test_ids", "is_mitigation_check", "when", "applies_to", "assessment_topic_id"))
+        or any(fw["by_id"][now[cid]["assessment_topic_id"]].get(key) != older["by_id"][was[cid]["assessment_topic_id"]].get(key) for key in ("applies_when", "applies_to"))]
     if counts:  # of the checks that changed, those to read again: the rest changed only in their guidance
         held = sorted(answered & set(counts))
         print(f"In {len(counts)} of the checks that changed, what is asked, of whom, when, or what an answer means has changed. "
               f"Of these, the deal holds answers to: {', '.join(held) or 'none'}.")
-    for note in std["notes"]:
+    for note in fw["notes"]:
         print(f"Note: {note}")
     refresh(args)
 
 
 def doctor(args):
-    packaged = files.packaged_standard()["version"]
+    packaged = files.packaged_framework()["version"]
     print(f"The tool of AIssociate (aissociate), version {__version__}, with standard {packaged}.")
     print(f"Python {sys.version.split()[0]} on {sys.platform}.")
     if args.deal:
@@ -853,7 +853,7 @@ def doctor(args):
         if memory is None or older(args.deal):
             print(older(args.deal) or f"{args.deal} holds no deal yet.")
             return
-        standard.effective(args.deal)  # refuses a folder whose standard is not there
+        framework.effective(args.deal)  # refuses a folder whose standard is not there
         print(f"Deal {memory['deal']['name']}: revision {store.revision(memory)}, standard {memory['deal']['standard']}.")
         if memory["deal"]["standard"] != packaged:
             print("Note: the deal uses another version of the standard than this tool carries. `upgrade` brings it in line.")

@@ -6,8 +6,8 @@ aissociate/__main__.py
 aissociate/assess.py
 aissociate/files.py
 aissociate/pages.py
-aissociate/standard.json
-aissociate/standard.py
+aissociate/framework.json
+aissociate/framework.py
 aissociate/store.py
 aissociate/wiki.html
 aissociate.egg-info/PKG-INFO
@@ -16,5 +16,5 @@ aissociate.egg-info/dependency_links.txt
 aissociate.egg-info/entry_points.txt
 aissociate.egg-info/top_level.txt
 tests/test_audit.py
-tests/test_standard.py
+tests/test_framework.py
 tests/test_tool.py

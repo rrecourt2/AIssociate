@@ -12,16 +12,16 @@ The lender relies on a body other than management that must approve the party's 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body that has at least one member independent of management and of the main shareholder, and that body sees the party's figures at least every quarter.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 2 questions, 5 tests, 1 signal. With a condition of their own: 6 of 8.
+- **Testable statement:** The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body that has at least one member independent of management and of the main shareholder, and that body sees the party's figures at least every quarter.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 2 questions, 5 tests, 1 risk signal. With a condition of their own: 6 of 8.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_BOARD_001 | question | yes/no |  | Does the party have a board of directors, or a supervisory board, that meets as a body of its own and is not ... |
 | OBS_BOARD_003 | test | yes/no | OBS_BOARD_001 is yes | Does the board have at least one member who is not an employee of the party, is not a significant shareholder ... |
-| OBS_BOARD_004 | signal | yes/no | OBS_BOARD_001 is yes | Did the board meet at least four times in each of the last two financial years? |
+| OBS_BOARD_004 | risk signal | yes/no | OBS_BOARD_001 is yes | Did the board meet at least four times in each of the last two financial years? |
 | OBS_BOARD_008 | test | yes/no | OBS_BOARD_004 goes against its assumption | In each quarter of the last financial year, were the party's figures (management accounts, or a report on its ... |
 | OBS_BOARD_005 | test | yes/no | OBS_BOARD_001 is yes | Are minutes kept of every board meeting, signed by the chair, and do they record what was decided and who ... |
 | OBS_BOARD_007 | question | yes/no |  | In the last three years, has the board, or the body that oversees management in its place, turned down, sent ... |

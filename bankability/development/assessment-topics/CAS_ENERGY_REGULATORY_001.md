@@ -12,20 +12,20 @@ The lender relies on a power project keeping the price it was granted for its el
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules change.
-- **Pillar:** Environment. **Asked of:** financed_project. **Ideally by:** Concept note.
-- **Type:** robustness claim, observed.
+- **Testable statement:** The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules change.
+- **Assessment area:** Environment. **Asked of:** financed_project. **Ideally by:** Concept note.
+- **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
-- **Checks:** 3 tests, 4 signals. With a condition of their own: 2 of 7.
+- **Checks:** 3 tests, 4 risk signals. With a condition of their own: 2 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_EREG_002 | test | choice |  | How is the price for the project's electricity set? |
-| OBS_EREG_008 | signal | yes/no |  | Is the tariff, or the formula that sets it, fixed until the final maturity of the loan, with no review before ... |
-| OBS_EREG_003 | signal | yes/no |  | Has a change to the tariff, to grid access or dispatch rules, or to the taxes and incentives for power ... |
-| OBS_EREG_006 | signal | yes/no |  | In the last ten years, has the government, the regulator or the state power buyer in this country cut a ... |
+| OBS_EREG_008 | risk signal | yes/no |  | Is the tariff, or the formula that sets it, fixed until the final maturity of the loan, with no review before ... |
+| OBS_EREG_003 | risk signal | yes/no |  | Has a change to the tariff, to grid access or dispatch rules, or to the taxes and incentives for power ... |
+| OBS_EREG_006 | risk signal | yes/no |  | In the last ten years, has the government, the regulator or the state power buyer in this country cut a ... |
 | OBS_EREG_009 | test | yes/no | OBS_EREG_006 goes against its assumption | Has the project's own tariff, or the price or terms of its own power contract, already been cut or reopened ... |
-| OBS_EREG_004 | signal | yes/no |  | Does the project need a subsidy, a tax incentive or a tariff higher than the buyer pays for power from other ... |
+| OBS_EREG_004 | risk signal | yes/no |  | Does the project need a subsidy, a tax incentive or a tariff higher than the buyer pays for power from other ... |
 | OBS_EREG_007 | test | yes/no | OBS_EREG_003 or OBS_EREG_004 or OBS_EREG_006 or OBS_EREG_008 goes against its assumption | Does a signed agreement or a law protect the project if the tariff or the rules change, through a clause that ... |
 <!-- build:end -->
 

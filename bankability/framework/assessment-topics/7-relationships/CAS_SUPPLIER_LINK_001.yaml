@@ -1,16 +1,16 @@
 id: CAS_SUPPLIER_LINK_001
 title: Key supplier
-pillar: links
-claim: The supplier will keep delivering until the loan is repaid, or the buyer can replace it before its own production
+assessment_area: relationships
+testable_statement: The supplier will keep delivering until the loan is repaid, or the buyer can replace it before its own production
   stops.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [supplies_to]
 matters_more_when:
 - {check: OBS_SECTOR_001, is: project, reason: 'A project usually has one supplier of its fuel, its feedstock or a key service'}
 - {check: OBS_SECTOR_002, is: agribusiness, reason: A crop that is not delivered cannot be made up before the next harvest}
-look_again_when:
+review_when:
 - {new_source: supply_agreement, reason: 'A new draft or an amendment can change the volume, the price formula or the term'}
 checks:
 - id: OBS_SUPPLIER_001
@@ -31,8 +31,8 @@ checks:
     within three months, at a cost no more than about a tenth higher?
   answer: yes_no
   assumption: The buyer could replace the supplier within a quarter, without a large rise in cost
-  disproved_by: 'no'
-  tested_by: [OBS_SUPPLIER_MIT_001]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_SUPPLIER_MIT_001]
   why: A supplier that can be replaced quickly and at little more cost cannot stop the buyer's production for long. A no
     is a reason to look closer, not a finding, because the claim still holds if the supplier keeps delivering or the buyer's
     stock carries it until a replacement delivers.
@@ -55,8 +55,8 @@ checks:
     it needs?'
   answer: yes_no
   assumption: The supplier is able to keep delivering
-  disproved_by: 'yes'
-  tested_by: [OBS_SUPPLIER_MIT_001]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_SUPPLIER_MIT_001]
   why: A sign of distress shows that the supplier may stop, not that it will. The claim then rests on whether the buyer
     could carry on without it.
   look_in: [10.03.a, 02.06.d]
@@ -73,15 +73,15 @@ checks:
     a price formula, until the final repayment date of the loan?
   answer: yes_no
   assumption: The supplier is bound to deliver the volume the buyer needs, at an agreed price, until the loan is repaid
-  disproved_by: 'no'
-  tested_by: [OBS_SUPPLIER_MIT_001]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_SUPPLIER_MIT_001]
   why: Asked where the supplier cannot be replaced. Then the contract is all that holds it. A no shows an exposure, not
     a finding, because a supplier may keep delivering without a contract, and a contract gives a right to delivery, not
     the means to deliver. OBS_SUPPLIER_MIT_001 tests whether the buyer could carry on without the supplier.
   when:
   - {check: OBS_SUPPLIER_002, against: true}
   calls_for:
-  - {is: true, kind: contract}
+  - {is: true, entity_kind: contract}
   look_in: [06.04.a, 06.01.a]
   evidence:
     best: [supply_agreement, material_contract]
@@ -89,13 +89,13 @@ checks:
     stated: [correspondence, call, analyst_note]
   if_unknown: Not knowing what binds the supplier leaves the first half of the claim resting on its goodwill alone.
   leads_to:
-  - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as a subject of its own}
+  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as a subject of its own}
 - id: OBS_SUPPLIER_005
   question: Has the buyer paid the supplier in advance for more than about one month of deliveries (advances, deposits or
     loans), without a bank guarantee or other security for the money?
   answer: yes_no
   assumption: The buyer's advances to the supplier are small or secured
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [03.01.a, 03.01.b, 06.04.a]
   evidence:
     best: [audited_annual_report, supply_agreement]
@@ -109,7 +109,7 @@ checks:
     so record it in OBS_ACTIVITY_001 as well. CAS_CLIENT_FINANCE_001 then tests these advances with all the buyer's other
     loans and advances together.
   leads_to:
-  - {indicator: CAS_CLIENT_FINANCE_001, is: true, reason: 'Money paid ahead to suppliers is financing the buyer gives, and
+  - {assessment_topic_id: CAS_CLIENT_FINANCE_001, is: true, reason: 'Money paid ahead to suppliers is financing the buyer gives, and
       is tested there with the rest of its loans and advances'}
 - id: OBS_SUPPLIER_MIT_001
   question: 'What would keep the buyer supplied if this supplier stopped: stock of the input that lasts until a new supplier

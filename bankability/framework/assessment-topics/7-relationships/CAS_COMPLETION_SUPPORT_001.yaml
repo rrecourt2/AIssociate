@@ -1,9 +1,9 @@
 id: CAS_COMPLETION_SUPPORT_001
 title: Completion support
-pillar: links
-claim: The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers
+assessment_area: relationships
+testable_statement: The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers
   a plausible overrun.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [completion_support]
@@ -12,7 +12,7 @@ matters_more_when:
     is what stands behind the loan'}
 - {check: OBS_BORROWER_001, is: spv, reason: A single-purpose borrower cannot pay for an overrun or a delay out of its own
     means}
-look_again_when:
+review_when:
 - {new_source: guarantee_agreement, reason: 'A new draft or the signed undertaking can change its triggers, its cap and
     its release'}
 - {new_source: jv_agreement, reason: A sponsor support agreement can change what the giver owes and when}
@@ -44,7 +44,7 @@ checks:
     downside case?
   answer: yes_no
   assumption: The amount of the support covers a plausible cost overrun
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A cap below a plausible overrun leaves the rest of the overrun unfunded, and a project that cannot pay to finish
     earns nothing to repay the loan.
   look_in: [04.02.a, 05.01.a, 03.02.b]
@@ -85,7 +85,7 @@ checks:
     be complete?
   answer: yes_no
   assumption: No fixed end date releases the support while the loan still allows the project to be incomplete
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Support that lapses on a date can end while the project is still late or over budget, which is when it is needed.
   when:
   - {check: OBS_COMPSUPPORT_003, is: other}
@@ -127,7 +127,7 @@ checks:
     or holds it by assignment, and counsel confirms that it binds the giver)?
   answer: yes_no
   assumption: The lender can enforce the undertaking against its giver
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [08.01.a, 04.02.a, 04.02.b]
   evidence:
     best: [legal_opinion, guarantee_agreement, security_agreement]
@@ -137,5 +137,5 @@ checks:
   note: A draft, a term sheet or a letter of comfort is a no. So is an undertaking given only to the borrower, which the
     lender cannot call unless it is assigned.
   leads_to:
-  - {indicator: CAS_GUARANTOR_CAPACITY_001, is: true, reason: The support is worth what its giver can pay on the day it
+  - {assessment_topic_id: CAS_GUARANTOR_CAPACITY_001, is: true, reason: The support is worth what its giver can pay on the day it
       is called}

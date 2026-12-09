@@ -1,15 +1,15 @@
 id: CAS_OFFTAKER_CREDIT_001
 title: Key customer
-pillar: links
-claim: The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
-type: robustness
+assessment_area: relationships
+testable_statement: The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [sells_to]
 matters_more_when:
 - {check: OBS_CASHFLOW_BASIS_001, is: contracted, reason: The first way out rests on what this customer has signed}
 - {check: OBS_SECTOR_001, is: project, reason: A project usually sells to one customer or to a few}
-look_again_when:
+review_when:
 - {new_source: offtake_agreement, reason: 'A new draft or an amendment can change the price, the volume, the term or the
     right to end the contract'}
 - {new_source: credit_rating_report, reason: A change in the customer's rating changes what its promise to pay is worth}
@@ -51,21 +51,21 @@ checks:
   when:
   - {check: OBS_OFFTAKER_001, is: true}
   calls_for:
-  - {is: true, kind: contract}
+  - {is: true, entity_kind: contract}
   look_in: [06.01.a]
   evidence:
     best: [offtake_agreement, material_contract]
     supporting: [company_record, term_sheet]
     stated: [correspondence, call, analyst_note, management_presentation]
   leads_to:
-  - {indicator: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as a subject of its own}
+  - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as a subject of its own}
 - id: OBS_OFFTAKER_009
   question: What is the customer's credit standing?
   answer: choice
   options: [investment_grade, rated_BB, rated_B_or_below, unrated_strong, unrated_weak, unknown]
   assumption: The customer's ability to pay is known, and it is not weak
   flag_when: is rated_B_or_below or unrated_weak or unknown
-  tested_by: [OBS_OFFTAKER_007]
+  follow_up_test_ids: [OBS_OFFTAKER_007]
   why: A rating in the single-B range or below says that the agency itself sees a real chance of default within the life
     of a loan. Contracted revenue from such a customer is no more certain than revenue without a contract.
   due_by: concept
@@ -93,7 +93,7 @@ checks:
     not yet bought from the seller, paid its other suppliers under comparable contracts on time?
   answer: yes_no
   assumption: The customer pays on time
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_OFFTAKER_001, is: true}
@@ -113,7 +113,7 @@ checks:
     at a price no more than about a tenth lower?
   answer: yes_no
   assumption: The seller could place this volume with other buyers within a season, without a large cut in price
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Once nothing holds the customer, or its ability or will to keep buying and paying is in doubt, the claim rests on
     its second half.
   when:
@@ -141,8 +141,8 @@ checks:
     rebates or fees that were not agreed, or dropped a product of the seller, without the seller's consent?
   answer: yes_no
   assumption: The customer has kept to the prices and terms it agreed with the seller
-  disproved_by: 'yes'
-  tested_by: [OBS_OFFTAKER_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_OFFTAKER_007]
   why: A large customer that buys without a long contract can use its weight through price cuts, rebates, longer payment
     terms and delisting. The checks on the contract do not show that.
   when:
@@ -165,8 +165,8 @@ checks:
     it to pay a stated amount (a termination payment, a take-or-pay or minimum payment, interest on late payment)?
   answer: yes_no
   assumption: The contract makes the customer pay if it ends the contract early, takes less or pays late
-  disproved_by: 'no'
-  tested_by: [OBS_OFFTAKER_007]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_OFFTAKER_007]
   why: A contract that costs the customer nothing to leave or to cut does not hold it. What then counts is whether its volume
     could be sold to others.
   when:
@@ -185,9 +185,9 @@ checks:
     credit insurance, an escrow or collection account that the lender controls, or an assignment of the receivables to the
     lender?'
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The customer's payments are backed by more than its own promise to pay
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_OFFTAKER_009, against: true}
   - {check: OBS_OFFTAKER_004, against: true}

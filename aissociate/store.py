@@ -8,7 +8,7 @@ import json
 import re
 
 from .files import Refused
-from .standard import EXPECTS, fits
+from .framework import EXPECTS, fits
 
 # For each table: the ID prefix, the fields a new record must have, and the other fields it may have.
 TABLES = {
@@ -104,9 +104,9 @@ def as_list(value):
     return value if isinstance(value, list) else [] if value is None else [value]
 
 
-def place(memory, change, std, errors):
+def place(memory, change, fw, errors):
     """Give every new record its ID, and replace each "@name" with the ID it stands for. Returns both."""
-    prefixes = {kind["id"]: kind["prefix"] for kind in std["subject_kinds"]}
+    prefixes = {kind["id"]: kind["prefix"] for kind in fw["entity_kinds"]}
     names, placed = {}, []
     taken = {rid for table in TABLES for rid in memory[table]}
     defaults = change.get("defaults", {})  # the fields each new record of a table takes where it gives none itself
@@ -164,7 +164,7 @@ def place(memory, change, std, errors):
     return placed, names
 
 
-def problems_of(table, rid, fields, is_new, memory, known, std):
+def problems_of(table, rid, fields, is_new, memory, known, fw):
     """What makes one record malformed. `known` maps every ID, old and new, to its table."""
     _, need, other = TABLES[table]
     found = [f"unknown field {key!r}" for key in fields if key not in (*need, *other, "replaces")]
@@ -181,28 +181,28 @@ def problems_of(table, rid, fields, is_new, memory, known, std):
     if "replaces" in fields and (table not in ("sources", "facts") or replaced == rid or replaced not in memory[table]
                                   or memory[table][replaced].get("replaced_by")):
         found.append(f"replaces {replaced!r}: it must be an earlier record in {table} that was not replaced before")
-    listed = {field["id"] for system in std["systems"] for field in system.get("fields", [])}
+    listed = {field["id"] for system in fw["systems"] for field in system.get("fields", [])}
     found += [f"fills {name!r}: not a field of the institution's systems" for name in fields.get("fills", []) if name not in listed]
-    for key, allowed in (("kind", std["kinds_by_table"].get(table)), ("type", std["link_ids"] if table == "links" else None),
+    for key, allowed in (("kind", fw["kinds_by_table"].get(table)), ("type", fw["relationship_ids"] if table == "links" else None),
                          ("state", STATES.get(table)), ("said_by", SAID_BY)):
         if allowed and fields.get(key) is not None and fields[key] not in allowed:
             found.append(f"{key} {fields[key]!r} is not known. Known: {', '.join(sorted(allowed))}")
-    found += [f"covers {cid!r}: not a check of the standard" for cid in as_list(fields.get("covers")) if cid not in std["checks"]]
+    found += [f"covers {cid!r}: not a check of the standard" for cid in as_list(fields.get("covers")) if cid not in fw["checks"]]
     if type(fields.get("page_offset", 0)) is not int and fields["page_offset"] is not None:
         found.append("page_offset is a whole number: the page of the PDF less the page number printed on it")
     if not isinstance(fields.get("quote", ""), (str, type(None))):
         found.append("quote is text: the words as the source has them")
     for answer in as_list(fields.get("answers")):
-        if not isinstance(answer, dict) or answer.get("check") not in std["checks"] or "value" not in answer:
+        if not isinstance(answer, dict) or answer.get("check") not in fw["checks"] or "value" not in answer:
             found.append(f"answer {answer!r} needs a known check and a value")
         elif "for" in answer and answer["for"] != DEAL and known.get(answer["for"]) not in ("subjects", "links"):
             found.append(f"answer for {answer['for']!r}: not a known subject or link")
-        elif not fits(std["checks"][answer["check"]], answer["value"]):
-            found.append(f"the answer to {answer['check']} must be {EXPECTS[std['checks'][answer['check']]['answer']]}")
+        elif not fits(fw["checks"][answer["check"]], answer["value"]):
+            found.append(f"the answer to {answer['check']} must be {EXPECTS[fw['checks'][answer['check']]['answer']]}")
     return [f"{table} {rid}: {problem}" for problem in found]
 
 
-def apply(memory, change, std):
+def apply(memory, change, fw):
     """Check a set of changes and apply all of it, or refuse all of it. Returns the log entry, and the ID that each
     "@name" in the set of changes was given."""
     errors = [f"unknown key {key!r}" for key in change if key not in ("by", "note", "base", "op", "deal", "defaults", *TABLES)]
@@ -214,13 +214,13 @@ def apply(memory, change, std):
     errors += [f"deal: unknown field {key!r}" for key in deal if key not in ("name", "stage", "avoid")]
     if not (isinstance(deal.get("avoid", []), list) and all(isinstance(words, str) and words.strip() for words in deal.get("avoid", []))):
         errors.append("deal: 'avoid' is a list of wordings, each a few words that one sentence must not hold together")
-    if "stage" in deal and deal["stage"] not in std["stage_ids"]:
-        errors.append(f"deal: unknown stage {deal['stage']!r}. Known: {', '.join(std['stage_ids'])}")
-    placed, names = place(memory, change, std, errors)
+    if "stage" in deal and deal["stage"] not in fw["stage_ids"]:
+        errors.append(f"deal: unknown stage {deal['stage']!r}. Known: {', '.join(fw['stage_ids'])}")
+    placed, names = place(memory, change, fw, errors)
     known = {rid: table for table in TABLES for rid in memory[table]}
     known.update({rid: table for table, rid, _, _ in placed})
     for table, rid, fields, is_new in placed:
-        errors += problems_of(table, rid, fields, is_new, memory, known, std)
+        errors += problems_of(table, rid, fields, is_new, memory, known, fw)
     if errors:
         raise Refused("Nothing was recorded.\n" + "\n".join(errors))
 

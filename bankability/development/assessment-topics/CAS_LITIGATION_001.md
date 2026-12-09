@@ -12,22 +12,22 @@ The lender relies on no court case, claim or inquiry being able to take the cash
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** No lawsuit or investigation could take away the cash or the assets the lender counts on.
-- **Pillar:** People and governance. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
-- **Type:** robustness claim, modelled.
-- **Checks:** 3 questions, 3 tests, 2 signals, 1 mitigant. With a condition of their own: 6 of 9.
+- **Testable statement:** No lawsuit or investigation could take away the cash or the assets the lender counts on.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, modelled.
+- **Checks:** 3 questions, 3 tests, 2 risk signals, 1 mitigation check. With a condition of their own: 6 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_LIT_001 | question | yes/no |  | Is a court case, an arbitration or a written claim pending against the party? |
 | OBS_LIT_002 | question | number | OBS_LIT_001 is yes | What is the total amount claimed against the party in all pending cases, with interest and costs? |
 | OBS_LIT_006 | test | yes/no | OBS_LIT_001 is yes; or OBS_LIT_003 or OBS_LIT_007 goes against its assumption | If the party lost every pending case at the amount claimed, could it pay and still meet what it owes its ... |
-| OBS_LIT_003 | signal | yes/no | OBS_LIT_001 is yes | Do the latest audited accounts carry a provision for every case the party's lawyers expect it to lose, at the ... |
-| OBS_LIT_004 | signal | yes/no |  | Is a regulator, a competition authority or a prosecutor investigating the party, or has one given notice that ... |
+| OBS_LIT_003 | risk signal | yes/no | OBS_LIT_001 is yes | Do the latest audited accounts carry a provision for every case the party's lawyers expect it to lose, at the ... |
+| OBS_LIT_004 | risk signal | yes/no |  | Is a regulator, a competition authority or a prosecutor investigating the party, or has one given notice that ... |
 | OBS_LIT_009 | test | yes/no | OBS_LIT_004 goes against its assumption | If each inquiry found under OBS_LIT_004 ended in the heaviest penalty or sanction that counsel thinks open to ... |
 | OBS_LIT_010 | question | number | OBS_LIT_006 or OBS_LIT_009 is answered | What is the largest amount the party could pay on losing its cases and inquiries and still meet what it owes ... |
 | OBS_LIT_007 | test | yes/no |  | Does a search of the court and insolvency registers, a credit report or the lawyers' letter to the auditor ... |
-| OBS_LIT_008 | mitigant | yes/no | OBS_LIT_006 goes against its assumption | Is the amount at stake covered by insurance, or by an indemnity from someone able to pay it, and has the ... |
+| OBS_LIT_008 | mitigation check | yes/no | OBS_LIT_006 goes against its assumption | Is the amount at stake covered by insurance, or by an indemnity from someone able to pay it, and has the ... |
 <!-- build:end -->
 
 ## What we know

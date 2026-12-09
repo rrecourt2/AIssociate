@@ -1,8 +1,8 @@
 id: CAS_AGRI_SUPPLY_001
 title: 'Agribusiness: crop, supply and season'
-pillar: business
-claim: A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
-type: robustness
+assessment_area: business
+testable_statement: A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -13,7 +13,7 @@ matters_more_when:
 - {check: OBS_VALUE_CHAIN_001, is: primary_producer, reason: 'A grower carries the weather, the pests and the disease itself'}
 - {check: OBS_VALUE_CHAIN_001, is: manufacturer, reason: A processor has fixed costs to cover and needs its full intake
     every season}
-look_again_when:
+review_when:
 - {check: OBS_AGRI_005, is: true, reason: 'A season has been lost, so what it cost and whether the protections worked need
     a new look'}
 - {new_source: audited_annual_report, reason: The accounts of a new season show intake and stock written off}
@@ -40,8 +40,8 @@ checks:
   answer: yes_no
   assumption: The farmers that the party contracts or finances deliver their crop to it, also in seasons when other buyers
     pay more
-  disproved_by: 'yes'
-  tested_by: [OBS_AGRI_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_AGRI_011]
   look_in: [05.01.a, 10.03.a]
   evidence:
     best: [technical_feasibility, consultant_report]
@@ -63,7 +63,7 @@ checks:
   answer: yes_no
   assumption: The farm produce that the projections count on has been delivered before, or is contracted with those who
     have it
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A processing line built ahead of its supply runs below capacity, whatever the plant can do. The produce has to exist
     and has to be the party's to buy.
   look_in: [06.04.a, 05.01.a, 03.02.b]
@@ -77,7 +77,7 @@ checks:
   note: Use volume, not value. A letter of intent, or a list of farmers the party hopes to sign, is not a contract. Where
     the extra volume is to come from the party's own new plantings or herd, say when they will first yield.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: false, reason: The volumes in the projections then have to be cut to what the supply
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: false, reason: The volumes in the projections then have to be cut to what the supply
       can deliver}
 - id: OBS_AGRI_004
   question: What was the party's lowest yearly harvest or intake in the last ten years, as a percentage of the average of
@@ -99,8 +99,8 @@ checks:
     a season to less than about four fifths of its average?
   answer: yes_no
   assumption: The party's harvest or intake has held up through the weather, pests and disease of the last five years
-  disproved_by: 'yes'
-  tested_by: [OBS_AGRI_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_AGRI_011]
   due_by: concept
   look_in: [05.01.a, 03.01.a]
   evidence:
@@ -115,7 +115,7 @@ checks:
     If a search of weather and disease records finds nothing, record what was searched, where and when. A yes shows an exposure,
     not that the party could not pay. OBS_AGRI_011 tests a season of that depth against the debt.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: true, reason: The downside case should repeat a season of that kind}
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: true, reason: The downside case should repeat a season of that kind}
 - id: OBS_AGRI_007
   question: In the last five years, was a shipment of the party stopped at a border for food safety, residues or pests,
     or was a certificate that it needs in order to sell (food safety, organic, plant health or export approval) suspended
@@ -123,7 +123,7 @@ checks:
   answer: yes_no
   assumption: The party's product meets the food safety and plant health rules of its markets, and the party has kept the
     certificates it needs in order to sell
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [07.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, consultant_report]
@@ -140,7 +140,7 @@ checks:
     and storage and (for a product that spoils) the cold chain until the product is sold?'
   answer: yes_no
   assumption: The party controls the collection, the storage and the cold chain that its raw produce and its product need
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [05.01.a, 06.05.a, 06.01.a]
   evidence:
     best: [technical_feasibility, lease_agreement, material_contract]
@@ -165,15 +165,15 @@ checks:
     stated: [call, analyst_note, correspondence]
   ask: In which months do you buy your crop, and in which months is your overdraft or seasonal borrowing at its highest?
   leads_to:
-  - {indicator: CAS_LIQUIDITY_001, reason: 'Cash has to be read in the months this answer names, not at the year-end'}
-  - {indicator: CAS_WORKING_CAP_001, reason: Stock and seasonal borrowing peak in the months this answer names}
+  - {assessment_topic_id: CAS_LIQUIDITY_001, reason: 'Cash has to be read in the months this answer names, not at the year-end'}
+  - {assessment_topic_id: CAS_WORKING_CAP_001, reason: Stock and seasonal borrowing peak in the months this answer names}
 - id: OBS_AGRI_011
   question: If the party's harvest or intake fell for one season by as much as in its worst season of the last ten years,
     with advances to farmers who did not deliver counted as lost, would its cash flow still pay all its debt service when
     due, the proposed loan included?
   answer: yes_no
   assumption: The party can service its debt through a season with harvest or intake as low as its worst in ten years
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A bad season or farmers who sold elsewhere show that the intake can fall. The test is whether the cash flow carries
     a season that has already happened once.
   when:
@@ -204,7 +204,7 @@ checks:
     test does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party
     owes today, record it now and say that it is before the new loan. Answer again when the terms are known.
   leads_to:
-  - {indicator: CAS_TERM_SHEET_001, is: false, reason: 'The amount, the repayment profile and the dates of the loan can
+  - {assessment_topic_id: CAS_TERM_SHEET_001, is: false, reason: 'The amount, the repayment profile and the dates of the loan can
       still be set to the season'}
 - id: OBS_AGRI_012
   question: In the case of OBS_AGRI_011, how many times would the party's cash flow cover the service of all its debt in
@@ -228,7 +228,7 @@ checks:
   answer: choice
   options: [irrigation, sourcing_from_several_regions, crop_or_weather_insurance, none]
   many: true
-  mitigant: true
+  is_mitigation_check: true
   assumption: Irrigation, supply from regions with different weather, or crop or weather insurance limits what a bad season
     costs the party
   flag_when: is none
@@ -248,4 +248,4 @@ checks:
     run the case again with what the policy would pay for that event, after its deductible, within its limit and when it
     pays, counting nothing twice. Keep the earlier answer.'
   leads_to:
-  - {indicator: CAS_COVERAGE_001, is: crop_or_weather_insurance, reason: The party now relies on the insurer to pay}
+  - {assessment_topic_id: CAS_COVERAGE_001, is: crop_or_weather_insurance, reason: The party now relies on the insurer to pay}

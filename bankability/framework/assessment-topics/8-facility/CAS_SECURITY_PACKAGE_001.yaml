@@ -1,8 +1,8 @@
 id: CAS_SECURITY_PACKAGE_001
 title: Security package
-pillar: facility
-claim: If the first way out fails, a forced sale of the security would repay what the lender is then owed under the facility.
-type: robustness
+assessment_area: facility
+testable_statement: If the first way out fails, a forced sale of the security would repay what the lender is then owed under the facility.
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [facility]
@@ -11,7 +11,7 @@ matters_more_when:
     security would fetch}
 - {check: OBS_CASHFLOW_BASIS_001, is: projected, reason: 'The first way out is a forecast, so more weight falls on the second'}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: 'The security may have to be used, and soon'}
-look_again_when:
+review_when:
 - {new_source: valuation_report, reason: A new valuation changes what a forced sale would repay}
 - {new_source: security_agreement, reason: 'A new draft can add or take out an asset, or change the rank'}
 - {new_source: term_sheet, reason: A change in the amount or the security changes the cover}
@@ -26,19 +26,19 @@ checks:
   due_by: screening
   calls_for:
   - is: real_estate
-    link: [secures]
+    relationship: [secures]
   - is: equipment
-    link: [secures]
+    relationship: [secures]
   - is: receivables
-    link: [secures]
+    relationship: [secures]
   - is: inventory
-    link: [secures]
+    relationship: [secures]
   - is: shares
-    link: [secures]
+    relationship: [secures]
   - is: cash_deposits
-    link: [secures]
+    relationship: [secures]
   - is: contract_rights
-    link: [secures]
+    relationship: [secures]
   look_in: [04.01.a, 04.02.b, 05.01.a]
   evidence:
     best: [security_agreement]
@@ -67,7 +67,7 @@ checks:
     into an account the lender controls?
   answer: yes_no
   assumption: The revenue that repays the loan can be assigned to the lender and collected in an account it controls
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_SECPKG_001, is: real_estate}
@@ -93,8 +93,8 @@ checks:
     it?
   answer: yes_no
   assumption: The lender holds the security at first rank and for itself alone
-  disproved_by: 'yes'
-  tested_by: [OBS_SECPKG_009]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_SECPKG_009]
   due_by: concept
   when:
   - {check: OBS_SECPKG_001, is: real_estate}
@@ -114,14 +114,14 @@ checks:
     itself go against the claim. OBS_SECPKG_009 then asks whether the lender's part still repays it once the other creditors
     are owed the most they can be.
   leads_to:
-  - {indicator: CAS_OTHER_LENDERS_001, is: true, reason: 'Whoever shares the security or ranks ahead on it decides, with
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: 'Whoever shares the security or ranks ahead on it decides, with
       the lender or before it, when and how it is sold'}
 - id: OBS_SECPKG_008
   question: Does the security cover the assets the business cannot run without (the plant, the site, the main contracts,
     the accounts the revenue is paid into)?
   answer: yes_no
   assumption: The security covers the assets that produce the cash, not only assets the business can do without
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A lender that holds only spare assets has no hold on the business. Whoever holds the assets it runs on decides what
     happens to it.
   when:
@@ -205,9 +205,9 @@ checks:
   question: Does a guarantee, or another promise to pay by someone other than the borrower (a standby letter of credit,
     credit insurance), cover within its own limit the part of the loan that a forced sale of the security would not repay?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: A guarantee or another promise to pay covers what the security would not repay
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SECPKG_006, against: true}
   - {check: OBS_SECPKG_009, against: true}
@@ -221,5 +221,5 @@ checks:
     Record it beside that answer. The guarantee is tested under CAS_GUARANTEE_001, and whether the guarantor could pay when
     the borrower cannot under CAS_GUARANTOR_CAPACITY_001.
   leads_to:
-  - {indicator: CAS_GUARANTEE_001, is: true, reason: 'That part of the loan then rests on the guarantee, which is tested
+  - {assessment_topic_id: CAS_GUARANTEE_001, is: true, reason: 'That part of the loan then rests on the guarantee, which is tested
       on its own link'}

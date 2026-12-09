@@ -12,18 +12,18 @@ The lender relies on the party's stock and receivables being real, worth their v
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.
-- **Pillar:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
+- **Testable statement:** The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 1 question, 5 tests, 1 signal. With a condition of their own: 3 of 7.
+- **Checks:** 1 question, 5 tests, 1 risk signal. With a condition of their own: 3 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_WC_001 | question | number |  | How many days pass, on average, between the party paying for its inputs and collecting the cash from its ... |
 | OBS_WC_002 | test | yes/no |  | Do the party's customers pay, on average, within the credit terms the party gives them (days of receivables ... |
 | OBS_WC_005 | test | number |  | What share of the party's trade receivables, by value, is more than ninety days past its due date? |
-| OBS_WC_006 | signal | yes/no | OBS_VALUE_CHAIN_001 is `primary_producer`; or OBS_VALUE_CHAIN_001 is `manufacturer`; or OBS_VALUE_CHAIN_001 is `trader`; or OBS_VALUE_CHAIN_001 is `distributor`; or OBS_VALUE_CHAIN_001 is `retailer`; or OBS_VALUE_CHAIN_001 is `developer` | Was the stock in the latest annual accounts counted with the auditor or another independent party present, ... |
+| OBS_WC_006 | risk signal | yes/no | OBS_VALUE_CHAIN_001 is `primary_producer`; or OBS_VALUE_CHAIN_001 is `manufacturer`; or OBS_VALUE_CHAIN_001 is `trader`; or OBS_VALUE_CHAIN_001 is `distributor`; or OBS_VALUE_CHAIN_001 is `retailer`; or OBS_VALUE_CHAIN_001 is `developer` | Was the stock in the latest annual accounts counted with the auditor or another independent party present, ... |
 | OBS_WC_010 | test | yes/no | OBS_WC_006 goes against its assumption | When the lender, or an inspector independent of the party, checked the stock during due diligence, was it ... |
 | OBS_WC_007 | test | yes/no | OBS_VALUE_CHAIN_001 is `primary_producer`; or OBS_VALUE_CHAIN_001 is `manufacturer`; or OBS_VALUE_CHAIN_001 is `trader`; or OBS_VALUE_CHAIN_001 is `distributor`; or OBS_VALUE_CHAIN_001 is `retailer`; or OBS_VALUE_CHAIN_001 is `developer` | Is more than about a tenth of the stock, by value, older than one normal selling season or production cycle, ... |
 | OBS_WC_008 | test | yes/no |  | Do the credit lines that finance the party's seasonal stock and receivables fall due, or come up for the ... |

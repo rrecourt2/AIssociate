@@ -12,25 +12,25 @@ The lender relies on no one customer, contract or product carrying so much of th
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** No single customer, contract or product, if lost or left unpaid, would stop the party from servicing its debt.
-- **Pillar:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** robustness claim, modelled.
+- **Testable statement:** No single customer, contract or product, if lost or left unpaid, would stop the party from servicing its debt.
+- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 4 questions, 4 tests, 2 signals, 1 mitigant. With a condition of their own: 8 of 11.
+- **Checks:** 4 questions, 4 tests, 2 risk signals, 1 mitigation check. With a condition of their own: 8 of 11.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_REV_001 | question | yes/no |  | Does the party earn revenue from sales today? |
 | OBS_BUYER_CONC_001 | question | yes/no |  | Does any single customer bring in about a tenth or more of the party's revenue, or would it under contracts ... |
 | OBS_REV_008 | test | yes/no |  | If the largest customer stopped buying and its volume were not replaced for twelve months, would the party's ... |
-| OBS_REV_003 | signal | yes/no | OBS_REV_001 is yes | Do the three largest customers together bring in more than half of the party's revenue? |
+| OBS_REV_003 | risk signal | yes/no | OBS_REV_001 is yes | Do the three largest customers together bring in more than half of the party's revenue? |
 | OBS_REV_007 | test | yes/no | OBS_REV_001 is yes | Does one product, or one market (a country or a kind of customer), bring in more than half of the party's ... |
 | OBS_REV_004 | test | number | OBS_REV_001 is yes | By what percentage a year did the party's revenue change, on average, over the last three full financial ... |
 | OBS_REV_005 | question | yes/no | OBS_REV_001 is yes | Is revenue in the party's strongest quarter of the year regularly at least one and a half times revenue in ... |
-| OBS_REC_GOV_001 | signal | number | OBS_REV_001 is yes | What share of the party's receivables is owed by government bodies (unpaid sales to the state, subsidies, tax ... |
+| OBS_REC_GOV_001 | risk signal | number | OBS_REV_001 is yes | What share of the party's receivables is owed by government bodies (unpaid sales to the state, subsidies, tax ... |
 | OBS_REV_009 | test | number | OBS_BUYER_CONC_001 is yes; or OBS_REV_003 or OBS_REC_GOV_001 goes against its assumption | Taking one at a time each of the three largest customers and each other customer that brings in about a tenth ... |
 | OBS_PREPAY_001 | question | number | OBS_REV_001 is yes | What share of a year's revenue has the party collected from customers before delivery (advances received, ... |
-| OBS_REC_SECURITY_001 | mitigant | number | OBS_REV_008 or OBS_REV_003 or OBS_REV_009 or OBS_WC_005 goes against its assumption | What share of the party's trade receivables is backed by a letter of credit, a bank guarantee, credit ... |
+| OBS_REC_SECURITY_001 | mitigation check | number | OBS_REV_008 or OBS_REV_003 or OBS_REV_009 or OBS_WC_005 goes against its assumption | What share of the party's trade receivables is backed by a letter of credit, a bank guarantee, credit ... |
 <!-- build:end -->
 
 ## What we know

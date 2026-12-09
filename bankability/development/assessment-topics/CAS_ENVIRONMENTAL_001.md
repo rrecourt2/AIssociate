@@ -12,12 +12,12 @@ The lender relies on the party's operations leaving no environmental harm unreme
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.
-- **Pillar:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 6 tests, 2 questions, 2 mitigants. With a condition of their own: 3 of 10.
+- **Testable statement:** No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.
+- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 6 tests, 2 questions, 2 mitigation checks. With a condition of their own: 3 of 10.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_ENV_001 | test | yes/no |  | Has every environmental impact assessment that the law or the lender's risk category requires, for the ... |
 | OBS_ENV_003 | test | yes/no |  | Does the party hold, in force, every environmental permit that its sites need (for example for emissions to ... |
@@ -26,8 +26,8 @@ The lender relies on the party's operations leaving no environmental harm unreme
 | OBS_ENV_007 | test | yes/no |  | Has the party named a person who answers to senior management for environmental and social matters, and does ... |
 | OBS_ENV_005 | test | yes/no |  | Has the exposure of the party's main sites to flood, drought, heat, storm and rising sea level over the life ... |
 | OBS_ENV_004 | question | yes/no |  | Does the party measure its greenhouse gas emissions every year, at least those from its own operations and ... |
-| OBS_ENV_008 | mitigant | yes/no | OBS_ENV_001 or OBS_ENV_003 or OBS_ENV_006 or OBS_ENV_002 or OBS_ENV_007 goes against its assumption | Has the party agreed with the lender a written action plan that deals with every environmental gap found, ... |
-| OBS_ENV_009 | mitigant | yes/no | OBS_ENV_002 goes against its assumption | Has a specialist who is independent of the party estimated the cost of the clean-up or restoration, and is ... |
+| OBS_ENV_008 | mitigation check | yes/no | OBS_ENV_001 or OBS_ENV_003 or OBS_ENV_006 or OBS_ENV_002 or OBS_ENV_007 goes against its assumption | Has the party agreed with the lender a written action plan that deals with every environmental gap found, ... |
+| OBS_ENV_009 | mitigation check | yes/no | OBS_ENV_002 goes against its assumption | Has a specialist who is independent of the party estimated the cost of the clean-up or restoration, and is ... |
 | OBS_ENV_010 | question | number | OBS_ENV_009 is answered | By how much does what covers the clean-up or restoration cost (a provision, a funded reserve, an indemnity or ... |
 <!-- build:end -->
 

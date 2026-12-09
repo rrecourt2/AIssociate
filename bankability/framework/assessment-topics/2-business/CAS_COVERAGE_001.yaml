@@ -1,8 +1,8 @@
 id: CAS_COVERAGE_001
 title: Insurance
-pillar: business
-claim: A loss the party could not absorb is insured, and the insurer would pay.
-type: robustness
+assessment_area: business
+testable_statement: A loss the party could not absorb is insured, and the insurer would pay.
+statement_type: resilience_assumption
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -12,7 +12,7 @@ applies_when:
 matters_more_when:
 - {check: OBS_COLLATERAL_001, is: single_asset, reason: One uninsured loss would take both the cash flow and the security}
 - {check: OBS_SECTOR_001, is: project, reason: A single project has no other business to carry it through a loss}
-look_again_when:
+review_when:
 - {new_source: insurance_policy, reason: 'Policies are renewed each year, and the cover can change at each renewal'}
 - {new_source: insurance_broker_report, reason: 'A broker''s report can show gaps, unpaid premiums or a change of insurer'}
 checks:
@@ -51,7 +51,7 @@ checks:
     in force today and that all premiums due are paid?
   answer: yes_no
   assumption: The party's insurance is in force and paid for
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [08.03.a, 08.03.b]
   evidence:
@@ -68,8 +68,8 @@ checks:
     of lost gross profit?
   answer: yes_no
   assumption: The sums insured would pay for replacing the assets and for the profit lost while they are replaced
-  disproved_by: 'no'
-  tested_by: [OBS_INS_008]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_INS_008]
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.a, 05.02.a, 08.03.b]
@@ -91,8 +91,8 @@ checks:
     example fire, flood, earthquake, machinery breakdown, riot or political violence)?
   answer: yes_no
   assumption: The perils that could stop the party's operations at its sites are insured
-  disproved_by: 'yes'
-  tested_by: [OBS_INS_008]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_INS_008]
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.a, 08.03.b, 10.03.a]
@@ -114,7 +114,7 @@ checks:
     would not pay, its unrestricted cash and the lines it could still draw?
   answer: yes_no
   assumption: The party could carry the part of a large loss that its insurance would not pay, and still service its debt
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Cover below replacement cost, or a peril left uninsured, says only that part of a loss would fall on the party. The
     claim fails where that part is more than the party could carry, and this test sets it against the cash the party could
     use.
@@ -162,7 +162,7 @@ checks:
     strength, or is the risk passed on to reinsurers that are?
   answer: yes_no
   assumption: The insurer, or the reinsurers behind it, can pay a claim of the size insured
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.a, 08.03.b, 10.03.a]
@@ -180,8 +180,8 @@ checks:
     or cancelled or declined to renew a policy?
   answer: yes_no
   assumption: Insurers have paid the party's claims and kept its cover
-  disproved_by: 'yes'
-  tested_by: [OBS_INS_009]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_INS_009]
   when:
   - {check: OBS_INS_001, is: true}
   look_in: [08.03.b, 03.01.a]
@@ -201,7 +201,7 @@ checks:
     insurers?
   answer: yes_no
   assumption: The present cover would pay the kind of loss that an insurer refused or stopped covering before
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: An earlier refusal or cancellation does not show that the present insurers would refuse. It matters where its cause
     is still there, or where the present insurers were not told of it.
   when:

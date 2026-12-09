@@ -12,20 +12,20 @@ The lender relies on each asset that carries repayment or secures the loan worki
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The asset can do its work until the loan is repaid without spending that the projections do not show.
-- **Pillar:** Business. **Asked of:** asset. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
-- **Checks:** 3 questions, 3 signals, 3 tests. With a condition of their own: 7 of 9.
+- **Testable statement:** The asset can do its work until the loan is repaid without spending that the projections do not show.
+- **Assessment area:** Business. **Asked of:** asset. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
+- **Checks:** 3 questions, 3 risk signals, 3 tests. With a condition of their own: 7 of 9.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_ASSET_005 | question | choice |  | Who owns the asset? |
 | OBS_ASSET_007 | question | yes/no |  | Does repayment depend on this asset: does it carry about a tenth or more of the output or the earnings that ... |
-| OBS_ASSET_001 | signal | choice | OBS_ASSET_007 is yes | What condition is the asset in? |
+| OBS_ASSET_001 | risk signal | choice | OBS_ASSET_007 is yes | What condition is the asset in? |
 | OBS_ASSET_002 | test | yes/no | OBS_ASSET_007 is yes | Has someone independent of the party (an engineer, a surveyor or a valuer) inspected the asset and reported ... |
 | OBS_ASSET_003 | test | yes/no | OBS_ASSET_007 is yes | Is there a written maintenance plan for the asset, with a budget that is carried into the projections? |
-| OBS_ASSET_004 | signal | yes/no | OBS_ASSET_007 is yes | Has maintenance that was due on the asset been put off, so that a backlog has built up? |
-| OBS_ASSET_006 | signal | yes/no | OBS_ASSET_007 is yes | Is the remaining useful life of the asset shorter than the time until the final repayment of the proposed ... |
+| OBS_ASSET_004 | risk signal | yes/no | OBS_ASSET_007 is yes | Has maintenance that was due on the asset been put off, so that a backlog has built up? |
+| OBS_ASSET_006 | risk signal | yes/no | OBS_ASSET_007 is yes | Is the remaining useful life of the asset shorter than the time until the final repayment of the proposed ... |
 | OBS_ASSET_MIT_001 | test | yes/no | OBS_ASSET_001 or OBS_ASSET_004 or OBS_ASSET_006 goes against its assumption | Is the cost of the repair, overhaul or replacement that the asset needs included in the projections, with its ... |
 | OBS_ASSET_008 | question | number | OBS_ASSET_MIT_001 is answered | By how much does the amount that the projections carry for the repair, overhaul or replacement of the asset ... |
 <!-- build:end -->

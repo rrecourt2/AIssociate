@@ -1,9 +1,9 @@
 id: CAS_COVENANT_DESIGN_001
 title: Covenants
-pillar: facility
-claim: The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets
+assessment_area: facility
+testable_statement: The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets
   from leaving the borrower before it does.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [facility]
@@ -15,7 +15,7 @@ matters_more_when:
     reach'}
 - {check: OBS_INVESTOR_ROLE_002, is: true, reason: 'Other lenders have covenants of their own, and theirs may be breached
     first'}
-look_again_when:
+review_when:
 - {new_source: term_sheet, reason: A new draft can change the covenants or their levels}
 - {new_source: facility_agreement, reason: 'The signed agreement can differ from the term sheet, most often in definitions,
     exceptions and cure rights'}
@@ -93,7 +93,7 @@ checks:
     it relies on a group), and not only on the borrower's own accounts?
   answer: yes_no
   assumption: The covenants are measured where the cash flow that repays the loan is earned
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.a, 04.01.b]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -108,7 +108,7 @@ checks:
     compliance certificate that shows the covenant calculations, each by a stated date?
   answer: yes_no
   assumption: The lender is entitled to the figures it needs to test the covenants, by fixed dates
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.a, 04.01.b]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -123,7 +123,7 @@ checks:
     the new debt it may take on, with every exception capped at a stated amount?
   answer: yes_no
   assumption: No other creditor can take security or add debt ahead of the lender without the lender's consent
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [04.01.a, 04.01.b]
   evidence:
@@ -135,14 +135,14 @@ checks:
   note: Read the exceptions (permitted security, permitted debt). An exception without a cap undoes the rule. Where repayment
     relies on a group, the limits should bind the group's members too.
   leads_to:
-  - {indicator: CAS_OTHER_LENDERS_001, is: false, reason: Nothing stops another lender from ranking ahead}
+  - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: false, reason: Nothing stops another lender from ranking ahead}
 - id: OBS_COV_007
   question: Do the terms of the facility make dividends and other payments to the owners, sales of assets, and loans or
     guarantees to related parties subject to the lender's consent or to a stated test?
   answer: yes_no
   assumption: Cash and assets cannot leave the borrower for its owners or related parties unless the lender agrees or a
     stated test is met
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.a, 04.01.b]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -153,13 +153,13 @@ checks:
   note: All three have to be covered for a yes. Repayments of shareholder loans and fees paid to the owners count as payments
     to the owners.
   leads_to:
-  - {indicator: CAS_RELATED_PARTY_001, is: false, reason: Money can reach related parties without the lender knowing}
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: false, reason: Money can reach related parties without the lender knowing}
 - id: OBS_COV_005
   question: Does a breach of a financial covenant give the lender the right to stop further drawings and to demand repayment,
     once any stated cure period has run out?
   answer: yes_no
   assumption: A covenant breach gives the lender the right to act
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.a, 04.01.b]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -173,7 +173,7 @@ checks:
     periods that follow one another?
   answer: yes_no
   assumption: The owners cannot cover up repeated breaches with new money
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [04.01.a, 04.01.b]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -188,7 +188,7 @@ checks:
     to someone else without its consent, or if a guarantor or sponsor that the lender relies on ceases to own the borrower?
   answer: yes_no
   assumption: The lender can leave if the owners it lent to are replaced
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.a, 04.01.b]
   evidence:
     best: [term_sheet, facility_agreement]
@@ -203,7 +203,7 @@ checks:
     right to call its own loan at once (a cross-default clause)?
   answer: yes_no
   assumption: When another lender can call its loan, the lender can call its own
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.b, 04.01.a]
   evidence:
     best: [facility_agreement]
@@ -217,8 +217,8 @@ checks:
   question: Does the compliance certificate for the latest test date show every financial covenant within its limit?
   answer: yes_no
   assumption: The borrower is within its financial covenants at the latest test date
-  disproved_by: 'no'
-  tested_by: [OBS_COV_012]
+  contradicted_by: 'no'
+  follow_up_test_ids: [OBS_COV_012]
   why: A breach is the warning the covenants are there to give, and a reason to look at the cash-flow claims. By itself
     it does not show that the warning came too late. OBS_COV_012 tests that.
   due_by: monitoring
@@ -235,7 +235,7 @@ checks:
     test period still cover the debt service due in it?
   answer: yes_no
   assumption: The covenant breach came while the borrower's cash flow still covered its debt service
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A breach that comes while the debt is still being serviced leaves the lender time to act. One that comes only once
     cash flow falls short warned too late, which is what the claim denies. This is the observed counterpart of OBS_COV_004.
   due_by: monitoring
@@ -252,4 +252,4 @@ checks:
     of them. Debt service met, wholly or in part, from the owners' new money, a drawing on a reserve or new borrowing counts
     as not covered. Record both figures and the test date.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The borrower's cash flow no longer covers its debt service}
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: The borrower's cash flow no longer covers its debt service}

@@ -12,16 +12,16 @@ The lender relies on the party having no tax bill that it has neither paid nor p
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
-- **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 4 tests, 1 signal, 1 question. With a condition of their own: 1 of 6.
+- **Testable statement:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 4 tests, 1 risk signal, 1 question. With a condition of their own: 1 of 6.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_TAX_004 | test | yes/no |  | Has the party filed every tax return that fell due in the last three years: income tax, value added or sales ... |
 | OBS_TAX_006 | test | yes/no |  | Does the party owe tax that is past its due date, or is it paying off tax arrears under a plan agreed with ... |
-| OBS_TAX_005 | signal | yes/no |  | In the last three years, has the tax authority raised an additional assessment against the party, or is a tax ... |
+| OBS_TAX_005 | risk signal | yes/no |  | In the last three years, has the tax authority raised an additional assessment against the party, or is a tax ... |
 | OBS_TAX_008 | test | yes/no |  | Does the party save more than about a tenth of a year's profit through a tax holiday, an exemption or a ... |
 | OBS_TAX_003 | question | yes/no |  | Does tax arise across a border in the party's dealings: tax withheld on interest, dividends or fees, prices ... |
 | OBS_TAX_007 | test | yes/no | OBS_TAX_005 goes against its assumption | Is the full amount that the tax authority claims, with penalties and interest, either paid or provided for in ... |

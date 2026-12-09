@@ -1,9 +1,9 @@
 id: CAS_FX_001
 title: Currency risk
-pillar: liquidity
-claim: A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing
+assessment_area: liquidity
+testable_statement: A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing
   its debt.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source]
@@ -15,7 +15,7 @@ matters_more_when:
     and pay their costs in local currency}
 - {check: OBS_VALUE_CHAIN_001, is: manufacturer, reason: Manufacturers often buy imported inputs and sell at home}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: Imported equipment is usually priced in a foreign currency}
-look_again_when:
+review_when:
 - {new_source: hedge_document, reason: 'A new hedge, or one that has run off, changes how much of the exposure is covered'}
 - {new_source: term_sheet, reason: The currency of the proposed loan may have changed}
 - {new_source: audited_annual_report, reason: The currency note and the exchange gains and losses show the exposure at a
@@ -86,7 +86,7 @@ checks:
   unit: percent
   assumption: A fall in the local currency would raise only a small part of the party's input costs
   flag_when: above 25
-  tested_by: [OBS_FX_010]
+  follow_up_test_ids: [OBS_FX_010]
   why: Inputs that follow the exchange rate cost more on the day the currency falls, while selling prices follow later or
     not at all. Above about a quarter of input costs, a fall of a fifth in the currency raises total input cost by 5 per
     cent or more, which many margins cannot carry. The figure is a guide carried over from earlier practice, and an institution
@@ -111,8 +111,8 @@ checks:
   answer: yes_no
   assumption: No more than a small part of the party's debt is owed in a currency other than that of the cash flow that
     services it
-  disproved_by: 'yes'
-  tested_by: [OBS_FX_009]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FX_009]
   due_by: concept
   look_in: [04.03.a, 04.01.b, 03.01.a]
   evidence:
@@ -129,16 +129,16 @@ checks:
     the debt the party owes today, record it now and say that it is before the new loan. Answer again when the terms are
     known.'
   leads_to:
-  - {indicator: CAS_COUNTRY_RISK_001, is: true, reason: Debt owed in a foreign currency also has to be converted and transferred
+  - {assessment_topic_id: CAS_COUNTRY_RISK_001, is: true, reason: Debt owed in a foreign currency also has to be converted and transferred
       abroad}
-  - {indicator: CAS_TERM_SHEET_001, is: true, reason: The currency of the loan is a term that can still be changed}
+  - {assessment_topic_id: CAS_TERM_SHEET_001, is: true, reason: The currency of the loan is a term that can still be changed}
 - id: OBS_FX_009
   question: If the currency in which the party earns its cash flow fell against the currency of its debt by as much as in
     its worst twelve months of the last ten years, and the party raised its prices no faster than it did then, would its
     cash flow still cover the service of all its debt, the proposed loan included?
   answer: yes_no
   assumption: The party can service its debt after a fall of its earning currency as deep as the worst of the last ten years
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A mismatch says only that a fall in the currency raises the debt service in the party's own money. The test is whether
     the cash flow carries a fall that has already happened once.
   when:
@@ -154,14 +154,14 @@ checks:
     does not wait for the terms of the loan. If the answer already goes against the assumption on the debt the party owes
     today, record it now and say that it is before the new loan. Answer again when the terms are known.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the currency has fallen}
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the currency has fallen}
 - id: OBS_FX_CAPEX_001
   question: Is any committed capital expenditure, or other large purchase commitment, priced in a currency other than that
     of the money set aside to pay for it?
   answer: yes_no
   assumption: Capital expenditure and large purchase commitments are funded in the currency in which they are priced
-  disproved_by: 'yes'
-  tested_by: [OBS_FX_010]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_FX_010]
   look_in: [06.02.a, 06.04.a, 01.02.a]
   evidence:
     best: [epc_contract, supply_agreement, material_contract]
@@ -178,7 +178,7 @@ checks:
     no faster than it did then, would its cash flow still cover the service of all its debt, the proposed loan included?
   answer: yes_no
   assumption: The party can service its debt after a fall of its earning currency raises its input costs and committed purchases
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A large share of imported inputs, or a purchase priced in another currency, says only that a fall in the currency
     raises what the party pays. The test is whether its cash flow carries a fall that has already happened once, on the
     side of costs and purchases as OBS_FX_009 does on the side of debt.
@@ -209,7 +209,7 @@ checks:
     of the loan. If the answer already goes against the assumption on the debt the party owes today, record it now and say
     that it is before the new loan. Answer again when the terms are known.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the currency has fallen}
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: false, reason: The cash flow does not carry the debt once the currency has fallen}
 - id: OBS_FX_011
   question: In the case of OBS_FX_009 or OBS_FX_010, how many times would the party's cash flow cover the service of all
     its debt after the fall of the currency?
@@ -234,7 +234,7 @@ checks:
     in its input costs and in its debt service (for example because its prices are set in or linked to the foreign currency)?
   answer: choice
   options: [full_passthrough, partial, administered_prices, none]
-  mitigant: true
+  is_mitigation_check: true
   assumption: The party recovers a currency-driven rise in its input costs and its debt service through its selling prices
     within one quarter
   flag_when: is not full_passthrough
@@ -261,9 +261,9 @@ checks:
   question: In each foreign currency, is the gap between what the party receives and what it pays in a year (costs, capital
     expenditure and debt service) smaller than about a fifth of its yearly operating cash flow?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Receipts and payments in the same currency offset each other, so that only a small net amount is exposed
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
@@ -286,7 +286,7 @@ checks:
     (forwards, swaps or options)?
   answer: number
   unit: percent
-  mitigant: true
+  is_mitigation_check: true
   assumption: Hedging contracts cover most of the party's net foreign-currency exposure of the next twelve months
   flag_when: at most 50
   why: When half or less is hedged, at least half of any currency move still reaches the cash flow. Treasury policies commonly
@@ -312,9 +312,9 @@ checks:
   question: 'Do the hedging contracts run for as long as the exposure they cover: for a loan in a foreign currency, to its
     final maturity?'
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The hedges run for as long as the exposure they cover
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}
@@ -333,9 +333,9 @@ checks:
   question: Are the hedging contracts made under a signed master agreement with a supervised bank that is not part of the
     party's own group?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The hedges are with a supervised bank outside the group, under a signed agreement
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_FX_INPUT_001, against: true}
   - {check: OBS_FX_008, against: true}

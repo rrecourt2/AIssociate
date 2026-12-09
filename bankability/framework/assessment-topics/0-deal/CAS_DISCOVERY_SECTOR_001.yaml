@@ -1,13 +1,13 @@
 id: CAS_DISCOVERY_SECTOR_001
 title: Kind of business
-pillar: deal
-claim: The business earns its revenue and its profit from the activity it is described as, and not mainly from something
+assessment_area: deal
+testable_statement: The business earns its revenue and its profit from the activity it is described as, and not mainly from something
   else.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: screening
 applies_to: [deal]
-look_again_when:
+review_when:
 - {new_source: audited_annual_report, reason: New accounts can show a different mix of revenue and profit}
 checks:
 - id: OBS_SECTOR_001
@@ -58,7 +58,7 @@ checks:
   note: If the answer is yes and the kind of credit is not recorded as a financial institution, look at the kind of credit
     again.
   leads_to:
-  - {indicator: CAS_FI_GOVERNANCE_001, is: true, reason: 'What the supervisor requires, and what it has found, is examined
+  - {assessment_topic_id: CAS_FI_GOVERNANCE_001, is: true, reason: 'What the supervisor requires, and what it has found, is examined
       there'}
 - id: OBS_VALUE_CHAIN_001
   question: Where does the business sit in its value chain?
@@ -152,7 +152,7 @@ checks:
   question: Is the largest revenue line in the latest audited accounts the activity that the business is described as?
   answer: yes_no
   assumption: The largest source of revenue is the activity the business is described as
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: The sector and the role in the value chain decide which checks apply, and every figure is read against the description.
     Accounts whose largest revenue line is another activity show that the description, and the checks it switched on, may
     be wrong.
@@ -175,7 +175,7 @@ checks:
     trading gains, the sale or revaluation of property, financial income or dealings with related parties)?
   answer: yes_no
   assumption: Most of the profit comes from the stated business
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: Profit from trading gains, revaluation, financial income or related parties may not recur, and is not examined by
     the checks of the stated business. A lender that counts on it without knowing relies on the wrong business.
   due_by: concept
@@ -196,9 +196,9 @@ checks:
     revaluation, the share of profit of associates, and related parties. The reason names them. OBS_SECTOR_CONFIRM_005 records
     the share.
   leads_to:
-  - {indicator: CAS_RELATED_PARTY_001, is: true, reason: 'Income from related parties may not be earned at market terms,
+  - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: 'Income from related parties may not be earned at market terms,
       and may not last'}
-  - {indicator: CAS_COST_001, is: true, reason: Profit that does not come from the stated business has to be understood
+  - {assessment_topic_id: CAS_COST_001, is: true, reason: Profit that does not come from the stated business has to be understood
       before it is counted on}
 - id: OBS_SECTOR_CONFIRM_005
   question: Over the years read for OBS_SECTOR_CONFIRM_004, what share of the profit before tax came from the stated business?

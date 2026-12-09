@@ -1,9 +1,9 @@
 id: CAS_ACCOUNTS_001
 title: The accounts
-pillar: cash_flow
-claim: 'The party''s accounts can be relied on: an independent auditor has signed them without reservation, they cover the
+assessment_area: cash_flow
+testable_statement: 'The party''s accounts can be relied on: an independent auditor has signed them without reservation, they cover the
   companies the lender relies on, and the profit they show was earned in cash.'
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
@@ -14,7 +14,7 @@ matters_more_when:
     means'}
 - {check: OBS_LIFECYCLE_001, is: distressed, reason: In distress the auditor's view on going concern and the age of the
     figures matter most}
-look_again_when:
+review_when:
 - {new_source: audited_annual_report, reason: A new year's accounts bring a new audit opinion and can restate the earlier
     figures}
 - {new_source: management_accounts, reason: Newer management accounts can part from the last audited figures}
@@ -24,7 +24,7 @@ checks:
     every year since it was formed if that is shorter?
   answer: yes_no
   assumption: An external auditor has audited the party's accounts for each of the last three years
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: screening
   look_in: [03.01.a]
   evidence:
@@ -59,7 +59,7 @@ checks:
     no bookkeeping for the party)?
   answer: yes_no
   assumption: The auditor is registered, experienced with companies of this size and independent of the party and its owners
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: An audit is worth what the auditor is worth. A one-person firm that is tied to the owner, or that also keeps the
     party's books, signs what it is given.
   due_by: concept
@@ -82,7 +82,7 @@ checks:
   answer: yes_no
   assumption: The auditor's report on the latest accounts is clean, with no modified opinion, no emphasis of matter and
     no doubt about going concern
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   when:
   - {check: OBS_ACC_001, is: true}
@@ -95,7 +95,7 @@ checks:
   note: Read the audit report itself. A summary of the figures, or a set of accounts without the auditor's pages, does not
     show the opinion. Look at the two years before as well, and say so if a reservation was made then and has since gone.
   leads_to:
-  - {indicator: CAS_LIQUIDITY_001, is: true, reason: 'Where the reservation is about going concern, the auditor doubts that
+  - {assessment_topic_id: CAS_LIQUIDITY_001, is: true, reason: 'Where the reservation is about going concern, the auditor doubts that
       the party can pay what falls due'}
 - id: OBS_ACC_004
   question: Which companies do the accounts used for the analysis cover, set against the party the lender relies on?
@@ -108,7 +108,7 @@ checks:
   due_by: concept
   calls_for:
   - is: wider_group
-    link: [member_of, owns]
+    relationship: [member_of, owns]
   look_in: [03.01.a, 02.03.a]
   evidence:
     best: [audited_annual_report]
@@ -123,9 +123,9 @@ checks:
     companies that do not report as one. Where consolidated accounts are used, ask for the party''s own stand-alone accounts
     as well. Where the party the lender relies on is itself a group, the consolidated accounts of that group are party alone.'
   leads_to:
-  - {indicator: CAS_GROUP_LINK_001, is: party_and_subsidiaries, reason: Cash earned in subsidiaries has to come up to the
+  - {assessment_topic_id: CAS_GROUP_LINK_001, is: party_and_subsidiaries, reason: Cash earned in subsidiaries has to come up to the
       party before it can pay the lender}
-  - {indicator: CAS_GROUP_LINK_001, is: wider_group, reason: 'The lender has to know what the party can claim from the rest
+  - {assessment_topic_id: CAS_GROUP_LINK_001, is: wider_group, reason: 'The lender has to know what the party can claim from the rest
       of the group, and what the group can take from it'}
 - id: OBS_ACC_005
   question: How many months have passed since the year-end of the latest audited accounts?
@@ -153,8 +153,8 @@ checks:
     other than a rotation that the law or the party's own rules require?
   answer: yes_no
   assumption: No auditor has left the party early in the last three years
-  disproved_by: 'yes'
-  tested_by: [OBS_ACC_013]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_ACC_013]
   why: An auditor who leaves early has often disagreed with management about the figures. The reason is in the resignation
     letter and the board minutes, not in the new auditor's report.
   applies_to: [borrower, repayment_source]
@@ -176,7 +176,7 @@ checks:
     audit or the information it was given?
   answer: yes_no
   assumption: The auditor who left early did not leave over a disagreement about the accounts or the audit
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: A new auditor's clean report does not show why the earlier one left. An auditor that left over the figures, followed
     by one that signs them, means that the accounts the lender reads were not accepted by the firm that knew them best.
   applies_to: [borrower, repayment_source]
@@ -200,7 +200,7 @@ checks:
     policy by its own choice, in a way that changed reported profit or equity?
   answer: yes_no
   assumption: The figures of the last three years were drawn up on one basis and have not been corrected afterwards
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: A restatement means that earlier accounts were wrong. A change of policy that the party chose (a longer life for
     its assets, revenue counted earlier, costs moved to the balance sheet) can lift profit without any change in the business.
   applies_to: [borrower, repayment_source]
@@ -214,7 +214,7 @@ checks:
   note: A change that a new accounting standard required of every company is a no. Say what changed, and compare the years
     on one basis.
   leads_to:
-  - {indicator: CAS_INTERNAL_CONTROLS_001, is: true, reason: An error large enough to restate points at the controls over
+  - {assessment_topic_id: CAS_INTERNAL_CONTROLS_001, is: true, reason: An error large enough to restate points at the controls over
       the books}
 - id: OBS_ACC_008
   question: 'In any of the last three years, did items that brought in no cash make up more than about a quarter of profit
@@ -222,7 +222,7 @@ checks:
     unrealised currency gains, or costs and interest capitalised instead of charged to profit?'
   answer: yes_no
   assumption: The profit the party reports was earned in cash, not written up
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: Debt is serviced from cash. A revaluation gain, or a cost moved to the balance sheet, raises profit and equity and
     pays nobody.
   applies_to: [borrower, repayment_source]
@@ -236,14 +236,14 @@ checks:
     tax of the same year. Whatever the answer, record in the reason the largest share and its year, so that the margin to
     the guide shows.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: true, reason: 'The cover has to be worked out from cash, with these items taken
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: true, reason: 'The cover has to be worked out from cash, with these items taken
       out'}
 - id: OBS_ACC_009
   question: Do the party's management accounts for the latest audited year agree with the audited accounts for that year,
     with every difference of more than a few percent in revenue, profit or debt explained?
   answer: yes_no
   assumption: The party's management accounts agree with its audited accounts for the same period
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: After the audited year-end the lender works from management accounts. If they did not match the audit for the year
     that both cover, the figures since then cannot be taken at face value.
   applies_to: [borrower, repayment_source]
@@ -263,7 +263,7 @@ checks:
     added or sales tax returns and with the receipts on its bank statements for the same year?
   answer: yes_no
   assumption: The tax returns and the bank statements bear out the revenue in the accounts
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: The tax authority and the bank keep records that the party does not control. Where an audit carries little weight,
     setting sales against them is how overstated revenue, or a second set of books, is found.
   applies_to: [borrower, repayment_source]

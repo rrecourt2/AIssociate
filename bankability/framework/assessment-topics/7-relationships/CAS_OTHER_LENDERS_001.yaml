@@ -1,9 +1,9 @@
 id: CAS_OTHER_LENDERS_001
 title: Other lenders
-pillar: links
-claim: The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party
+assessment_area: relationships
+testable_statement: The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party
   down, without the lender having a say.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [lends_to, ranks_behind]
@@ -13,7 +13,7 @@ matters_more_when:
 - {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the lender stands behind every lender that holds some}
 - {check: OBS_BORROWER_001, is: holding_company, reason: Lenders to the operating companies are paid from their assets before
     a lender to their owner}
-look_again_when:
+review_when:
 - {new_source: debt_schedule, reason: 'A new debt schedule can show a new loan, a new maturity or new security'}
 - {new_source: intercreditor_agreement, reason: 'A new draft can change the vote, the standstill or the order of payment'}
 - {new_source: registry_extract, reason: A new search can show a charge that was not there before}
@@ -45,8 +45,8 @@ checks:
     to the lender as security, the assets that produce the cash, or the accounts the revenue is paid into?'
   answer: yes_no
   assumption: What the lender counts on is free of the other lender's security and control
-  disproved_by: 'yes'
-  tested_by: [OBS_LENDER_MIT_001]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LENDER_MIT_001]
   due_by: concept
   look_in: [02.01.c, 04.02.b, 03.01.a]
   evidence:
@@ -63,7 +63,7 @@ checks:
     either without asking or with a consent the other lender has given in writing?
   answer: yes_no
   assumption: Taking the lender's loan and giving its security breaks no promise made to the other lender
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.b, 10.02.a, 04.03.a]
   evidence:
     best: [facility_agreement, correspondence]
@@ -80,7 +80,7 @@ checks:
   answer: yes_no
   assumption: The other loan can be repaid from cash flow as it falls due, without a refinancing, while the lender's loan
     is outstanding
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [04.01.b, 04.03.a, 03.01.a]
   evidence:
     best: [facility_agreement, audited_annual_report]
@@ -91,15 +91,15 @@ checks:
   note: A line that runs for a year and is then renewed falls due at its next renewal date. Where several lines of the party
     come up for renewal in the same year, take them together. A loan that is repaid in instalments from cash flow is a no.
   leads_to:
-  - {indicator: CAS_DEBT_SERVICE_001, is: true, reason: 'The other loan is repaid or refinanced during the life of the lender''s
+  - {assessment_topic_id: CAS_DEBT_SERVICE_001, is: true, reason: 'The other loan is repaid or refinanced during the life of the lender''s
       loan, so that payment has to be in the cash flow'}
 - id: OBS_LENDER_005
   question: Can the other lender cancel its loan or demand repayment at any time without a default (an uncommitted line,
     an overdraft, a loan repayable on demand)?
   answer: yes_no
   assumption: The other loan stays in place until its agreed maturity unless the party defaults
-  disproved_by: 'yes'
-  tested_by: [OBS_LENDER_MIT_001]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LENDER_MIT_001]
   look_in: [04.01.b, 03.01.a, 04.03.a]
   evidence:
     best: [facility_agreement, audited_annual_report]
@@ -108,15 +108,15 @@ checks:
   ask: Is this line committed for a fixed period, or can the lender reduce it or ask for its money back whenever it chooses?
   if_unknown: Nobody knows whether the other lender could withdraw its money at any moment.
   leads_to:
-  - {indicator: CAS_LIQUIDITY_001, is: true, reason: A line that can be withdrawn at will is not liquidity the party can
+  - {assessment_topic_id: CAS_LIQUIDITY_001, is: true, reason: A line that can be withdrawn at will is not liquidity the party can
       count on}
 - id: OBS_LENDER_006
   question: Are the other loan's covenants tighter than the lender's own, so that they would be breached first (tighter
     levels, more frequent testing, or events of default that the lender's agreement lacks)?
   answer: yes_no
   assumption: The other lender gets no default before the lender does
-  disproved_by: 'yes'
-  tested_by: [OBS_LENDER_MIT_001]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LENDER_MIT_001]
   look_in: [04.01.b, 04.01.a, 04.03.a]
   evidence:
     best: [facility_agreement]
@@ -125,14 +125,14 @@ checks:
   if_unknown: Nobody knows whether the other lender could call its loan on a default the lender cannot yet act on.
   note: Compare the same ratio on the same definitions. A looser level on a stricter definition can still be breached first.
   leads_to:
-  - {indicator: CAS_COVENANT_DESIGN_001, is: true, reason: The lender's covenants can be set so that they are breached no
+  - {assessment_topic_id: CAS_COVENANT_DESIGN_001, is: true, reason: The lender's covenants can be set so that they are breached no
       later than the other lender's}
 - id: OBS_LENDER_MIT_001
   question: Have the lenders agreed in writing that the other lender will not call its loan or enforce its security for
     a fixed period without the lender's consent (a standstill), and that the lender has a vote on enforcement?
   answer: yes_no
   assumption: An agreement between the lenders gives the lender a vote and holds the other lender back for a fixed period
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: The claim holds where the lender has a say. Once the other lender is shown able to get ahead of the lender or to
     call its loan, only an agreement between the lenders gives the lender that say.
   when:
@@ -158,9 +158,9 @@ checks:
   question: Has the other lender agreed in writing that no principal is repaid on its loan before the lender's loan is repaid
     in full, and that nothing at all is paid on it while the lender's loan is in default?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The other lender has agreed in writing to be paid after the lender
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_LENDER_004, against: true}
   - {check: OBS_LENDER_005, against: true}

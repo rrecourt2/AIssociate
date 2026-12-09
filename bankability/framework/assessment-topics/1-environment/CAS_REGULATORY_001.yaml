@@ -1,9 +1,9 @@
 id: CAS_REGULATORY_001
 title: Licences and regulation
-pillar: environment
-claim: The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken
+assessment_area: environment
+testable_statement: The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken
   by a new rule before the loan is repaid.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: concept
 applies_to: [borrower, repayment_source]
@@ -13,7 +13,7 @@ matters_more_when:
     can end it'}
 - {check: OBS_SECTOR_002, is: infrastructure, reason: Infrastructure is usually run under a licence or a concession from
     the state}
-look_again_when:
+review_when:
 - {new_source: operational_license, reason: A new or renewed licence can carry a new expiry date and new conditions}
 - {new_source: regulatory_document, reason: 'A letter, a notice or an order from an authority bears directly on the claim'}
 - {new_source: legal_opinion, reason: Counsel's review can find a licence that is missing or a condition that is not met}
@@ -35,7 +35,7 @@ checks:
     for its main business?
   answer: yes_no
   assumption: The party holds, in force and in its own name, every licence its business needs
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [07.01.a, 08.01.a, 06.05.a]
   evidence:
     best: [operational_license, lease_agreement, legal_opinion, regulatory_document]
@@ -57,7 +57,7 @@ checks:
   answer: yes_no
   assumption: No authority has found the party in breach of its licences or of the rules of its sector in the last three
     years
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   when:
   - {check: OBS_REG_001, is: true}
   look_in: [07.01.a, 08.01.a, 03.01.a]
@@ -71,14 +71,14 @@ checks:
   note: A party that says yes is believed. A party that says no is believed once the authority's record or counsel's review
     bears it out. If the search finds nothing, record what was searched, where and when.
   leads_to:
-  - {indicator: CAS_LITIGATION_001, is: true, reason: A notice from a regulator can turn into proceedings}
+  - {assessment_topic_id: CAS_LITIGATION_001, is: true, reason: A notice from a regulator can turn into proceedings}
 - id: OBS_REG_005
   question: Does any licence, permit or concession that the business depends on expire, or come up for renewal, before the
     final maturity of the loan?
   answer: yes_no
   assumption: Every licence the business depends on runs beyond the final maturity of the loan
-  disproved_by: 'yes'
-  tested_by: [OBS_REG_007]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_REG_007]
   when:
   - {check: OBS_REG_001, is: true}
   look_in: [07.01.a, 06.05.a]
@@ -95,7 +95,7 @@ checks:
     changes or when a lender enforces its security?
   answer: yes_no
   assumption: The licences stay with the business through a change of ownership and through enforcement of security
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: diligence
   when:
   - {check: OBS_REG_001, is: true}
@@ -108,15 +108,15 @@ checks:
   note: Whether a licence passes on a change of owner or on enforcement is counsel's reading of the licence and the law,
     and the reason names counsel and the date.
   leads_to:
-  - {indicator: CAS_SECURITY_PACKAGE_001, is: true, reason: 'A lender that cannot pass the licence to a buyer needs a direct
+  - {assessment_topic_id: CAS_SECURITY_PACKAGE_001, is: true, reason: 'A lender that cannot pass the licence to a buyer needs a direct
       agreement with the authority, or other security'}
 - id: OBS_REG_004
   question: Has a law, a regulation or a change to licence terms been proposed, or passed but not yet brought into force,
     that would raise the party's costs, cap its prices or restrict its main business?
   answer: yes_no
   assumption: No rule now proposed or passed would restrict the party's business or cut its margin
-  disproved_by: 'yes'
-  tested_by: [OBS_REG_010]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_REG_010]
   look_in: [07.01.a, 08.01.a, 10.03.a]
   evidence:
     best: [regulatory_document, legal_opinion, consultant_report]
@@ -129,14 +129,14 @@ checks:
     A yes shows an exposure, since a measure may change before it passes or may leave the licence untouched. OBS_REG_010
     asks whether the party could still carry on its main business under it.
   leads_to:
-  - {indicator: CAS_PROJECTIONS_001, is: true, reason: A measure that raises costs or caps prices belongs in the lender's
+  - {assessment_topic_id: CAS_PROJECTIONS_001, is: true, reason: A measure that raises costs or caps prices belongs in the lender's
       base case and its downside}
 - id: OBS_REG_010
   question: Once the measure found under OBS_REG_004 is in force, could the party still lawfully carry on its main business
     at the scale the lender relies on?
   answer: yes_no
   assumption: The pending measure leaves the party free to carry on its main business at the scale the lender relies on
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A measure in preparation may never pass, or may only raise costs. The test is whether it would take away the party's
     right to carry on the business that repays the loan.
   due_by: diligence
@@ -161,7 +161,7 @@ checks:
     licence been renewed at every expiry so far without a break?
   answer: yes_no
   assumption: Renewal is a right, or has been granted at every expiry so far
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A licence that expires before maturity breaks the claim only if it may not be renewed.
   due_by: diligence
   when:
@@ -182,9 +182,9 @@ checks:
   question: Has the authority concerned confirmed in writing that the breach is put right, or that the missing licence is
     now granted?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: The authority concerned has confirmed that the breach is put right
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: diligence
   when:
   - {check: OBS_REG_002, against: true}

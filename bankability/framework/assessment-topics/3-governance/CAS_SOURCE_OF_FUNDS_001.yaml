@@ -1,8 +1,8 @@
 id: CAS_SOURCE_OF_FUNDS_001
 title: Source of the owners' funds
-pillar: governance
-claim: The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.
-type: necessary
+assessment_area: governance
+testable_statement: The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [sponsor, shareholder]
@@ -10,7 +10,7 @@ matters_more_when:
 - {check: OBS_LIFECYCLE_001, is: greenfield, reason: 'A new project is paid for with fresh equity, so its source has to
     be shown before it is counted'}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: A large investment programme usually needs new money from the owners}
-look_again_when:
+review_when:
 - {new_source: bank_statement, reason: A statement from the time of payment shows where the money in fact came from}
 - {new_source: investment_plan, reason: 'A new financing plan can change how much the owners put in, and who'}
 checks:
@@ -33,7 +33,7 @@ checks:
     from which account it will be paid?
   answer: yes_no
   assumption: The party has named the source of the money it puts in
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   when:
   - {check: OBS_SOF_006, is: true}
@@ -50,7 +50,7 @@ checks:
     that amount from the source it names?
   answer: yes_no
   assumption: The amount is within what the named source could have produced
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SOF_001, is: true}
   look_in: [03.01.a, 03.01.d, 02.06.a]
@@ -82,7 +82,7 @@ checks:
     the money in the party's own account and coming from the source it names?
   answer: yes_no
   assumption: Documents from third parties bear out the source and show the money in the party's own hands
-  disproved_by: 'no'
+  contradicted_by: 'no'
   when:
   - {check: OBS_SOF_001, is: true}
   look_in: [03.01.b, 06.01.a, 03.01.a]
@@ -101,7 +101,7 @@ checks:
     proceeds of crime, corruption or tax evasion?'
   answer: yes_no
   assumption: Nothing found shows the named source to be unlawful
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: The claim says the source is lawful. A source that is named, could have produced the amount and is borne out by documents
     can still be the proceeds of a crime, and such money can be frozen or seized.
   when:
@@ -124,8 +124,8 @@ checks:
     or countries without a business reason, or in cash?'
   answer: yes_no
   assumption: The money comes straight from the party's own account to the business
-  disproved_by: 'yes'
-  tested_by: [OBS_SOF_009]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_SOF_009]
   why: A detour, a third party's account or cash is how another person's money, or money of unlawful origin, is often hidden.
     It does not show that by itself, so it calls for OBS_SOF_009, which traces the route.
   when:
@@ -141,7 +141,7 @@ checks:
     own account to the business, and show that every account it passed through held it for the party?
   answer: yes_no
   assumption: Each step of the route is traced, and the money stays the party's own along it
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: A roundabout route leaves the claim standing only if every step can be followed and the money stays the party's own
     along it.
   when:
@@ -164,11 +164,11 @@ checks:
     back from the party or from the business (a loan to the owner, a put option, a promised return)?
   answer: yes_no
   assumption: The party's stake is paid for with its own money, and nobody can claim it back
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   calls_for:
   - is: true
-    link: [lends_to]
+    relationship: [lends_to]
     end: to
   look_in: [03.01.a, 04.03.a, 02.02.b]
   evidence:
@@ -181,5 +181,5 @@ checks:
   note: Equity that is someone else's debt has to be served from dividends, and whoever lent it can end up as the owner.
     The accounts meant here are the owner's own, not those of the business.
   leads_to:
-  - {indicator: CAS_GROUP_LINK_001, is: true, reason: An owner with debt of its own needs cash from the business to service
+  - {assessment_topic_id: CAS_GROUP_LINK_001, is: true, reason: An owner with debt of its own needs cash from the business to service
       it}

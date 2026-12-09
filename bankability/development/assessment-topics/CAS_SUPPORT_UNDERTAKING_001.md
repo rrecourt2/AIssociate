@@ -12,17 +12,17 @@ A support undertaking that is not a guarantee counts as a second way out only wh
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the loan is repaid.
-- **Pillar:** Links. **Asked of:** supports. **Ideally by:** Due diligence.
-- **Type:** necessary condition, observed.
-- **Checks:** 6 tests, 1 signal. With a condition of their own: 1 of 7.
+- **Testable statement:** The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the loan is repaid.
+- **Assessment area:** Relationships. **Asked of:** supports. **Ideally by:** Due diligence.
+- **Statement type:** necessary condition, observed.
+- **Checks:** 6 tests, 1 risk signal. With a condition of their own: 1 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_SUPPORTLTR_001 | test | choice |  | What does the giver of the undertaking promise to do? |
 | OBS_SUPPORTLTR_002 | test | yes/no |  | Is the undertaking given to the lender, so that the lender can demand performance and sue the giver in its ... |
 | OBS_SUPPORTLTR_003 | test | yes/no |  | Can the giver withdraw the undertaking, or does it lapse, before the loan is repaid (an end date, a right to ... |
-| OBS_SUPPORTLTR_004 | signal | choice |  | When the giver was asked in the past to do what an undertaking of this kind promised, for the borrower or for ... |
+| OBS_SUPPORTLTR_004 | risk signal | choice |  | When the giver was asked in the past to do what an undertaking of this kind promised, for the borrower or for ... |
 | OBS_SUPPORTLTR_005 | test | yes/no |  | Does a legal opinion confirm that the undertaking binds the giver under the law that governs it, as a duty ... |
 | OBS_SUPPORTLTR_006 | test | yes/no |  | Has the giver's board, or the body that its articles require, approved the giving of the undertaking? |
 | OBS_SUPPORTLTR_007 | test | yes/no | OBS_SUPPORTLTR_004 goes against its assumption | Does this undertaking leave the giver free to walk away on the ground it relied on when it refused or ... |

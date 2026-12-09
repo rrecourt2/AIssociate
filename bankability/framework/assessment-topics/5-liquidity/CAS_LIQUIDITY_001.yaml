@@ -1,9 +1,9 @@
 id: CAS_LIQUIDITY_001
 title: Liquidity
-pillar: liquidity
-claim: The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines
+assessment_area: liquidity
+testable_statement: The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines
   and the cash its business brings in, without new borrowing, even in its weakest month.
-type: robustness
+statement_type: resilience_assumption
 basis: modelled
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor]
@@ -17,7 +17,7 @@ matters_more_when:
     and committed lines are all there is'}
 - {check: OBS_BORROWER_001, is: holding_company, reason: A holding company's cash sits in its subsidiaries and reaches it
     only as dividends}
-look_again_when:
+review_when:
 - {new_source: management_accounts, reason: New monthly figures show the cash position at a new date}
 - {new_source: debt_schedule, reason: New or rescheduled debt changes what falls due in the next twelve months}
 - {new_source: facility_agreement, reason: 'A credit line that is signed, renewed or cancelled changes what the party can
@@ -45,7 +45,7 @@ checks:
   answer: yes_no
   assumption: The party's free cash, committed lines and cash from its business cover what falls due in each of the next
     twelve months
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   applies_to: [borrower, repayment_source]
   look_in: [04.03.a, 03.02.a, 03.01.b]
@@ -90,7 +90,7 @@ checks:
     customers or others?'
   answer: yes_no
   assumption: The cash in the party's balance sheet is the party's own to use
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [03.01.a, 04.01.b, 04.02.b]
   evidence:
     best: [audited_annual_report, facility_agreement, security_agreement]
@@ -108,7 +108,7 @@ checks:
     by a signed agreement to pay out on request, cannot cancel at will, and the line does not end within those twelve months?'
   answer: yes_no
   assumption: The credit lines the party counts on are committed, not merely available
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [04.01.b, 04.03.a]
   evidence:
     best: [facility_agreement]
@@ -126,7 +126,7 @@ checks:
     so that part of it finances fixed assets, losses or loans to others?
   answer: yes_no
   assumption: Debt that falls due within a year finances only stock and receivables that turn into cash within the year
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   why: Short-term lines that finance stock and receivables are repaid when the goods are sold and the customers pay. Short-term
     debt that paid for a building or covered a loss has nothing to repay it when it falls due.
   when:
@@ -147,7 +147,7 @@ checks:
     its owners or its bank at short notice to pay them?
   answer: yes_no
   assumption: The party has had the cash to pay what fell due over the last two years
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   due_by: concept
   applies_to: [borrower, repayment_source]
   look_in: [03.01.a, 02.06.c, 03.01.b]
@@ -162,7 +162,7 @@ checks:
   note: Late payments to lenders are asked in Existing debt (OBS_DEBT_008). A party that says yes is believed. A no is borne
     out by a tax clearance, the ageing list of payables and the bank statements.
   leads_to:
-  - {indicator: CAS_DEBT_001, is: true, reason: A party that ran short of cash has often asked its lenders for more time
+  - {assessment_topic_id: CAS_DEBT_001, is: true, reason: A party that ran short of cash has often asked its lenders for more time
       as well}
 - id: OBS_LIQ_010
   question: Could the party have to pay back a customs duty or a tax it was exempted from, or a grant or an incentive it
@@ -171,8 +171,8 @@ checks:
     tax.
   answer: yes_no
   assumption: Nothing large that the party received on a condition could have to be paid back
-  disproved_by: 'yes'
-  tested_by: [OBS_LIQ_011]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_LIQ_011]
   why: 'A benefit granted on a condition becomes a debt when the condition is missed. The accounts show such an obligation
     in a note, not as debt, so the forecast of OBS_LIQ_007 does not count it. It is asked of every party the claim is made
     about, because no other answer in the list shows that a benefit was granted on a condition: a party that meets its conditions
@@ -200,7 +200,7 @@ checks:
     months from its free cash, its committed lines and the cash its business brings in, without new borrowing?
   answer: yes_no
   assumption: The party could pay back what it received on a condition and still pay everything else that falls due
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: An amount that falls due on a condition says only that the party is exposed. The test is whether it could pay if
     the condition were missed.
   applies_to: [borrower, repayment_source]
@@ -227,16 +227,16 @@ checks:
   question: 'Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking
     by an owner to pay in cash, or a standby line signed with a bank?'
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Money that is promised in writing covers the shortfall
-  disproved_by: 'no'
+  contradicted_by: 'no'
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_LIQ_007, against: true}
   - {check: OBS_REV_009, against: true}
   calls_for:
   - is: true
-    link: [supports, lends_to]
+    relationship: [supports, lends_to]
   look_in: [04.02.a, 04.01.b]
   evidence:
     best: [guarantee_agreement, facility_agreement]
@@ -249,5 +249,5 @@ checks:
     the shortfall is that of the worst customer case: run that case again with this money in the same way, and keep the
     earlier answer to OBS_REV_009.'
   leads_to:
-  - {indicator: CAS_SUPPORT_UNDERTAKING_001, is: true, reason: An owner's undertaking counts only as far as the lender can
+  - {assessment_topic_id: CAS_SUPPORT_UNDERTAKING_001, is: true, reason: An owner's undertaking counts only as far as the lender can
       enforce it and the owner can pay}

@@ -12,13 +12,13 @@ The lender relies on the project that the loan pays for being built and working 
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
-- **Pillar:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
-- **Type:** robustness claim, observed.
+- **Testable statement:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
+- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_LIFECYCLE_001 is `greenfield`; or OBS_CAPEX_PLAN_001 is yes.
-- **Checks:** 5 tests, 1 question, 1 mitigant. With a condition of their own: 4 of 7.
+- **Checks:** 5 tests, 1 question, 1 mitigation check. With a condition of their own: 4 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_ECON_001 | test | yes/no |  | Has the project signed a construction contract, or a set of contracts, that covers all the works needed to ... |
 | OBS_ECON_003 | test | yes/no | OBS_ECON_001 is yes | Does the construction contract make handover depend on performance tests against stated figures (such as ... |
@@ -26,7 +26,7 @@ The lender relies on the project that the loan pays for being built and working 
 | OBS_ECON_005 | test | choice |  | How does the construction budget compare with the cost incurred so far and an independent estimate of the ... |
 | OBS_ECON_009 | question | number | OBS_ECON_005 is `minor_overrun`; or OBS_ECON_005 is `material_overrun` | By how much does the budget still unspent, with its contingency, exceed the independent estimate of the cost ... |
 | OBS_ECON_007 | test | yes/no |  | Is the first repayment of principal due at least six months after the date on which the project is expected ... |
-| OBS_ECON_008 | mitigant | yes/no | OBS_ECON_001 or OBS_ECON_004 or OBS_ECON_005 or OBS_ECON_007 goes against its assumption | Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed? |
+| OBS_ECON_008 | mitigation check | yes/no | OBS_ECON_001 or OBS_ECON_004 or OBS_ECON_005 or OBS_ECON_007 goes against its assumption | Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed? |
 <!-- build:end -->
 
 ## What we know

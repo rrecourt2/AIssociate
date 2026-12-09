@@ -1,14 +1,14 @@
 id: CAS_GUARANTEE_001
 title: The guarantee
-pillar: links
-claim: If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
-type: necessary
+assessment_area: relationships
+testable_statement: If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [guarantees]
 matters_more_when:
 - {check: OBS_COLLATERAL_001, is: unsecured, reason: Without security the guarantee is the only second way out}
-look_again_when:
+review_when:
 - {new_source: guarantee_agreement, reason: A new draft or the signed guarantee can change what it covers}
 checks:
 - id: OBS_GUARANTEE_KIND_001
@@ -47,7 +47,7 @@ checks:
     enforcement costs) for the whole life of the loan?
   answer: yes_no
   assumption: The guarantee covers all that is owed, for as long as it is owed
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [04.02.a]
   evidence:
@@ -63,7 +63,7 @@ checks:
     the loan?
   answer: yes_no
   assumption: The guarantor has given up the defences that would let it delay payment
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [04.02.a, 08.01.a]
   evidence:
     best: [guarantee_agreement, legal_opinion]
@@ -77,7 +77,7 @@ checks:
     a change to the loan made without the guarantor's consent)?
   answer: yes_no
   assumption: The guarantee stays in force until the loan is repaid
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   look_in: [04.02.a]
   evidence:
     best: [guarantee_agreement]
@@ -90,7 +90,7 @@ checks:
     guarantee cannot be set aside for lack of benefit to the guarantor or as financial assistance?
   answer: yes_no
   assumption: The guarantee cannot be set aside for lack of benefit to the guarantor
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: legal
   look_in: [08.01.a, 02.02.a, 02.01.b]
   evidence:
@@ -107,7 +107,7 @@ checks:
     two years?
   answer: yes_no
   assumption: A judgment or award against the guarantor can be enforced against its assets
-  disproved_by: 'no'
+  contradicted_by: 'no'
   look_in: [08.01.a]
   evidence:
     best: [legal_opinion]
@@ -122,7 +122,7 @@ checks:
   question: Is the guarantee signed by the guarantor and in force?
   answer: yes_no
   assumption: The guarantee exists as a signed document
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: disbursement
   look_in: [04.02.a, 08.01.b]
   evidence:
@@ -136,9 +136,9 @@ checks:
   question: Is the guarantee backed by something the lender can reach without going to court (cash collateral, a standby
     letter of credit, a pledge over the guarantor's assets)?
   answer: yes_no
-  mitigant: true
+  is_mitigation_check: true
   assumption: Something the lender can reach directly stands behind the guarantee
-  disproved_by: 'no'
+  contradicted_by: 'no'
   why: Backing that the lender can reach directly limits the loss where the guarantee would pay late, could be resisted
     or could not be enforced.
   when:

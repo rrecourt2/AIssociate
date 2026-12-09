@@ -4,7 +4,7 @@ Everything here is worked out from the record and the standard on every run. Non
 """
 import datetime
 
-from .standard import FLAG, TIERS, slots_of
+from .framework import FLAG, TIERS, slots_of
 from .store import DEAL, as_list, live
 
 VERDICTS = ("challenged", "contested", "not tested", "stands so far", "stands")  # worst first
@@ -17,18 +17,18 @@ def holds_still(link, memory):
     return link["state"] != "ended" and not any(end.get("state") == "ended" for end in ends)
 
 
-def counts(link, memory, std):
+def counts(link, memory, fw):
     """Whether a link gives its role and is asked its checks: it still holds, and it points at a kind it counts for."""
-    allowed = next(kind for kind in std["link_types"] if kind["id"] == link["type"]).get("counts_for")
+    allowed = next(kind for kind in fw["relationship_types"] if kind["id"] == link["type"]).get("counts_for")
     return holds_still(link, memory) and (allowed is None or memory["subjects"][link["to"]]["kind"] in allowed)
 
 
-def roles(memory, std):
+def roles(memory, fw):
     """The roles each subject holds. A role is the end of a link that counts."""
-    kinds = {kind["id"]: kind for kind in std["link_types"]}
+    kinds = {kind["id"]: kind for kind in fw["relationship_types"]}
     held = {}
     for link in memory["links"].values():
-        if counts(link, memory, std):
+        if counts(link, memory, fw):
             for end, role in (("from", "role_from"), ("to", "role_to")):
                 if role in kinds[link["type"]]:
                     held.setdefault(link[end], set()).add(kinds[link["type"]][role])
@@ -40,7 +40,7 @@ def central(sid, memory, held):
     return memory["subjects"][sid]["kind"] == "facility" or bool(held.get(sid, set()) & MAIN)
 
 
-def targets(ind, check, memory, std, held):
+def targets(ind, check, memory, fw, held):
     """Whom or what a check is asked about: the deal, holders of a role, subjects of a kind, or links of a kind.
 
     The business and its money are examined once, on the perimeter: a member of a group that is asked the same check
@@ -49,32 +49,32 @@ def targets(ind, check, memory, std, held):
     """
     names = check.get("applies_to", ind["applies_to"])
     kind_of = {sid: subject["kind"] for sid, subject in live(memory).items()}
-    only = {kind["id"]: kind["asked_only"] for kind in std["subject_kinds"] if "asked_only" in kind}
-    asked_of = next((pillar.get("asked_of") for pillar in std["pillars"] if pillar["id"] == ind["pillar"]), None)
+    only = {kind["id"]: kind["asked_only"] for kind in fw["entity_kinds"] if "asked_only" in kind}
+    asked_of = next((pillar.get("asked_of") for pillar in fw["assessment_areas"] if pillar["id"] == ind["assessment_area"]), None)
     holders = {sid for sid in kind_of if held.get(sid, set()) & set(names)}
     members = {link["from"] for link in memory["links"].values()
                if link["type"] == "member_of" and link["state"] != "ended" and link["to"] in holders}
-    if asked_of == "perimeter":
+    if asked_of == "repayment_scope":
         holders -= members
-    elif asked_of == "entity":
+    elif asked_of == "legal_entity":
         holders = {sid for sid in holders | members & set(kind_of) if kind_of[sid] != "group"}
     parts = {link["from"] for link in memory["links"].values() if link["type"] == "part_of" and link["state"] != "ended"
              and kind_of.get(link["from"]) == kind_of.get(link["to"]) == "asset"}  # examined with the asset it is part of
     found = [DEAL] if "deal" in names else []
     found += [sid for sid, kind in kind_of.items()
               if (kind in names or sid in holders) and ind["id"] in only.get(kind, [ind["id"]]) and sid not in parts]
-    return found + [lid for lid, link in memory["links"].items() if link["type"] in names and counts(link, memory, std)]
+    return found + [lid for lid, link in memory["links"].items() if link["type"] in names and counts(link, memory, fw)]
 
 
-def whom(answer, fact, std):
+def whom(answer, fact, fw):
     """Whom or what an answer is for: the subject its fact is about, unless it says otherwise or the check is asked
     about the deal only."""
-    check = std["checks"].get(answer["check"], {})
-    asked_about = check.get("applies_to") or std["by_id"].get(check.get("indicator"), {}).get("applies_to")
+    check = fw["checks"].get(answer["check"], {})
+    asked_about = check.get("applies_to") or fw["by_id"].get(check.get("assessment_topic_id"), {}).get("applies_to")
     return answer.get("for") or (DEAL if asked_about == ["deal"] else fact["about"])
 
 
-def answers(memory, std):
+def answers(memory, fw):
     """The facts that answer each check, by check and by whom or what the answer is for. Where the facts are of different
     dates, the latest answers, also for a condition on that check: a balance at a later date does not contest an earlier one.
     A fact without a date of its own is as of the date of its source."""
@@ -82,7 +82,7 @@ def answers(memory, std):
     for fid, fact in memory["facts"].items():
         if fact["state"] != "outdated":
             for answer in fact.get("answers", []):
-                found.setdefault((answer["check"], whom(answer, fact, std)), []).append((fid, answer["value"]))
+                found.setdefault((answer["check"], whom(answer, fact, fw)), []).append((fid, answer["value"]))
     for key, given in found.items():
         dated = {fid: str(memory["facts"][fid].get("as_of") or memory["sources"][memory["facts"][fid]["source"]].get("date") or "")
                  for fid, _ in given}
@@ -90,7 +90,7 @@ def answers(memory, std):
     return found
 
 
-def holds(condition, target, found, std):
+def holds(condition, target, found, fw):
     """Whether a condition on an answer holds. None while the answer is not there."""
     given = found.get((condition["check"], target)) or found.get((condition["check"], DEAL)) or []
     if not given:
@@ -98,14 +98,14 @@ def holds(condition, target, found, std):
     if condition.get("answered"):
         return True
     if condition.get("against"):
-        return any(against(std["checks"][condition["check"]], value) for _, value in given)
+        return any(against(fw["checks"][condition["check"]], value) for _, value in given)
     return any(value == condition["is"] or (isinstance(value, list) and condition["is"] in value) for _, value in given)
 
 
 def against(check, value):
     """Whether an answer goes against the assumption a check tests."""
-    if "disproved_by" in check:
-        return isinstance(value, bool) and value == (check["disproved_by"] == "yes")
+    if "contradicted_by" in check:
+        return isinstance(value, bool) and value == (check["contradicted_by"] == "yes")
     return "flag_when" in check and bool(meets(check["flag_when"], value))
 
 
@@ -146,7 +146,7 @@ def months_since(date, today):
     return (today.year - year) * 12 + today.month - month
 
 
-def answered_row(row, check, given, memory, std, today):
+def answered_row(row, check, given, memory, fw, today):
     """Fill in what an answer rests on: its value, the strength of the evidence, its age and what it means."""
     facts = [memory["facts"][fid] for fid, _ in given]
     values = [value for _, value in given]
@@ -155,7 +155,7 @@ def answered_row(row, check, given, memory, std, today):
         row["state"] = "contested"
         return
     row["state"] = "answered"
-    stage = next(stage for stage in std["stages"] if stage["id"] == memory["deal"]["stage"])
+    stage = next(stage for stage in fw["stages"] if stage["id"] == memory["deal"]["stage"])
     kinds = {memory["sources"][fact["source"]]["kind"] for fact in facts}
     tiers = [tier for tier in TIERS if kinds & set(check.get("evidence", {}).get(tier, []))]
     if tiers[-1:] == ["best"] and all(fact.get("said_by") == "inference" for fact in facts):
@@ -175,10 +175,10 @@ def answered_row(row, check, given, memory, std, today):
         row["flags"].append("old")
 
 
-def assess(memory, std, today=None):
+def assess(memory, fw, today=None):
     """One row per check and per subject it is asked about, with its state."""
     today = today or datetime.date.today()
-    held, found = roles(memory, std), answers(memory, std)
+    held, found = roles(memory, fw), answers(memory, fw)
     rows, states = [], {}
     actions = {(cid, decision.get("about", DEAL)): did for did, decision in memory["decisions"].items()
                for cid in decision.get("covers", [])}
@@ -197,10 +197,10 @@ def assess(memory, std, today=None):
     def decided(cond, check, target):
         """Whether a condition is met. A condition on a check of the same indicator that is not asked there, or that
         is itself not relevant there, is not met."""
-        same_topic = std["checks"][cond["check"]]["indicator"] == check["indicator"]
+        same_topic = fw["checks"][cond["check"]]["assessment_topic_id"] == check["assessment_topic_id"]
         if same_topic and not {(cond["check"], target), (cond["check"], DEAL)} & pairs:
             return False
-        result = holds(cond, target, found, std)
+        result = holds(cond, target, found, fw)
         if result is None and same_topic and state(cond["check"], target) == "not relevant":
             return False
         return result
@@ -208,8 +208,8 @@ def assess(memory, std, today=None):
     def state(cid, target):
         if (cid, target) in states:
             return states[cid, target]["state"]
-        check = std["checks"][cid]
-        ind = std["by_id"][check["indicator"]]
+        check = fw["checks"][cid]
+        ind = fw["by_id"][check["assessment_topic_id"]]
         row = {"check": cid, "indicator": ind["id"], "for": target, "state": "open", "flags": [],
                "due_by": check.get("due_by", ind["due_by"])}
         states[cid, target] = row
@@ -218,19 +218,19 @@ def assess(memory, std, today=None):
         unnamed = target in memory["subjects"] and not memory["subjects"][target].get("name")  # a seat nobody holds yet
         after = check.get("after", [])
         conds = [decided(cond, check, target) for cond in check.get("when", [])]
-        applies = [holds(cond, target, found, std) for cond in ind.get("applies_when", [])]
+        applies = [holds(cond, target, found, fw) for cond in ind.get("applies_when", [])]
         own, wide = actions.get((cid, target)), actions.get((cid, DEAL))
         settles = own and own not in agreed and not (check.get("locked") or ind.get("locked"))  # for this subject only
         action = own if own in agreed or settles else wide if wide in agreed else None  # an agreed action can cover them all
         if action:
             row["action"] = action  # a decision that covers this check: an agreed action, or the reason nothing is needed
         follows_dead_end = any(state(dep, target) == "not relevant" for dep in after
-                               if std["checks"][dep]["indicator"] == ind["id"])
+                               if fw["checks"][dep]["assessment_topic_id"] == ind["id"])
         dead = (conds and all(cond is False for cond in conds)) or follows_dead_end  # none of its conditions can hold
         if off and parked(off, check, target):
             row.update(state="off" if off["strength"] == "not_for_this_deal" else "parked", reason=off["reason"])
         elif given:
-            answered_row(row, check, given, memory, std, today)
+            answered_row(row, check, given, memory, fw, today)
             if dead:
                 row["not_relevant"] = True  # an answer to a check that is not relevant here: `add` says so
         elif dead:
@@ -246,11 +246,11 @@ def assess(memory, std, today=None):
             row["missing"] = check["missing"][target]  # a note on what is missing: it answers nothing, and goes with the answer
         return row["state"]
 
-    asked = [(ind, check["id"], target) for ind in std["indicators"] for check in ind["checks"]
-             for target in targets(ind, check, memory, std, held)]
+    asked = [(ind, check["id"], target) for ind in fw["assessment_topics"] for check in ind["checks"]
+             for target in targets(ind, check, memory, fw, held)]
     pairs = {(cid, target) for _, cid, target in asked}  # every check with whom or what it is asked about
     for ind, cid, target in asked:
-        applies = [holds(cond, target, found, std) for cond in ind.get("applies_when", [])]
+        applies = [holds(cond, target, found, fw) for cond in ind.get("applies_when", [])]
         if applies and all(cond is False for cond in applies):
             continue  # discovery has shown that the indicator does not apply here
         state(cid, target)
@@ -266,13 +266,13 @@ def tally(rows):
     return counts
 
 
-def claims(rows, memory, std):
+def claims(rows, memory, fw):
     """Where each claim stands, for each subject or link it is made about. Tests count. A question counts only when
     two facts answer it differently: the claim is then contested."""
-    found, given, rests = {}, answers(memory, std), {}
+    found, given, rests = {}, answers(memory, fw), {}
     by_key = {(row["check"], row["for"]): row for row in rows}
     for row in rows:
-        check = std["checks"][row["check"]]
+        check = fw["checks"][row["check"]]
         test = "assumption" in check
         if row["state"] in ("off", "not relevant") or not (test or row["state"] == "contested"):
             continue
@@ -284,10 +284,10 @@ def claims(rows, memory, std):
         rests.setdefault((row["indicator"], row["for"]), []).extend(row.get("facts", []))
         if row.get("action") and row["action"] not in claim["actions"]:
             claim["actions"].append(row["action"])
-        claim["asked"] += test and not check.get("mitigant")  # every test of the claim, also one that waits for an answer
-        named = [by_key.get((tid, row["for"]), {}) for tid in as_list(check.get("tested_by"))]  # the tests a signal names, where
+        claim["asked"] += test and not check.get("is_mitigation_check")  # every test of the claim, also one that waits for an answer
+        named = [by_key.get((tid, row["for"]), {}) for tid in as_list(check.get("follow_up_test_ids"))]  # the tests a signal names, where
         named = [one for one in named if one.get("state") in ("open", "waiting", "answered", "contested", "parked")]  # they are asked, or later
-        if check.get("mitigant"):
+        if check.get("is_mitigation_check"):
             if answered or row["state"] == "open":
                 claim["mitigants"][row["check"]] = ("fails" if row["against"] else "holds") if answered else "not known"
         elif row["state"] == "contested":
@@ -306,10 +306,10 @@ def claims(rows, memory, std):
     contradicted = {}  # a source one of whose facts gave way to a fact from another source that answers a check differently
     for fid, old in memory["facts"].items():
         new = memory["facts"].get(old.get("replaced_by") or "", {})
-        said, told = ({(answer["check"], whom(answer, fact, std)): answer["value"] for answer in fact.get("answers", [])}
+        said, told = ({(answer["check"], whom(answer, fact, fw)): answer["value"] for answer in fact.get("answers", [])}
                       for fact in (old, new))
         if new.get("source", old["source"]) != old["source"] and any(
-                key in said and key[0] in std["checks"] and differs(std["checks"][key[0]], said[key], value) for key, value in told.items()):
+                key in said and key[0] in fw["checks"] and differs(fw["checks"][key[0]], said[key], value) for key, value in told.items()):
             what = f"{fid} from {old['source']} was contradicted by {old['replaced_by']} from {new['source']}"
             contradicted[old["source"]] = max(contradicted.get(old["source"], (0, "")), (new["rev"], what))  # the latest one counts
     for key, claim in found.items():
@@ -320,7 +320,7 @@ def claims(rows, memory, std):
         done = claim["tests"] == claim["asked"] and not (claim["own_word"] or claim["to_strengthen"])  # no work is left
         claim["stands"] = ("challenged" if claim["against"] else "contested" if claim["contested"]
                            else "not tested" if claim["tests"] <= claim["own_word"] else "stands" if done else "stands so far")
-        for item in std["by_id"][claim["indicator"]].get("look_again_when", []) if claim["seen"] else []:
+        for item in fw["by_id"][claim["indicator"]].get("review_when", []) if claim["seen"] else []:
             if "new_source" in item:
                 later = any(source["kind"] == item["new_source"] and source["rev"] > claim["seen"]
                             and (not source.get("about") or {claim["for"], DEAL} & set(as_list(source["about"])))
@@ -334,7 +334,7 @@ def claims(rows, memory, std):
     return [claim for claim in found.values() if claim["asked"] or claim["contested"]]  # with every test off, no claim is made
 
 
-def stray(memory, std, rows, facts=None):
+def stray(memory, fw, rows, facts=None):
     """Answers, in all facts or in the ones named, to a check that is not asked about that subject or link, or is
     not relevant there. An answer for one party to a check about the deal is discovery for that party, and is left alone.
     And decisions, in all or in the ones named, that cover a check for a subject it is not asked of: they settle nothing."""
@@ -345,14 +345,14 @@ def stray(memory, std, rows, facts=None):
     for fid in memory["facts"] if facts is None else facts:
         fact = memory["facts"].get(fid, {})
         for answer in fact.get("answers", []) if fact.get("state") != "outdated" else []:
-            about = whom(answer, fact, std)
+            about = whom(answer, fact, fw)
             if about in ended:
                 continue
             row = by_key.get((answer["check"], about), {} if (answer["check"], DEAL) in by_key else None)
             if row is None or row.get("not_relevant"):
                 found.append(f"{fid} answers {answer['check']} for {about}, " + (
                     "where that check is not relevant" if row else "which is not asked that check"
-                    if answer["check"] in std["checks"] else "and the standard has no such check any more"))
+                    if answer["check"] in fw["checks"] else "and the standard has no such check any more"))
     for did in memory["decisions"] if facts is None else facts:
         decision = memory["decisions"].get(did, {})
         about = decision.get("about", DEAL)
@@ -365,23 +365,23 @@ def stray(memory, std, rows, facts=None):
     return found
 
 
-def view(found, std):
+def view(found, fw):
     """For each pillar: how many claims stand where. A claim made about several subjects counts once, at its worst."""
     worst = {}
     for claim in found:
         worst[claim["indicator"]] = min(worst.get(claim["indicator"], len(VERDICTS)), VERDICTS.index(claim["stands"]))
-    counts = {pillar["id"]: [0] * len(VERDICTS) for pillar in std["pillars"]}
+    counts = {pillar["id"]: [0] * len(VERDICTS) for pillar in fw["assessment_areas"]}
     for indicator, place in worst.items():
-        counts[std["by_id"][indicator]["pillar"]][place] += 1
+        counts[fw["by_id"][indicator]["assessment_area"]][place] += 1
     return counts
 
 
-def called_for(rows, memory, std):
+def called_for(rows, memory, fw):
     """Answers that call for a link or a subject which the structure does not hold yet."""
     found = []
     for row in rows:
         asked = row["state"] == "answered" and "action" not in row  # a decision can say why nothing is needed
-        for call in std["checks"][row["check"]].get("calls_for", []) if asked else []:
+        for call in fw["checks"][row["check"]].get("calls_for", []) if asked else []:
             value = row["value"]
             if not (call.get("answered") or value == call.get("is") or (isinstance(value, list) and call.get("is") in value)):
                 continue
@@ -391,18 +391,18 @@ def called_for(rows, memory, std):
                 and holds_still(member, memory)}
             sides = [call["end"]] if "end" in call and not link else ["from", "to"]  # the end the subject must be
             kinds = {sid: subject["kind"] for sid, subject in live(memory).items()}
-            there = (call["kind"] in kinds.values() if "kind" in call
-                     else any(other["type"] in call["link"] and holds_still(other, memory)  # also one that gives no role
+            there = (call["entity_kind"] in kinds.values() if "entity_kind" in call
+                     else any(other["type"] in call["relationship"] and holds_still(other, memory)  # also one that gives no role
                               and (row["for"] == DEAL or ends & {other[side] for side in sides}
                                    or ("end" not in call and kinds.get(other["to"]) == "facility"))  # support for the loan
                               for other in memory["links"].values()))
             if not there:
-                wanted = f"a {call['kind']}" if "kind" in call else "a link of kind " + " or ".join(call["link"])
+                wanted = f"a {call['entity_kind']}" if "entity_kind" in call else "a link of kind " + " or ".join(call["relationship"])
                 found.append({"check": row["check"], "for": row["for"], "wanted": wanted})
     return found
 
 
-def next_list(memory, std, rows, in_folder=(), scope=None):
+def next_list(memory, fw, rows, in_folder=(), scope=None):
     """Every candidate for what to do or collect next. The assistant chooses what to show.
 
     `in_folder` names the data-room slots that hold a document according to the manifest. `scope` holds the IDs
@@ -412,15 +412,15 @@ def next_list(memory, std, rows, in_folder=(), scope=None):
         return [(rid, entry) for rid, entry in memory[table].items() if scope is None or rid in scope
                 or (table not in ("subjects", "links") and entry.get("about", DEAL) in scope)]
 
-    order = {stage: place for place, stage in enumerate(std["stage_ids"])}
+    order = {stage: place for place, stage in enumerate(fw["stage_ids"])}
     unlocks = {}
-    for check in std["checks"].values():
-        opens = [cond["check"] for cond in check.get("when", []) + std["by_id"][check["indicator"]].get("applies_when", [])]
+    for check in fw["checks"].values():
+        opens = [cond["check"] for cond in check.get("when", []) + fw["by_id"][check["assessment_topic_id"]].get("applies_when", [])]
         for earlier in set(check.get("after", []) + opens):
             unlocks[earlier] = unlocks.get(earlier, 0) + 1
     work = [dict(row, unlocks=unlocks.get(row["check"], 0) if row["state"] == "open" else 0) for row in rows
             if (row["state"] in ("open", "contested") and "action" not in row) or (row["state"] == "answered" and row["flags"])]
-    held = roles(memory, std)
+    held = roles(memory, fw)
 
     def near(rid):
         """How close to the loan: the deal, the loan and the holders of a main role, their links, the other subjects,
@@ -429,16 +429,16 @@ def next_list(memory, std, rows, in_folder=(), scope=None):
             return 1 + min(near(memory["links"][rid][end]) for end in ("from", "to"))
         return 0 if rid == DEAL else 1 if central(rid, memory, held) else 3
 
-    work.sort(key=lambda row: (not std["checks"][row["check"]].get("matters"), order[row["due_by"]], near(row["for"]), -row["unlocks"]))
+    work.sort(key=lambda row: (not fw["checks"][row["check"]].get("matters"), order[row["due_by"]], near(row["for"]), -row["unlocks"]))
 
-    slot_of = {kind["id"]: kind.get("slot") for kind in std["source_kinds"]}
+    slot_of = {kind["id"]: kind.get("slot") for kind in fw["source_kinds"]}
     filed = {slot_of.get(source["kind"]) for source in memory["sources"].values() if source["state"] == "current"} | set(in_folder)
     wanted = {}
     for row in work:
-        for slot in std["checks"][row["check"]].get("look_in", []):
+        for slot in fw["checks"][row["check"]].get("look_in", []):
             wanted[slot] = wanted.get(slot, 0) + 1
     documents = []
-    for slot in slots_of(std):
+    for slot in slots_of(fw):
         if slot["id"] not in filed and (slot["expected"] == "always" or slot["id"] in wanted):
             why = "always expected" if slot["expected"] == "always" else ""
             if slot["id"] in wanted:
@@ -447,7 +447,7 @@ def next_list(memory, std, rows, in_folder=(), scope=None):
 
     filled = {field for fact in memory["facts"].values() if fact["state"] == "current" for field in fact.get("fills", [])}
     return {
-        "stray": stray(memory, std, rows) if scope is None else [],
+        "stray": stray(memory, fw, rows) if scope is None else [],
         "structure": [f"{sid}: {subject['kind']} not yet named. {subject.get('note', '')}".strip()
                       for sid, subject in kept("subjects") if not subject.get("name") and subject.get("state") != "ended"]
                      + [f"{lid}: {link['from']} {link['type']} {link['to']} is proposed, not confirmed"
@@ -455,7 +455,7 @@ def next_list(memory, std, rows, in_folder=(), scope=None):
                      + [(memory["subjects"].get(call["for"], {}).get("short") or memory["subjects"].get(call["for"], {}).get("name")
                          or call["for"].replace(DEAL, "The opportunity"))
                         + f": the answer to {call['check']} calls for {call['wanted']}, and there is none"
-                        for call in called_for(rows, memory, std)],
+                        for call in called_for(rows, memory, fw)],
         "actions": [f"{did}: {decision['decision']} (owner: {decision.get('owner', 'not named')}; due: "
                     f"{decision.get('due', 'no date')}; covers {', '.join(decision['covers'])})"
                     for did, decision in kept("decisions")  # without an owner or a date it is settled, not an action
@@ -467,14 +467,14 @@ def next_list(memory, std, rows, in_folder=(), scope=None):
                      for fid, fact in kept("facts")
                      if fact["state"] == "current" and memory["sources"][fact["source"]]["state"] == "replaced"],
         "fields": [f"{system['id']}: {field['id']} {field.get('label', '')} ({field.get('gate', 'no gate')})"
-                   for system in std["systems"] for field in system.get("fields", []) if field["id"] not in filled],
+                   for system in fw["systems"] for field in system.get("fields", []) if field["id"] not in filled],
     }
 
 
-def sheet(memory, std):
+def sheet(memory, fw):
     """For each of the institution's systems: every field with its value and where the value comes from."""
     lines = []
-    for system in std["systems"]:
+    for system in fw["systems"]:
         lines.append(f"## {system.get('title', system['id'])}")
         lines += ["", "| Field | Gate | Value | As of | Fact | Source |", "|---|---|---|---|---|---|"]
         for field in system.get("fields", []):

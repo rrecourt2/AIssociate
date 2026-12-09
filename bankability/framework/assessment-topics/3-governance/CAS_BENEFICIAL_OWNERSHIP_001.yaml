@@ -1,9 +1,9 @@
 id: CAS_BENEFICIAL_OWNERSHIP_001
 title: Owners and control
-pillar: governance
-claim: The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them
+assessment_area: governance
+testable_statement: The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them
   unseen.
-type: necessary
+statement_type: necessary_condition
 basis: observed
 due_by: diligence
 applies_to: [borrower, repayment_source, guarantor, sponsor, shareholder, controller]
@@ -12,7 +12,7 @@ matters_more_when:
     as those behind it'}
 - {check: OBS_BORROWER_003, is: true, reason: 'In a group the chain has more steps, and each step is a place where an owner
     can stay out of sight'}
-look_again_when:
+review_when:
 - {new_source: shareholder_register, reason: A new register can show a transfer of shares}
 - {new_source: registry_extract, reason: A new extract can show a holder or a director who was not there before}
 - {check: OBS_BO_007, is: true, reason: A person who controls without owning changes who is behind the party}
@@ -27,16 +27,16 @@ checks:
   due_by: screening
   calls_for:
   - is: natural_persons
-    link: [owns]
+    relationship: [owns]
     end: to
   - is: company
-    link: [owns]
+    relationship: [owns]
     end: to
   - is: trust_or_foundation
-    link: [owns, controls]
+    relationship: [owns, controls]
     end: to
   - is: nominee
-    link: [owns, controls]
+    relationship: [owns, controls]
     end: to
   look_in: [02.04.a, 02.01.c, 02.03.a]
   evidence:
@@ -53,7 +53,7 @@ checks:
     at each step, up to natural persons?
   answer: yes_no
   assumption: The party has disclosed its whole chain of ownership, up to natural persons
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: screening
   applies_to: [borrower, repayment_source]
   look_in: [02.04.a, 02.03.a]
@@ -72,7 +72,7 @@ checks:
   answer: yes_no
   assumption: Every natural person who ultimately owns or controls the party above the lender's threshold is identified
     and verified
-  disproved_by: 'no'
+  contradicted_by: 'no'
   due_by: concept
   look_in: [02.06.a, 02.04.a, 02.01.c]
   evidence:
@@ -94,8 +94,8 @@ checks:
     or bearer shares?
   answer: yes_no
   assumption: Every holder in the chain holds its shares for itself and in its own name
-  disproved_by: 'yes'
-  tested_by: [OBS_BO_008]
+  contradicted_by: 'yes'
+  follow_up_test_ids: [OBS_BO_008]
   due_by: concept
   applies_to: [borrower, repayment_source]
   look_in: [02.04.a, 02.01.c, 08.01.a]
@@ -113,7 +113,7 @@ checks:
     it and its ultimate owners?
   answer: yes_no
   assumption: Every step in the chain is there for a reason the party can state
-  disproved_by: 'no'
+  contradicted_by: 'no'
   applies_to: [borrower, repayment_source]
   look_in: [02.03.a, 08.01.a, 10.03.a]
   evidence:
@@ -126,18 +126,18 @@ checks:
   note: A company in a country with no tie to the business, to the owners or to the financing needs a reason of its own.
     "For tax" is a reason only if the party can say which tax and how.
   leads_to:
-  - {indicator: CAS_TAX_STRUCTURE_001, is: false, reason: 'A step with no stated reason is often there for tax: see what
+  - {assessment_topic_id: CAS_TAX_STRUCTURE_001, is: false, reason: 'A step with no stated reason is often there for tax: see what
       it saves and whether that holds'}
 - id: OBS_BO_007
   question: 'Does anyone who is not on the shareholder register direct the party''s decisions in practice: a relative of
     the owners, a former owner, a financier, or another person whose instructions the directors follow?'
   answer: yes_no
   assumption: The party is run by its registered owners and the people they have appointed, and by no one behind them
-  disproved_by: 'yes'
+  contradicted_by: 'yes'
   applies_to: [borrower, repayment_source]
   calls_for:
   - is: true
-    link: [controls]
+    relationship: [controls]
     end: to
   look_in: [02.06.d, 02.02.b, 02.02.a]
   evidence:
@@ -159,7 +159,7 @@ checks:
     (a nominee agreement, a trust deed, the foundation's statutes)?
   answer: yes_no
   assumption: The lender can see through each nominee, trust or foundation to the people behind it
-  disproved_by: 'no'
+  contradicted_by: 'no'
   applies_to: [borrower, repayment_source]
   when:
   - {check: OBS_BO_005, against: true}

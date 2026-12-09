@@ -12,20 +12,20 @@ The lender relies on a lending institution earning enough, year after year, to p
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its capital.
-- **Pillar:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
-- **Type:** robustness claim, modelled.
+- **Testable statement:** The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its capital.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 3 questions, 2 tests, 2 signals. With a condition of their own: 1 of 7.
+- **Checks:** 3 questions, 2 tests, 2 risk signals. With a condition of their own: 1 of 7.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_FIE_001 | question | number |  | What was the institution's return on average assets (profit after tax as a percentage of average total ... |
 | OBS_FIE_002 | test | yes/no |  | Would the institution's profit before loan-loss charges and tax of the last financial year have covered a ... |
 | OBS_FIE_003 | question | choice |  | Over the last three financial years, has the institution's net interest margin (net interest income as a ... |
 | OBS_FIE_004 | question | number |  | What was the institution's cost-to-income ratio (operating costs before loan-loss charges, as a percentage of ... |
-| OBS_FIE_005 | signal | yes/no |  | Did more than about a third of the institution's profit before tax in the last financial year come from gains ... |
-| OBS_FIE_006 | signal | yes/no |  | In the last financial year, was more than about a tenth of the institution's interest income booked but not ... |
+| OBS_FIE_005 | risk signal | yes/no |  | Did more than about a third of the institution's profit before tax in the last financial year come from gains ... |
+| OBS_FIE_006 | risk signal | yes/no |  | In the last financial year, was more than about a tenth of the institution's interest income booked but not ... |
 | OBS_FIE_007 | test | yes/no | OBS_FIE_005 or OBS_FIE_006 goes against its assumption | Leaving out the gains that need not come again and the interest booked but not received in cash, would the ... |
 <!-- build:end -->
 

@@ -12,12 +12,12 @@ The lender relies on knowing whose cash flow repays the loan, on a second source
 ## At a glance
 
 <!-- build:begin glance -->
-- **Claim:** The loan has a first way out in cash flow that can be named and checked, a second way out if that fails, and the two would not fail for the same reason.
-- **Pillar:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
-- **Type:** robustness claim, modelled.
-- **Checks:** 4 questions, 4 tests, 2 mitigants. With a condition of their own: 2 of 10.
+- **Testable statement:** The loan has a first way out in cash flow that can be named and checked, a second way out if that fails, and the two would not fail for the same reason.
+- **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
+- **Statement type:** resilience assumption, modelled.
+- **Checks:** 4 questions, 4 tests, 2 mitigation checks. With a condition of their own: 2 of 10.
 
-| Check | Job | Answer | Asked when | Question |
+| Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
 | OBS_WAYOUT_001 | question | text |  | What is the first way out: whose cash flow repays the loan, and what does that cash flow come from? |
 | OBS_WAYOUT_002 | question | text |  | How do businesses of this kind, in this country, usually fail to repay their loans? |
@@ -27,8 +27,8 @@ The lender relies on knowing whose cash flow repays the loan, on a second source
 | OBS_WAYOUT_005 | question | text |  | What is the second way out: where would the money come from if the first way out failed (the sale of assets ... |
 | OBS_COLLATERAL_001 | test | choice |  | What is the loan secured on: one asset, several assets, the whole business, or nothing? |
 | OBS_WAYOUT_006 | test | yes/no |  | If the first way out failed for its most likely reason, would the second way out still bring in enough to ... |
-| OBS_WAYOUT_MIT_001 | mitigant | yes/no | OBS_CASHFLOW_BASIS_001 or OBS_COLLATERAL_001 or OBS_WAYOUT_006 goes against its assumption | Has a party whose own income does not depend on the borrower's business promised in writing to pay the lender ... |
-| OBS_WAYOUT_MIT_002 | mitigant | yes/no | OBS_WAYOUT_003 goes against its assumption | Is every party that earns the cash bound to the loan as co-borrower or guarantor, or is its cash paid into an ... |
+| OBS_WAYOUT_MIT_001 | mitigation check | yes/no | OBS_CASHFLOW_BASIS_001 or OBS_COLLATERAL_001 or OBS_WAYOUT_006 goes against its assumption | Has a party whose own income does not depend on the borrower's business promised in writing to pay the lender ... |
+| OBS_WAYOUT_MIT_002 | mitigation check | yes/no | OBS_WAYOUT_003 goes against its assumption | Is every party that earns the cash bound to the loan as co-borrower or guarantor, or is its cash paid into an ... |
 <!-- build:end -->
 
 ## What we know
