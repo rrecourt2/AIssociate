@@ -11,6 +11,8 @@ date: 2026-11-29
 
 The product is the AIssociate plugin. Bankability is the whole of the first part of the repository. The Bankability DDQ is its list of checks, and it is adjustable.
 
+> **Superseded in part** on 9 December 2026 by [One vocabulary for the framework, the tool and the wiki](one-vocabulary.md): the files and the tool's messages now say "framework". The page below is as it was written.
+
 ## What we know
 
 **Decided by the owner.** Recorded on 29 November 2026.

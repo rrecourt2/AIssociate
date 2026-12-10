@@ -15,7 +15,7 @@ After three documents on Cedar Foods, a few hundred checks are open. Read one by
 
 On Cedar, one reasonable reading gives four points. The currency test needs a cash flow for Cedar, and the management accounts would supply one while also testing the CFO's account of the margin. The supply contracts with the cooperatives would show whether the price of milk is capped, and they have been asked for. The guarantor has not been named, and the checks on the guarantor wait for that. And nobody yet knows where the milk for the second line would come from in the dry months.
 
-The guide asks the assistant to say this, in a few points with a reason for each, and not to recite the list (`skill/aissociate/SKILL.md`, "Follow the deal, not the list"). The paper calls such advice the roadmap ([paper](../methodology.md), section 5). In the tool it appears as "Next steps".
+The guide asks the assistant to say this, in a few points with a reason for each, and not to recite the list (`skill/aissociate/SKILL.md`, "Follow the deal, not the framework's order"). The paper calls such advice the roadmap ([paper](../methodology.md), section 5). In the tool it appears as "Next steps".
 
 ## What the tool lists
 

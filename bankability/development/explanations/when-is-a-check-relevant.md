@@ -47,4 +47,4 @@ A condition cannot say "and" or "not": several conditions on one check mean any 
 
 - [Adapting the framework](adapting-the-framework.md) describes the adjustments that add, lock or set aside a check.
 - [How investigations develop](how-investigations-develop.md) shows conditions at work on one topic.
-- Reference: [applicability](../reference/applicability.md), [requirement](../reference/requirement.md), [dependencies between checks](../reference/dependencies-between-checks.md), [initial screening](../reference/initial-screening.md).
+- Reference: [check](../reference/check.md), [applicability](../reference/applicability.md), [requirement](../reference/requirement.md), [dependencies between checks](../reference/dependencies-between-checks.md), [initial screening](../reference/initial-screening.md).

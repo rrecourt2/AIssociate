@@ -1,5 +1,31 @@
 # Changes
 
+## Framework 6.0.0 and tool 0.14.0: one vocabulary
+
+The owner asked on 9 December 2026 for a rewrite to an editorial guide of that date, and for the schemas to follow it. The guide fixes the words of Bankability, so that a lender or an analyst can read a page without first learning the project's own terms. This entry is the first in those words. The entries below keep the words of their date.
+
+**What changed.**
+
+- **The words.** An indicator with its claim is an assessment topic with a testable statement. A pillar is an assessment area, and a layer an analysis level. A subject is an entity, and a link a relationship. A fact is an entry of recorded information. The standard, the list and the DDQ are the due diligence framework, and an institution's or a deal's layer of it is its adjustments. `bankability/development/reference/vocabulary.md` gives every word with the earlier one beside it.
+- **The framework's files and fields.** `bankability/standard.yaml` is `framework.yaml`. `ddq/` is `framework/`, with `assessment-areas.yaml` and `assessment-topics/`. The ontology has `entity-kinds.yaml` and `relationship-types.yaml`, and the tool ships `aissociate/framework.json`. A topic has `assessment_area`, `testable_statement`, `statement_type` (`necessary_condition`, `resilience_assumption` or `outcome_target`) and `review_when`. A check has `contradicted_by`, `follow_up_test_ids` and `is_mitigation_check`. No check was removed and no identifier changed: the framework holds 72 topics and 643 checks, as before.
+- **The wording inside the checks.** 294 texts in 75 files, among them questions, notes and reasons, now use the same words: "the statement" for "the claim", "primary" and "secondary source of repayment" for the first and second way out, "judgment". No question changed its meaning. The memo index is version 2.0.0, and its part 8 is "Risks and mitigation measures".
+- **The record has format 2.** Its tables are `recorded_information`, `entities` and `relationships`, and an entry gives its `information_origin`. `upgrade` brings a folder of an earlier version to format 2 and keeps the earlier record beside the new one, as `record.format-1.json`. Every other command refuses a record of format 1 and names `upgrade`. An institution's file that still has earlier field names is read under the new ones.
+- **What the tool prints.** The views are `show <deal> assessments`, `information`, `entities` and `relationships`. A check is open, answered, has conflicting evidence, is not applicable, awaits an earlier answer, awaits a named entity, or is deferred, excluded or closed by decision. The assessment status of a topic is adverse finding, conflicting evidence, not yet tested, no adverse findings so far, or supported by available evidence. An adverse finding names its kind by the statement type: condition not met, assumption contradicted, target not met, or downside test failed under its stated assumptions. An answer that rests only on a report is marked "client statement only" or "stated evidence only", and a topic whose favourable answers are all of that kind shows "supporting evidence needed". What the summary counted as waiting is now two counts: awaiting an earlier answer, and awaiting a named entity.
+- **The development wiki.** Sixteen explanatory pages in eight reader areas, written for a lender or an analyst. The 41 pages of the concepts are short reference pages, and a vocabulary page is added. The pages of the topics are under `assessment-topics/`. The contents page follows the reader areas. One decision records the change, and supersedes the decision on names in part.
+- **The documents.** The README, the guide and its references, `FRAMEWORK.md`, `bankability/README.md`, the design and the note for a security reviewer are in the new words. Their statements about the repository were checked against it and corrected where they had drifted.
+
+**What it costs.** The tool is at 2,900 lines of Python, from 2,746, and the limit in `tests/test_audit.py` went from 2,750 to 2,900: reading a record of format 1 and the longer names take the room. The limit of 3,000 lines, which needs the owner's word, is not touched. The guide is at 14,398 of 14,400 words and `SKILL.md` at 2,499 of 2,500. The longer words were paid for by tightening, and no rule was dropped. `status` on the Cedar Foods example prints 1,456 words, as before. There are 46 tests, from 39.
+
+**A deal that runs on 0.13.1.** Run `upgrade` once. It writes the record in format 2 and keeps the earlier one beside it, puts framework 6.0.0 into the folder, and writes the parts of the pages that the tool writes again. Every answer, decision and question is kept. The text that an AI assistant wrote on a page stays as it is, with the earlier words in it.
+
+**Left for the owner.**
+
+- Whether "the statement" and "the topic" stand on the pages of the topics and inside the checks. The editorial guide would also allow "the condition", "the assumption" or "the target". Those words already name parts of a check, so one word was used throughout.
+- Whether the limit of 2,900 lines stands.
+- The model of financing alternatives and of investigations, which the editorial guide proposes for a pilot, is not built. It adds to the record, so it is a change of its own, with a case.
+- The methodology paper keeps its earlier words. The feedback on the paper lists them.
+- Whatever reads `aissociate/standard.json` or the folders of the development wiki by their earlier names has to follow.
+
 ## Tool 0.13.1: the knowledge is the product, and a draft tests it
 
 The owner asked on 2 December 2026 for the trial of 1 December to be held against three earlier trials and against the paper. His reading of the result: good, not very different from what came before, and too much emphasis on the concept note. The main product is the knowledge that a concept note needs, as the paper outlines it. The note is an instrument to check whether the right knowledge is there, and each organization has its own format. [What four trials show side by side](development/research/four-trials-side-by-side.md) has the comparison in general form, and a [decision](development/decisions/a-draft-tests-the-knowledge.md) records his reading.

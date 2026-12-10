@@ -9,6 +9,8 @@ about: research
 
 On 1 December 2026 the guide, the tool and the list were tried on a real listed company, from three public documents and with an invented loan. This page says in general form what the trial showed and what was changed because of it. The trial itself is not in the repository: [trials stay private](../decisions/trials-stay-private.md).
 
+> **In the words of its date.** This page is a record of 1 December 2026. It keeps the words then in use, such as claim, indicator, the list and challenged. [Vocabulary](../reference/vocabulary.md) gives today's word for each.
+
 ## What we know
 
 **How it was run.** An AI assistant that had only the packed guide and the tool worked a deal folder in five conversations, each new, on the requests an analyst would make: a first screening, the money, the business, people and conduct, and a concept note. The documents were a prospectus of about 540 pages, a rating letter and the latest half-year results. The loan was invented, and every text said so. A second AI assistant audited the folder against the documents, and the first corrected what it found. Two more read the concept note, one as a member of a credit committee and one as a reviewer at a development finance institution. Each scored it on twenty points that a committee needs and traced every weakness to its cause: the record, the documents, the guide or the tool. After the changes below, a fresh assistant with the new guide and tool drafted the note again on a copy of the folder. Three readers who did not know which note was which compared the two, and a fourth traced the new note to the record and the documents.

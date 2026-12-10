@@ -47,4 +47,4 @@ Financing alternatives are not represented either. One facility is the loan unde
 
 - [When is a check relevant?](when-is-a-check-relevant.md) explains how roles and answers decide which checks are asked.
 - [Objectives beyond repayment](beyond-repayment.md) follows the same deal from the side of other objectives.
-- Reference: [entity](../reference/entity.md), [roles and relationships](../reference/roles-and-relationships.md), [analysis scope](../reference/analysis-scope.md), [sources of repayment](../reference/sources-of-repayment.md), [risk driver](../reference/risk-driver.md).
+- Reference: [analysis levels](../reference/analysis-levels.md), [entity](../reference/entity.md), [roles and relationships](../reference/roles-and-relationships.md), [analysis scope](../reference/analysis-scope.md), [sources of repayment](../reference/sources-of-repayment.md), [risk driver](../reference/risk-driver.md).

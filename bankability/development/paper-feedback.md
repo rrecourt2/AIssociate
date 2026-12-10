@@ -7,7 +7,7 @@ about: research
 
 ## What it is
 
-What the work on the list and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently. The owner writes the paper, and this page is for him.
+What the work on the framework and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently. The owner writes the paper, and this page is for him.
 
 ## What we know
 
@@ -156,6 +156,27 @@ What the paper could say differently:
 
 18. Section 7: say what a draft gives back: what is worked out while drafting returns to the wiki, so that the next document does not have to find it again.
 19. Section 7 or Annex A.1: say how to tell whether a folder knows enough for a document, if not by the share of its checks that are answered.
+
+**From the change of vocabulary, 9 December 2026.** The owner fixed the words of Bankability, and the framework, the record and the tool were renamed to match: see [One vocabulary for the framework, the tool and the wiki](decisions/one-vocabulary.md) and [Vocabulary](reference/vocabulary.md). This part is in today's words. The parts above keep the words of their date.
+
+What held up:
+
+- **Every concept of the paper kept its place.** The renaming changed words and no structure. Each concept of the paper has one word and one reference page, no check was removed, and no question changed its meaning.
+- **"Keep the assessment separate from the decision"** (section 5). Because the paper keeps the two apart, the statuses could be reworded to describe the evidence, as "supported by available evidence", "no adverse findings so far" and "adverse finding", without a change to how the tool works them out.
+- **Necessary condition and outcome target** (the worked examples). These were the paper's words already. The framework's files now say them too.
+
+What was unclear or hard to apply:
+
+- **One word for two things.** The paper says "claim" for the sentence that is tested and, beside "indicator", for the unit that holds the sentence and its checks (section 5, Annex A.3). A page had to choose at each use. The framework now has two words: testable statement and assessment topic.
+- **"Claim" beside a lender's own claims.** In a lender's documents a claim is a creditor's right, an insurance claim or a tax claim. Pages on security, insurance and tax had to keep that sense beside the paper's.
+- **"Fact" and "assertion".** The paper says "facts" for what the record holds (Annex A.1, rule 8) and "assertions" for the same (Annex A.3). The record now holds recorded information, in entries, and "fact" is kept for what is established.
+- **"Mitigant" for the measure and for the check.** The paper's "mitigant" is what limits a loss (section 4), and its "mitigant test" is a check (section 6). The framework says mitigation measure for the first and mitigation check for the second.
+- **"DDQ" and "standard"** both name the framework in the paper (its title, sections 5 and 7, Annex A.1, rule 8).
+
+What the paper could say differently:
+
+20. Throughout: take the words of the vocabulary page where the next version allows it. The ones that removed most doubt on the pages are testable statement and assessment topic for the two senses of "claim", resilience assumption for "robustness claim", mitigation measure and mitigation check for the two senses of "mitigant", and due diligence framework for "DDQ" and "standard".
+21. Section 5: say in so many words that a status describes the evidence so far and is not a judgment.
 
 ## Assumptions and open points
 
