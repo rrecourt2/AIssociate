@@ -29,7 +29,7 @@ The test asks whether Cedar's cash flow would still cover all its debt service i
 
 The mitigation checks ask about hedging, its share, its term and the bank that writes it, about natural offsets between currencies, and about whether prices can be passed on. They are asked once the signal or a test has gone against its assumption, which on Cedar has happened. The analyst and Cedar have agreed that Cedar will propose how it will cover the loan before the concept note is written. That agreement is recorded as an action against the check on hedging, with an owner and a date. It is not an answer to it.
 
-### When to look again
+### When a review is required
 
 The topic names the kinds of new source that should prompt a review: a hedging document, a term sheet that may change the currency of the loan, and new audited accounts, whose currency note shows the exposure at a new date.
 

@@ -297,7 +297,7 @@ The framework can be published as a website later. Four rules make that possible
 1. **The framework is data only.** Every folder, slot, assessment topic and check has a stable ID, a title and its text in plain language. No meaning lives in code.
 2. **Every reference is by ID**, and the build fails on a reference to something that does not exist.
 3. **One list per vocabulary**: stages, kinds of entity, types of relationship, kinds of source. Checks refer to those lists.
-4. **One build step, two results.** The source files are turned into the one file the tool reads, and into one Markdown page per assessment topic and per data-room folder, with an index. A site generator can publish that folder as it is. The first Bankability's site worked the same way: a script read the standard and produced the data for its pages.
+4. **One build step, two results.** The source files are turned into the one file the tool reads, and into one Markdown page per assessment topic and per data-room folder, with an index. A site generator can publish that folder as it is. The first Bankability's site worked the same way: a script read the framework and produced the data for its pages.
 
 The framework carries a version. A deal records which version it uses.
 
