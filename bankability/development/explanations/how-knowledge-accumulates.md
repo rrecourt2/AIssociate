@@ -29,7 +29,7 @@ Assessment statuses, open checks and next steps are not stored: the tool works t
 
 ## The wiki
 
-The investment wiki is a set of linked pages, written by the AI assistant and corrected by the analyst, one for each subject a reader would look up. Each page says what the thing is, what is known about it with a citation for each statement, and, separately, the assumptions and open points. On Cedar's page on the second line, the first of them reads: "The extra capacity can be filled and sold. Nothing supports this yet."
+The investment wiki is a set of linked pages, written by the AI assistant and corrected by the analyst, one for each subject a reader would look up. Each page says what the thing is, what is known about it with a citation for each statement, and, separately, the assumptions and open points. On Cedar's page on the second line, the first of them reads: "The additional capacity can be supplied with milk, and its output sold. No evidence yet."
 
 The tool writes some parts of each page: a short summary near the top, the key values under each label, and the sources at the foot. It also writes the contents page, the page of checks, the timeline and a view of the whole wiki for a browser.
 
