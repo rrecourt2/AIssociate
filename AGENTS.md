@@ -7,7 +7,7 @@ For an AI assistant, or a person, who develops Bankability or AIssociate here. T
 - **Bankability**, in [`bankability/`](bankability/README.md): what to investigate on a deal, how what is learned is represented, and how each testable statement is tested. It holds the due diligence framework, the ontology, its indexes, and [the wiki of its own development](bankability/development/index.md).
 - **AIssociate**: one implementation of it. The tool is in `aissociate/`, the guide for the AI assistant in `skill/aissociate/`, and the invented deals in `examples/`.
 
-`tests/` holds all the tests. `docs/` holds the design and the note for a security reviewer.
+`tests/` holds all the tests. `docs/` holds the design and the note for a security reviewer. [`editorial/`](editorial/README.md) holds the owner's editorial guide.
 
 ## Three sources, each right about one thing
 
@@ -39,12 +39,13 @@ Tell the owner where they disagree. A difference between the framework and the p
 - **Pushing.** The owner also edits the README on GitHub. Fetch and merge before every push, and never force. No pull request unless he asks.
 - **Commits.** Do not commit under the owner's email address.
 - **Writing.** Plain British English that reads generic, not specific to one institution: "analyst", "AI assistant". State the problem before the answer to it. Describe only what exists and was checked, and call a planned thing planned. Use the framework's words as [the vocabulary page](bankability/development/reference/vocabulary.md) gives them. Show the changed text. Prefer a small edit to a rewrite.
+- **The editorial guide.** For an assignment about writing, read [`editorial/CLAUDE.md`](editorial/CLAUDE.md) first, and then only the parts of the guide that it names. The guide is guidance, not a rule: where you see it differently, say so to the owner. It is his, so do not edit it unless he asks. Version 0.6, of 9 December 2026, is the guide that framework 6.0.0 followed. It keeps the words of that date: it calls the new names proposed and links to pages as they were, and its model of financing alternatives and investigations is [a proposal](bankability/development/decisions/financing-alternatives-and-investigations.md), not built.
 
 ## Limits
 
 | What | Limit | Held in |
 |---|---|---|
-| The tool | 2,900 lines of Python today, and never more than 3,000 without the owner's word. Seven files. 100 lines in a function. | `tests/test_audit.py` |
+| The tool | 2,900 lines of Python today. The owner said on 10 December 2026 that this can go to 3,000. Never more than 3,000 without his word. Seven files. 100 lines in a function. | `tests/test_audit.py` |
 | The framework | 1,200 checks in 100 assessment topics. An institution's own checks and a deal's own do not count. | `tests/test_framework.py` |
 | Checks without a condition | 220, so that the framework grows by conditional checks. Proposed, for the owner to confirm. | `tests/test_framework.py` |
 | What an AI assistant reads | `status` on the Cedar Foods example: 1,600 words. `SKILL.md`: 2,500 words. The whole guide, with its references: 14,400 words. All three proposed, for the owner to confirm. | `tests/test_tool.py`, `tests/test_audit.py` |

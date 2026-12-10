@@ -31,18 +31,18 @@ A proposal, not built: one investment could hold several financing structures th
 
 **Why it was not built with the new names.** Three rules speak against building it without a case. The investment wiki changes only when a trial shows a problem ([The wiki of a deal stays as it is](the-deal-wiki-stays.md)). A definition is added when a check, an investigation or a consistency rule needs it ([The methodology develops the ontology](the-ontology-follows-the-methodology.md)). And a change is one idea, tried on a case (`AGENTS.md`, "The loop"). No example here has two structures: Cedar Foods has one loan. The guide itself calls this part a proposal for a pilot.
 
-**What it would cost.** Not measured. It needs a new format of the record with a step in `upgrade`, roles and statuses worked out by alternative in `aissociate/assess.py`, and new output in `status` and on the pages. The tool is at its limit of 2,900 lines and may not pass 3,000 without the owner's word, and the guide is within two words of its limit of 14,400 (`AGENTS.md`, "Limits").
+**What it would cost.** Not measured. It needs a new format of the record with a step in `upgrade`, roles and statuses worked out by alternative in `aissociate/assess.py`, and new output in `status` and on the pages. The tool is at its working limit of 2,900 lines. The owner said on 10 December 2026 that the limit can go to 3,000, and it may not pass that without his word. The guide for the AI assistant is within two words of its limit of 14,400 (`AGENTS.md`, "Limits").
 
 ## Assumptions and open points
 
-- **For the owner:** whether to build it, and whether the tool and the guide may grow for it.
+- **For the owner:** whether to build it, and whether the guide for the AI assistant may grow for it. The tool may grow to 3,000 lines. Whether that is enough is not measured.
 - **A first step that changes no format:** an invented example with two structures under `examples/`, after the guide's scenario of an importer and a trader, to show where today's tool mixes the roles. Then a status on a page under `topics/`.
 - Open: whether an alternative is a table of the record or a kind of entity, and how an earlier answer is marked for review when a structure changes.
 - A reading of ours: the investment wiki needs no new shelf for this. An alternative can be described on the page of the opportunity until a trial shows that this is not enough.
 
 ## Sources
 
-- The owner's editorial guide of 9 December 2026, version 0.6, on the investment wiki. It is not in the repository.
+- `editorial/implementation/WIKI-ARCHITECTURE.md`, in the owner's editorial guide of 9 December 2026, version 0.6
 - `aissociate/assess.py`, `roles`
 - `skill/aissociate/references/pages.md`, "Which pages"
 - [One vocabulary for the framework, the tool and the wiki](one-vocabulary.md)

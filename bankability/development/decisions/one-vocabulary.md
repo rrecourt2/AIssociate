@@ -36,13 +36,13 @@ The framework, the tool, the record, the guide and this wiki use one set of word
 
 ## Assumptions and open points
 
-- **A reading of ours, for the owner to confirm:** on the page of a topic and inside the checks, the sentence is "the statement" and the unit "the topic", also where the statement type would allow "the condition" or "the assumption". Those two words already name parts of a check: the condition under which it is asked, and the answer it assumes.
+- **A reading of ours, for the owner to confirm:** on the page of a topic and inside the checks, the sentence is "the statement" and the unit "the topic", also where the statement type would allow "the condition" or "the assumption". Those two words already name parts of a check: the condition under which it is asked, and the answer it assumes. On 10 December 2026 the owner left this to our recommendation, so the two words stand.
 - The paper keeps its words until its author writes a new version. [Feedback on the methodology paper](../paper-feedback.md) lists the words that changed.
 - The open points of [Names](names.md) on wordings that read as one institution's stay open.
 - The identifiers keep `CAS_`, `OBS_` and `F-`. Changing them would break every record and every page that cites one.
 
 ## Sources
 
-- The owner's editorial guide of 9 December 2026, version 0.6. It is not in the repository.
+- The owner's editorial guide of 9 December 2026, version 0.6. It is not in the repository. Since 10 December 2026 it is, in `editorial/`.
 - `bankability/CHANGES.md`, 6.0.0
 - [Vocabulary](../reference/vocabulary.md)

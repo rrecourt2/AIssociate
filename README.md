@@ -154,6 +154,7 @@ The repository has two parts. Bankability says what to investigate, how what is 
 | | `examples/` | The invented deal and institution |
 | Both | `tests/` | The tests, with the rules for reviewers |
 | | [`docs/`](docs/design.md) | The design, and the note for a security reviewer |
+| | [`editorial/`](editorial/README.md) | The editorial guide: how Bankability is explained, and in which words |
 
 [AGENTS.md](AGENTS.md) says how to develop here. `python3 skill/package.py` packs the guide and the tool into `dist/aissociate.zip`. The wiki of the development is not part of that download.
 

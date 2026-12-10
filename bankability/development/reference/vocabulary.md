@@ -69,12 +69,13 @@ Discovery, requirement, objective, materiality, applicability and stage keep the
 
 ## Assumptions and open points
 
-- **A reading of ours:** on the page of a topic and inside the framework's checks, the sentence is called "the statement" and the unit "the topic", also where the statement type would allow "the condition" or "the assumption". Those two words already name parts of a check: the condition under which it is asked, and the answer it assumes.
+- On the page of a topic and inside the framework's checks, the sentence is called "the statement" and the unit "the topic", also where the statement type would allow "the condition" or "the assumption". Those two words already name parts of a check: the condition under which it is asked, and the answer it assumes. The owner's editorial guide asks for the specific word in prose (`editorial/guidance/TERMINOLOGY.md`, "Language of investment practice"). This was put to him as a reading of ours. On 10 December 2026 he left it to our recommendation, so the two words stand.
 - The paper keeps its earlier words until its author writes a new version. The feedback on the paper lists the words that changed.
 - The actions of an adjustment keep their earlier names in the files: `switch_off` with the strength `not_now` or `not_for_this_deal`, and `switch_on`. The states they lead to are "deferred" and "excluded".
 
 ## Sources
 
+- `editorial/guidance/TERMINOLOGY.md`, in the owner's editorial guide of 9 December 2026, version 0.6
 - `bankability/CHANGES.md`, 6.0.0
 - `bankability/README.md`, "An assessment topic" and "A check"
 - `aissociate/store.py` and `aissociate/assess.py`, for the tables, the states and the statuses

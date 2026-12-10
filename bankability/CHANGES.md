@@ -2,7 +2,7 @@
 
 ## Framework 6.0.0 and tool 0.14.0: one vocabulary
 
-The owner asked on 9 December 2026 for a rewrite to an editorial guide of that date, and for the schemas to follow it. The guide fixes the words of Bankability, so that a lender or an analyst can read a page without first learning the project's own terms. This entry is the first in those words. The entries below keep the words of their date.
+The owner asked on 9 December 2026 for a rewrite to an editorial guide of that date, and for the schemas to follow it. The guide fixes the words of Bankability, so that a lender or an analyst can read a page without first learning the project's own terms. It is in `editorial/`. This entry is the first in those words. The entries below keep the words of their date.
 
 **What changed.**
 
@@ -18,10 +18,14 @@ The owner asked on 9 December 2026 for a rewrite to an editorial guide of that d
 
 **A deal that runs on 0.13.1.** Run `upgrade` once. It writes the record in format 2 and keeps the earlier one beside it, puts framework 6.0.0 into the folder, and writes the parts of the pages that the tool writes again. Every answer, decision and question is kept. The text that an AI assistant wrote on a page stays as it is, with the earlier words in it.
 
+**What the owner said on 10 December 2026.**
+
+- The editorial guide goes into the repository. It is in `editorial/`, as he gave it, and `AGENTS.md` says how it is used.
+- The limit on the tool's lines can go to 3,000. The number in `tests/test_audit.py` stays at 2,900 until a change needs the room.
+- On "the statement" and "the topic", to do what was recommended. So they stand on the pages of the topics and inside the checks. The editorial guide would also allow "the condition", "the assumption" or "the target". Those words already name parts of a check, so one word is used throughout.
+
 **Left for the owner.**
 
-- Whether "the statement" and "the topic" stand on the pages of the topics and inside the checks. The editorial guide would also allow "the condition", "the assumption" or "the target". Those words already name parts of a check, so one word was used throughout.
-- Whether the limit of 2,900 lines stands.
 - The model of financing alternatives and of investigations, which the editorial guide proposes for a pilot, is not built. It adds to the record, so it is a change of its own, with a case. The proposal is on `bankability/development/decisions/financing-alternatives-and-investigations.md`.
 - The methodology paper keeps its earlier words. The feedback on the paper lists them.
 - Whatever reads `aissociate/standard.json` or the folders of the development wiki by their earlier names has to follow. The earlier names of the fields are under `renamed` in `aissociate/framework.json`, and the earlier paths of the wiki's pages under `renamed` in `bankability/development/wiki.json`.

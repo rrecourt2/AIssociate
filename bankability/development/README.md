@@ -26,7 +26,7 @@ A page that is found wrong is corrected, and the owner is told where the paper a
 
 ## An explanatory page
 
-An explanatory page answers one question for a reader who knows lending and does not know this project. It opens with a short lead that already explains something. It develops the argument under headings of its own, with an example where one helps. It keeps three things apart: what the methodology intends, what the framework and the tool do today, and what is open or not built. It ends with "Read on": the pages that follow from it, and the reference pages it draws on.
+An explanatory page answers one question for a reader who knows lending and does not know this project. It opens with a short lead that already explains something. It develops the argument under headings of its own, with an example where one helps. It keeps three things apart: what the methodology intends, what the framework and the tool do today, and what is open or not built. It ends with "Read on": the pages that follow from it, and the reference pages it draws on. The owner's editorial guide gives the voice and the argument of such a page: start from `editorial/START-HERE.md`.
 
 Its top lines give its `title`, `about: explanation`, its `area` on the contents page and its `order` within that area. The areas are in `wiki.json`, in the order of the contents page: `problem`, `how-it-works`, `investigating`, `understanding`, `framework`, `knowledge`, `system` and `research`.
 
