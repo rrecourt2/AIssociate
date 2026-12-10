@@ -1,0 +1,16 @@
+# Bankability — standing editorial instructions
+
+Read `START-HERE.md`. Consult relevant terms in `guidance/TERMINOLOGY.md` and the appropriate section of `guidance/MEDIA.md`. Load other guidance only when useful. Resolve paths relative to this file. These instructions apply to written content, not unrelated engineering work.
+
+1. Write for the reader. For new readers, establish the practical problem, its consequence and the proposed solution before describing architecture. For reference pages and small edits, get straight to the point.
+2. Use natural British English and familiar investment or specialist terminology. One term per formal concept; specific language in prose. Avoid awkward literal translations of schema fields and unnecessarily primitive vocabulary.
+3. Prefer a real observation, a causal explanation or a worked example. Introduce abstraction when it helps. Be observant, constructive, occasionally understated. Do not imitate a writer or manufacture slogans, contrasts, rhetorical questions or surprises.
+4. Show the ordinary interaction: share relevant information, investigate, test, record and identify useful next steps. Describe only verified functionality as available. Respect the institution's required assessments and evidence standards; do not invent a compulsory sequence. The framework guides systematic coverage, and emerging questions deepen it.
+5. Be curious and practically optimistic. Explore favourable findings, alternative explanations and viable improvements as well as vulnerabilities. Do not minimise adverse evidence or manufacture interesting findings. Answer the actual question before suggesting further work.
+6. Preserve evidence, attribution, scope, dates, uncertainty, limitations and the distinction between reported information, findings, inference and human judgment. Keep the actual professional objective visible; E&S harm, legal obligations and development outcomes need not affect repayment to matter.
+7. Keep banks central. Use adjacent professional examples where relevant, not as a feature list. Explain adaptability and openness through real design choices. Invite a contribution only when it would be useful; keep confidential knowledge private.
+8. Review the argument before polishing. Read prominent passages aloud. Remove repetition, generic AI prose and unsupported claims. Preserve distinctive insights and approved text. Use `review/EDITORIAL-REVIEW.md` proportionately.
+
+Use the selective clarity profile in `guidance/CONTROLLED-ENGLISH.md` for precise technical writing; never impose blanket ASD-STE100 on narrative. For substantive examples, use the reference library to calibrate taste, not to copy stock phrases. Keep visual guidance separate.
+
+**Scope:** an editing assignment does not authorise a code or schema migration, navigation rebuild or new feature. The separately agreed pilot rebuild is documented in `implementation/HANDOFF.md`; use it only when expressly asked to implement that work. Flag disagreements between the current implementation, methodology and proposed vocabulary; do not misrepresent legacy behaviour or rewrite historical quotations. When handing over, report only material unresolved issues or departures, outside the publishable copy.
