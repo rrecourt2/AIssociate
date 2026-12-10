@@ -14,7 +14,7 @@ It is public and holds no deal. It is not part of the plugin either: `dist/aisso
 | [`decisions/`](index.md#decisions) | decision: what was decided, why, when, and what was rejected |
 | `research/` | piece of research, in our own words, with links to its sources. A page is added when a change or a decision draws on it |
 
-[methodology.md](methodology.md) is the methodology paper itself, version 76, in Markdown and word for word. Its author writes it: it is not edited here unless he asks, and it does not have the parts of a page. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change. [index.md](index.md) is the contents page: the explanatory pages by reader area, and then one line for every other page.
+[methodology.md](methodology.md) is the methodology paper itself, version 76, in Markdown and word for word. Its author writes it: it is not edited here unless he asks, and it does not have the parts of a page. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change. [index.md](index.md) is the contents page: the explanatory pages by reader area, and then one line for every other page. `wiki.json` holds the wiki's own data: the reader areas of the contents page, and the earlier path of each folder and page that has moved.
 
 ## Three sources, each right about one thing
 
@@ -28,7 +28,7 @@ A page that is found wrong is corrected, and the owner is told where the paper a
 
 An explanatory page answers one question for a reader who knows lending and does not know this project. It opens with a short lead that already explains something. It develops the argument under headings of its own, with an example where one helps. It keeps three things apart: what the methodology intends, what the framework and the tool do today, and what is open or not built. It ends with "Read on": the pages that follow from it, and the reference pages it draws on.
 
-Its top lines give its `title`, `about: explanation`, its `area` on the contents page and its `order` within that area. The areas are `problem`, `how-it-works`, `investigating`, `understanding`, `framework`, `knowledge`, `system` and `research`.
+Its top lines give its `title`, `about: explanation`, its `area` on the contents page and its `order` within that area. The areas are in `wiki.json`, in the order of the contents page: `problem`, `how-it-works`, `investigating`, `understanding`, `framework`, `knowledge`, `system` and `research`.
 
 ## Every other page
 
@@ -63,5 +63,7 @@ python3 bankability/build.py
 ```
 
 The build writes the glance of every topic and the contents page, and makes a page for a topic that has none. It reports a page that names a topic or a check the framework does not hold, a link to a page that is not there, and an explanatory or a reference page whose top lines give it no place on the contents page. A test fails when the wiki is out of step with the framework.
+
+`wiki.json` is read by the build, and can be read by anything that publishes the wiki. Under `areas` it gives each reader area of the contents page, in order, with its `id`, its `title` and its `purpose`. Under `renamed` it gives each folder and page that has moved, by the path it had, with the path it has now, both from this folder. A folder ends in `/`, a page's own entry comes before its folder's, and each earlier path leads to today's in one step. When a page or a folder moves, add its earlier path there. The build reports an earlier path that is still there, and a new one that is not.
 
 Before a change, read the pages it touches. After it, bring them up to date, and add to [paper-feedback.md](paper-feedback.md) what the change taught about the paper: what held up, what was unclear or hard to apply, and what the paper could say differently. The owner writes the paper. The feedback goes to him, and the paper is not edited here unless he asks.

@@ -1,0 +1,37 @@
+{
+ "description": "The development wiki as data. `areas` gives the reader areas of the contents page, in order: an explanatory or a reference page names one in its top lines. `renamed` gives each folder and page that has moved, by the path it had, with the path it has now, both from this folder. A folder ends in /, and a page's own entry comes before its folder's. bankability/build.py reads this file and checks it.",
+ "areas": [
+  {"id": "problem", "title": "The problem", "purpose": "What an investment memorandum keeps and what it leaves out, and why that matters more once an AI assistant does the reading."},
+  {"id": "how-it-works", "title": "How Bankability works", "purpose": "The framework, the record, the investment wiki and the next steps, and where people decide."},
+  {"id": "investigating", "title": "Investigating investments", "purpose": "What has to be true, how an investigation develops, and what the evidence does and does not establish."},
+  {"id": "understanding", "title": "Understanding investments", "purpose": "Who and what is in a deal, how they relate, and what repayment depends on."},
+  {"id": "framework", "title": "Due diligence framework", "purpose": "Assessment topics and checks, when a check is asked, how a risk is addressed, and how an institution adjusts the framework."},
+  {"id": "knowledge", "title": "Knowledge and collaboration", "purpose": "How what is learned stays traceable and builds up, and how objectives other than repayment fit in."},
+  {"id": "system", "title": "System design", "purpose": "The record, the views the tool writes, the validation, and the limits that keep the tool small."},
+  {"id": "research", "title": "Research and development", "purpose": "What the trials showed, what is open and what is proposed. A comment on an open question is welcome."}
+ ],
+ "renamed": {
+  "claims/": "assessment-topics/",
+  "concepts/": "reference/",
+  "concepts/baseline-screening.md": "reference/initial-screening.md",
+  "concepts/claim-test.md": "reference/test.md",
+  "concepts/claim.md": "reference/testable-statement.md",
+  "concepts/coverage.md": "reference/test-coverage.md",
+  "concepts/dependencies.md": "reference/dependencies-between-checks.md",
+  "concepts/driver.md": "reference/risk-driver.md",
+  "concepts/fact-and-interpretation.md": "reference/information-and-inference.md",
+  "concepts/headline-state.md": "reference/assessment-status.md",
+  "concepts/kinds-of-check.md": "reference/types-of-check.md",
+  "concepts/layers-of-adjustment.md": "reference/customising-the-framework.md",
+  "concepts/layers.md": "reference/analysis-levels.md",
+  "concepts/mitigant.md": "reference/mitigation-measure.md",
+  "concepts/own-word.md": "reference/reported-only.md",
+  "concepts/perimeter.md": "reference/analysis-scope.md",
+  "concepts/pillar.md": "reference/assessment-area.md",
+  "concepts/prohibited-inferences.md": "reference/limits-of-inference.md",
+  "concepts/regression-case.md": "reference/test-case.md",
+  "concepts/reliance.md": "reference/sources-of-repayment.md",
+  "concepts/role-and-link.md": "reference/roles-and-relationships.md",
+  "concepts/subject.md": "reference/entity.md"
+ }
+}

@@ -162,16 +162,6 @@ def write_site(fw, out):
 
 WIKI = os.path.join(HERE, "development")
 TOPICS = "assessment-topics"  # the folder with a page for every assessment topic
-AREAS = (  # the reader areas of the contents page, in order: the `area` of an explanatory or a reference page, its heading, what it holds
-    ("problem", "The problem", "What an investment memorandum keeps and what it leaves out, and why that matters more once an AI assistant does the reading."),
-    ("how-it-works", "How Bankability works", "The framework, the record, the investment wiki and the next steps, and where people decide."),
-    ("investigating", "Investigating investments", "What has to be true, how an investigation develops, and what the evidence does and does not establish."),
-    ("understanding", "Understanding investments", "Who and what is in a deal, how they relate, and what repayment depends on."),
-    ("framework", "Due diligence framework", "Assessment topics and checks, when a check is asked, how a risk is addressed, and how an institution adjusts the framework."),
-    ("knowledge", "Knowledge and collaboration", "How what is learned stays traceable and builds up, and how objectives other than repayment fit in."),
-    ("system", "System design", "The record, the views the tool writes, the validation, and the limits that keep the tool small."),
-    ("research", "Research and development", "What the trials showed, what is open and what is proposed. A comment on an open question is welcome."),
-)
 BEGIN, END = "<!-- build:begin glance -->", "<!-- build:end -->"
 PART = re.compile(BEGIN + ".*?" + END, re.S)
 NAMED = re.compile(r"\b(?:CAS|OBS)_[A-Z0-9_]+\b")  # the ID of an assessment topic or of a check
@@ -244,6 +234,13 @@ def lead(text):
     return "*not written yet*"
 
 
+def wiki_data():
+    """The development wiki as data, from wiki.json: the reader areas of the contents page, in order, and the earlier path of
+    each folder and page that has moved."""
+    with open(os.path.join(WIKI, "wiki.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
 def top(text):
     """The top lines of a page, by their names."""
     block = re.match(r"---\n(.*?)\n---\n", text, re.S)
@@ -263,7 +260,7 @@ def contents(fw, texts):
              "(explanations/how-the-wikis-relate.md) sets it beside the investment wiki of one deal. The reference pages, the assessment "
              "topics, the methodology paper and the decisions follow at the end. [README.md](README.md) says how the wiki is kept. "
              "The build writes this page.", ""]
-    for area, heading, holds in AREAS:
+    for area, heading, holds in ((area["id"], area["title"], area["purpose"]) for area in wiki_data()["areas"]):
         mine = lambda folder: [path for path in shelf(folder) if tops[path].get("area") == area]
         lines += [f"## {heading}", "", holds, ""]
         lines += [line(path) for path in sorted(mine("explanations"), key=lambda path: (int(tops[path].get("order") or 0), path))]
@@ -301,16 +298,25 @@ def wiki(fw):
 
 def wiki_problems(fw, texts):
     """What is wrong in the development wiki: a page that names an assessment topic or a check the framework does not hold,
-    a link to a page that is not there, an explanatory or a reference page without its place on the contents page, and a page
-    of a topic without the markers of the part the build writes."""
+    a link to a page that is not there, an explanatory or a reference page without its place on the contents page, a page
+    of a topic without the markers of the part the build writes, and in wiki.json an earlier path that is still there or a
+    new one that is not."""
     known = {ind["id"] for ind in fw["assessment_topics"]} | {check["id"] for ind in fw["assessment_topics"] for check in ind["checks"]}
-    found = []
+    data = wiki_data()
+    areas = [area["id"] for area in data["areas"]]
+    there = lambda name: any(path.startswith(name) for path in texts) if name.endswith("/") else name in texts  # a folder, or a page
+    found = [f"wiki.json: the area {area} is there twice" for area in sorted(set(areas)) if areas.count(area) > 1]
+    for old, new in data["renamed"].items():
+        if there(old):
+            found.append(f"wiki.json: {old} is given as moved, and is still there")
+        if not there(new) or old.endswith("/") != new.endswith("/"):
+            found.append(f"wiki.json: {old} is given as {new} now, which is not there")
     for path, text in texts.items():
         found += [f"{path}: names {rid}, which the framework does not hold" for rid in sorted(set(NAMED.findall(text)) - known)]
         found += [f"{path}: links to {link}, which is not there" for link in re.findall(r"\]\((?![a-z]+:)([^)#\s]+\.md)", text)
                   if os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/") not in texts]
-        if path.startswith(("explanations/", "reference/")) and top(text).get("area") not in [area for area, _, _ in AREAS]:
-            found.append(f"{path}: its top lines give no area of the contents page ({', '.join(area for area, _, _ in AREAS)})")
+        if path.startswith(("explanations/", "reference/")) and top(text).get("area") not in areas:
+            found.append(f"{path}: its top lines give no area of the contents page ({', '.join(areas)})")
         if path.startswith("explanations/") and not top(text).get("order", "").isdigit():
             found.append(f"{path}: its top lines give no order within its area")
         if path.startswith(TOPICS + "/") and path[len(TOPICS) + 1:-3] not in known:
