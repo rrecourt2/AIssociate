@@ -27,6 +27,6 @@ The Bankability roadmap is advice on what to investigate or improve next on a de
 
 - Paper, sections 5 and 7, Annex A.4
 - `aissociate/assess.py`: `next_list`, `assess_topics`; `aissociate/pages.py`: `topic_lines`; Cedar Foods, `status`
-- `README.md`, "The Bankability DDQ"
+- `README.md`, "The due diligence framework"
 - `skill/aissociate/SKILL.md`, "Follow the deal, not the framework's order"
 - `bankability/CHANGES.md`, versions 5.0.0 and 6.0.0

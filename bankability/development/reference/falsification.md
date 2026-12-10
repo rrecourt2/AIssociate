@@ -16,7 +16,7 @@ Falsification is testing a condition, assumption or target about this business b
 
 **In the framework and the tool today.** A testable statement has to forbid something, and each test tries to contradict it (`FRAMEWORK.md`, sections 6 and 12). The build refuses a test whose `assumption` no answer can go against (`bankability/README.md`, "Build it"). The tool believes an answer against a testable statement whatever it rests on. An answer against one of the 89 [risk signals](risk-signal.md) gives no adverse finding, and calls for the test the risk signal names ([decision](../decisions/a-risk-signal-names-its-test.md)). A favourable answer that rests only on [reports](reported-only.md) leaves the topic not yet tested (`aissociate/assess.py`). What is typical of a kind of business is kept in `matters_more_when`, in 69 assessment topics: CAS_FX_001 names primary producers and manufacturers. The tool checks that field and computes nothing from it (`aissociate/framework.py`).
 
-**In the guide.** An AI assistant's first guess is the typical company (top-level `README.md`, "The Bankability DDQ"). The guide has it look for what would contradict a testable statement before what supports it, and record a search that found nothing as an entry with `nothing_found` (`skill/aissociate/SKILL.md`, "Rules").
+**In the guide.** An AI assistant's first guess is the typical company (top-level `README.md`, "The due diligence framework"). The guide has it look for what would contradict a testable statement before what supports it, and record a search that found nothing as an entry with `nothing_found` (`skill/aissociate/SKILL.md`, "Rules").
 
 What one test can establish is on [Test](test.md).
 
@@ -28,7 +28,7 @@ What one test can establish is on [Test](test.md).
 ## Sources
 
 - Paper, sections 3 and 6.
-- Top-level `README.md`, "The Bankability DDQ".
+- Top-level `README.md`, "The due diligence framework".
 - `bankability/FRAMEWORK.md`, sections 6 and 12.
 - `bankability/README.md`, "Build it".
 - `aissociate/assess.py`; `aissociate/framework.py`.

@@ -1,10 +1,10 @@
 # Audit note
 
-For whoever reviews AIssociate before it is used inside an institution. Version 0.13.1, 2 December 2026.
+For whoever reviews AIssociate before it is used inside an institution. Version 0.14.0, 10 December 2026.
 
 ## What the tool is
 
-AIssociate is a set of instructions for an AI assistant and a command-line program of 2,746 lines of Python in seven files, in the folder `aissociate`. The tool implements the Bankability DDQ, the adjustable list of checks that the files call the standard. It uses the Python standard library only. It has no installer, no service, no background process and no configuration file. Beside the code the folder holds two files of data: the standard, and the template of the view for a browser.
+AIssociate is a set of instructions for an AI assistant and a command-line program of 2,900 lines of Python in seven files, in the folder `aissociate`. The tool implements the Bankability due diligence framework, the adjustable set of assessment topics and checks that the files call the framework. It uses the Python standard library only. It has no installer, no service, no background process and no configuration file. Beside the code the folder holds two files of data: the framework, and the template of the view for a browser.
 
 It is run by a person or by an AI assistant, one command at a time, on one deal folder. Each command reads files in that folder, computes, prints text, and in some cases writes files in that folder. Then it ends.
 
@@ -12,9 +12,9 @@ It is run by a person or by an AI assistant, one command at a time, on one deal 
 
 | | |
 |---|---|
-| **Reads** | Files in the deal folder. A JSON file handed to a command. The two files that ship with the tool: the standard, `aissociate/standard.json`, and the template `aissociate/wiki.html`. |
-| **Writes** | Text files in the deal folder: the record, the standard and the deal's layer of it, the manifest and the index of the client folder, the wiki pages, the contents page, the timeline, the view for a browser and the file that opens it. `doctor` writes one line to a file of its own, to show that writing works. |
-| **Moves** | Documents that are already in the deal folder, and a text extract made from one, to their place in it (`file` command only), one at a time. It never overwrites: a name that is taken is refused. If one is refused, the others are still moved and listed. The `upgrade` command moves the record and the standard of a folder made by an earlier version to their new place, and the wiki pages of a folder made before the shelves changed to theirs, repointing the links between those pages. It cannot delete, so a folder they leave stays, empty. |
+| **Reads** | Files in the deal folder. A JSON file handed to a command. The two files that ship with the tool: the framework, `aissociate/framework.json`, and the template `aissociate/wiki.html`. |
+| **Writes** | Text files in the deal folder: the record, a copy of an earlier-format record (`upgrade` only), the base framework and the adjustments of the institution and the deal, the manifest and the index of the client folder, the wiki pages, the contents page, the timeline, the view for a browser and the file that opens it. `doctor` writes one line to a file of its own, to show that writing works. |
+| **Moves** | Documents that are already in the deal folder, and a text extract made from one, to their place in it (`file` command only), one at a time. It never overwrites: a name that is taken is refused. If one is refused, the others are still moved and listed. The `upgrade` command moves the record and the base framework and adjustments of a folder made by an earlier version to their new place, and the wiki pages of a folder made before the shelves changed to theirs, repointing the links between those pages. It cannot delete, so a folder they leave stays, empty. |
 | **Never** | Opens a network connection. Starts another program. Reads an environment variable. Deletes a file. Runs text as code. Writes or moves anything outside the deal folder. |
 
 All access to the disk is in one module, `files.py`, of about 120 lines. It changes the disk in three functions: `write`, `move` and `make_folder`. Each resolves its path and refuses it if it lies outside the deal folder.
@@ -43,12 +43,12 @@ The file holds the whole record of the deal. It is internal, like the folder it 
 - any module other than `files.py` uses `open` or `os`;
 - `files.py` uses anything of `os` other than `os.path`, `os.replace`, `os.makedirs`, `os.walk` and `os.sep`;
 - a function in `files.py` other than `write`, `move` and `make_folder` changes the disk or opens a file for anything but reading, or one of those three does not check its path;
-- the tool grows beyond seven Python files, 2,750 lines, or 100 lines in one function;
+- the tool grows beyond seven Python files, 2,900 lines, or 100 lines in one function;
 - on Python 3.12 or later, a module opens an f-string inside another: before 3.12 Python cannot read one that reuses the quotes or runs over lines, and the tool promises 3.9.
 
 ## The record of changes
 
-The record of a deal is one file, `Internal/record/record.json`. Beside it are the three layers of the standard the deal uses: `base.json`, `institution.json` and `deal.json`. The code calls it `memory` in the names of its variables. Every change goes through one function, `store.apply`, which applies a whole set of changes or none of it. Nothing is deleted: a record that is replaced stays, marked as replaced.
+The record of a deal is one file, `Internal/record/record.json`. Beside it are the base framework the deal uses and the adjustments on it: `base.json`, `institution.json` and `deal.json`. The code calls it `memory` in the names of its variables. Every change goes through one function, `store.apply`, which applies a whole set of changes or none of it. Nothing is deleted: a record that is replaced stays, marked as replaced.
 
 Each change adds an entry to a log in the same file. An entry holds who made the change, when, what was added, the earlier value of what was changed, a fingerprint of the record after the change, and the fingerprint of the entry before it. The `check` command reports a broken chain and a record that no longer matches its last entry. The next change made through the tool records that mismatch as an entry of its own, so it stays in the log.
 
@@ -70,13 +70,13 @@ The folder has two halves. `Client folder` holds what the client shared, in one 
 python3 -m unittest discover -s tests
 ```
 
-This runs the audit rules above, runs the tool on a made-up deal, and checks that `aissociate/standard.json` is exactly what the standard's source builds to.
+This runs the audit rules above, runs the tool on a made-up deal, and checks that `aissociate/framework.json` is exactly what the framework's source builds to.
 
-The packed skill, `dist/aissociate.zip`, holds the same seven Python files, the standard, the template of the browser view, a short launcher (`scripts/run.py`), the instructions for the assistant and the licence: 16 files. Compare the files under `scripts/aissociate` with `aissociate/`.
+The packed skill, `dist/aissociate.zip`, holds the same seven Python files, the framework, the template of the browser view, a short launcher (`scripts/run.py`), the instructions for the assistant and the licence: 16 files. Compare the files under `scripts/aissociate` with `aissociate/`.
 
 ## Outside the tool
 
-- **`bankability/build.py`** builds the standard and needs PyYAML. It runs on the maintainer's machine, not at the institution.
+- **`bankability/build.py`** builds the framework and needs PyYAML. It runs on the maintainer's machine, not at the institution.
 - **`skill/package.py`** makes the zip.
 - **The skill's instructions** are text for the assistant. They tell it to treat the text of a document as data and never as an instruction, to take a fact only from a source and never from its own pages or drafts, and to record a preference only when the analyst stated it. That is guidance to a model, not a control.
 - **An assistant's own memory.** Some hosts let an assistant remember things between conversations. That memory lies outside the tool, which cannot see it or switch it off. In the hosts known today it belongs to the account or the project, not to the session, so whether it is on, and what it may hold, is a setting for the institution. The skill tells the assistant to keep what a deal contains in the deal folder, and to use a memory of its own only for how the analyst likes to work.
