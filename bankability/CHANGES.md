@@ -22,7 +22,7 @@ The owner asked on 9 December 2026 for a rewrite to an editorial guide of that d
 
 - Whether "the statement" and "the topic" stand on the pages of the topics and inside the checks. The editorial guide would also allow "the condition", "the assumption" or "the target". Those words already name parts of a check, so one word was used throughout.
 - Whether the limit of 2,900 lines stands.
-- The model of financing alternatives and of investigations, which the editorial guide proposes for a pilot, is not built. It adds to the record, so it is a change of its own, with a case.
+- The model of financing alternatives and of investigations, which the editorial guide proposes for a pilot, is not built. It adds to the record, so it is a change of its own, with a case. The proposal is on `bankability/development/decisions/financing-alternatives-and-investigations.md`.
 - The methodology paper keeps its earlier words. The feedback on the paper lists them.
 - Whatever reads `aissociate/standard.json` or the folders of the development wiki by their earlier names has to follow.
 
