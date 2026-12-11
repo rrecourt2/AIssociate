@@ -1,8 +1,8 @@
 ---
 title: Addressing risks
 about: explanation
-group: how-the-framework-works
-order: 2
+group: practice
+order: 6
 ---
 
 # Addressing risks

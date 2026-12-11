@@ -1,8 +1,8 @@
 ---
 title: From findings to decisions
 about: explanation
-group: judgment
-order: 1
+group: evidence
+order: 5
 ---
 
 # From findings to decisions

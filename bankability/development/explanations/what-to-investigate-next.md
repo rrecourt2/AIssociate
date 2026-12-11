@@ -1,8 +1,8 @@
 ---
 title: What to investigate next
 about: explanation
-group: investigation
-order: 4
+group: approach
+order: 6
 ---
 
 # What to investigate next

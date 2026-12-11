@@ -1,8 +1,8 @@
 ---
 title: Objectives beyond repayment
 about: explanation
-group: institutions
-order: 2
+group: practice
+order: 8
 ---
 
 # Objectives beyond repayment
@@ -48,5 +48,5 @@ A mapping of checks to a standard such as the IFC Performance Standards would no
 ## Read on
 
 - [What needs to be true?](what-needs-to-be-true.md) explains conditions, assumptions and targets.
-- [Adapting the framework](adapting-the-framework.md) describes how an institution adds its own requirements.
+- [Adapting the framework to an institution](adapting-the-framework.md) describes how an institution adds its own requirements.
 - Reference: [objective](../reference/objective.md), [requirement](../reference/requirement.md).

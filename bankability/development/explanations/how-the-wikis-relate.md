@@ -1,8 +1,8 @@
 ---
 title: How the wikis relate
 about: explanation
-group: method
-order: 3
+group: approach
+order: 8
 ---
 
 # How the wikis relate
@@ -24,7 +24,7 @@ The framework is data: one file for each assessment topic, under `bankability/fr
 
 ## What is private
 
-An institution adapts the framework without changing the public files. It keeps its adjustments in a file of its own, and each deal folder takes a copy when it is created. The adjustments can add a check that the institution's policy requires, lock a check so that nobody sets it aside for one investment, or give the outline of the institution's own credit memorandum. [Adapting the framework](adapting-the-framework.md) describes this.
+An institution adapts the framework without changing the public files. It keeps its adjustments in a file of its own, and each deal folder takes a copy when it is created. The adjustments can add a check that the institution's policy requires, lock a check so that nobody sets it aside for one investment, or give the outline of the institution's own credit memorandum. [Adapting the framework to an institution](adapting-the-framework.md) describes this.
 
 An investment wiki belongs to one investment. An AI assistant and an analyst write it from the sources they are authorised to see, and it lives in the deal folder beside the record. The tool works inside that folder and relies on the folder's own access permissions. It makes no network calls, and it sends nothing to this repository or anywhere else.
 
@@ -42,7 +42,7 @@ This wiki and an investment wiki are kept in the same way: linked pages, brought
 
 ## Read on
 
-- [Adapting the framework](adapting-the-framework.md) explains what an institution can add, change, set aside or lock.
+- [Adapting the framework to an institution](adapting-the-framework.md) explains what an institution can add, change, set aside or lock.
 - [Open questions](open-questions.md) sets out what is unresolved in the method, and where a view from practice would help. A view on method needs no confidential material.
 - [How the system is built](system-design.md) describes the files behind the framework, the tool and the deal folder.
 - Reference: [record and wiki](../reference/record-and-wiki.md), [customising the framework](../reference/customising-the-framework.md), [data room](../reference/data-room.md).

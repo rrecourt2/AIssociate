@@ -5,7 +5,7 @@ about: reference
 
 # Assessment area
 
-An assessment area is one of the nine groups into which the framework sorts its assessment topics, in the order of a credit analysis. [Adapting the framework](../explanations/adapting-the-framework.md) explains this with an example.
+An assessment area is one of the nine groups into which the framework sorts its assessment topics, in the order of a credit analysis. [Adapting the framework to an institution](../explanations/adapting-the-framework.md) explains this with an example.
 
 ## Rules
 

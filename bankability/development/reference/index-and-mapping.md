@@ -5,7 +5,7 @@ about: reference
 
 # Index and mapping
 
-An index is a way into the record from where a reader starts, and not another assessment. A mapping to an outside framework or template is an index too. Several indexes can point at the same assessment topics, checks and evidence. [Adapting the framework](../explanations/adapting-the-framework.md) explains this with an example.
+An index is a way into the record from where a reader starts, and not another assessment. A mapping to an outside framework or template is an index too. Several indexes can point at the same assessment topics, checks and evidence. [Adapting the framework to an institution](../explanations/adapting-the-framework.md) explains this with an example.
 
 ## Rules
 

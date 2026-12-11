@@ -5,7 +5,7 @@ about: overview
 
 # Technical reference
 
-Precise definitions for those who work on the framework and the tool. Each entry takes one term and gives its meaning, the rules that hold for it, where it is implemented and what is still open. The entries are short and formal on purpose. The reasoning behind them is in [Understanding Bankability](understanding.md), and an entry links to the explanation that draws on it.
+Precise definitions for those who work on the framework and the tool. Each entry takes one term and gives its meaning, the rules that hold for it, where it is implemented and what is still open. The entries are short and formal on purpose. The reasoning behind them is in the explanations that [the landing page](index.md) introduces, and an entry links to the explanation that draws on it.
 
 The [vocabulary](reference/vocabulary.md) is the place to start. It gives each word with its meaning, its name in the files and the earlier word it replaced. That makes it the key to the methodology paper and to the design decisions, which keep the words of their date.
 
@@ -56,6 +56,6 @@ The [vocabulary](reference/vocabulary.md) is the place to start. It gives each w
 
 ## Elsewhere
 
-- [Contents](contents.md) lists every page of the wiki, with the identifier of each assessment topic.
+- The [complete index](contents.md) lists every page of the wiki, with the identifier of each assessment topic.
 - [How the system is built](explanations/system-design.md) says what each part of the framework and the tool is, and where it is specified.
 - `bankability/README.md` in the repository gives the fields of the framework's files, and `bankability/FRAMEWORK.md` the rules by which the tool assesses a topic.

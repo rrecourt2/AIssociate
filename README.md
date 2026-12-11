@@ -148,7 +148,7 @@ The repository has two parts. Bankability says what to investigate, how what is 
 
 | Part | Folder | What it holds |
 |---|---|---|
-| Bankability | [`bankability/`](bankability/README.md) | The due diligence framework, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the framework is built, and [a wiki of its development](bankability/development/index.md): [the methodology paper](bankability/development/methodology.md), pages that explain the approach, and a page for every assessment area, assessment topic and concept |
+| Bankability | [`bankability/`](bankability/README.md) | The due diligence framework, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the framework is built, and [a wiki of its development](bankability/development/index.md): [the methodology paper](bankability/development/methodology.md), pages that explain the approach, and a page for every assessment topic and concept |
 | AIssociate | [`skill/aissociate/`](skill/aissociate/SKILL.md) | The guide for the AI assistant |
 | | `aissociate/` | The tool |
 | | `examples/` | The invented deal and institution |

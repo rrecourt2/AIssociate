@@ -161,11 +161,11 @@ def write_site(fw, out):
 # ---------------------------------------------------------------- the development wiki
 
 WIKI = os.path.join(HERE, "development")
-TOPICS, AREAS = "assessment-topics", "framework"  # the folders with a page for every assessment topic and for every assessment area
+TOPICS = "assessment-topics"  # the folder with a page for every assessment topic
 END = "<!-- build:end -->"
 PART = re.compile(r"<!-- build:begin (\w+) -->\n.*?" + END, re.S)  # a part of a page that the build writes, with its name
 NAMED = re.compile(r"\b(?:CAS|OBS)_[A-Z0-9_]+\b")  # the ID of an assessment topic or of a check
-KINDS = ("explanation", "reference", "decision", "research", "paper", "overview", "assessment-area")  # what a page is about, if not one topic
+KINDS = ("explanation", "reference", "decision", "research", "paper", "overview")  # what a page is about, if not one topic
 APART = ("index.md", "README.md", "contents.md")  # the landing page, how the wiki is written, and the complete index: in no group
 LABEL = {"necessary_condition": "Condition", "resilience_assumption": "Assumption", "outcome_target": "Target"}
 WORDS = "no one two three four five six seven eight nine ten eleven twelve".split()
@@ -254,8 +254,8 @@ def glance(ind, fw):
 
 
 def wiki_data():
-    """The development wiki as data, from wiki.json: its areas with their groups, the order in which the topics of an
-    assessment area are read, and the earlier path of each folder and page that has moved."""
+    """The development wiki as data, from wiki.json: its areas, the order in which the topics of an assessment area are
+    read, and the earlier path of each folder and page that has moved or was taken out."""
     with open(os.path.join(WIKI, "wiki.json"), encoding="utf-8") as f:
         return json.load(f)
 
@@ -269,31 +269,13 @@ def in_order(fw, data):
             for area in fw["assessment_areas"]}
 
 
-def area_page(area, mine):
-    """The page of an assessment area: what the area examines, then each of its assessment topics with its description."""
-    kinds = [kind(ind).lower() for ind in mine]
-    counts = [count(kinds.count(name), name) for name in dict.fromkeys(kinds)]
-    lines = [area["description"], "", f"{count(len(mine), 'assessment topic').capitalize()} with {sum(len(ind['checks']) for ind in mine)} "
-             f"checks: {' and '.join(filter(None, [', '.join(counts[:-1]), counts[-1]]))}."]
-    for ind in mine:
-        lines += ["", f"## [{ind['title']}](../{TOPICS}/{ind['id']}.md)", "", ind["description"], "",
-                  f"{kind(ind)}, {ind.get('basis', 'no basis given')}. {len(ind['checks'])} checks."]
-    return f"---\ntitle: {area['title']}\nabout: assessment-area\n---\n\n# {area['title']}\n\n{part('area', lines)}\n"
-
-
-def overview(fw, order):
-    """The framework on one page, for its overview: what it holds, then each assessment area with a table of its topics."""
-    stage = {x["id"]: x["title"] for x in fw["stages"]}
+def summary(fw, order):
+    """The framework in figures, and what each assessment area examines: the part of the page on how it is organised."""
     asked_when = sum("when" in check or "applies_when" in ind for ind in fw["assessment_topics"] for check in ind["checks"])
     lines = [f"Version {fw['version']} holds {len(fw['assessment_topics'])} assessment topics in {count(len(fw['assessment_areas']), 'assessment area')}, "
              f"with {sum(len(ind['checks']) for ind in fw['assessment_topics'])} checks. {asked_when} of the checks are conditional: each is asked "
-             "only when the kind of investment or an earlier answer calls for it."]
-    for area in fw["assessment_areas"]:
-        lines += ["", f"## [{area['title']}]({AREAS}/{area['id']}.md)", "", area["description"], "",
-                  "| Assessment topic | What is tested | Ideally by | Checks |", "|---|---|---|---|"]
-        lines += [f"| [{ind['title']}]({TOPICS}/{ind['id']}.md) | {kind(ind)}, {ind.get('basis', 'no basis given')} | {stage[ind['due_by']]} | "
-                  f"{len(ind['checks'])} |" for ind in order[area["id"]]]
-    return lines
+             "only when the kind of investment or an earlier answer calls for it.", ""]
+    return lines + [f"- **{area['title']}**, {count(len(order[area['id']]), 'topic')}. {area['description']}" for area in fw["assessment_areas"]]
 
 
 def top(text):
@@ -313,33 +295,26 @@ def lead(text):
 
 
 def shelves(fw, texts, data):
-    """Where every page stands: the areas of wiki.json in order, each with its groups, and each group with its pages in order.
-    A group holds the pages that wiki.json names for it, then those of its folder, then those whose top lines name it. The
-    assessment areas of the framework follow the groups of the area that asks for them, each with its page and its topics."""
+    """Where every page stands: the areas of wiki.json in order, each with its pages in order. A reading area holds the
+    pages that wiki.json names for it, then those whose top lines name it. A catalogue holds its page and then the pages of
+    its folder, the dated ones by date and the others by title. The catalogue of assessment topics holds the topics of each
+    assessment area of the framework, under the title of that area."""
     tops = {path: top(text) for path, text in texts.items()}
     by_title = lambda path: (path != "reference/vocabulary.md", tops[path].get("title", path).lower())
-
-    def held(group):
-        folder = [path for path in texts if "folder" in group and os.path.dirname(path) == group["folder"]]
-        dated = sorted((path for path in folder if "date" in tops[path]), key=lambda path: (tops[path]["date"], path))
-        named = sorted((path for path in texts if "id" in group and tops[path].get("group") == group["id"]),
-                       key=lambda path: (int(tops[path].get("order") or 0), path))
-        return [*group.get("pages", []), *dated, *sorted(set(folder) - set(dated), key=by_title), *named]
-
     found, order = [], in_order(fw, data)
     for area in data["areas"]:
-        groups = [("Overview", [area["page"]])] + [(group["title"], held(group)) for group in area["groups"]] if "groups" in area else [
-            (None, [area["page"], *held(area)])]
-        if area.get("assessment_areas"):
-            groups += [(mine["title"], [f"{AREAS}/{mine['id']}.md"] + [f"{TOPICS}/{ind['id']}.md" for ind in order[mine["id"]]])
-                       for mine in fw["assessment_areas"]]
-        found.append({"title": area["title"], "purpose": area["purpose"], "groups": [(name, paths) for name, paths in groups if paths]})
+        folder = [path for path in texts if "folder" in area and os.path.dirname(path) == area["folder"]]
+        dated = sorted((path for path in folder if "date" in tops[path]), key=lambda path: (tops[path]["date"], path))
+        named = sorted((path for path in texts if tops[path].get("group") == area["id"]), key=lambda path: (int(tops[path].get("order") or 0), path))
+        pages = [*filter(None, [area.get("page")]), *area.get("pages", []), *dated, *sorted(set(folder) - set(dated), key=by_title), *named]
+        topics = [(mine["title"], [f"{TOPICS}/{ind['id']}.md" for ind in order[mine["id"]]]) for mine in fw["assessment_areas"]]
+        found.append({"title": area["title"], "purpose": area["purpose"], "groups": [(None, pages)] * bool(pages) + topics * bool(area.get("assessment_areas"))})
     return found
 
 
 def contents(fw, texts, data):
-    """The complete index: every page of the wiki once, by area and group, each with a line on what it is. The website
-    builds its menu from this page."""
+    """The complete index: every page of the wiki once, by area, each with a line on what it is. The website builds its
+    menu from this page and from wiki.json."""
     tops, by_id = {path: top(text) for path, text in texts.items()}, {ind["id"]: ind for ind in fw["assessment_topics"]}
 
     def line(path):
@@ -350,8 +325,8 @@ def contents(fw, texts, data):
         note = f" ({tops[path].get('status', 'no status')}, {tops[path].get('date', 'no date')})" * (about == "decision")
         return f"- [{name}]({path}){note}: " + re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", lead(texts.get(path, "")))  # no links
 
-    lines = ["---", "title: Contents", "about: overview", "---", "", "# Contents", "",
-             "Every page of the wiki, by area. [The landing page](index.md) is the place to start, and [How the wiki is written](README.md) says "
+    lines = ["---", "title: Complete index", "about: overview", "---", "", "# Complete index", "",
+             "Every page of the wiki, once. [The landing page](index.md) is the place to start, and [How this wiki is written](README.md) says "
              "how the pages are kept. The build writes this page from `wiki.json`, from the top lines of each page and from the framework.", ""]
     for area in shelves(fw, texts, data):
         lines += [f"## {area['title']}", "", area["purpose"], ""]
@@ -362,8 +337,8 @@ def contents(fw, texts, data):
 
 def wiki(fw):
     """The development wiki as the build leaves it. A page for every assessment topic, with its description and what the
-    framework holds on it between their markers. A page for every assessment area. The lists on the overview of the
-    framework, of the technical reference and of the decisions. The complete index. Returns every page by its path."""
+    framework holds on it between their markers. The framework in figures on the page that says how it is organised, and
+    the lists of the technical reference and of the decisions. The complete index. Returns every page by its path."""
     texts, data = {}, wiki_data()
     for path in sorted(glob.glob(os.path.join(WIKI, "**", "*.md"), recursive=True)):
         with open(path, encoding="utf-8") as f:
@@ -376,13 +351,11 @@ def wiki(fw):
         if "<!-- build:begin description -->" not in text:  # a page that has none yet gets it under its title
             text = re.sub(r"^(# [^\n]*\n)", lambda found: found.group(1) + "\n" + part("description", []) + "\n", text, count=1, flags=re.M)
         texts[path] = fill(text, {"description": [ind.get("description", "*not written yet*")], "glance": glance(ind, fw)})
-    for area in fw["assessment_areas"]:
-        texts[f"{AREAS}/{area['id']}.md"] = area_page(area, order[area["id"]])
     tops = {path: top(text) for path, text in texts.items()}
     listed = lambda folder, about: [path for area in shelves(fw, texts, data) for _, paths in area["groups"] for path in paths
                                     if os.path.dirname(path) == folder and tops.get(path, {}).get("about") == about]
     line = lambda path: f"- [{tops[path].get('title', path)}]({path}): " + re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", lead(texts[path]))
-    lists = {"framework.md": {"framework": overview(fw, order)}, "reference.md": {"entries": [line(path) for path in listed("reference", "reference")]},
+    lists = {"framework.md": {"framework": summary(fw, order)}, "reference.md": {"entries": [line(path) for path in listed("reference", "reference")]},
              "decisions.md": {"decisions": ["| Date | Decision | Status |", "|---|---|---|"] + [
                  f"| {tops[path].get('date', '')} | [{tops[path].get('title', path)}]({path}) | {tops[path].get('status', '').capitalize()} |"
                  for path in listed("decisions", "decision")]}}
@@ -408,16 +381,18 @@ def anchors(text):
 def wiki_problems(fw, texts):
     """What is wrong in the development wiki. A page that names an assessment topic or a check the framework does not hold.
     A link to a page that is not there, or to a heading that its page does not have. A page that is about nothing the wiki
-    knows, that names a group wiki.json does not have, or that does not stand on the complete index exactly once. A page
+    knows, that names a reading area wiki.json does not have, or that does not stand on the complete index exactly once. A page
     of a topic without the markers of the part the build writes, and a part that the build does not write. In wiki.json,
     a topic in the wrong area's order, and an earlier path that is still there or a new one that is not."""
     known = {ind["id"]: ind["assessment_area"] for ind in fw["assessment_topics"]}
     checks = {check["id"] for ind in fw["assessment_topics"] for check in ind["checks"]}
     data = wiki_data()
-    groups = [group["id"] for area in data["areas"] for group in area.get("groups", [])]
+    areas, groups = [area["id"] for area in data["areas"]], [area["id"] for area in data["areas"] if area.get("kind") == "reading"]
     there = lambda name: any(path.startswith(name) for path in texts) if name.endswith("/") else name in texts  # a folder, or a page
     placed = [path for area in shelves(fw, texts, data) for _, paths in area["groups"] for path in paths]
-    found = [f"wiki.json: the group {group} is there twice" for group in sorted(set(groups)) if groups.count(group) > 1]
+    found = [f"wiki.json: the area {area} is there twice" for area in sorted(set(areas)) if areas.count(area) > 1]
+    found += [f"wiki.json: the area {area['id']} is neither a reading area nor a catalogue" for area in data["areas"]
+              if area.get("kind") not in ("reading", "catalogue")]
     found += [f"wiki.json: the order of {area} names {tid}, which is not a topic of that area" for area, ids in data.get("topic_order", {}).items()
               for tid in ids if known.get(tid) != area]
     for old, new in data["renamed"].items():
@@ -440,7 +415,7 @@ def wiki_problems(fw, texts):
         if path not in APART[:2] and about.get("about") not in (KINDS if not path.startswith(TOPICS + "/") else (path[len(TOPICS) + 1:-3],)):
             found.append(f"{path}: its top lines say it is about {about.get('about')!r}: a page is about its own topic, or is one of {', '.join(KINDS)}")
         if "group" in about and about["group"] not in groups:
-            found.append(f"{path}: its top lines name the group {about['group']}, which wiki.json does not have")
+            found.append(f"{path}: its top lines name the group {about['group']}, which is no reading area of wiki.json")
         if "group" in about and not about.get("order", "").isdigit():
             found.append(f"{path}: its top lines give no order within its group")
         if path.startswith(TOPICS + "/") and path[len(TOPICS) + 1:-3] not in known:
@@ -448,7 +423,7 @@ def wiki_problems(fw, texts):
         elif path.startswith(TOPICS + "/") and not {"description", "glance"} <= parts:
             found.append(f"{path}: has lost the markers of a part the build writes")
         own = {"framework.md": {"framework"}, "reference.md": {"entries"}, "decisions.md": {"decisions"}}.get(path, set())
-        own = {"description", "glance"} if path.startswith(TOPICS + "/") else {"area"} if path.startswith(AREAS + "/") else own
+        own = {"description", "glance"} if path.startswith(TOPICS + "/") else own
         found += [f"{path}: has a part named {name}, which the build does not write there" for name in sorted(parts - own)]
         found += [f"{path}: has no part named {name} for the build to write" for name in sorted(own - parts) if not path.startswith(TOPICS + "/")]
     return found

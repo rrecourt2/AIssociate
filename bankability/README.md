@@ -126,7 +126,7 @@ python3 bankability/build.py
 
 This checks the framework and writes `aissociate/framework.json`, the one file the tool reads. It needs PyYAML. The tool does not.
 
-It also keeps [the development wiki](development/README.md) in step. It makes a page for an assessment topic that has none, and writes on each topic's page its description and what the framework holds on it. It writes a page for each assessment area, the overview of the framework and the contents page. It reports a page that names an assessment topic or a check the framework does not hold, and a description that breaks its rule.
+It also keeps [the development wiki](development/README.md) in step. It makes a page for an assessment topic that has none, and writes on each topic's page its description and what the framework holds on it. It writes the framework's figures and its assessment areas on the page that says how the framework is organised, the lists of the technical reference and of the decisions, and the complete index. It reports a page that names an assessment topic or a check the framework does not hold, and a description that breaks its rule.
 
 It refuses a framework in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a threshold has no reason, a risk signal names no test of its own topic or a test that does not open on it, a statement type comes without a basis, a topic with a statement type has no test of the statement, a mitigation check has no `when`, a condition names an answer the check cannot have, a type of relationship counts for a kind of entity that does not exist, or a kind of entity is asked only a topic that does not exist.
 

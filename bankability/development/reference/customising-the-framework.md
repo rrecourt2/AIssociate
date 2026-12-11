@@ -5,7 +5,7 @@ about: reference
 
 # Customising the framework
 
-The framework is customised at three levels: the base framework for everyone, the institution's adjustments for all its deals, and the deal's adjustments for one deal. [Adapting the framework](../explanations/adapting-the-framework.md) explains this with an example.
+The framework is customised at three levels: the base framework for everyone, the institution's adjustments for all its deals, and the deal's adjustments for one deal. [Adapting the framework to an institution](../explanations/adapting-the-framework.md) explains this with an example.
 
 ## Rules
 

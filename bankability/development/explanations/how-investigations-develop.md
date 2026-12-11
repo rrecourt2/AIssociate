@@ -1,8 +1,8 @@
 ---
 title: How investigations develop
 about: explanation
-group: investigation
-order: 3
+group: approach
+order: 5
 ---
 
 # How investigations develop

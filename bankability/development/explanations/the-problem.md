@@ -1,7 +1,7 @@
 ---
 title: What an investment memorandum leaves out
 about: explanation
-group: problem
+group: approach
 order: 1
 ---
 

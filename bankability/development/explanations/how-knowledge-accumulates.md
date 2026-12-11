@@ -1,8 +1,8 @@
 ---
 title: How knowledge accumulates
 about: explanation
-group: method
-order: 2
+group: approach
+order: 7
 ---
 
 # How knowledge accumulates

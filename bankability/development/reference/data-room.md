@@ -5,7 +5,7 @@ about: reference
 
 # Data room
 
-The data room is an index that says where a document of the client belongs, by folder, sub-folder and slot. It is not a tree of folders on disk. [Adapting the framework](../explanations/adapting-the-framework.md) explains this with an example.
+The data room is an index that says where a document of the client belongs, by folder, sub-folder and slot. It is not a tree of folders on disk. [Adapting the framework to an institution](../explanations/adapting-the-framework.md) explains this with an example.
 
 ## Rules
 

@@ -1,22 +1,13 @@
 {
- "description": "The development wiki as data. `areas` gives the areas of the wiki in order, each with its overview page, the sentence that the complete index says of it, and its groups. A group holds the pages that it names in `pages`, then the pages of its `folder`, then the pages whose top lines name it in `group`, by their `order`. The area with `assessment_areas` is followed by the assessment areas of the framework, each with its page and its topics. `topic_order` gives the order in which the topics of an assessment area are read. `renamed` gives each folder and page that has moved, by the path it had, with the path it has now, both from this folder. A folder ends in /, and a page's own entry comes before its folder's. bankability/build.py reads this file, checks it, and writes contents.md from it.",
+ "description": "The development wiki as data. `areas` gives the areas of the wiki in order, each with its `kind`, its title, which is also its heading on the complete index, and the sentence that the complete index says of it. A reading area holds the pages that it names in `pages`, then the pages whose top lines name it in `group`, by their `order`. A catalogue area holds its `page`, which introduces it, and then the pages of its `folder`. The catalogue with `assessment_areas` holds the page of every assessment topic, by the assessment areas of the framework. `topic_order` gives the order in which the topics of an assessment area are read. `renamed` gives each folder and page that has moved or was taken out, by the path it had, with the path that takes its place, both from this folder. A folder ends in /, and a page's own entry comes before its folder's. bankability/build.py reads this file, checks it, and writes contents.md from it.",
  "areas": [
-  {"id": "understanding", "title": "Understanding Bankability", "page": "understanding.md", "purpose": "The problem that Bankability addresses and the method it proposes: how an investigation is organised, what evidence can establish, how an institution adapts the framework, and where people decide.", "groups": [
-    {"id": "problem", "title": "The problem"},
-    {"id": "method", "title": "The method"},
-    {"id": "investigation", "title": "Investigation"},
-    {"id": "evidence", "title": "Evidence and uncertainty"},
-    {"id": "institutions", "title": "Institutions"},
-    {"id": "judgment", "title": "Judgment"}]},
-  {"id": "framework", "title": "Due diligence framework", "page": "framework.md", "assessment_areas": true, "purpose": "What to investigate on an investment: nine assessment areas, their assessment topics, and the checks that test each condition and assumption.", "groups": [
-    {"id": "how-the-framework-works", "title": "How the framework works"}]},
-  {"id": "research", "title": "Research and development", "page": "research-and-development.md", "purpose": "The methodology paper, what worked examples and trials have shown, the questions that are open, and the decisions taken, each with its reasons.", "groups": [
-    {"id": "paper", "title": "The methodology paper", "pages": ["methodology.md", "paper-feedback.md"]},
-    {"id": "worked-examples", "title": "Worked examples and trials"},
-    {"id": "open-questions", "title": "Open questions"},
-    {"id": "decisions", "title": "Design decisions", "pages": ["decisions.md"], "folder": "decisions"},
-    {"id": "system", "title": "How the system is built"}]},
-  {"id": "reference", "title": "Technical reference", "page": "reference.md", "folder": "reference", "purpose": "Precise definitions and rules, one concept to a page, for those who work on the framework and the tool."}
+  {"id": "approach", "kind": "reading", "title": "Investigation and knowledge", "purpose": "How Bankability approaches an investigation: what a memorandum leaves out, what needs to be true for an investment to work, how the inquiry develops, and how what is learned is kept."},
+  {"id": "practice", "kind": "reading", "title": "Applying the framework", "purpose": "The framework in investment practice: from capital raising to monitoring and reporting, how the framework is organised, when a check is relevant, and how an institution makes it its own."},
+  {"id": "evidence", "kind": "reading", "title": "Evidence, uncertainty and judgment", "purpose": "What evidence can and cannot establish, how far management information and a partial search reach, what is still unknown, and where people decide."},
+  {"id": "development", "kind": "reading", "title": "Research and development", "purpose": "The methodology paper, what trials have shown, the questions that are open, and how the system is built.", "pages": ["methodology.md", "paper-feedback.md"]},
+  {"id": "topics", "kind": "catalogue", "title": "Assessment topics", "purpose": "A page for every assessment topic of the framework, by assessment area. Each explains its subject and then shows how the framework examines it, with every check.", "assessment_areas": true},
+  {"id": "reference", "kind": "catalogue", "title": "Technical reference", "purpose": "Precise definitions and rules, one concept to a page, for those who work on the framework and the tool.", "page": "reference.md", "folder": "reference"},
+  {"id": "decisions", "kind": "catalogue", "title": "Design decisions", "purpose": "Each decision on the design, with its date, its reasons and what was rejected. A decision keeps the words of its date.", "page": "decisions.md", "folder": "decisions"}
  ],
  "topic_order": {
   "deal": ["CAS_DISCOVERY_INVESTOR_ROLE_001", "CAS_DISCOVERY_BORROWER_001", "CAS_DISCOVERY_SECTOR_001", "CAS_DISCOVERY_LIFECYCLE_001", "CAS_REPAYMENT_THESIS_001"],
@@ -51,6 +42,17 @@
   "concepts/regression-case.md": "reference/test-case.md",
   "concepts/reliance.md": "reference/sources-of-repayment.md",
   "concepts/role-and-link.md": "reference/roles-and-relationships.md",
-  "concepts/subject.md": "reference/entity.md"
+  "concepts/subject.md": "reference/entity.md",
+  "framework/business.md": "framework.md",
+  "framework/cash_flow.md": "framework.md",
+  "framework/deal.md": "framework.md",
+  "framework/environment.md": "framework.md",
+  "framework/es_impact.md": "framework.md",
+  "framework/facility.md": "framework.md",
+  "framework/governance.md": "framework.md",
+  "framework/liquidity.md": "framework.md",
+  "framework/relationships.md": "framework.md",
+  "research-and-development.md": "index.md",
+  "understanding.md": "index.md"
  }
 }

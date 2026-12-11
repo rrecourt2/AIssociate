@@ -35,7 +35,7 @@ Tell the owner where they disagree. A difference between the framework and the p
 - **Earlier deal folders keep working.** A folder made by an earlier version must still open, through `upgrade` where needed.
 - **The investment wiki stays as it is** unless a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
 - **The ontology grows from use.** A definition is added when a check, an investigation or a consistency rule needs it.
-- **The wiki is changed at its source.** Its landing page and its overviews are written by hand. The build writes the contents page, the page of each assessment area and the marked parts of other pages, from the framework and from `bankability/development/wiki.json`: change those there, not in the text the build wrote. The wiki's [README](bankability/development/README.md) gives the shape of each kind of page.
+- **The wiki is changed at its source.** Its landing page and its explanations are written by hand. The build writes the complete index and the marked parts of other pages, from the framework and from `bankability/development/wiki.json`: change those there, not in the text the build wrote. The wiki's [README](bankability/development/README.md) gives the shape of each kind of page.
 - **A decision keeps the words of its date.** A page under `bankability/development/decisions/` is not rewritten. A later decision supersedes it and links to it.
 - **Pushing.** The owner also edits the README on GitHub. Fetch and merge before every push, and never force. No pull request unless he asks.
 - **Commits.** Do not commit under the owner's email address.

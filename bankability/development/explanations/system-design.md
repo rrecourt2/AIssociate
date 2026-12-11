@@ -1,8 +1,8 @@
 ---
 title: How the system is built
 about: explanation
-group: system
-order: 1
+group: development
+order: 6
 ---
 
 # How the system is built

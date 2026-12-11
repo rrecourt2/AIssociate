@@ -1,11 +1,11 @@
 ---
-title: Adapting the framework
+title: Adapting the framework to an institution
 about: explanation
-group: institutions
-order: 1
+group: practice
+order: 7
 ---
 
-# Adapting the framework
+# Adapting the framework to an institution
 
 Two lenders can agree on how to test whether a borrower survives a fall in its currency and still disagree on how deep a fall to assume, or on what they would do with the answer. The due diligence framework is written so that institutions can share definitions and tests without sharing their risk appetite or their policies ([paper](../methodology.md), section 5).
 

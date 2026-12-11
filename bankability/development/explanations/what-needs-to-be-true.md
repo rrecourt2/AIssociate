@@ -1,8 +1,8 @@
 ---
 title: What needs to be true?
 about: explanation
-group: investigation
-order: 1
+group: approach
+order: 3
 ---
 
 # What needs to be true?

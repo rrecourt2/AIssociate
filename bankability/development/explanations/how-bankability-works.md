@@ -1,8 +1,8 @@
 ---
 title: How Bankability works
 about: explanation
-group: method
-order: 1
+group: approach
+order: 2
 ---
 
 # How Bankability works
@@ -41,7 +41,7 @@ The assistant does not start from a blank page. The due diligence framework is a
 
 Most checks are conditional. The checks on hedging were not put in front of anyone until the currency exposure had been recorded. After three documents on Cedar, about two dozen checks are answered and a few hundred are open. The rest wait for an earlier answer, wait for the guarantor to be identified, or do not apply.
 
-The framework guides the work and does not set its limits. When the CFO put the fall in margin down to the price of milk, the analyst added a check that the framework does not hold: do the supply contracts cap the price of raw milk? An institution can add checks of its own and set others aside, and an analyst can do the same for one investment, with a reason. [Adapting the framework](adapting-the-framework.md) describes how.
+The framework guides the work and does not set its limits. When the CFO put the fall in margin down to the price of milk, the analyst added a check that the framework does not hold: do the supply contracts cap the price of raw milk? An institution can add checks of its own and set others aside, and an analyst can do the same for one investment, with a reason. [Adapting the framework to an institution](adapting-the-framework.md) describes how.
 
 ## What the analyst sees
 

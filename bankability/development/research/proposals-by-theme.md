@@ -1,7 +1,7 @@
 ---
 title: What the pages propose
 about: research
-group: open-questions
+group: development
 order: 3
 ---
 

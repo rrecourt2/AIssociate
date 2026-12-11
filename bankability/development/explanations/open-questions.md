@@ -1,8 +1,8 @@
 ---
 title: Open questions
 about: explanation
-group: open-questions
-order: 1
+group: development
+order: 2
 ---
 
 # Open questions

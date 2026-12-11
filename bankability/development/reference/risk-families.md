@@ -5,7 +5,7 @@ about: reference
 
 # Risk families
 
-The risk families are the eight broad headings under which the paper guides the search for risks. [Adapting the framework](../explanations/adapting-the-framework.md) explains how they differ from the assessment areas.
+The risk families are the eight broad headings under which the paper guides the search for risks. [Adapting the framework to an institution](../explanations/adapting-the-framework.md) explains how they differ from the assessment areas.
 
 ## Rules
 

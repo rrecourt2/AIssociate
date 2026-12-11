@@ -1,8 +1,8 @@
 ---
 title: What a trial on a listed company taught
 about: research
-group: worked-examples
-order: 2
+group: development
+order: 4
 ---
 
 # What a trial on a listed company taught

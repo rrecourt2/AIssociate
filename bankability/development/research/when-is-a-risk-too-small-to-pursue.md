@@ -1,8 +1,8 @@
 ---
 title: When is a risk too small to pursue?
 about: research
-group: open-questions
-order: 2
+group: evidence
+order: 6
 ---
 
 # When is a risk too small to pursue?

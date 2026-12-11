@@ -1,8 +1,8 @@
 ---
 title: Worked examples
 about: research
-group: worked-examples
-order: 1
+group: practice
+order: 9
 ---
 
 # Worked examples
