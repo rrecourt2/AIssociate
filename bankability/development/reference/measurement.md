@@ -1,7 +1,6 @@
 ---
 title: Measurement
 about: reference
-area: framework
 ---
 
 # Measurement

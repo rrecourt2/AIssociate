@@ -1,7 +1,6 @@
 ---
 title: Falsification
 about: reference
-area: investigating
 ---
 
 # Falsification

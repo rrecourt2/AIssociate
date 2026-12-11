@@ -1,7 +1,6 @@
 ---
 title: Assessment area
 about: reference
-area: framework
 ---
 
 # Assessment area

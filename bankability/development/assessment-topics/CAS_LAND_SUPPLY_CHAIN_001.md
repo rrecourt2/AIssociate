@@ -5,18 +5,29 @@ about: CAS_LAND_SUPPLY_CHAIN_001
 
 # Land and supply chain
 
-## What it is
+<!-- build:begin description -->
+Land held without a secure right, or taken unfairly from people who lived on it or made their living from it, can be lost or contested. Title, disputed claims and the consultation and compensation of those displaced come first. The main raw materials are then traced to where they are produced, to see whether forest was cleared or forced or child labour used, and how suppliers are certified and monitored.
+<!-- build:end -->
 
-The lender relies on the party holding its land securely and having taken it fairly, and on neither the land nor the supply of its main raw materials and goods being tied to forest clearing or to forced or child labour. A site held without a lasting registered right, a contested site, people who lost land without fair consultation and compensation, clearing after the cut-off date, or abuse among main suppliers shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's main raw materials and goods involves the clearing of natural forest or forced or child labour.
+- **Condition:** The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's main raw materials and goods involves the clearing of natural forest or forced or child labour.
 - **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 5 tests, 2 risk signals, 1 question, 2 mitigation checks. With a condition of their own: 6 of 10.
+- **Matters more when:**
+  - OBS_SECTOR_002 is `agribusiness`. Farm land and farm supply are where land conflict, forest clearing and child labour are most common.
+  - OBS_LIFECYCLE_001 is `greenfield`. New land is being taken now, and those who lose it are still there to object.
+  - OBS_COLLATERAL_001 is `single_asset`. Where the land is the security, a flaw in the right to it is a flaw in the secondary source of repayment.
+- **Looked at again when a new source arrives:**
+  - Lease agreement. A new or renewed lease changes how long, and on what terms, the land is held.
+  - Legal opinion. A review of title can find a competing right or a defect in how the land was acquired.
+  - Adverse media screen. Press and civil society reports are often the first sign of a land conflict or of abuse among suppliers.
+- **Leads to:**
+  - [Asset given as security](CAS_SECURITY_ASSET_001.md), when OBS_LAND_001 is no. Land that the party does not hold securely cannot be given as good security.
+  - [Litigation and disputes](CAS_LITIGATION_001.md), when OBS_LAND_003 is yes. A claim to the land is a dispute whose cost and outcome are examined there.
+- **Checks:** 5 tests, 2 risk signals, 1 question, 2 mitigation checks. Conditional: 6 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -32,7 +43,9 @@ The lender relies on the party holding its land securely and having taken it fai
 | OBS_SUPPLYCHAIN_005 | mitigation check | yes/no | OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 goes against its assumption | Does the party run a system that maps the suppliers concerned down to the place of production, checks them at ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies when OBS_SECTOR_001 says corporate or project. Four land checks are asked: the right to each site (OBS_LAND_001), displacement (OBS_LAND_002), a contest of the right (OBS_LAND_003) and customary or indigenous users (OBS_LAND_004). Displacement or such users open OBS_LAND_005, whether those people were consulted and compensated under a written plan that someone independent confirms was carried out. The supply chain opens only for an agribusiness, for a business of another sector where OBS_ACTIVITY_001 records `farm_produce`, or where OBS_ES_003 flags the setting: OBS_SUPPLYCHAIN_001 asks the traced share, and OBS_SUPPLYCHAIN_002 and OBS_SUPPLYCHAIN_003 test for clearing and labour abuse. Either finding asks the two supply mitigation checks, whose notes say to answer the finding again on a new date once they hold. A financed project is asked only the land checks. The notes of OBS_LAND_001, OBS_LAND_003 and OBS_LAND_005 define the set a favourable answer must cover. Those of OBS_LAND_001 and OBS_LAND_005 say who judges.
 
@@ -42,7 +55,7 @@ The lender relies on the party holding its land securely and having taken it fai
 
 **History.** Version 4.1.1 took the five supply checks off the financed project. Since version 4.2.0 the three traceability checks wait for an agribusiness or a flag in OBS_ES_003, after a recycler was asked them (CHANGES.md, versions 4.1.1 and 4.2.0). The rebuild narrowed the statement to the main supplies the checks test, gave it its type and basis, made OBS_LAND_002 and OBS_LAND_004 risk signals that open OBS_LAND_005, made OBS_LAND_005 a test, and added to the notes the set of sites, who judges, what not knowing means and what follows once a mitigation check holds (CHANGES.md, version 5.0.0). For the whole framework, OBS_SUPPLYCHAIN_001, OBS_SUPPLYCHAIN_002 and OBS_SUPPLYCHAIN_003 also open where OBS_ACTIVITY_001 finds farm produce bought or grown by a business of another sector (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - A manufacturer that buys a farm or forest commodity from an unflagged setting (CHANGES.md, version 4.2.1) is now asked the traceability checks where OBS_ACTIVITY_001 records `farm_produce`, which counts crops, livestock, fish and timber above about a tenth of the cost of inputs. A commodity bought below that guide, or one that is not farm or forest produce, still opens them only through OBS_ES_003. To confirm by a practitioner.
 - Not built: counting a favourable answer to OBS_SUPPLYCHAIN_002 or OBS_SUPPLYCHAIN_003 as partial coverage while OBS_SUPPLYCHAIN_001 is below 100. It needs a change to the tool, not to the checks; their notes already say untraced supply is not known.
@@ -54,7 +67,7 @@ The lender relies on the party holding its land securely and having taken it fai
 - To confirm: OBS_LAND_003 as a test, so that any live claim to a site, however weak counsel thinks it, gives the topic an adverse finding.
 - To confirm: the narrower statement, which speaks of main raw materials and goods rather than the whole supply chain.
 
-## Sources
+**Sources.**
 
 - Paper, sections 3, 4, 5 and 6 ("What a test can establish"); Example B; Annex A.1, rules 1, 5 and 7.
 - CHANGES.md, versions 4.0.1, 4.1.1, 4.2.0, 4.2.1 and 5.0.0.

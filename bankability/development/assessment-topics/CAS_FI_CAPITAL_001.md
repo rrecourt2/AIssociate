@@ -5,18 +5,27 @@ about: CAS_FI_CAPITAL_001
 
 # Bank: capital
 
-## What it is
+<!-- build:begin description -->
+A bank's capital stands between losses on its loans and the money it owes depositors and lenders. The topic measures the headroom above the regulator's minimum, in total and in tier 1 capital, and what would remain once bad loans not covered by provisions are written off. It also follows dividends and the business plan through the years ahead, counting only retained profit and new capital committed in writing.
+<!-- build:end -->
 
-The lender relies on a lending institution having enough capital to take the losses its loans are likely to bring without falling below what its regulator requires. Thin headroom above that minimum, a hole left by bad loans that are not provided for, or a plan whose growth uses up the capital would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory minimum.
+- **Assumption:** The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory minimum.
 - **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 3 questions, 5 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 4 of 10.
+- **Matters more when:**
+  - OBS_INVESTOR_ROLE_001 is `subordinated`. A subordinated loan to a bank takes losses itself once the capital is gone.
+  - OBS_LIFECYCLE_001 is `expanding`. Growth in lending uses up capital faster than profit rebuilds it.
+- **Looked at again when a new source arrives:**
+  - Regulatory document. A new prudential return shows the ratio at a new date, and the regulator can set a new minimum.
+  - Audited financial statements. New accounts show equity, provisions and the dividends paid.
+- **Leads to:**
+  - [Bank: loan quality](CAS_FI_PORTFOLIO_001.md), when OBS_FIC_006 is no. The size of the hole depends on how the loans are classified and provided for.
+  - [Owner and group](CAS_GROUP_LINK_001.md), when OBS_FIC_MIT_001 is yes. A promise of capital is worth what the shareholder can pay.
+- **Checks:** 3 questions, 5 tests, 1 risk signal, 1 mitigation check. Conditional: 4 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -32,7 +41,9 @@ The lender relies on a lending institution having enough capital to take the los
 | OBS_FIC_MIT_001 | mitigation check | yes/no | OBS_FIC_002 or OBS_FIC_006 or OBS_FIC_005 or OBS_FIC_008 or OBS_FIC_009 goes against its assumption | Have the shareholders bound themselves in writing to pay in new capital of a stated amount by a stated date ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIC_001 opens it at screening. Three tests are asked of every such deal: OBS_FIC_002 (headroom above the total capital minimum, under two points goes against the statement), OBS_FIC_006 (the ratio after the bad loans not provided for are written off, with OBS_FIC_007 recording the margin left) and OBS_FIC_005 (the business plan, counting only capital committed in writing). Where part of the capital is subordinated debt (OBS_FIC_004), OBS_FIC_009 tests the headroom above the tier 1 minimum on the same two-point guide. OBS_FIC_003, on payouts, is a risk signal: an aggressive answer opens OBS_FIC_008, which runs the capital plan again with payouts at the rate of the last three years. An adverse answer to OBS_FIC_002, OBS_FIC_006, OBS_FIC_005, OBS_FIC_008 or OBS_FIC_009 opens the mitigation check OBS_FIC_MIT_001, on shareholders bound in writing to add capital; the failed test is then worked out again with it, and capital that OBS_FIC_005 or OBS_FIC_008 already counted does not count again. A no to OBS_FIC_006 points to [CAS_FI_PORTFOLIO_001](CAS_FI_PORTFOLIO_001.md).
 
@@ -42,7 +53,7 @@ The lender relies on a lending institution having enough capital to take the los
 
 **History.** The two-point guide of OBS_FIC_002 was listed for a credit reviewer to confirm, and the quality of capital was named as a gap (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made OBS_FIC_003 a risk signal tested by the new OBS_FIC_008, added the margin OBS_FIC_007 and the tier 1 test OBS_FIC_009, and stopped OBS_FIC_MIT_001 counting committed capital twice (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: the earlier proposal to name OBS_FIC_006 in `follow_up_test_ids` of OBS_FIC_002 and OBS_FIC_003. OBS_FIC_006 is asked of every deal and tests bad loans, not payouts; OBS_FIC_002 stays a test for the reason above.
 - To confirm: OBS_FIC_002 kept as a test rather than a risk signal.
@@ -52,7 +63,7 @@ The lender relies on a lending institution having enough capital to take the los
 - To confirm: whether a no on the count with restructured loans should decide OBS_FIC_006. Today its note asks for both counts and does not say which decides; OBS_FIC_007 gives the lower margin.
 - To confirm: the two-point guide of OBS_FIC_002 (CHANGES.md, version 4.0.1).
 
-## Sources
+**Sources.**
 
 - Paper, sections 5 and 6, and Annex A.1.
 - CHANGES.md, versions 4.0.1 and 5.0.0.

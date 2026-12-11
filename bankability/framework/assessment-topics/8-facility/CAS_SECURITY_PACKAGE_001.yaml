@@ -1,5 +1,9 @@
 id: CAS_SECURITY_PACKAGE_001
 title: Security package
+description: Security is the second way out when cash flow fails. The topic sets what a forced sale would fetch against the
+  most the lender can be owed, after creditors who share it or rank ahead. It asks whether the security covers the plant,
+  site, contracts and revenue accounts, and whether contract payments can be assigned to an account the lender controls. Each
+  asset is examined under Asset given as security.
 assessment_area: facility
 testable_statement: If the primary source of repayment fails, a forced sale of the security would repay what the lender is then owed under the facility.
 statement_type: resilience_assumption
@@ -181,7 +185,7 @@ checks:
   flag_when: below 100
   why: A share of shared security, and what is left after a creditor that ranks ahead, are set by what the other creditors
     are owed when the security is sold, not by what they are owed today. A credit line that is undrawn today is usually
-    drawn by the time a borrower defaults. 100 percent is the reference point of OBS_SECPKG_006, and an institution can
+    drawn by the time a borrower defaults. 100 percent is the threshold of OBS_SECPKG_006, and an institution can
     set its own level.
   when:
   - {check: OBS_SECPKG_007, against: true}

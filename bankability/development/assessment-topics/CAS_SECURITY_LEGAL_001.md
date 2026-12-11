@@ -5,18 +5,26 @@ about: CAS_SECURITY_LEGAL_001
 
 # Security in law
 
-## What it is
+<!-- build:begin description -->
+Security has to work under the law that governs it. The topic asks whether each kind in the package can be created, registered and made to hold against other creditors and a liquidator, and whether lenders there have enforced it through to a sale. It also looks at claims that would rank ahead, at insolvency rules that could stall enforcement or keep proceeds in the country, and at counsel's opinion.
+<!-- build:end -->
 
-The lender relies on the law letting each kind of security in the package be created, made to hold against other creditors and enforced, and on lenders having in fact enforced such security there. A kind of security the law does not allow, security that cannot be made to hold against other creditors, or a bar on enforcement would show this wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.
+- **Condition:** The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.
 - **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECPKG_001 is `real_estate`; or OBS_SECPKG_001 is `equipment`; or OBS_SECPKG_001 is `receivables`; or OBS_SECPKG_001 is `inventory`; or OBS_SECPKG_001 is `shares`; or OBS_SECPKG_001 is `cash_deposits`; or OBS_SECPKG_001 is `contract_rights`.
-- **Checks:** 6 tests, 2 risk signals, 1 mitigation check. With a condition of their own: 3 of 9.
+- **Matters more when:**
+  - OBS_INVESTOR_ROLE_001 is `senior_secured`. The lender's place as a secured lender holds only if the security holds in law.
+  - OBS_COLLATERAL_001 is `enterprise`. Security over a whole business is made of several kinds of charge, and each must hold.
+- **Looked at again when a new source arrives:**
+  - Legal opinion. A new or final opinion can add a qualification.
+  - Security agreement. A new draft can change what is created and under which law.
+- **Leads to:**
+  - [Country](CAS_COUNTRY_RISK_001.md), when OBS_SECLG_004 is yes. Where the obstacle is a limit on taking money out of the country, it is a transfer risk and is examined there.
+- **Checks:** 6 tests, 2 risk signals, 1 mitigation check. Conditional: 3 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -31,7 +39,9 @@ The lender relies on the law letting each kind of security in the package be cre
 | OBS_SECLG_MIT_001 | mitigation check | yes/no | OBS_SECLG_001 or OBS_SECLG_003 or OBS_SECLG_004 or OBS_SECLG_008 or OBS_SECLG_006 goes against its assumption | Does the lender hold security that can be enforced outside the country and under another law (a pledge over ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of the facility, and waits until OBS_SECPKG_001 names a kind of security. OBS_SECLG_001 and OBS_SECLG_006 are due by the concept stage, and the signed opinion, OBS_SECLG_005, by the legal stage. OBS_SECLG_002 and OBS_SECLG_004 concern the package as a whole: what touches one asset is asked under [CAS_SECURITY_ASSET_001](CAS_SECURITY_ASSET_001.md). A yes to OBS_SECLG_002 opens OBS_SECLG_007, which asks whether each charge, lien or attachment found will be discharged before the first drawing or else leaves the lender free to enforce; what one that stays secures is deducted from the forced-sale value under OBS_SECPKG_006. A yes to OBS_SECLG_004 opens OBS_SECLG_008, which asks whether the obstacle is a suspension without end or a bar on a foreign lender, and leads to [CAS_COUNTRY_RISK_001](CAS_COUNTRY_RISK_001.md). Once OBS_SECLG_001, OBS_SECLG_003, OBS_SECLG_004, OBS_SECLG_006 or OBS_SECLG_008 has gone against its assumption, OBS_SECLG_MIT_001 asks for security enforceable abroad.
 
@@ -41,7 +51,7 @@ The lender relies on the law letting each kind of security in the package be cre
 
 **History.** The checks on security in law are asked once something is offered as security (CHANGES.md, version 4.2.0). The topic was given a statement type and a basis, OBS_SECLG_002 and OBS_SECLG_004 became risk signals settled by the new tests OBS_SECLG_007 and OBS_SECLG_008, and each test says what not knowing means (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: OBS_SECLG_002 settled by OBS_SECPKG_006. `follow_up_test_ids` names a test of the same topic; OBS_SECLG_007 settles it here, and its note sends what stays ahead to OBS_SECPKG_006.
 - Not built as proposed: a split of OBS_SECLG_004. Its meaning stays; OBS_SECLG_008 now asks the part that contradicts the statement.
@@ -52,7 +62,7 @@ The lender relies on the law letting each kind of security in the package be cre
 - To confirm: OBS_SECLG_002 and OBS_SECLG_004 as risk signals.
 - To confirm: that a no to OBS_SECLG_006, with the search recorded, should go against the statement. The page earlier read it as a risk signal.
 
-## Sources
+**Sources.**
 
 - Paper, Annex A.3.
 - FRAMEWORK.md, section 9.

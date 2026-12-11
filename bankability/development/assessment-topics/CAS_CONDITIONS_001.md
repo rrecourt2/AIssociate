@@ -5,18 +5,27 @@ about: CAS_CONDITIONS_001
 
 # Conditions and follow-up
 
-## What it is
+<!-- build:begin description -->
+Few deals are approved with every question settled. The topic asks whether each open point is tied to a condition precedent, a covenant or an agreed action with an owner and a date. It then follows the deal: what has changed since approval, whether conditions were met or waived in writing before each drawing, whether the money went where agreed, and whether reports and actions came on time.
+<!-- build:end -->
 
-The lender relies on every point left open at approval being tied to a condition, a covenant or a dated action, and on each being met before the money moves or by its date. An open point tied to nothing, a drawing made while a condition was neither met nor let go in writing, or an action past its date and not done would show this wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.
+- **Condition:** Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.
 - **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Disbursement.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_TS_011 is answered.
-- **Checks:** 7 tests, 1 question, 1 mitigation check. With a condition of their own: 1 of 9.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `greenfield`. The money is drawn in stages while the project is built, and each drawing has conditions of its own.
+  - OBS_LIFECYCLE_001 is `distressed`. A business in distress changes fast between approval and disbursement.
+- **Looked at again when a new source arrives:**
+  - Conditions precedent checklist. A new checklist shows which conditions are met, waived or still open.
+  - Facility agreement. The signed agreement fixes the conditions and the undertakings, and may differ from what was approved.
+- **Looked at again when another check is answered:**
+  - OBS_COND_005 is yes. A waived or deferred condition has to be followed until it is met.
+  - OBS_COND_003 is yes. A change since approval may leave open a point that no condition, covenant or agreed action covers.
+- **Checks:** 7 tests, 1 question, 1 mitigation check. Conditional: 1 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -31,7 +40,9 @@ The lender relies on every point left open at approval being tied to a condition
 | OBS_COND_009 | mitigation check | yes/no | OBS_COND_003 is yes; or OBS_COND_005 goes against its assumption | Was the waiver, the deferral or the change approved at the level that the lender's rules require for it, and ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of the facility once OBS_TS_011 has an answer. OBS_COND_001 and OBS_COND_002 are due at approval, OBS_COND_006, OBS_COND_007 and OBS_COND_008 in monitoring, the rest by disbursement. A yes to OBS_COND_003, a change since approval, or to OBS_COND_005, a waiver or deferral, opens the mitigation check OBS_COND_009. A yes to OBS_COND_003 also reopens the topic (`review_when`), so that OBS_COND_001 is answered again for what the change leaves open; it no longer gives the topic an adverse finding. OBS_COND_001 is answered again against the signed agreement, where a condition the approval required and the signed terms dropped counts as a no, unless what it was there to secure was delivered before signing. The notes of OBS_COND_001, OBS_COND_004, OBS_COND_005 and OBS_COND_008 say what set must be examined for a favourable answer, and every test says what not knowing means.
 
@@ -41,7 +52,7 @@ The lender relies on every point left open at approval being tied to a condition
 
 **History.** The checks on terms, covenants and conditions were made to wait for an agreed term sheet (CHANGES.md, version 4.2.0), and then for OBS_TS_011, because "no terms yet" had made them fall away (CHANGES.md, version 4.2.1). The rebuild gave the topic its statement type and basis, made OBS_COND_003 a question that reopens the topic instead of giving it an adverse finding, and added to the tests what not knowing means and what set a favourable answer must cover (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal: count a finding accepted with its reason as a yes to OBS_COND_001, since the paper lets a decision accept a finding ([assessment and decision](../reference/assessment-and-decision.md); paper, section 6). Not built: it would change what a no to an existing question means, and the paper keeps the decision apart from what the evidence shows (section 5), so an accepted finding belongs in the decision status, not in the answer. It is for the owner.
 - A change under OBS_COND_003 can reopen only this topic from here. Other topics that rested on what changed are marked for review by the analyst, since a condition here cannot name another topic's entity.
@@ -51,7 +62,7 @@ The lender relies on every point left open at approval being tied to a condition
 - To confirm: that OBS_COND_002 and OBS_COND_005 stay tests, and that a waiver in writing goes against the statement under OBS_COND_005 while it passes OBS_COND_004. A condition deferred with approval and met by its new date still gives the topic an adverse finding.
 - To confirm: OBS_COND_009 is now opened by a question as well as by a test. Where only OBS_COND_003 opened it, a no to it shows as an answer against the statement on the deal's list of checks, but not in the statement's own line.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (assessment and decision), section 6 ("What a test can establish", decision status), Annex A.4.
 - FRAMEWORK.md, section 9 (stages).

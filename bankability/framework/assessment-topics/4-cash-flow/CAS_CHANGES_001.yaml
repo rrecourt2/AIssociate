@@ -1,5 +1,9 @@
 id: CAS_CHANGES_001
 title: Changes that need a cause
+description: Large movements in a company's figures usually have an ordinary explanation, such as a new contract or an acquisition.
+  The topic takes each sharp move of recent years in revenue, margins, receivables and stock, debt or equity, and any year
+  in which profit rose while operating cash fell, and looks for a document that bears out its cause. A change that only management
+  can explain deserves a closer look.
 assessment_area: cash_flow
 testable_statement: Every large change in the party's figures over the last three years has a cause that is known and that a document
   supports.

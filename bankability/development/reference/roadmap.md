@@ -1,7 +1,6 @@
 ---
 title: Roadmap
 about: reference
-area: how-it-works
 ---
 
 # Roadmap

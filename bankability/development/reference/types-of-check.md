@@ -1,7 +1,6 @@
 ---
 title: Types of check
 about: reference
-area: investigating
 ---
 
 # Types of check

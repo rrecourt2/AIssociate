@@ -5,18 +5,25 @@ about: CAS_WORKING_CAP_001
 
 # Working capital
 
-## What it is
+<!-- build:begin description -->
+Stock and receivables are where a trading or processing business keeps much of its money, and where a loss can go unnoticed for longest. The topic asks whether they exist, are worth what the accounts say and turn into cash on time, and whether the credit lines that finance them last through the peak of the season.
+<!-- build:end -->
 
-The lender relies on the party's stock and receivables being real, worth their value in the accounts and collected in time, and on the credit lines that finance them lasting through the busiest month. Customers who pay late, old or overvalued stock, or a line that ends before the season's stock is sold would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.
+- **Condition:** The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.
 - **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 1 question, 5 tests, 1 risk signal. With a condition of their own: 3 of 7.
+- **Matters more when:**
+  - OBS_VALUE_CHAIN_001 is `trader`. A trader's assets are almost all stock and receivables, financed with short-term debt.
+  - OBS_SECTOR_002 is `agribusiness`. Stock builds up over a season and turns into cash from a single harvest.
+  - OBS_LIFECYCLE_001 is `expanding`. Growth ties up cash in stock and receivables before the sales are collected.
+- **Looked at again when a new source arrives:**
+  - Audited financial statements. New accounts show stock, receivables and the provisions against them at a new date.
+  - Management accounts. Monthly figures show the seasonal peak, which a year-end balance sheet hides.
+- **Checks:** 1 question, 5 tests, 1 risk signal. Conditional: 3 of 7.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +36,9 @@ The lender relies on the party's stock and receivables being real, worth their v
 | OBS_WC_008 | test | yes/no |  | Do the credit lines that finance the party's seasonal stock and receivables fall due, or come up for the ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_WC_001 measures the cash cycle. Three tests wait for nothing: payment within terms (OBS_WC_002), receivables more than ninety days overdue (OBS_WC_005) and lines that end or come up for review before the season turns to cash (OBS_WC_008). Advances not returned within a season (OBS_WC_009) are asked in [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md). Once OBS_VALUE_CHAIN_001 names one of six places in the value chain, such as manufacturer or trader, two checks on stock are asked: whether someone independent counted it and it is valued at no more than it can be sold for (OBS_WC_006), and its age and support by prices (OBS_WC_007). A no to OBS_WC_006 opens OBS_WC_010: the lender or an independent inspector checks the stock against the stock list during due diligence.
 
@@ -39,7 +48,7 @@ The lender relies on the party's stock and receivables being real, worth their v
 
 **History.** OBS_WC_006 replaced a check on whether stock management is documented, which could not fail in a way that matters, and another check moved to OBS_CHG_003 in [CAS_CHANGES_001](CAS_CHANGES_001.md) (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made OBS_WC_006 a risk signal that opens a new check of the stock (OBS_WC_010), and gave each test what not knowing means (CHANGES.md, version 5.0.0). For the whole framework, OBS_WC_009 moved with its ID to [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md), where it is a risk signal of the test of the whole book: advances are a loan book, not stock or receivables of trade (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Advances to suppliers and farmers left with OBS_WC_009 for [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md), not for [CAS_SUPPLIER_LINK_001](CAS_SUPPLIER_LINK_001.md) as this page proposed: they are a loan book, which the supplier link cannot test as a whole. They are now asked of every agribusiness and of a business that grows, buys, processes or trades farm produce at a scale that matters, and of another business only where OBS_ACTIVITY_001 records that it finances its customers or suppliers, no longer of every company and project.
 - Proposal, not built: split OBS_WC_008 into a test and a risk signal. Its meaning cannot change, and the test a risk signal would open is OBS_LIQ_007 in [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md).
@@ -50,7 +59,7 @@ The lender relies on the party's stock and receivables being real, worth their v
 - To confirm: that a line which only comes up for the bank's review mid-season should be a yes to OBS_WC_008, which many seasonal lines would give.
 - To confirm: the statement type, necessary condition and observed, for a statement whose parts look forward.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types), section 6 ("What a test can establish").
 - CHANGES.md, versions 4.0.1 and 5.0.0.

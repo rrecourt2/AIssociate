@@ -1,5 +1,9 @@
 id: CAS_FEASIBILITY_001
 title: Feasibility
+description: Until a project is built, its studies are all there is to go on. The topic asks what the project is, whether
+  a feasibility study covers its design, site, cost and schedule, and whether its technology and operator have worked at this
+  scale before. It also looks at access to the site, how much of the cost is contracted, open technical risks and an independent
+  expert's review.
 assessment_area: business
 testable_statement: The project can be built on its site for the estimated cost and run as planned, with technology that already works
   at this scale.

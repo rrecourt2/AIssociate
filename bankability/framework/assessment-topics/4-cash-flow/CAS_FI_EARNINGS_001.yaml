@@ -1,5 +1,9 @@
 id: CAS_FI_EARNINGS_001
 title: 'Bank: earnings'
+description: Earnings are a bank's first defence against loan losses and its main source of new capital. The test is whether
+  profit before loan-loss charges would absorb a year as bad as the worst of recent years, once gains that need not recur
+  and interest booked but not received in cash are set aside. Return on assets, the trend in the interest margin and the cost-to-income
+  ratio are followed as well.
 assessment_area: cash_flow
 testable_statement: The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its
   capital.

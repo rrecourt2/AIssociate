@@ -1,7 +1,6 @@
 ---
 title: Stage
 about: reference
-area: how-it-works
 ---
 
 # Stage

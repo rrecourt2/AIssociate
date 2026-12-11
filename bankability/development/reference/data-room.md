@@ -1,7 +1,6 @@
 ---
 title: Data room
 about: reference
-area: framework
 ---
 
 # Data room

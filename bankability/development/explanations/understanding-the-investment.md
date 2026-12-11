@@ -1,8 +1,8 @@
 ---
 title: Understanding the investment
 about: explanation
-area: understanding
-order: 1
+group: investigation
+order: 2
 ---
 
 # Understanding the investment

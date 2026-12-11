@@ -1,5 +1,9 @@
 id: CAS_BENEFICIAL_OWNERSHIP_001
 title: Owners and control
+description: Behind every company stand the people who ultimately own and control it, often through holding companies in several
+  countries. The topic traces that chain to the natural persons at the top, checks each step against a register and asks why
+  each company and country is there. It also looks for nominees, trusts, foundations and bearer shares, and for anyone who
+  directs the business without appearing on the register.
 assessment_area: governance
 testable_statement: The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them
   unseen.

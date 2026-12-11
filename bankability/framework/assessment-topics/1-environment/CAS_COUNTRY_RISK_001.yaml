@@ -1,5 +1,9 @@
 id: CAS_COUNTRY_RISK_001
 title: Country
+description: A sound business can still be prevented from paying abroad by the country it works in. The warning signs are
+  a state struggling with its foreign debt, conflict or seizure reaching the region or sector, and transfers blocked or deposits
+  converted. The topic also asks how quickly a foreign judgment can be collected there, and whether offshore collection accounts
+  or political risk insurance give protection.
 assessment_area: environment
 testable_statement: Nothing in the country would stop a sound business from paying a foreign lender on time, or stop that lender from
   enforcing its claim there.

@@ -1,5 +1,8 @@
 id: CAS_FX_001
 title: Currency risk
+description: A business is exposed to currency risk when it earns in one currency and borrows or buys in another. Such a mismatch
+  is common and often manageable. What matters is its size against the cash flow that has to absorb it, how far prices can
+  follow, and what protection is in place and for how long.
 assessment_area: liquidity
 testable_statement: A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing
   its debt.

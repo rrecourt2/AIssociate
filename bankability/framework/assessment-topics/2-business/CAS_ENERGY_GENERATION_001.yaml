@@ -1,5 +1,9 @@
 id: CAS_ENERGY_GENERATION_001
 title: 'Power: generation and sale'
+description: A power plant earns only on energy it gets onto the grid and someone is bound to buy. The topic compares the
+  output the projections count on with the plant's capacity, an independent yield assessment and its record, and asks how
+  much a buyer must take or pay for. It also covers the grid connection, the grid code, and who bears the loss when the grid
+  holds output back.
 assessment_area: business
 testable_statement: The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for
   it.
@@ -103,7 +107,7 @@ checks:
   assumption: The buyer is bound to take or pay for all the energy the projections count on
   flag_when: below 100
   why: The statement counts on a bound buyer for all the energy the projections sell, and a yes to OBS_EGEN_004 holds for an
-    agreement that covers only part of it. The reference point is the whole, because the part not covered is sold at whatever
+    agreement that covers only part of it. The threshold is the whole, because the part not covered is sold at whatever
     price and volume the market gives.
   due_by: diligence
   when:

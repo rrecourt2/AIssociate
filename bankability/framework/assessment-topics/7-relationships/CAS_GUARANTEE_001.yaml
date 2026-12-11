@@ -1,5 +1,8 @@
 id: CAS_GUARANTEE_001
 title: The guarantee
+description: A guarantee is worth what can be collected under it when it is called. That depends on what the guarantor has
+  promised, on what the promise covers and for how long, and on whether a guarantor who refuses can be made to pay. Whether
+  the guarantor has the means to pay is a separate question, examined under The guarantor's capacity.
 assessment_area: relationships
 testable_statement: If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.
 statement_type: necessary_condition

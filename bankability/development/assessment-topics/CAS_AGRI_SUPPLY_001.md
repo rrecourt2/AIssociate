@@ -5,18 +5,32 @@ about: CAS_AGRI_SUPPLY_001
 
 # Agribusiness: crop, supply and season
 
-## What it is
+<!-- build:begin description -->
+Farming and food processing live with weather, pests and disease, and with growers who may sell elsewhere. The topic looks at how much produce comes from farmers the business does not control, how far harvest or intake has fallen in bad years, and whether projected volumes are proven or contracted. It covers rejected shipments, lost certificates, the cold chain, seasonal cash lows and the cost of a bad season.
+<!-- build:end -->
 
-The lender relies on an agribusiness still paying its debt through a poor harvest, produce that does not arrive, or a shipment that its market turns away. A season, a failure of supply or a rejection whose cost the party's cash flow could not carry shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
+- **Assumption:** A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
 - **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_002 is `agribusiness`; or OBS_ACTIVITY_001 is `farm_produce`.
-- **Checks:** 4 questions, 2 risk signals, 4 tests, 1 mitigation check. With a condition of their own: 3 of 11.
+- **Matters more when:**
+  - OBS_VALUE_CHAIN_001 is `primary_producer`. A grower carries the weather, the pests and the disease itself.
+  - OBS_VALUE_CHAIN_001 is `manufacturer`. A processor has fixed costs to cover and needs its full intake every season.
+- **Looked at again when a new source arrives:**
+  - Audited financial statements. The accounts of a new season show intake and stock written off.
+- **Looked at again when another check is answered:**
+  - OBS_AGRI_005 is yes. A season has been lost, so what it cost and whether the protections worked need a new look.
+- **Leads to:**
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_AGRI_010 is no. The volumes in the projections then have to be cut to what the supply can deliver.
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_AGRI_005 is yes. The downside case should repeat a season of that kind.
+  - [Liquidity](CAS_LIQUIDITY_001.md), when OBS_AGRI_009 is given. Cash has to be read in the months this answer names, not at the year-end.
+  - [Working capital](CAS_WORKING_CAP_001.md), when OBS_AGRI_009 is given. Stock and seasonal borrowing peak in the months this answer names.
+  - [Terms](CAS_TERM_SHEET_001.md), when OBS_AGRI_011 is no. The amount, the repayment profile and the dates of the loan can still be set to the season.
+  - [Insurance](CAS_COVERAGE_001.md), when OBS_AGRI_MIT_001 is `crop_or_weather_insurance`. The party now relies on the insurer to pay.
+- **Checks:** 4 questions, 2 risk signals, 4 tests, 1 mitigation check. Conditional: 3 of 11.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -33,7 +47,9 @@ The lender relies on an agribusiness still paying its debt through a poor harves
 | OBS_AGRI_MIT_001 | mitigation check | choice | OBS_AGRI_005 or OBS_AGRI_011 goes against its assumption | What protects the party against a bad season? |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic opens once OBS_SECTOR_002 says agribusiness, or OBS_ACTIVITY_001 records `farm_produce` for a business of another sector, such as a food manufacturer that buys from smallholders. Four tests can go against the statement: projected intake beyond what was delivered or contracted (OBS_AGRI_010), a border rejection or lost certificate (OBS_AGRI_007), no control of collection, storage or cold chain (OBS_AGRI_008), and OBS_AGRI_011, whether debt service is still paid through a season with harvest or intake as low as the worst of ten years, with advances to farmers who did not deliver counted as lost. Two risk signals open OBS_AGRI_011: side-selling by contracted or financed farmers (OBS_AGRI_002) and a season cut by weather, pests or disease (OBS_AGRI_005). OBS_AGRI_012 records the cover of debt service in that case. The mitigation check OBS_AGRI_MIT_001 follows OBS_AGRI_005 or OBS_AGRI_011, and its case is run again with the protection; crop or weather insurance leads to [CAS_COVERAGE_001](CAS_COVERAGE_001.md). A yes to OBS_AGRI_005 also marks the topic for review. OBS_AGRI_009 names the months of peak borrowing for [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md), [CAS_WORKING_CAP_001](CAS_WORKING_CAP_001.md) and the case of OBS_AGRI_011.
 
@@ -43,7 +59,7 @@ The lender relies on an agribusiness still paying its debt through a poor harves
 
 **History.** The two reviews behind version 4.0.1 added OBS_AGRI_010, and collection and cooling on the way in to OBS_AGRI_008. Since version 4.1.0 OBS_SECTOR_002 goes by where the profit comes from, which decides whether a trader of farm produce is asked this topic (CHANGES.md, versions 4.0.1 and 4.1.0). The rebuild gave the topic its statement type and basis, added the season test OBS_AGRI_011 with its margin OBS_AGRI_012, made OBS_AGRI_002 and OBS_AGRI_005 risk signals of it, and had the mitigation check rerun its case (CHANGES.md, version 5.0.0). For the whole framework, the topic also opens where OBS_ACTIVITY_001 finds farm produce grown, bought, processed or traded by a business of another sector (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a mitigation check after OBS_AGRI_002, OBS_AGRI_007 or OBS_AGRI_008. The remedy for a lost certificate or a missing cold chain is to answer the test again on a new date, which needs no check; which protections against side-selling a lender should verify (a price that follows the market, joint liability among farmers) is left for credit review.
 - Not built: naming OBS_PROJ_006 as this topic's test. `follow_up_test_ids` names only tests of the risk signal's own topic (CHANGES.md, version 4.5.0); OBS_AGRI_011 lets a downside case of OBS_PROJ_006 that cuts the intake as far answer it.
@@ -56,7 +72,7 @@ The lender relies on an agribusiness still paying its debt through a poor harves
 - To confirm: that OBS_AGRI_010, OBS_AGRI_007 and OBS_AGRI_008 should give the topic an adverse finding, as tests do; the earlier reading took them as risk signals, but no test here measures what produce that does not exist, a lost market or a missing cold chain would cost.
 - To confirm: whether four fifths is the right guide in OBS_AGRI_002 and OBS_AGRI_005.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4, 5 and 6, and Annex A.1.
 - CHANGES.md, versions 4.0.1, 4.1.0 and 5.0.0.

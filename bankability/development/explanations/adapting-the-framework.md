@@ -1,8 +1,8 @@
 ---
 title: Adapting the framework
 about: explanation
-area: framework
-order: 3
+group: institutions
+order: 1
 ---
 
 # Adapting the framework
@@ -11,7 +11,7 @@ Two lenders can agree on how to test whether a borrower survives a fall in its c
 
 ## What is common and what is an institution's own
 
-Many checks carry a reference point, and say where it comes from. The currency tests assume a fall as deep as the worst twelve months of the last ten years, and the framework calls that a guide that an institution can replace with its own. The check on hedging treats half or less of the coming year's exposure hedged as a gap, and says that an institution can set its own point. The test, its evidence and its reason are shared. The severity is a matter of policy.
+Many checks carry a threshold, and say where it comes from. The currency tests assume a fall as deep as the worst twelve months of the last ten years, and the framework calls that a guide that an institution can replace with its own. The check on hedging treats half or less of the coming year's exposure hedged as a gap, and says that an institution can set its own point. The test, its evidence and its reason are shared. The severity is a matter of policy.
 
 The same separation holds for requirements. A lender's mandate, its exclusion list or its sanctions policy is the institution's. What the framework offers is the check that a requirement can call for, and a way for the institution to make that check compulsory on its deals.
 

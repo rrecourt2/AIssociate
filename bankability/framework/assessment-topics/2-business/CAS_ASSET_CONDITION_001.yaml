@@ -1,5 +1,9 @@
 id: CAS_ASSET_CONDITION_001
 title: Operating assets
+description: Machines, buildings and networks wear out, and the cost of keeping them running rarely comes at a convenient
+  time. The topic asks who owns each asset that earns the cash flow or secures the loan, what an independent inspection found,
+  whether maintenance has been put off, and whether the asset will outlast the loan. Repair or replacement due before then
+  should be in the projections, realistically costed and funded.
 assessment_area: business
 testable_statement: The asset can do its work until the loan is repaid without spending that the projections do not show.
 statement_type: resilience_assumption

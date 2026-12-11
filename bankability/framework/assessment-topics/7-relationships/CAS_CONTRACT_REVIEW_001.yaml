@@ -1,5 +1,9 @@
 id: CAS_CONTRACT_REVIEW_001
 title: Material contract
+description: Many businesses and most projects live on a few contracts. What such a contract gives and asks, whether it outlasts
+  the loan and whether the model assumes more than it gives come first. The topic asks whether the counterparty can end or
+  change it at will, or when ownership changes or the lender enforces, whether a ruling could reach the counterparty's assets,
+  and whether the lender could step in.
 assessment_area: relationships
 testable_statement: The contract gives the party that the lender counts on what the projections assume, and it stays in force until the
   loan is repaid.

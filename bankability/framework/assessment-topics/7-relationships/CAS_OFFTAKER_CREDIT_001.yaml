@@ -1,5 +1,9 @@
 id: CAS_OFFTAKER_CREDIT_001
 title: Key customer
+description: A large customer can anchor a business for as long as it keeps buying and paying. The topic weighs how much revenue
+  depends on it, its credit standing and payment record, and any pressure it has put on prices or terms. It asks how quickly
+  the volume could be sold elsewhere and what stands behind the customer's payments. The contract itself is read under Material
+  contract.
 assessment_area: relationships
 testable_statement: The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
 statement_type: resilience_assumption

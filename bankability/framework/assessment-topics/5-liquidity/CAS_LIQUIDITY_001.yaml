@@ -1,5 +1,8 @@
 id: CAS_LIQUIDITY_001
 title: Liquidity
+description: 'A profitable business can still run out of cash. This topic looks twelve months ahead, month by month: what
+  falls due, how much cash is free to use, which credit lines are committed, and whether the weakest month is covered without
+  new borrowing. Cash that is pledged, held where it cannot be brought back or held on behalf of customers is left out.'
 assessment_area: liquidity
 testable_statement: The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines
   and the cash its business brings in, without new borrowing, even in its weakest month.

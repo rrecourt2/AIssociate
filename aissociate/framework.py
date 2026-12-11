@@ -56,7 +56,7 @@ def fits(check, value):
 
 
 def flag_fits(check):
-    """Whether a reference point can be met by the kind of answer the check asks for."""
+    """Whether a threshold can be met by the kind of answer the check asks for."""
     rule = FLAG.match(str(check.get("flag_when")))
     if not rule:
         return False
@@ -270,7 +270,7 @@ def problems(fw):
                      "contradicted_by is yes or no, on a yes/no check")
             if "flag_when" in check:
                 need(cid, flag_fits(check), "flag_when does not fit the answer the check asks for")
-                need(cid, check.get("why"), "a reference point needs its reason in 'why'")
+                need(cid, check.get("why"), "a threshold needs its reason in 'why'")
             need(cid, not check.get("is_mitigation_check") or ("assumption" in check and check.get("when")),
                  "a mitigation check needs an assumption, and a 'when' that says which test it answers")
             if "follow_up_test_ids" in check:  # a risk signal: its adverse answer shows an exposure, and the tests it names settle it

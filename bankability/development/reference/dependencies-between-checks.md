@@ -1,7 +1,6 @@
 ---
 title: Dependencies between checks
 about: reference
-area: framework
 ---
 
 # Dependencies between checks

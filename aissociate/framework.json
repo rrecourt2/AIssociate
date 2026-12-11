@@ -1,6 +1,6 @@
 {
  "name": "Bankability due diligence framework",
- "version": "6.0.0",
+ "version": "6.1.0",
  "description": "A framework for investment due diligence built on conditions, assumptions and targets that evidence can challenge. It says what a deal folder holds and what needs to be known.",
  "licence": "Under discussion; MIT proposed",
  "renamed": {
@@ -77,62 +77,62 @@
    "id": "deal",
    "title": "The opportunity",
    "analysis_level": "deal",
-   "description": "The request, the primary and secondary sources of repayment, who is in the deal and the kind of business."
+   "description": "What is asked for and what the money will pay for, who and what repayment depends on, what kind of business this is and at what stage, and how the loan is to be repaid. These topics frame the deal before the areas that follow examine its parts."
   },
   {
    "id": "environment",
    "title": "Environment",
    "analysis_level": "party",
    "asked_of": "repayment_scope",
-   "description": "Country, sector and market, licences and regulation."
+   "description": "The country, market and rules a business works under. These topics ask whether money can leave the country and claims be enforced there, whether the market pays a price that covers costs and debt, and whether licences, concessions and tariffs last as long as the loan. Price falls are modelled under Projections and downside."
   },
   {
    "id": "business",
    "title": "Business",
    "analysis_level": "party",
    "asked_of": "repayment_scope",
-   "description": "Customers, inputs, operations and assets."
+   "description": "How the business earns its money and what it needs to keep earning it: customers, inputs and suppliers, plant and operating assets, and insurance against a large loss. For a project, it also covers feasibility and construction. Farming, food processing and power generation have topics of their own."
   },
   {
    "id": "governance",
    "title": "People and governance",
    "analysis_level": "party",
    "asked_of": "legal_entity",
-   "description": "Owners and control, integrity, board and controls, management."
+   "description": "Who owns and controls the business, where the owners' money comes from, and how it is governed and run. These topics follow the chain of ownership to the people at the top, then look at the shareholders and their funds, at integrity, sanctions, political ties and disputes, and at the board, internal controls and management."
   },
   {
    "id": "cash_flow",
    "title": "Cash flow and debt",
    "analysis_level": "party",
    "asked_of": "repayment_scope",
-   "description": "The accounts, profitability, cash flow against debt service, existing debt."
+   "description": "What the business has earned, whether its accounts can be trusted, and whether its cash flow carries all its debt over the life of the loan. For a bank, the questions turn to capital, earnings and loan quality. The next twelve months, and particular shocks, are examined under Liquidity and financial risks."
   },
   {
    "id": "liquidity",
    "title": "Liquidity and financial risks",
    "analysis_level": "party",
    "asked_of": "repayment_scope",
-   "description": "Liquidity and working capital, currency, interest rate and price risk."
+   "description": "Whether the business can pay what falls due in the coming year, and what a move in exchange rates, interest rates or commodity prices would do to it. These topics look at the next twelve months and at particular shocks. Whether cash flow carries the debt over the life of the loan is examined under Cash flow and debt."
   },
   {
    "id": "es_impact",
    "title": "Environmental, social and impact",
    "analysis_level": "party",
    "asked_of": "repayment_scope",
-   "description": "E&S risk and its management, land and supply chain, impact and additionality."
+   "description": "How a business affects the environment, its workers, its neighbours and the people in its supply chain, and what that could cost it and its lenders. For a development lender, the area also asks what the loan makes possible that would not otherwise happen, and whether the outcomes agreed for it are reached."
   },
   {
    "id": "relationships",
    "title": "Relationships",
    "analysis_level": "relationship",
    "asked_of": "repayment_scope",
-   "description": "Guarantee, group, key customer, key supplier, builder and operator, other lenders."
+   "description": "The parties a business depends on beyond its own operations: owners and related companies, large customers and suppliers, the firms that build and run a project, other lenders, and those who guarantee or support the debt. The terms and security of the loan itself are examined under The facility."
   },
   {
    "id": "facility",
    "title": "The facility",
    "analysis_level": "facility",
-   "description": "Terms, covenants, security, legal standing, conditions."
+   "description": "The loan itself: its terms and price, the covenants that warn and protect, the security behind it, and the legal standing and approvals of those who sign. Each point left open at approval is followed up to its date. Whether cash flow carries the debt is examined under Cash flow and debt."
   }
  ],
  "entity_kinds": [
@@ -1504,7 +1504,7 @@
    {
     "id": "financials",
     "title": "Financials",
-    "holds": "Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity, and the cause of each large movement. The debt lender by lender, with what falls due when. The business with the loan added. The size of the loan in the currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it, beside the reference point and the borrower's own figures. What currency and interest rates could do.",
+    "holds": "Three years and the latest period side by side, with the same period a year before. Revenue, operating profit before depreciation and its margin, interest, profit, cash from operations, capital spending, cash, debt and net debt, equity, and the cause of each large movement. The debt lender by lender, with what falls due when. The business with the loan added. The size of the loan in the currency of the cash flow and against the business, and debt, debt service and its cover before the loan and with it, beside the threshold and the borrower's own figures. What currency and interest rates could do.",
     "assessment_topic_ids": [
      "CAS_ACCOUNTS_001",
      "CAS_CHANGES_001",
@@ -1601,6 +1601,7 @@
   {
    "id": "CAS_DISCOVERY_BORROWER_001",
    "title": "Who is in the deal",
+   "description": "Repayment often depends on companies, assets and contracts beyond the borrower. The topic maps the parties and contracts in the deal, the group around the borrower and any support one party gives another. It tests whether the borrower is the operating company or single-project vehicle it is said to be, and looks for an unmentioned party that the cash passes through, or a structure still changing before signing.",
    "assessment_area": "deal",
    "testable_statement": "Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party it is said to be.",
    "statement_type": "necessary_condition",
@@ -2049,6 +2050,7 @@
   {
    "id": "CAS_DISCOVERY_INVESTOR_ROLE_001",
    "title": "The request",
+   "description": "A financing request has an amount, a currency, a tenor and a purpose. The first questions are whether it fits the lender's limits, whether the money pays for a named project or asset, how its use is itemised, and where the loan ranks beside existing financing. It also covers what the owners pay in cash, whether money goes to shareholders or existing lenders, and whether the plan is fully funded.",
    "assessment_area": "deal",
    "testable_statement": "The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already in the business, and with the other sources it pays for the whole plan.",
    "statement_type": "necessary_condition",
@@ -2534,6 +2536,7 @@
   {
    "id": "CAS_DISCOVERY_LIFECYCLE_001",
    "title": "Stage of the business",
+   "description": "New ventures, growing companies, mature businesses and those in difficulty are repaid in different ways. The topic asks what stage the business is in, whether it is making losses or paying late, and whether a large capital programme is planned or under way. Where projections rely on the business it will become, it asks whether that step is a project with a budget, a timetable and someone answerable for completion.",
    "assessment_area": "deal",
    "testable_statement": "Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure as a project.",
    "statement_type": "necessary_condition",
@@ -2840,6 +2843,7 @@
   {
    "id": "CAS_DISCOVERY_SECTOR_001",
    "title": "Kind of business",
+   "description": "How a business is described decides how its figures are read. The topic places it by the kind of credit, its sector, any supervision as a financial institution, its place in the value chain, how it earns its margin and what else it does. It then asks whether the audited accounts bear this out, or whether the profit comes mainly from trading gains, revaluation, financial income or related parties.",
    "assessment_area": "deal",
    "testable_statement": "The business earns its revenue and its profit from the activity it is described as, and not mainly from something else.",
    "statement_type": "necessary_condition",
@@ -3266,6 +3270,7 @@
   {
    "id": "CAS_REPAYMENT_THESIS_001",
    "title": "How the loan is repaid",
+   "description": "Every loan needs a source of repayment that can be named, and a second one if that fails. That starts with whose cash flow repays the debt, whether it is earned, contracted or projected, and which few assumptions it rests on. The topic then asks whether the secondary source, from security, guarantors or the owners, would still repay the debt if the primary one failed for its most likely reason.",
    "assessment_area": "deal",
    "testable_statement": "The loan has a primary source of repayment in cash flow that can be named and checked, a secondary source of repayment if that fails, and the two would not fail for the same reason.",
    "statement_type": "resilience_assumption",
@@ -3710,6 +3715,7 @@
   {
    "id": "CAS_COUNTRY_RISK_001",
    "title": "Country",
+   "description": "A sound business can still be prevented from paying abroad by the country it works in. The warning signs are a state struggling with its foreign debt, conflict or seizure reaching the region or sector, and transfers blocked or deposits converted. The topic also asks how quickly a foreign judgment can be collected there, and whether offshore collection accounts or political risk insurance give protection.",
    "assessment_area": "environment",
    "testable_statement": "Nothing in the country would stop a sound business from paying a foreign lender on time, or stop that lender from enforcing its claim there.",
    "statement_type": "necessary_condition",
@@ -4045,6 +4051,7 @@
   {
    "id": "CAS_ENERGY_REGULATORY_001",
    "title": "Power: tariff and regulation",
+   "description": "Most power projects sell at a price that the state, a regulator or a state buyer has set and can change. The topic asks how the tariff is fixed and for how long, whether changes are proposed or tariffs have been cut before, and whether the project needs a subsidy to cover its debt. It also asks what contract or law would make good a change in tariff or rules.",
    "assessment_area": "environment",
    "testable_statement": "The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules change.",
    "statement_type": "resilience_assumption",
@@ -4392,6 +4399,7 @@
   {
    "id": "CAS_REGULATORY_001",
    "title": "Licences and regulation",
+   "description": "Many businesses trade only under a licence, permit or concession, and for a bank or a concessionaire it is the business itself. The topic asks whether each is held in the right name, whether any expires before maturity or lapses on a change of control or on enforcement, and whether a regulator has acted against the business. Proposed rules that would raise costs or cap prices are weighed too.",
    "assessment_area": "environment",
    "testable_statement": "The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken by a new rule before the loan is repaid.",
    "statement_type": "necessary_condition",
@@ -4789,6 +4797,7 @@
   {
    "id": "CAS_SECTOR_MARKET_001",
    "title": "Sector and market",
+   "description": "Every business sells into a market it does not control. The topic follows the market's volume and the depth of its worst recent price fall, and asks whether the business would still cover cash costs and debt service at that low point. It also looks at failed competitors, substitutes and new capacity, lost market share, government support that could end, and sales contracts that fix price and volume.",
    "assessment_area": "environment",
    "testable_statement": "For the life of the loan, the market the party sells into will take its output at a price that covers its costs and its debt service.",
    "statement_type": "resilience_assumption",
@@ -5314,6 +5323,7 @@
   {
    "id": "CAS_AGRI_SUPPLY_001",
    "title": "Agribusiness: crop, supply and season",
+   "description": "Farming and food processing live with weather, pests and disease, and with growers who may sell elsewhere. The topic looks at how much produce comes from farmers the business does not control, how far harvest or intake has fallen in bad years, and whether projected volumes are proven or contracted. It covers rejected shipments, lost certificates, the cold chain, seasonal cash lows and the cost of a bad season.",
    "assessment_area": "business",
    "testable_statement": "A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.",
    "statement_type": "resilience_assumption",
@@ -5773,6 +5783,7 @@
   {
    "id": "CAS_ASSET_CONDITION_001",
    "title": "Operating assets",
+   "description": "Machines, buildings and networks wear out, and the cost of keeping them running rarely comes at a convenient time. The topic asks who owns each asset that earns the cash flow or secures the loan, what an independent inspection found, whether maintenance has been put off, and whether the asset will outlast the loan. Repair or replacement due before then should be in the projections, realistically costed and funded.",
    "assessment_area": "business",
    "testable_statement": "The asset can do its work until the loan is repaid without spending that the projections do not show.",
    "statement_type": "resilience_assumption",
@@ -6168,6 +6179,7 @@
   {
    "id": "CAS_COVERAGE_001",
    "title": "Insurance",
+   "description": "Insurance turns a loss that would sink a business into one it can survive, if the cover is adequate and the insurer pays. The policies in force are set against the cost of rebuilding and of lost profit, and their exclusions are read. The topic also asks how large an uninsured loss could be absorbed, how strong the insurer is, and how past claims were handled.",
    "assessment_area": "business",
    "testable_statement": "A loss the party could not absorb is insured, and the insurer would pay.",
    "statement_type": "resilience_assumption",
@@ -6578,6 +6590,7 @@
   {
    "id": "CAS_ENERGY_CONSTRUCTION_001",
    "title": "Construction",
+   "description": "New capacity earns nothing until it is built and working, so delay and overrun fall straight on repayment. The topic asks whether signed contracts cover all the works, with handover tied to performance tests and delay damages that would meet the debt service. It compares the budget with an independent estimate to complete, and the expected completion date with the first repayment. Sponsor support is examined under Completion support.",
    "assessment_area": "business",
    "testable_statement": "The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.",
    "statement_type": "resilience_assumption",
@@ -6904,6 +6917,7 @@
   {
    "id": "CAS_ENERGY_GENERATION_001",
    "title": "Power: generation and sale",
+   "description": "A power plant earns only on energy it gets onto the grid and someone is bound to buy. The topic compares the output the projections count on with the plant's capacity, an independent yield assessment and its record, and asks how much a buyer must take or pay for. It also covers the grid connection, the grid code, and who bears the loss when the grid holds output back.",
    "assessment_area": "business",
    "testable_statement": "The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for it.",
    "statement_type": "necessary_condition",
@@ -7098,7 +7112,7 @@
      "unit": "percent",
      "assumption": "The buyer is bound to take or pay for all the energy the projections count on",
      "flag_when": "below 100",
-     "why": "The statement counts on a bound buyer for all the energy the projections sell, and a yes to OBS_EGEN_004 holds for an agreement that covers only part of it. The reference point is the whole, because the part not covered is sold at whatever price and volume the market gives.",
+     "why": "The statement counts on a bound buyer for all the energy the projections sell, and a yes to OBS_EGEN_004 holds for an agreement that covers only part of it. The threshold is the whole, because the part not covered is sold at whatever price and volume the market gives.",
      "due_by": "diligence",
      "when": [
       {
@@ -7355,6 +7369,7 @@
   {
    "id": "CAS_ENERGY_RESOURCE_001",
    "title": "Power: resource",
+   "description": "The output of a wind, solar or hydro plant follows the weather, and a thermal plant runs only while its fuel arrives. The questions are whether the yield estimate rests on site data reviewed by an independent specialist, and whether debt service could be paid in a poor year as well as an average one. Equipment wear and the fuel supply contract are examined too.",
    "assessment_area": "business",
    "testable_statement": "In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.",
    "statement_type": "resilience_assumption",
@@ -7691,6 +7706,7 @@
   {
    "id": "CAS_FEASIBILITY_001",
    "title": "Feasibility",
+   "description": "Until a project is built, its studies are all there is to go on. The topic asks what the project is, whether a feasibility study covers its design, site, cost and schedule, and whether its technology and operator have worked at this scale before. It also looks at access to the site, how much of the cost is contracted, open technical risks and an independent expert's review.",
    "assessment_area": "business",
    "testable_statement": "The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.",
    "statement_type": "resilience_assumption",
@@ -8060,6 +8076,7 @@
   {
    "id": "CAS_INPUT_CONC_001",
    "title": "Inputs and suppliers",
+   "description": "Most businesses depend on something they cannot work without: a feedstock, a fuel, a utility, a component or goods bought for resale. What matters is how much rests on one input or supplier, whether others could deliver it, and whether the state sets its price or allocation. The test is whether the business could carry a price rise as sharp as its worst on record, or switch to another source.",
    "assessment_area": "business",
    "testable_statement": "The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.",
    "statement_type": "resilience_assumption",
@@ -8647,6 +8664,7 @@
   {
    "id": "CAS_OPERATIONS_001",
    "title": "Operations",
+   "description": "Projections are only as good as the plant and people behind them. This topic compares the volumes the projections assume with the capacity the business has and has actually used, and with how its output has held up against its own budgets. It also asks what a breakdown at one site, a cut in power, water or transport, or a product recall would do, and what back-up exists.",
    "assessment_area": "business",
    "testable_statement": "The party can keep producing and delivering at the volume and quality its projections assume.",
    "statement_type": "resilience_assumption",
@@ -9141,6 +9159,7 @@
   {
    "id": "CAS_REVENUE_001",
    "title": "Revenue and customers",
+   "description": "Where the revenue comes from, and how much of it rests on a single customer, contract, product or market. Concentration is not a weakness in itself: a long relationship with a strong buyer can be an asset. The question is what would be left of the cash flow if the largest relationship were lost or went unpaid.",
    "assessment_area": "business",
    "testable_statement": "No single customer, contract or product, if lost or left unpaid, would stop the party from servicing its debt.",
    "statement_type": "resilience_assumption",
@@ -9652,6 +9671,7 @@
   {
    "id": "CAS_BENEFICIAL_OWNERSHIP_001",
    "title": "Owners and control",
+   "description": "Behind every company stand the people who ultimately own and control it, often through holding companies in several countries. The topic traces that chain to the natural persons at the top, checks each step against a register and asks why each company and country is there. It also looks for nominees, trusts, foundations and bearer shares, and for anyone who directs the business without appearing on the register.",
    "assessment_area": "governance",
    "testable_statement": "The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them unseen.",
    "statement_type": "necessary_condition",
@@ -10004,6 +10024,7 @@
   {
    "id": "CAS_BOARD_001",
    "title": "Board",
+   "description": "A board separate from management is the main check on the people who run a business and on its largest shareholder. The topic asks whether such a body exists and has an independent member, how often it meets and sees the figures, and whether minutes record decisions and dissent. It also asks whether borrowing, large investments and dealings with owners need its approval, and whether it has ever said no.",
    "assessment_area": "governance",
    "testable_statement": "The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body that has at least one member independent of management and of the main shareholder, and that body sees the party's figures at least every quarter.",
    "statement_type": "necessary_condition",
@@ -10330,6 +10351,7 @@
   {
    "id": "CAS_FI_GOVERNANCE_001",
    "title": "Bank: supervision and governance",
+   "description": "A bank or other lending institution answers to a supervisor, whose concerns often appear before the accounts show trouble. The topic asks about recent fines, restrictions and written orders and whether each is closed, and whether lending to insiders stays within the regulatory limit. It also asks whether risk control reports to the board, apart from those who make loans, and can stop a loan that shareholders or directors want.",
    "assessment_area": "governance",
    "testable_statement": "The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.",
    "statement_type": "necessary_condition",
@@ -10717,6 +10739,7 @@
   {
    "id": "CAS_INTERNAL_CONTROLS_001",
    "title": "Internal controls",
+   "description": "Fraud and error are most likely where one person can both make a payment and record it. What protects a business is written rules on who may commit it, approve payments and post to the books, duties that are split, and two people to release a large payment. The topic also asks who tests the controls, and looks at past frauds and at open weaknesses the auditors reported.",
    "assessment_area": "governance",
    "testable_statement": "No one person can move the party's money or change its books unseen.",
    "statement_type": "necessary_condition",
@@ -11009,6 +11032,7 @@
   {
    "id": "CAS_KYC_AML_001",
    "title": "Integrity record",
+   "description": "The record of a business and of the people who run it follows them into every financing. The topic looks for fines, debarments, convictions and open charges for fraud, bribery, money laundering or other financial crime, and for allegations in the press or the courts not yet ruled on. It also asks whether the business has written rules against bribery and money laundering and knows whom it deals with.",
    "assessment_area": "governance",
    "testable_statement": "Nothing in the record of the party or of the people who direct and manage it points to fraud, corruption or money laundering, and the party has its own rules against bribery.",
    "statement_type": "necessary_condition",
@@ -11344,6 +11368,7 @@
   {
    "id": "CAS_LITIGATION_001",
    "title": "Litigation and disputes",
+   "description": "Court cases, arbitrations and official inquiries can take cash or assets that a business needs to pay its debts. The topic asks what is pending and for how much, whether the accounts provide for likely losses, and whether register searches show anything undisclosed. It then tests whether the business could bear the worst outcome and still meet what it owes its lenders, and whether insurance or an indemnity covers it.",
    "assessment_area": "governance",
    "testable_statement": "No lawsuit or investigation could take away the cash or the assets the lender counts on.",
    "statement_type": "resilience_assumption",
@@ -11744,6 +11769,7 @@
   {
    "id": "CAS_OWNERSHIP_001",
    "title": "Shareholders",
+   "description": "Shareholders who agree on how a business is run, and leave in it what it earns, give it a steady base. The questions are who has a real say, whether they have agreed in writing how decisions are made and deadlocks broken, and whether a dispute, pledged shares or a change of control is in view. What the owners have taken out is compared with the profit made.",
    "assessment_area": "governance",
    "testable_statement": "The party's shareholders are settled and agree on how it is run, and they take out no more than it earns.",
    "statement_type": "necessary_condition",
@@ -12175,6 +12201,7 @@
   {
    "id": "CAS_PEP_001",
    "title": "Political exposure",
+   "description": "An owner, director or manager in prominent public office, past or present, or close to someone who is, calls for a closer look. The topic looks for such ties, declared or not, and asks whether the person's wealth has a known and lawful source. It matters most where the office can influence a licence, concession, public contract or subsidy the business holds, and the topic asks how that was awarded.",
    "assessment_area": "governance",
    "testable_statement": "Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is explained and the business does not depend on that person's office.",
    "statement_type": "necessary_condition",
@@ -12509,6 +12536,7 @@
   {
    "id": "CAS_SANCTIONS_001",
    "title": "Sanctions",
+   "description": "Sanctions bind the business and those who finance it, and a breach can freeze accounts and stop payments. The business, its directors and managers, and everyone who owns or controls it are checked against the sanctions lists. The topic also asks whether the business has recently dealt with embargoed countries or listed persons, under what licence or exemption, and whether it screens its own counterparties.",
    "assessment_area": "governance",
    "testable_statement": "Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.",
    "statement_type": "necessary_condition",
@@ -12710,6 +12738,7 @@
   {
    "id": "CAS_SOURCE_OF_FUNDS_001",
    "title": "Source of the owners' funds",
+   "description": "When owners put equity or a shareholder loan into a business, the money should be their own and come from a lawful source. That calls for a named source, records showing that they could have earned or saved the amount, and bank statements that trace the money to the business by a direct route. The topic also asks whether the money was borrowed or can be claimed back.",
    "assessment_area": "governance",
    "testable_statement": "The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.",
    "statement_type": "necessary_condition",
@@ -13088,6 +13117,7 @@
   {
    "id": "CAS_SUCCESSION_001",
    "title": "Management",
+   "description": "Managers decide how a business comes through a bad year. The topic asks whether they have taken a business of this kind and size through a downturn, whether the chief executive or head of finance has recently changed, and whether any has led a business into default. It also asks whether the business could do without any one person, through a second line of managers, a succession plan or insurance.",
    "assessment_area": "governance",
    "testable_statement": "The people who run the party have run a business like this before, and it would survive the loss of any one of them.",
    "statement_type": "resilience_assumption",
@@ -13390,6 +13420,7 @@
   {
    "id": "CAS_ACCOUNTS_001",
    "title": "The accounts",
+   "description": "Every figure in the analysis starts from the accounts, so their quality comes first. That depends on who audits them and how independent that firm is, what the latest opinion says, which companies the accounts cover and how recent they are. The topic also looks for changes of auditor, restatements and profit that never came in as cash, and tests reported revenue against tax returns and bank statements.",
    "assessment_area": "cash_flow",
    "testable_statement": "The party's accounts can be relied on: an independent auditor has signed them without reservation, they cover the companies the lender relies on, and the profit they show was earned in cash.",
    "statement_type": "necessary_condition",
@@ -13924,6 +13955,7 @@
   {
    "id": "CAS_CHANGES_001",
    "title": "Changes that need a cause",
+   "description": "Large movements in a company's figures usually have an ordinary explanation, such as a new contract or an acquisition. The topic takes each sharp move of recent years in revenue, margins, receivables and stock, debt or equity, and any year in which profit rose while operating cash fell, and looks for a document that bears out its cause. A change that only management can explain deserves a closer look.",
    "assessment_area": "cash_flow",
    "testable_statement": "Every large change in the party's figures over the last three years has a cause that is known and that a document supports.",
    "statement_type": "necessary_condition",
@@ -14235,6 +14267,7 @@
   {
    "id": "CAS_COST_001",
    "title": "Profitability",
+   "description": "A margin earned from the ordinary business, and kept through weaker years, is what the rest of the cash flow analysis rests on. The topic looks at gross and operating margins over several years, their lowest point and their recent direction, and at whether costs are mostly fixed or variable. It also separates profit from the core trade from one-off gains such as asset sales, grants or insurance payouts.",
    "assessment_area": "cash_flow",
    "testable_statement": "The party earns its margin from its ordinary business, and that margin has held through good years and bad.",
    "statement_type": "resilience_assumption",
@@ -14521,6 +14554,7 @@
   {
    "id": "CAS_DEBT_001",
    "title": "Existing debt",
+   "description": "A new loan has to sit beside everything the company already owes. The topic gathers all borrowing, leases and shareholder loans included, and compares what the company has disclosed with its audited accounts, the security registry and a credit report. It looks for guarantees given for others, and asks whether any payment has been missed, a covenant breached or a loan rescheduled, and whether that has been cured.",
    "assessment_area": "cash_flow",
    "testable_statement": "The party has paid its lenders as agreed, and what it already owes is all known to the lender.",
    "statement_type": "necessary_condition",
@@ -14796,6 +14830,7 @@
   {
    "id": "CAS_DEBT_SERVICE_001",
    "title": "Cash flow against debt service",
+   "description": "The cash a business generates after tax, working capital and maintenance capital spending is what pays its lenders. The topic sets that cash against interest and principal on all its debt, this loan included, using last year's figures, the worst recent year and the base case. It also looks at leverage, cash conversion and any reserve account or sponsor support. The forecast itself is tested under Projections and downside.",
    "assessment_area": "cash_flow",
    "testable_statement": "The party's own cash flow covers the service of all its debt, this loan included, with room to spare in a bad year.",
    "statement_type": "resilience_assumption",
@@ -14938,7 +14973,7 @@
       ]
      },
      "if_unknown": "Until the cover is worked out, nobody has shown that the loan can be repaid from cash flow.",
-     "note": "Divide the answer to OBS_DS_001 by the answer to OBS_DS_002. A cover worked out from EBITDA (profit before interest, tax, depreciation and amortisation), before tax, working capital and capital spending, is not this figure. The test does not wait for the terms of the loan. If the cover is already below the reference point on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known. Where the party reports a cover of its own, or an existing loan sets one, record that figure as well, with how it is worked out, and say in the reason why the two differ."
+     "note": "Divide the answer to OBS_DS_001 by the answer to OBS_DS_002. A cover worked out from EBITDA (profit before interest, tax, depreciation and amortisation), before tax, working capital and capital spending, is not this figure. The test does not wait for the terms of the loan. If the cover is already below the threshold on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known. Where the party reports a cover of its own, or an existing loan sets one, record that figure as well, with how it is worked out, and say in the reason why the two differ."
     },
     {
      "id": "OBS_DS_008",
@@ -15065,7 +15100,7 @@
       ]
      },
      "if_unknown": "Until the multiple is known, nobody knows whether the debt is heavy enough to call for a test of the cover in later years.",
-     "note": "Count all borrowing, leases and shareholder loans that must be repaid, without taking cash off. Take the debt at its highest point in the year, not at the year-end. Where the debt fell for good during the year, as after an issue of shares, take the debt after that and say so. Take EBITDA without one-off items. Record in the reason the multiple before the loan, and the multiple on net debt (after the cash the party is free to use). Where the multiple stays below the guide, the answer still records it and the EBITDA it was measured against. The test does not wait for the terms of the loan. If the multiple is already above the reference point on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known."
+     "note": "Count all borrowing, leases and shareholder loans that must be repaid, without taking cash off. Take the debt at its highest point in the year, not at the year-end. Where the debt fell for good during the year, as after an issue of shares, take the debt after that and say so. Take EBITDA without one-off items. Record in the reason the multiple before the loan, and the multiple on net debt (after the cash the party is free to use). Where the multiple stays below the guide, the answer still records it and the EBITDA it was measured against. The test does not wait for the terms of the loan. If the multiple is already above the threshold on the debt the party owes today, record that figure now and say that it is before the new loan. Record it again when the terms are known."
     },
     {
      "id": "OBS_DS_006",
@@ -15212,6 +15247,7 @@
   {
    "id": "CAS_FI_CAPITAL_001",
    "title": "Bank: capital",
+   "description": "A bank's capital stands between losses on its loans and the money it owes depositors and lenders. The topic measures the headroom above the regulator's minimum, in total and in tier 1 capital, and what would remain once bad loans not covered by provisions are written off. It also follows dividends and the business plan through the years ahead, counting only retained profit and new capital committed in writing.",
    "assessment_area": "cash_flow",
    "testable_statement": "The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory minimum.",
    "statement_type": "resilience_assumption",
@@ -15649,6 +15685,7 @@
   {
    "id": "CAS_FI_EARNINGS_001",
    "title": "Bank: earnings",
+   "description": "Earnings are a bank's first defence against loan losses and its main source of new capital. The test is whether profit before loan-loss charges would absorb a year as bad as the worst of recent years, once gains that need not recur and interest booked but not received in cash are set aside. Return on assets, the trend in the interest margin and the cost-to-income ratio are followed as well.",
    "assessment_area": "cash_flow",
    "testable_statement": "The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its capital.",
    "statement_type": "resilience_assumption",
@@ -15951,6 +15988,7 @@
   {
    "id": "CAS_FI_PORTFOLIO_001",
    "title": "Bank: loan quality",
+   "description": "Reported bad loans are only as reliable as the way a bank counts them. The topic asks how non-performing and restructured loans are defined, whether provisions and collateral cover them, whether write-offs follow a policy and whether recent lending is going bad faster than older loans. It then looks at concentration by sector, region, connected borrowers and foreign-currency lending, and at whether capital would survive a loss in the largest.",
    "assessment_area": "cash_flow",
    "testable_statement": "The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of borrowers could bring a loss that its capital cannot take.",
    "statement_type": "resilience_assumption",
@@ -16488,6 +16526,7 @@
   {
    "id": "CAS_PROJECTIONS_001",
    "title": "Projections and downside",
+   "description": "Where repayment depends on future results, the forecast deserves the same scrutiny as the accounts. The topic asks whether its assumptions are written down and independently reviewed, how its growth and margins compare with the record, and how well the business met last year's budget. It then tests whether debt service is still paid when revenue, margins and timing are as bad as the business has already seen.",
    "assessment_area": "cash_flow",
    "testable_statement": "The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.",
    "statement_type": "resilience_assumption",
@@ -16799,6 +16838,7 @@
   {
    "id": "CAS_TAX_STRUCTURE_001",
    "title": "Tax",
+   "description": "Tax reaches cash flow through a bill that has been neither paid nor provided for, or through a relief that ends before the loan is repaid. The questions are whether returns have been filed and tax paid on time, what assessments or disputes are open and whether the accounts provide for them, and whether any tax holiday or reduced rate will last. Cross-border withholding and transfer pricing are examined too.",
    "assessment_area": "cash_flow",
    "testable_statement": "The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.",
    "statement_type": "necessary_condition",
@@ -17084,6 +17124,7 @@
   {
    "id": "CAS_CLIENT_FINANCE_001",
    "title": "Financing given to customers and suppliers",
+   "description": "Many agribusinesses and distributors finance the farmers, dealers and suppliers they depend on, through advances, inputs on credit or loans. The topic asks how large these amounts are against the company's own equity, how much is late or has been rolled over, and whether the business could still pay its debts if repayments came in as slowly as in its worst recent season and its largest borrower paid nothing.",
    "assessment_area": "liquidity",
    "testable_statement": "The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came back as late and short as in its worst recent year, and the one owing most paid nothing.",
    "statement_type": "resilience_assumption",
@@ -17411,6 +17452,7 @@
   {
    "id": "CAS_FI_LIQUIDITY_001",
    "title": "Bank: funding and liquidity",
+   "description": "A bank funds loans that run for years with deposits and borrowings that can leave much sooner. The topic asks what liquid assets the institution holds, how much of its funding comes from a few large depositors or from other banks and lenders, and whether it could meet withdrawals and repay what falls due, in each currency, if wholesale funding were not renewed and its largest depositors withdrew.",
    "assessment_area": "liquidity",
    "testable_statement": "The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling assets at a loss.",
    "statement_type": "resilience_assumption",
@@ -17897,6 +17939,7 @@
   {
    "id": "CAS_FX_001",
    "title": "Currency risk",
+   "description": "A business is exposed to currency risk when it earns in one currency and borrows or buys in another. Such a mismatch is common and often manageable. What matters is its size against the cash flow that has to absorb it, how far prices can follow, and what protection is in place and for how long.",
    "assessment_area": "liquidity",
    "testable_statement": "A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing its debt.",
    "statement_type": "resilience_assumption",
@@ -18616,6 +18659,7 @@
   {
    "id": "CAS_LIQUIDITY_001",
    "title": "Liquidity",
+   "description": "A profitable business can still run out of cash. This topic looks twelve months ahead, month by month: what falls due, how much cash is free to use, which credit lines are committed, and whether the weakest month is covered without new borrowing. Cash that is pledged, held where it cannot be brought back or held on behalf of customers is left out.",
    "assessment_area": "liquidity",
    "testable_statement": "The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.",
    "statement_type": "resilience_assumption",
@@ -19072,6 +19116,7 @@
   {
    "id": "CAS_RATE_PRICE_RISK_001",
    "title": "Interest rate and price risk",
+   "description": "Floating-rate debt and open commodity positions tie a business to markets it does not control. The topic tests whether debt service would survive a rise in interest rates, and an adverse move in the price of a commodity that the business holds in stock or has sold forward. It also asks whether its positions in futures and forwards are larger than its physical trade requires.",
    "assessment_area": "liquidity",
    "testable_statement": "A rise in interest rates, or a move in commodity prices against the party's stock and forward contracts, would not stop the party from servicing its debt.",
    "statement_type": "resilience_assumption",
@@ -19531,6 +19576,7 @@
   {
    "id": "CAS_WORKING_CAP_001",
    "title": "Working capital",
+   "description": "Stock and receivables are where a trading or processing business keeps much of its money, and where a loss can go unnoticed for longest. The topic asks whether they exist, are worth what the accounts say and turn into cash on time, and whether the credit lines that finance them last through the peak of the season.",
    "assessment_area": "liquidity",
    "testable_statement": "The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.",
    "statement_type": "necessary_condition",
@@ -19858,6 +19904,7 @@
   {
    "id": "CAS_ENVIRONMENTAL_001",
    "title": "Environment",
+   "description": "Emissions, effluent, waste and contaminated land can close a site or leave a clean-up bill that nobody has funded, and harm to the environment matters in its own right. The topic looks at assessments and permits, the monitoring record and recent incidents, contamination and the provision made to clean it up, how these matters are managed, exposure to flood, drought and heat, and whether greenhouse gas emissions are measured.",
    "assessment_area": "es_impact",
    "testable_statement": "No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.",
    "statement_type": "necessary_condition",
@@ -20290,6 +20337,7 @@
   {
    "id": "CAS_ES_SCREENING_001",
    "title": "E&S screening",
+   "description": "Every deal is first screened for activities its financiers will not fund and for the environmental and social risk it carries. The topic asks which exclusion lists apply and whether any activity of the business is on them, which issues arise from what it does and where, what risk category follows, and whether an independent specialist has assessed it. A bank is asked how it screens the loans it makes.",
    "assessment_area": "es_impact",
    "testable_statement": "No activity of the business is on an exclusion list that applies to the deal, and the environmental and social risk of the deal is of a kind the lender can assess and take on.",
    "statement_type": "necessary_condition",
@@ -20643,6 +20691,7 @@
   {
    "id": "CAS_IMPACT_001",
    "title": "Impact and additionality",
+   "description": "Development lenders are expected to finance what commercial money would not, and to show a benefit that can be measured. The topic asks who gains and how, what the lender adds besides money, whether commercial banks or investors would fund the same purpose, and whether each impact claimed has a baseline, a target and a data source. It also covers Paris alignment, climate finance and the participation of women.",
    "assessment_area": "es_impact",
    "testable_statement": "The loan makes possible something that would not happen without the lender, the impact claimed for it can be measured, and nothing it finances runs against the lender's climate commitment.",
    "statement_type": "necessary_condition",
@@ -20933,6 +20982,7 @@
   {
    "id": "CAS_LAND_SUPPLY_CHAIN_001",
    "title": "Land and supply chain",
+   "description": "Land held without a secure right, or taken unfairly from people who lived on it or made their living from it, can be lost or contested. Title, disputed claims and the consultation and compensation of those displaced come first. The main raw materials are then traced to where they are produced, to see whether forest was cleared or forced or child labour used, and how suppliers are certified and monitored.",
    "assessment_area": "es_impact",
    "testable_statement": "The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's main raw materials and goods involves the clearing of natural forest or forced or child labour.",
    "statement_type": "necessary_condition",
@@ -21414,6 +21464,7 @@
   {
    "id": "CAS_OUTCOME_TARGET_001",
    "title": "Development outcomes reached",
+   "description": "Once the loan is made, each development outcome agreed for it is measured at its target date on the same definition, boundary and method as its baseline, so that a change of method cannot pass for progress. The topic also asks how far the weakest outcome got, and whether a corrective plan has been agreed for any that fell short. The targets themselves are set under Impact and additionality.",
    "assessment_area": "es_impact",
    "testable_statement": "Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as its baseline.",
    "statement_type": "outcome_target",
@@ -21549,6 +21600,7 @@
   {
    "id": "CAS_SOCIAL_001",
    "title": "Labour and community",
+   "description": "The people who work for a business and live around its sites are affected by how it is run: contracts and pay, safety, the treatment of seasonal and contract workers, and the handling of complaints. These matter in their own right. A failure can also stop operations and damage the standing of its lenders.",
    "assessment_area": "es_impact",
    "testable_statement": "The party employs its workers lawfully and safely and has no unresolved conflict with the people around its sites, so that no strike, protest or sanction over either could stop its operations or discredit its lenders.",
    "statement_type": "necessary_condition",
@@ -22003,6 +22055,7 @@
   {
    "id": "CAS_BUILDER_OPERATOR_001",
    "title": "Builder and operator",
+   "description": "A project not yet built, or without staff, depends on its contractors. The topic asks whether the builder or operator has done comparable work, can stand behind its liability and is firmly bound for long enough. It also asks whether bonds, retentions or a parent guarantee back it and the lender can call them directly, whether a failing firm can be replaced, and whether the sponsor owns it.",
    "assessment_area": "relationships",
    "testable_statement": "The builder or operator has done this kind of work well before, is bound by contract to do it here, and can be made to pay or be replaced if it fails.",
    "statement_type": "necessary_condition",
@@ -22337,6 +22390,7 @@
   {
    "id": "CAS_COMPLETION_SUPPORT_001",
    "title": "Completion support",
+   "description": "Until a project is built and proved complete it earns nothing, and someone must pay for delays and overruns. What the support is worth depends on what obliges the sponsor or other giver to pay, whether any cap covers a plausible overrun, whether it outlasts the latest permitted completion date, what proof releases it, and whether the lender can enforce it. The giver's means to pay are a separate question.",
    "assessment_area": "relationships",
    "testable_statement": "The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers a plausible overrun.",
    "statement_type": "necessary_condition",
@@ -22610,6 +22664,7 @@
   {
    "id": "CAS_CONTRACT_REVIEW_001",
    "title": "Material contract",
+   "description": "Many businesses and most projects live on a few contracts. What such a contract gives and asks, whether it outlasts the loan and whether the model assumes more than it gives come first. The topic asks whether the counterparty can end or change it at will, or when ownership changes or the lender enforces, whether a ruling could reach the counterparty's assets, and whether the lender could step in.",
    "assessment_area": "relationships",
    "testable_statement": "The contract gives the party that the lender counts on what the projections assume, and it stays in force until the loan is repaid.",
    "statement_type": "necessary_condition",
@@ -22996,6 +23051,7 @@
   {
    "id": "CAS_GROUP_LINK_001",
    "title": "Owner and group",
+   "description": "Ownership can work in either direction. A strong owner may put money in when the company is short, while an indebted holding company may need cash from the business it owns. The topic asks which way the tie runs, whether the owner can and would help, what stops cash moving up, and whether cash was taken out when the company could least afford it.",
    "assessment_area": "relationships",
    "testable_statement": "The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost.",
    "statement_type": "resilience_assumption",
@@ -23760,6 +23816,7 @@
   {
    "id": "CAS_GUARANTEE_001",
    "title": "The guarantee",
+   "description": "A guarantee is worth what can be collected under it when it is called. That depends on what the guarantor has promised, on what the promise covers and for how long, and on whether a guarantor who refuses can be made to pay. Whether the guarantor has the means to pay is a separate question, examined under The guarantor's capacity.",
    "assessment_area": "relationships",
    "testable_statement": "If the borrower does not pay, the lender can claim the guaranteed amount from the guarantor, at once and in full.",
    "statement_type": "necessary_condition",
@@ -24050,6 +24107,7 @@
   {
    "id": "CAS_GUARANTOR_CAPACITY_001",
    "title": "The guarantor's capacity",
+   "description": "Behind every guarantee stands a balance sheet or personal fortune that must turn into cash when called. The topic measures the guarantor's net worth without its stake in the borrower, the guarantees it has already given, and the assets it holds free and in its own name. It also asks how it behaved when called before, and whether it could still pay if the borrower's trouble cut its own income.",
    "assessment_area": "relationships",
    "testable_statement": "The guarantor can pay the guaranteed amount when it is called, and would not fail for the same reason as the borrower.",
    "statement_type": "resilience_assumption",
@@ -24475,6 +24533,7 @@
   {
    "id": "CAS_OFFTAKER_CREDIT_001",
    "title": "Key customer",
+   "description": "A large customer can anchor a business for as long as it keeps buying and paying. The topic weighs how much revenue depends on it, its credit standing and payment record, and any pressure it has put on prices or terms. It asks how quickly the volume could be sold elsewhere and what stands behind the customer's payments. The contract itself is read under Material contract.",
    "assessment_area": "relationships",
    "testable_statement": "The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.",
    "statement_type": "resilience_assumption",
@@ -24888,6 +24947,7 @@
   {
    "id": "CAS_OTHER_LENDERS_001",
    "title": "Other lenders",
+   "description": "Few borrowers owe money to one lender only, and the terms of another loan can decide what is left for this one. The topic looks at where the other loan ranks, what it is secured on, whether it can be called at will or falls due early, and whether its covenants would be breached first. It also asks what the lenders have agreed on standstill, voting and subordination.",
    "assessment_area": "relationships",
    "testable_statement": "The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party down, without the lender having a say.",
    "statement_type": "necessary_condition",
@@ -25245,6 +25305,7 @@
   {
    "id": "CAS_PORTFOLIO_SUPPORT_001",
    "title": "Support between projects",
+   "description": "A sponsor with several projects may commit the cash of one to cover a shortfall in another. Its value depends on whether a signed agreement obliges the supporting project to pay whenever the other falls short, without a further board decision and ahead of payments to the owners, whether its own lenders could block it, how long the obligation lasts, and whether one event could weaken both at once.",
    "assessment_area": "relationships",
    "testable_statement": "When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the owners.",
    "statement_type": "necessary_condition",
@@ -25736,6 +25797,7 @@
   {
    "id": "CAS_RELATED_PARTY_001",
    "title": "Related parties",
+   "description": "Shareholders, directors and the companies they control often trade with, lend to or borrow from the business they own. Such dealings are normal, and they are also a common route for value to leave a company. The topic looks at their size, terms, approval and disclosure, at whether what related parties owe can be recovered, and at businesses moved in or out at a price the owners set.",
    "assessment_area": "relationships",
    "testable_statement": "Dealings with related parties take no cash or value out of the party that the lender counts on.",
    "statement_type": "necessary_condition",
@@ -25992,7 +26054,7 @@
      "unit": "percent",
      "assumption": "What related parties owe the party is a small part of the party's own capital",
      "flag_when": "above 10",
-     "why": "Related parties are seldom pressed to pay, so analysts take what they owe off the party's equity. Above about a tenth of tangible equity, taking it off changes leverage and covenant headroom enough to be seen. A tenth is a reference point from credit practice, not a rule. A lender can set its own.",
+     "why": "Related parties are seldom pressed to pay, so analysts take what they owe off the party's equity. Above about a tenth of tangible equity, taking it off changes leverage and covenant headroom enough to be seen. A tenth is a threshold from credit practice, not a rule. A lender can set its own.",
      "when": [
       {
        "check": "OBS_RP_001",
@@ -26070,7 +26132,7 @@
      "unit": "percent",
      "assumption": "Even at its highest in the year, what related parties owed the party was a small part of its own capital",
      "flag_when": "above 10",
-     "why": "A balance brought down for the balance-sheet date hides how much of the party's capital its owners use during the year. Measured at its highest, it shows that amount. A tenth of tangible equity is the reference point of OBS_RP_EXPOSURE_001, from credit practice, not a rule. A lender can set its own.",
+     "why": "A balance brought down for the balance-sheet date hides how much of the party's capital its owners use during the year. Measured at its highest, it shows that amount. A tenth of tangible equity is the threshold of OBS_RP_EXPOSURE_001, from credit practice, not a rule. A lender can set its own.",
      "when": [
       {
        "check": "OBS_RP_PEAK_001",
@@ -26258,6 +26320,7 @@
   {
    "id": "CAS_SUPPLIER_LINK_001",
    "title": "Key supplier",
+   "description": "Production stops when an essential input stops arriving. Here the questions are how much of the need one supplier meets, whether it shows signs of strain, and whether a contract binds it to deliver for the life of the loan. The topic also looks at what would keep production going if it failed, such as stock or a second supplier under contract, and at advances paid to it without security.",
    "assessment_area": "relationships",
    "testable_statement": "The supplier will keep delivering until the loan is repaid, or the buyer can replace it before its own production stops.",
    "statement_type": "resilience_assumption",
@@ -26569,6 +26632,7 @@
   {
    "id": "CAS_SUPPORT_UNDERTAKING_001",
    "title": "Support undertaking",
+   "description": "Comfort letters, keepwell agreements and other promises short of a guarantee vary widely in worth. Their worth depends on what the giver has promised, whether the lender can enforce the promise in its own name, whether it can lapse or be withdrawn before the loan is repaid, and whether it was properly approved and confirmed by legal opinion. How the giver acted when called on before is examined too.",
    "assessment_area": "relationships",
    "testable_statement": "The undertaking binds its giver to do something definite that the lender itself can demand and enforce until the loan is repaid.",
    "statement_type": "necessary_condition",
@@ -26863,6 +26927,7 @@
   {
    "id": "CAS_AUTHORIZATION_001",
    "title": "Authorisation",
+   "description": "A company with the power to borrow must still use it properly. The topic asks whether the board has approved the deal and its documents, whether the deal exceeds a cap in the articles, and whether any approval needed from shareholders or an authority is in place. It also asks whether those who sign can bind the company, and whether counsel has confirmed this in a legal opinion.",
    "assessment_area": "facility",
    "testable_statement": "Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has been given as its own rules and the law require, and those who sign have the power to bind it.",
    "statement_type": "necessary_condition",
@@ -27100,6 +27165,7 @@
   {
    "id": "CAS_CONDITIONS_001",
    "title": "Conditions and follow-up",
+   "description": "Few deals are approved with every question settled. The topic asks whether each open point is tied to a condition precedent, a covenant or an agreed action with an owner and a date. It then follows the deal: what has changed since approval, whether conditions were met or waived in writing before each drawing, whether the money went where agreed, and whether reports and actions came on time.",
    "assessment_area": "facility",
    "testable_statement": "Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.",
    "statement_type": "necessary_condition",
@@ -27430,6 +27496,7 @@
   {
    "id": "CAS_COVENANT_DESIGN_001",
    "title": "Covenants",
+   "description": "Covenants give early warning and the right to act on it. What counts is how far results can fall before a financial covenant is breached, and how long that leaves before debt service is missed. It also matters whose accounts are tested, whether a breach, a change of control or a default elsewhere lets the lender call the loan, and whether dividends, new debt and related-party dealings need consent.",
    "assessment_area": "facility",
    "testable_statement": "The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets from leaving the borrower before it does.",
    "statement_type": "necessary_condition",
@@ -27933,6 +28000,7 @@
   {
    "id": "CAS_LEGAL_CAPACITY_001",
    "title": "Legal standing",
+   "description": "Before anything else, a borrower or guarantor has to exist in law and be able to commit itself. That means being incorporated and registered, in good standing at the registry with no notice of striking off, and free of insolvency proceedings or a petition to wind it up. Its constitution must also allow it to borrow, guarantee or give security as the deal requires.",
    "assessment_area": "facility",
    "testable_statement": "The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what it signs in this deal.",
    "statement_type": "necessary_condition",
@@ -28126,6 +28194,7 @@
   {
    "id": "CAS_SECURITY_ASSET_001",
    "title": "Asset given as security",
+   "description": "Ownership, value and freedom to sell make an asset good security. The topic asks whether the giver owns it, what a forced sale would fetch on independent valuation and recent sales, and what claims, rules or consents stand in the way. It asks whether the lender can sell out of court, what a court sale would cost in time and money, and whether the charge is registered at first rank.",
    "assessment_area": "facility",
    "testable_statement": "The asset belongs to the one who gives it as security, would fetch the value counted on in a forced sale, and can be taken and sold by the lender.",
    "statement_type": "necessary_condition",
@@ -28578,6 +28647,7 @@
   {
    "id": "CAS_SECURITY_LEGAL_001",
    "title": "Security in law",
+   "description": "Security has to work under the law that governs it. The topic asks whether each kind in the package can be created, registered and made to hold against other creditors and a liquidator, and whether lenders there have enforced it through to a sale. It also looks at claims that would rank ahead, at insolvency rules that could stall enforcement or keep proceeds in the country, and at counsel's opinion.",
    "assessment_area": "facility",
    "testable_statement": "The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.",
    "statement_type": "necessary_condition",
@@ -28949,6 +29019,7 @@
   {
    "id": "CAS_SECURITY_PACKAGE_001",
    "title": "Security package",
+   "description": "Security is the second way out when cash flow fails. The topic sets what a forced sale would fetch against the most the lender can be owed, after creditors who share it or rank ahead. It asks whether the security covers the plant, site, contracts and revenue accounts, and whether contract payments can be assigned to an account the lender controls. Each asset is examined under Asset given as security.",
    "assessment_area": "facility",
    "testable_statement": "If the primary source of repayment fails, a forced sale of the security would repay what the lender is then owed under the facility.",
    "statement_type": "resilience_assumption",
@@ -29360,7 +29431,7 @@
      "unit": "percent",
      "assumption": "The lender's part of a forced sale repays it even with the other secured creditors owed the most they can be",
      "flag_when": "below 100",
-     "why": "A share of shared security, and what is left after a creditor that ranks ahead, are set by what the other creditors are owed when the security is sold, not by what they are owed today. A credit line that is undrawn today is usually drawn by the time a borrower defaults. 100 percent is the reference point of OBS_SECPKG_006, and an institution can set its own level.",
+     "why": "A share of shared security, and what is left after a creditor that ranks ahead, are set by what the other creditors are owed when the security is sold, not by what they are owed today. A credit line that is undrawn today is usually drawn by the time a borrower defaults. 100 percent is the threshold of OBS_SECPKG_006, and an institution can set its own level.",
      "when": [
       {
        "check": "OBS_SECPKG_007",
@@ -29442,6 +29513,7 @@
   {
    "id": "CAS_TERM_SHEET_001",
    "title": "Terms",
+   "description": "Each instalment should fall due after the cash to pay it has come in. The topic sets the tenor, grace period and instalments against a month-by-month cash flow, and asks whether the final payment depends on a refinancing or a sale. It also asks how settled the terms are, how they compare with similar loans in the sector and country, and whether the price fits the risk.",
    "assessment_area": "facility",
    "testable_statement": "The loan's tenor and repayment schedule fit the cash flow that repays it.",
    "statement_type": "resilience_assumption",

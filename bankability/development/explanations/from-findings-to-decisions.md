@@ -1,8 +1,8 @@
 ---
 title: From findings to decisions
 about: explanation
-area: investigating
-order: 4
+group: judgment
+order: 1
 ---
 
 # From findings to decisions

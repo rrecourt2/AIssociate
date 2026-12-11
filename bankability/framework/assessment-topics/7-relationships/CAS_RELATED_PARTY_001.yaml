@@ -1,5 +1,9 @@
 id: CAS_RELATED_PARTY_001
 title: Related parties
+description: Shareholders, directors and the companies they control often trade with, lend to or borrow from the business
+  they own. Such dealings are normal, and they are also a common route for value to leave a company. The topic looks at their
+  size, terms, approval and disclosure, at whether what related parties owe can be recovered, and at businesses moved in or
+  out at a price the owners set.
 assessment_area: relationships
 testable_statement: Dealings with related parties take no cash or value out of the party that the lender counts on.
 statement_type: necessary_condition
@@ -124,7 +128,7 @@ checks:
   assumption: What related parties owe the party is a small part of the party's own capital
   flag_when: above 10
   why: Related parties are seldom pressed to pay, so analysts take what they owe off the party's equity. Above about a tenth
-    of tangible equity, taking it off changes leverage and covenant headroom enough to be seen. A tenth is a reference point
+    of tangible equity, taking it off changes leverage and covenant headroom enough to be seen. A tenth is a threshold
     from credit practice, not a rule. A lender can set its own.
   when:
   - {check: OBS_RP_001, is: true}
@@ -170,7 +174,7 @@ checks:
   assumption: Even at its highest in the year, what related parties owed the party was a small part of its own capital
   flag_when: above 10
   why: A balance brought down for the balance-sheet date hides how much of the party's capital its owners use during the
-    year. Measured at its highest, it shows that amount. A tenth of tangible equity is the reference point of OBS_RP_EXPOSURE_001,
+    year. Measured at its highest, it shows that amount. A tenth of tangible equity is the threshold of OBS_RP_EXPOSURE_001,
     from credit practice, not a rule. A lender can set its own.
   when:
   - {check: OBS_RP_PEAK_001, against: true}

@@ -1,7 +1,6 @@
 ---
 title: Limits of inference
 about: reference
-area: knowledge
 ---
 
 # Limits of inference

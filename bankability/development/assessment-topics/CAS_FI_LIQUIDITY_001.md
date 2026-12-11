@@ -5,18 +5,25 @@ about: CAS_FI_LIQUIDITY_001
 
 # Bank: funding and liquidity
 
-## What it is
+<!-- build:begin description -->
+A bank funds loans that run for years with deposits and borrowings that can leave much sooner. The topic asks what liquid assets the institution holds, how much of its funding comes from a few large depositors or from other banks and lenders, and whether it could meet withdrawals and repay what falls due, in each currency, if wholesale funding were not renewed and its largest depositors withdrew.
+<!-- build:end -->
 
-The lender relies on a bank or other lending institution having enough liquid money to pay depositors and its own lenders as they leave or fall due, in each currency, without a forced sale of its assets. Outflows over a period that its liquid assets and the loan repayments coming in could not meet would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling assets at a loss.
+- **Assumption:** The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling assets at a loss.
 - **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 3 questions, 4 tests, 3 risk signals, 2 mitigation checks. With a condition of their own: 4 of 12.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `distressed`. Depositors and other banks leave first when there is doubt, and a bank fails on the day it cannot pay them.
+  - OBS_INVESTOR_ROLE_001 is `senior_unsecured`. An unsecured lender is repaid from the same liquid assets that depositors draw on.
+- **Looked at again when a new source arrives:**
+  - Regulatory document. A new prudential return shows the liquidity ratios and the open currency position at a new date.
+  - Audited financial statements. The maturity table and the funding notes show who funds the institution and until when.
+  - Management accounts. Monthly figures show deposits leaving before the annual accounts do.
+- **Checks:** 3 questions, 4 tests, 3 risk signals, 2 mitigation checks. Conditional: 4 of 12.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -34,7 +41,9 @@ The lender relies on a bank or other lending institution having enough liquid mo
 | OBS_FIL_010 | mitigation check | yes/no | OBS_FIL_009 goes against its assumption | Have the lenders concerned confirmed in writing that the breach is cured or waived? |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIL_001, due at screening, and OBS_FIL_005 describe the cushion and the share owed to other banks. Three tests are asked of every such deal: the regulator's ratios at every reporting date (OBS_FIL_006), the open currency position (OBS_FIL_008) and the record with its own lenders (OBS_FIL_009). Three risk signals are asked too: depositor concentration (OBS_FIL_002), loans against funding that stays (OBS_FIL_003) and wholesale funding due within the year against unpledged liquid assets (OBS_FIL_007). An adverse answer to any of them opens OBS_FIL_011, which sets the unpledged liquid assets and the repayments on performing loans against what falls due at one, three and twelve months, in each currency owed, if no wholesale funding is renewed, the twenty largest depositors withdraw all they can and about a tenth of other deposits leave in the first month. OBS_FIL_012 records the smallest cumulative surplus of that case. An adverse answer to OBS_FIL_006, to a risk signal or to OBS_FIL_011 opens access to the central bank (OBS_FIL_004), which works OBS_FIL_011 out again with that borrowing where that case has been run. A breach under OBS_FIL_009 opens the lenders' written cure or waiver (OBS_FIL_010).
 
@@ -44,7 +53,7 @@ The lender relies on a bank or other lending institution having enough liquid mo
 
 **History.** OBS_FIL_009 was added by the two reviews of version 4 (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, added the gap test OBS_FIL_011 with its margin OBS_FIL_012, made OBS_FIL_002, OBS_FIL_003 and OBS_FIL_007 risk signals tested by it, and had OBS_FIL_004 rerun the gap without counting collateral twice (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: marking OBS_FIL_006, OBS_FIL_008 and OBS_FIL_009 as risk signals. They stay tests for the reasons above.
 - OBS_FIL_008 measures a loss of capital ([CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md)), and its note overlaps OBS_FIP_009 in [CAS_FI_PORTFOLIO_001](CAS_FI_PORTFOLIO_001.md). Whether it moves is decided for the whole framework.
@@ -55,7 +64,7 @@ The lender relies on a bank or other lending institution having enough liquid mo
 - To confirm: OBS_FIL_006, OBS_FIL_008 and OBS_FIL_009 kept as tests.
 - To confirm: the guides of twenty depositors and a quarter (OBS_FIL_002) and a fifth of capital (OBS_FIL_008).
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types, the liquidity shortfall), section 6 ("What a test can establish").
 - Paper, Annex A.1.

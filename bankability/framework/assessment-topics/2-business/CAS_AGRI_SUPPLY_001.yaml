@@ -1,5 +1,9 @@
 id: CAS_AGRI_SUPPLY_001
 title: 'Agribusiness: crop, supply and season'
+description: Farming and food processing live with weather, pests and disease, and with growers who may sell elsewhere. The
+  topic looks at how much produce comes from farmers the business does not control, how far harvest or intake has fallen in
+  bad years, and whether projected volumes are proven or contracted. It covers rejected shipments, lost certificates, the
+  cold chain, seasonal cash lows and the cost of a bad season.
 assessment_area: business
 testable_statement: A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
 statement_type: resilience_assumption

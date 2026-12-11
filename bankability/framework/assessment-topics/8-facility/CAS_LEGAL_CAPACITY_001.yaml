@@ -1,5 +1,8 @@
 id: CAS_LEGAL_CAPACITY_001
 title: Legal standing
+description: Before anything else, a borrower or guarantor has to exist in law and be able to commit itself. That means being
+  incorporated and registered, in good standing at the registry with no notice of striking off, and free of insolvency proceedings
+  or a petition to wind it up. Its constitution must also allow it to borrow, guarantee or give security as the deal requires.
 assessment_area: facility
 testable_statement: The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what
   it signs in this deal.

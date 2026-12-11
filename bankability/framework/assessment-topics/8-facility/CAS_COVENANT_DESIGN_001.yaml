@@ -1,5 +1,9 @@
 id: CAS_COVENANT_DESIGN_001
 title: Covenants
+description: Covenants give early warning and the right to act on it. What counts is how far results can fall before a financial
+  covenant is breached, and how long that leaves before debt service is missed. It also matters whose accounts are tested,
+  whether a breach, a change of control or a default elsewhere lets the lender call the loan, and whether dividends, new debt
+  and related-party dealings need consent.
 assessment_area: facility
 testable_statement: The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets
   from leaving the borrower before it does.

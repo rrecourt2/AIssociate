@@ -5,17 +5,31 @@ about: CAS_DISCOVERY_INVESTOR_ROLE_001
 
 # The request
 
-## What it is
+<!-- build:begin description -->
+A financing request has an amount, a currency, a tenor and a purpose. The first questions are whether it fits the lender's limits, whether the money pays for a named project or asset, how its use is itemised, and where the loan ranks beside existing financing. It also covers what the owners pay in cash, whether money goes to shareholders or existing lenders, and whether the plan is fully funded.
+<!-- build:end -->
 
-The lender relies on a request it is allowed to meet, on uses it can check that pay out nobody already in the business, and on a fully funded plan. A request outside the lender's limits, a purpose with no list of items, a payout to an owner or a lender, or a funding gap shows the statement wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already in the business, and with the other sources it pays for the whole plan.
+- **Condition:** The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already in the business, and with the other sources it pays for the whole plan.
 - **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 5 questions, 5 tests, 1 mitigation check. With a condition of their own: 3 of 11.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `distressed`. In a business in distress, new money is often wanted to pay out those who are already in it.
+  - OBS_LIFECYCLE_001 is `greenfield`. A new business that runs out of money before it is finished earns nothing to repay with.
+- **Looked at again when a new source arrives:**
+  - Term sheet. A new term sheet can change the amount, the rank or the purpose.
+  - Investment plan. A new plan of sources and uses can change where the money goes and whether the plan is funded.
+- **Leads to:**
+  - [Feasibility](CAS_FEASIBILITY_001.md), when OBS_REQUEST_003 is yes. What the loan pays for is described there, and examined for whether it can be built or bought and run as planned.
+  - [Other lenders](CAS_OTHER_LENDERS_001.md), when OBS_INVESTOR_ROLE_002 or OBS_USE_002 is yes. Each lender that is already there can rank ahead, hold security or call its loan first. A lender that is repaid may know the business better than the lender that replaces it.
+  - [Existing debt](CAS_DEBT_001.md), when OBS_INVESTOR_ROLE_002 is yes. What is already owed, and how it has been paid, is examined there.
+  - [Related parties](CAS_RELATED_PARTY_001.md), when OBS_USE_002 is yes. Money that goes to owners or related parties leaves the business the loan is repaid from.
+  - [Completion support](CAS_COMPLETION_SUPPORT_001.md), when OBS_USE_003 is no. A gap in the funding has to be closed by someone who is bound to close it.
+  - [Conditions and follow-up](CAS_CONDITIONS_001.md), when OBS_USE_003 is no. Funding that is not yet committed is usually made a condition of the first drawdown.
+  - [Source of the owners' funds](CAS_SOURCE_OF_FUNDS_001.md), when OBS_USE_004 is given. Where the owners' money comes from, and whether it is theirs, is examined there.
+- **Checks:** 5 questions, 5 tests, 1 mitigation check. Conditional: 3 of 11.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -32,7 +46,9 @@ The lender relies on a request it is allowed to meet, on uses it can check that 
 | OBS_USE_MIT_001 | mitigation check | yes/no | OBS_USE_002 goes against its assumption | Is everything that is paid out owed to a lender that is neither a shareholder nor a related party, on a loan ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_REQUEST_001 opens the topic and puts the facility into the structure. OBS_REQUEST_003 links it to what it pays for, OBS_INVESTOR_ROLE_001 records its rank, and a yes to OBS_INVESTOR_ROLE_002 calls for the other lenders and opens OBS_INVESTOR_ROLE_003. Four tests carry no condition: OBS_REQUEST_002, OBS_USE_001, OBS_USE_002 and OBS_USE_003. OBS_USE_004 is asked only where OBS_CAPEX_PLAN_001 is yes or OBS_LIFECYCLE_001 is `greenfield`. A yes to OBS_USE_002 opens the one mitigation check, OBS_USE_MIT_001.
 
@@ -42,7 +58,7 @@ The lender relies on a request it is allowed to meet, on uses it can check that 
 
 **History.** OBS_USE_004 is new in version 4.0.1 and OBS_REQUEST_003 in version 4.1.0 (CHANGES.md). OBS_USE_003 was made to wait for OBS_USE_001, and the wait was taken back because a vague use then lost the funding test (CHANGES.md, versions 4.2.0 and 4.2.1). The rebuild gave the topic its statement type and basis, gave OBS_REQUEST_002, OBS_USE_001, OBS_USE_002 and OBS_USE_004 what not knowing means, named the search behind a no to OBS_USE_002, asked OBS_USE_004 to record the owners' share, and said in OBS_USE_MIT_001 what follows once it holds (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - An ordinary refinancing goes against OBS_USE_002 by design, so that the mitigation check is asked (CHANGES.md, version 4.0.1). Proposal: word the statement around a payout to an insider or a lender in difficulty, making OBS_USE_002 a risk signal and OBS_USE_MIT_001 the test. Not built: it rewords the statement so that an answer which contradicts it no longer does, which is for the owner to decide.
 - Proposal: make OBS_USE_004 a question, or name the owners' share in the statement. Not built: a question would hide a thin owners' share, and naming it would add a clause to fit a check. Whether the owners' share belongs to this topic is for the owner.
@@ -51,7 +67,7 @@ The lender relies on a request it is allowed to meet, on uses it can check that 
 
 **To confirm.** Someone who does credit work should confirm the guides in OBS_USE_004 (about a third) and OBS_USE_MIT_001 (twelve months), that the search named in the note of OBS_USE_002 is one a lender can do by screening, and that OBS_USE_004 should stay a test, which this page read as a risk signal, though a thin owners' share does not contradict the statement as worded.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4 and 5, section 6 ("What a test can establish"), Annex A.1.
 - CHANGES.md, versions 4.0.1, 4.1.0, 4.2.0, 4.2.1 and 5.0.0.

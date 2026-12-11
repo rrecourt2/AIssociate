@@ -5,18 +5,26 @@ about: CAS_ENERGY_CONSTRUCTION_001
 
 # Construction
 
-## What it is
+<!-- build:begin description -->
+New capacity earns nothing until it is built and working, so delay and overrun fall straight on repayment. The topic asks whether signed contracts cover all the works, with handover tied to performance tests and delay damages that would meet the debt service. It compares the budget with an independent estimate to complete, and the expected completion date with the first repayment. Sponsor support is examined under Completion support.
+<!-- build:end -->
 
-The lender relies on the project that the loan pays for being built and working as designed before the first repayment, within the money already committed. A delay that leaves a repayment due before the project earns, a plant that does not perform, or an overrun that the committed money cannot cover shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
+- **Assumption:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
 - **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_LIFECYCLE_001 is `greenfield`; or OBS_CAPEX_PLAN_001 is yes.
-- **Checks:** 5 tests, 1 question, 1 mitigation check. With a condition of their own: 4 of 7.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `greenfield`. There is no cash flow at all until the project is complete.
+  - OBS_BORROWER_001 is `spv`. A single-purpose company has no other business to carry a delay or an overrun.
+- **Looked at again when a new source arrives:**
+  - EPC contract. A signed or amended construction contract changes the price, the date and the remedies.
+  - Technical feasibility. A progress report from the independent engineer shows cost and schedule at a new date.
+- **Leads to:**
+  - [Completion support](CAS_COMPLETION_SUPPORT_001.md), when OBS_ECON_008 is yes. The undertaking is worth what its triggers, its cap and its giver are worth.
+- **Checks:** 5 tests, 1 question, 1 mitigation check. Conditional: 4 of 7.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +37,9 @@ The lender relies on the project that the loan pays for being built and working 
 | OBS_ECON_008 | mitigation check | yes/no | OBS_ECON_001 or OBS_ECON_004 or OBS_ECON_005 or OBS_ECON_007 goes against its assumption | Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed? |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of the financed project when OBS_LIFECYCLE_001 is greenfield or OBS_CAPEX_PLAN_001 is yes. OBS_ECON_001 asks for a signed contract, or set of contracts, for the whole scope of the works; the reason names the contracts examined and any works left outside. The builder is examined in [CAS_BUILDER_OPERATOR_001](CAS_BUILDER_OPERATOR_001.md). A yes opens OBS_ECON_003, on performance tests at handover, and OBS_ECON_004, on whether delay damages cover the debt service of a plausible delay. OBS_ECON_005 sets the budget against an independent estimate of the cost to complete; an overrun opens OBS_ECON_009, the margin between the budget left and that estimate. OBS_ECON_007 asks for room between expected completion and the first repayment, and records the months between them. No contract, short damages, an overrun beyond the contingency or a budget nobody independent has compared, or too little room before the first repayment opens OBS_ECON_008, a sponsor's undertaking, which leads to [CAS_COMPLETION_SUPPORT_001](CAS_COMPLETION_SUPPORT_001.md). A new construction contract or a new report of the independent engineer reopens the topic.
 
@@ -41,18 +51,18 @@ An earlier reading took OBS_ECON_001 and OBS_ECON_007 for [risk signals](../refe
 
 **History.** Since version 4.1.0 a project is checked only once the facility `finances` it. Disbursement against an engineer's certificates is a known gap (CHANGES.md, versions 4.0.1 and 4.1.0). The rebuild gave the topic a statement type and a basis, defined the scope behind OBS_ECON_001, said what not knowing means for three tests, added the cost margin OBS_ECON_009, asked OBS_ECON_004 and OBS_ECON_007 to record their figures, and opened OBS_ECON_008 also on too little room before the first repayment (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal not built: a [reassessment](../reference/reassessment.md) check at each report of the independent engineer. A report of the engineer already reopens the topic (`review_when`), and what reopens a topic is not a check.
 - Proposal not built: count OBS_ECON_003 and OBS_ECON_004 as mitigation checks. They answer no risk signal or failed test; they are part of what the statement rests on.
-- Proposal not built: let `no_comparison_available` leave OBS_ECON_005 open. Its reason says a budget nobody independent has checked is reported only by the sponsor, which is a finding for the lender; changing the reference point is for the owner.
+- Proposal not built: let `no_comparison_available` leave OBS_ECON_005 open. Its reason says a budget nobody independent has checked is reported only by the sponsor, which is a finding for the lender; changing the threshold is for the owner.
 - No check tests that signed and committed funding covers the whole budget. A new test would be asked of every deal; for the owner.
 - Its ID names energy, and CHANGES.md (version 3.0.1) says the power topics apply only to power, yet it opens for any greenfield project or capital spending plan.
 - To confirm: whether six months is the right guide in OBS_ECON_004 and OBS_ECON_007.
 - To confirm: that OBS_ECON_001 and OBS_ECON_007 stay tests rather than risk signals.
 - To confirm: the new margin OBS_ECON_009, and that a sponsor's undertaking (OBS_ECON_008) should also answer too little room before the first repayment.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4, 5 and 6.
 - CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.0.

@@ -1,5 +1,9 @@
 id: CAS_CLIENT_FINANCE_001
 title: Financing given to customers and suppliers
+description: Many agribusinesses and distributors finance the farmers, dealers and suppliers they depend on, through advances,
+  inputs on credit or loans. The topic asks how large these amounts are against the company's own equity, how much is late
+  or has been rolled over, and whether the business could still pay its debts if repayments came in as slowly as in its worst
+  recent season and its largest borrower paid nothing.
 assessment_area: liquidity
 testable_statement: The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came
   back as late and short as in its worst recent year, and the one owing most paid nothing.

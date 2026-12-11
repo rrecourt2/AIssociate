@@ -1,7 +1,6 @@
 ---
 title: Roles and relationships
 about: reference
-area: understanding
 ---
 
 # Roles and relationships

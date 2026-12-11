@@ -1,5 +1,9 @@
 id: CAS_AUTHORIZATION_001
 title: Authorisation
+description: A company with the power to borrow must still use it properly. The topic asks whether the board has approved
+  the deal and its documents, whether the deal exceeds a cap in the articles, and whether any approval needed from shareholders
+  or an authority is in place. It also asks whether those who sign can bind the company, and whether counsel has confirmed
+  this in a legal opinion.
 assessment_area: facility
 testable_statement: Every approval the party needs for its part in this deal (from its board, its shareholders and any authority) has
   been given as its own rules and the law require, and those who sign have the power to bind it.

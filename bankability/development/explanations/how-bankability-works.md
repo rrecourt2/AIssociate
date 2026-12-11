@@ -1,7 +1,7 @@
 ---
 title: How Bankability works
 about: explanation
-area: how-it-works
+group: method
 order: 1
 ---
 

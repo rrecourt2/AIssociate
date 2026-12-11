@@ -5,18 +5,30 @@ about: CAS_COVENANT_DESIGN_001
 
 # Covenants
 
-## What it is
+<!-- build:begin description -->
+Covenants give early warning and the right to act on it. What counts is how far results can fall before a financial covenant is breached, and how long that leaves before debt service is missed. It also matters whose accounts are tested, whether a breach, a change of control or a default elsewhere lets the lender call the loan, and whether dividends, new debt and related-party dealings need consent.
+<!-- build:end -->
 
-The lender relies on its covenants to warn it before cash runs short, to let it stop drawings and call the loan, and to keep cash and assets inside the borrower until then. A covenant that is first breached only once cash has fallen short, a breach that gives no right to act, or a gap that lets cash leave for the owners would show this wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets from leaving the borrower before it does.
+- **Condition:** The covenants warn the lender while there is still time to act, give it the right to act, and keep cash and assets from leaving the borrower before it does.
 - **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_TS_011 is answered.
-- **Checks:** 3 questions, 10 tests, 1 risk signal. With a condition of their own: 3 of 14.
+- **Matters more when:**
+  - OBS_COLLATERAL_001 is `unsecured`. Without security the covenants are the lender's only hold on the borrower.
+  - OBS_BORROWER_003 is yes. In a group, cash and assets can move to members that the covenants do not reach.
+  - OBS_INVESTOR_ROLE_002 is yes. Other lenders have covenants of their own, and theirs may be breached first.
+- **Looked at again when a new source arrives:**
+  - Term sheet. A new draft can change the covenants or their levels.
+  - Facility agreement. The signed agreement can differ from the term sheet, most often in definitions, exceptions and cure rights.
+  - Financial model. New cases move the room between the covenant levels and the figures.
+- **Leads to:**
+  - [Other lenders](CAS_OTHER_LENDERS_001.md), when OBS_COV_003 is no. Nothing stops another lender from ranking ahead.
+  - [Related parties](CAS_RELATED_PARTY_001.md), when OBS_COV_007 is no. Money can reach related parties without the lender knowing.
+  - [Cash flow against debt service](CAS_DEBT_SERVICE_001.md), when OBS_COV_012 is no. The borrower's cash flow no longer covers its debt service.
+- **Checks:** 3 questions, 10 tests, 1 risk signal. Conditional: 3 of 14.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -36,7 +48,9 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 | OBS_COV_012 | test | yes/no | OBS_COV_008 goes against its assumption | At the first test date at which a financial covenant was breached, did the borrower's own cash flow over that ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of the facility once OBS_TS_011 has an answer. OBS_COV_004 runs the lender's downside case against the financial covenants: any answer but before_cash_falls_short goes against the statement, so a facility without one is caught. Where it passes, OBS_COV_013 records how far cash flow can fall below the base case before the first breach, and OBS_COV_014 the months between that breach and the first payment that cash flow does not cover. The terms are read by eight yes/no tests (OBS_COV_006, OBS_COV_002, OBS_COV_003, OBS_COV_007, OBS_COV_005, OBS_COV_009, OBS_COV_010, OBS_COV_011). At monitoring, a breach in the latest compliance certificate (OBS_COV_008) is a risk signal: it opens OBS_COV_012, which asks whether cash flow still covered debt service at the first test date at which a covenant was breached. A no to OBS_COV_003 leads to [CAS_OTHER_LENDERS_001](CAS_OTHER_LENDERS_001.md), a no to OBS_COV_007 to [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md), and a no to OBS_COV_012 to [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md). There is no mitigation check.
 
@@ -46,7 +60,7 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 
 **History.** OBS_COV_010 came with the two reviews, and answers to OBS_COV_001 and OBS_COV_004 recorded under version 3 are given again (CHANGES.md, version 4.0.1). OBS_COV_011 asks once, of the facility, what was asked before of each other lender (CHANGES.md, version 4.2.0). The rebuild gave the topic its statement type and basis, added the two margins of OBS_COV_004 (OBS_COV_013, OBS_COV_014), made OBS_COV_008 a risk signal with the new test OBS_COV_012, and gave every test of the terms its meaning of unknown (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Our reading: in the paper's terms a covenant is a [mitigation measure](../reference/mitigation-measure.md) for other topics (paper, section 4). Here it carries a topic of its own.
 - In a group, OBS_COV_007 reaches the borrower only, while the note of OBS_COV_003 extends its limits to the group's members. Not changed: extending OBS_COV_007 would change what a yes means for earlier answers.
@@ -57,7 +71,7 @@ The lender relies on its covenants to warn it before cash runs short, to let it 
 - To confirm: OBS_COV_013 and OBS_COV_014, measured on cash flow available for debt service and in months; no guide figure is set for either.
 - To confirm: OBS_COV_006, OBS_COV_009, OBS_COV_003 and OBS_COV_010 kept as tests, though the earlier reading took them as risk signals.
 
-## Sources
+**Sources.**
 
 - Paper, section 4 (mitigation measures), section 5 (statement types), section 6 (test), Annex A.1 (rules 1, 3 and 6).
 - CHANGES.md, versions 4.0.1, 4.2.0 and 5.0.0.

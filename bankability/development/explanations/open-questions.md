@@ -1,7 +1,7 @@
 ---
 title: Open questions
 about: explanation
-area: research
+group: open-questions
 order: 1
 ---
 

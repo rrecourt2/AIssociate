@@ -1,5 +1,9 @@
 id: CAS_PEP_001
 title: Political exposure
+description: An owner, director or manager in prominent public office, past or present, or close to someone who is, calls
+  for a closer look. The topic looks for such ties, declared or not, and asks whether the person's wealth has a known and
+  lawful source. It matters most where the office can influence a licence, concession, public contract or subsidy the business
+  holds, and the topic asks how that was awarded.
 assessment_area: governance
 testable_statement: Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is
   explained and the business does not depend on that person's office.

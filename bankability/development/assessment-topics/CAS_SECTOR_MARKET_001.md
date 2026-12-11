@@ -5,18 +5,31 @@ about: CAS_SECTOR_MARKET_001
 
 # Sector and market
 
-## What it is
+<!-- build:begin description -->
+Every business sells into a market it does not control. The topic follows the market's volume and the depth of its worst recent price fall, and asks whether the business would still cover cash costs and debt service at that low point. It also looks at failed competitors, substitutes and new capacity, lost market share, government support that could end, and sales contracts that fix price and volume.
+<!-- build:end -->
 
-The lender relies on the party's market buying its output, through the life of the loan, at prices that still cover its cash costs and its debt service. A price as low as the worst of the last ten years that would leave costs and debt service uncovered shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** For the life of the loan, the market the party sells into will take its output at a price that covers its costs and its debt service.
+- **Assumption:** For the life of the loan, the market the party sells into will take its output at a price that covers its costs and its debt service.
 - **Assessment area:** Environment. **Asked of:** borrower, repayment_source. **Ideally by:** Concept note.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 3 questions, 6 tests, 2 risk signals, 1 mitigation check. With a condition of their own: 4 of 12.
+- **Matters more when:**
+  - OBS_CASHFLOW_BASIS_001 is `projected`. Repayment rests on sales that have not been made yet.
+  - OBS_LIFECYCLE_001 is `greenfield`. A new business has no record of selling through a downturn.
+  - OBS_VALUE_CHAIN_001 is `primary_producer`. A primary producer sells what buyers can get elsewhere, at the price the market gives.
+- **Looked at again when a new source arrives:**
+  - Market study. A new market study can change the view on demand, prices and competitors.
+  - Offtake agreement. A signed sales contract changes how much of the revenue is exposed to the market.
+- **Leads to:**
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_MARKET_001 is `falling`. A forecast of growth in a market that is falling needs a reason.
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_MARKET_002 is given. The downside case should be at least as hard as the last downturn.
+  - [Interest rate and price risk](CAS_RATE_PRICE_RISK_001.md), when OBS_MARKET_003 is yes. A party that takes the market's price carries price risk on its stock and its forward sales.
+  - [Licences and regulation](CAS_REGULATORY_001.md), when OBS_MARKET_006 is yes. A measure the margin rests on should be checked for any change that is pending.
+  - [Key customer](CAS_OFFTAKER_CREDIT_001.md), when OBS_MARKET_008 is yes. A sales contract is worth what the buyer behind it can pay.
+- **Checks:** 3 questions, 6 tests, 2 risk signals, 1 mitigation check. Conditional: 4 of 12.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -34,7 +47,9 @@ The lender relies on the party's market buying its output, through the life of t
 | OBS_MARKET_008 | mitigation check | yes/no | OBS_MARKET_003 or OBS_MARKET_004 or OBS_MARKET_007 goes against its assumption | Does the party hold signed sales contracts, at a fixed or floor price and for volumes the buyer must take or ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Two questions describe the main market: its volume trend over five years (OBS_MARKET_001) and the deepest price fall of ten years (OBS_MARKET_002). OBS_MARKET_004 asks whether revenue at the lowest price, or the narrowest spread, of ten years would still cover cash costs and debt service; OBS_MARKET_010 records the cover in that case. Three tests look for pressure on the party itself: a price it cannot set (OBS_MARKET_003), a substitute or new capacity (OBS_MARKET_007) and lost share (OBS_MARKET_009). Two checks show an exposure and open the test that settles it: a failed competitor (OBS_MARKET_005) opens OBS_MARKET_011, whether the party shares the cause; a margin resting on a government measure (OBS_MARKET_006) opens OBS_MARKET_012, whether the party still pays without it. OBS_MARKET_003, OBS_MARKET_004 and OBS_MARKET_007 open OBS_MARKET_008: contracted sales at a fixed or floor price. Its yes calls for a `sells_to` relationship and leads to [CAS_OFFTAKER_CREDIT_001](CAS_OFFTAKER_CREDIT_001.md).
 
@@ -46,7 +61,7 @@ The earlier reading took OBS_MARKET_003, OBS_MARKET_007 and OBS_MARKET_009 for r
 
 **History.** In version 4.0.1, OBS_MARKET_004 was reworded because tests like it gave an adverse finding on almost every sound deal, and OBS_MARKET_009 was added (CHANGES.md, version 4.0.1). OBS_MARKET_003 goes against many sound deals by design, so that the mitigation check is asked (CHANGES.md, version 4, "For a credit reviewer"). Since 4.1.0 the note of OBS_MARKET_004 says to record an adverse answer on today's debt at once (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, made OBS_MARKET_005 and OBS_MARKET_006 risk signals with the new tests OBS_MARKET_011 and OBS_MARKET_012, added the cover in the case of OBS_MARKET_004 (OBS_MARKET_010), and said in the note of OBS_MARKET_004 how to record its case (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal not built: declare OBS_MARKET_002 an input of OBS_MARKET_004, so that a new answer reopens the test. The framework has no field for an input; the note of OBS_MARKET_004 now says to take the price from the same record and answer again when OBS_MARKET_002 changes ([dependencies](../reference/dependencies-between-checks.md)).
 - Proposal not built for OBS_MARKET_003, OBS_MARKET_007 and OBS_MARKET_009, as risk signals pointing to OBS_MARKET_004: see "In the paper's terms".
@@ -56,7 +71,7 @@ The earlier reading took OBS_MARKET_003, OBS_MARKET_007 and OBS_MARKET_009 for r
 - To confirm: the new tests OBS_MARKET_011 (whether the party shares what made a competitor fail) and OBS_MARKET_012 (the party without the government measure, ending it being the default case), and the risk signals OBS_MARKET_005 and OBS_MARKET_006 that open them.
 - To confirm: that a price-taker (OBS_MARKET_003), named new capacity (OBS_MARKET_007) and lost share (OBS_MARKET_009) should each give the topic an adverse finding, as tests, although the earlier reading took them for risk signals.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types), section 6 ("What a test can establish"), Annex A.1 (rules 3, 5 and 6).
 - FRAMEWORK.md, section 8 (figures at their worst).

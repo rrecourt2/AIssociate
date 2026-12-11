@@ -178,6 +178,26 @@ What the paper could say differently:
 20. Throughout: take the words of the vocabulary page where the next version allows it. The ones that removed most doubt on the pages are testable statement and assessment topic for the two senses of "claim", resilience assumption for "robustness claim", mitigation measure and mitigation check for the two senses of "mitigant", and due diligence framework for "DDQ" and "standard".
 21. Section 5: say in so many words that a status describes the evidence so far and is not a judgment.
 
+**From the description of a topic and the wiki in three areas, 10 December 2026.** The owner asked for a wiki that an executive and an investment professional can read with profit, and for a description of each assessment topic beside its testable statement: see [The wiki in three areas, a description for every topic, and the specific word](decisions/the-wiki-in-three-areas.md).
+
+What held up:
+
+- **The three types of statement** (section 5). "It may be a necessary condition, a robustness claim or an outcome target." The types gave each topic its specific word: 40 conditions, 31 assumptions and one target. A page now says which of the three is tested, where it said "the statement".
+- **"What a test can establish"** (section 6). The explanation of evidence could be written for a reader who does not use the framework, because the section already separates what a source shows from what it supports. It needed examples, and no new idea.
+- **Materiality as a finding of its own** (section 6). The paper's principle is one of three positions on [When is a risk too small to pursue?](research/when-is-a-risk-too-small-to-pursue.md), and the page could set out what each costs because the paper states the principle without fixing a number.
+
+What was unclear or hard to apply:
+
+- **A claim is not a description** (section 5). "An indicator groups a claim with its checks." The claim is the first thing a reader meets of an indicator. It must be falsifiable, so it is narrow and takes one side. On 72 pages the statements, most of which began "The lender relies on", read as a form, and did not tell a finance director or an environmental and social specialist what the subject was. The framework now gives each topic a description of what is examined and why, which need not be falsifiable, and keeps the statement beneath it.
+- **From whose side a claim is worded** (sections 3 and 5). The paper says that "development, environmental and social objectives matter in their own right", and words its claims from the lender's side. A description can be written from the subject's side, so that a legal, technical or environmental and social reader recognises the question. The statement beneath it still says what the lender relies on. This is the open point of version 5.0.0 on whose objective sets the type, seen from the reader's side.
+- **One word for three types.** "Claim" covers a condition, an assumption and a target. A page that says "the assumption is contradicted" is more exact than one that says "the statement is contradicted", and the paper offers no word between the general one and the three long ones.
+
+What the paper could say differently:
+
+22. Section 5: give an indicator a description of what is examined and why, beside its claim, and say that the description need not be falsifiable.
+23. Section 5: say from whose side a claim is worded, where the same topic serves a lender, a specialist and the company itself.
+24. Sections 5 and 6: where the type is known, say "condition", "assumption" or "target" in place of "claim".
+
 ## Assumptions and open points
 
 - This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.

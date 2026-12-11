@@ -1,7 +1,6 @@
 ---
 title: Check
 about: reference
-area: framework
 ---
 
 # Check

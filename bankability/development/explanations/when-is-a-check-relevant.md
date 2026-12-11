@@ -1,7 +1,7 @@
 ---
 title: When is a check relevant?
 about: explanation
-area: framework
+group: how-the-framework-works
 order: 1
 ---
 

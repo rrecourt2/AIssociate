@@ -1,7 +1,6 @@
 ---
 title: Applicability
 about: reference
-area: framework
 ---
 
 # Applicability

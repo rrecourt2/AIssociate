@@ -1,5 +1,9 @@
 id: CAS_ES_SCREENING_001
 title: E&S screening
+description: Every deal is first screened for activities its financiers will not fund and for the environmental and social
+  risk it carries. The topic asks which exclusion lists apply and whether any activity of the business is on them, which issues
+  arise from what it does and where, what risk category follows, and whether an independent specialist has assessed it. A
+  bank is asked how it screens the loans it makes.
 assessment_area: es_impact
 testable_statement: No activity of the business is on an exclusion list that applies to the deal, and the environmental and social risk
   of the deal is of a kind the lender can assess and take on.

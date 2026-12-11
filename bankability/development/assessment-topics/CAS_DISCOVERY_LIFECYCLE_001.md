@@ -5,17 +5,33 @@ about: CAS_DISCOVERY_LIFECYCLE_001
 
 # Stage of the business
 
-## What it is
+<!-- build:begin description -->
+New ventures, growing companies, mature businesses and those in difficulty are repaid in different ways. The topic asks what stage the business is in, whether it is making losses or paying late, and whether a large capital programme is planned or under way. Where projections rely on the business it will become, it asks whether that step is a project with a budget, a timetable and someone answerable for completion.
+<!-- build:end -->
 
-The lender relies on repayment that rests on the business as it runs today, or else on a planned step that is recorded and examined as a project. Projections that need a business that does not yet exist, with no project in the structure to carry the step, show the statement wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure as a project.
+- **Condition:** Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure as a project.
 - **Assessment area:** The opportunity. **Asked of:** deal. **Ideally by:** Screening.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 2 questions, 1 risk signal, 2 tests. With a condition of their own: 2 of 5.
+- **Matters more when:**
+  - OBS_CASHFLOW_BASIS_001 is `projected`. Repayment then rests wholly on the step from today's business to the projected one.
+  - OBS_SECTOR_001 is `project`. A project has no other business to fall back on if it is late or over budget.
+- **Looked at again when a new source arrives:**
+  - Financial model. A new model can move repayment from today's business to the business that is planned.
+  - Management accounts. New management accounts can show that the business has slipped into losses or late payment.
+- **Looked at again when another check is answered:**
+  - OBS_CAPEX_PLAN_001 is yes. A new capital spending programme changes the stage of the business.
+  - OBS_LIFECYCLE_003 is yes. A loss or late payment can mean that the business is now in distress, so its stage is answered again.
+- **Leads to:**
+  - [Feasibility](CAS_FEASIBILITY_001.md), when OBS_LIFECYCLE_001 is `greenfield`. A business that does not operate yet rests on its feasibility.
+  - [Liquidity](CAS_LIQUIDITY_001.md), when OBS_LIFECYCLE_001 is `distressed`. A business in distress fails first for lack of cash.
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_LIFECYCLE_CONFIRM_002 is `future_state`. The projections describe a business that does not exist yet.
+  - [Feasibility](CAS_FEASIBILITY_001.md), when OBS_LIFECYCLE_CONFIRM_002 is `future_state`. Whether the planned business can be built and run as projected is examined there.
+  - [Liquidity](CAS_LIQUIDITY_001.md), when OBS_LIFECYCLE_003 is yes. Late payment is the first sign that cash is short.
+  - [Existing debt](CAS_DEBT_001.md), when OBS_LIFECYCLE_003 is yes. A business that pays late has often already missed a payment to a lender.
+- **Checks:** 2 questions, 1 risk signal, 2 tests. Conditional: 2 of 5.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -26,7 +42,9 @@ The lender relies on repayment that rests on the business as it runs today, or e
 | OBS_LIFECYCLE_MIT_001 | test | yes/no | OBS_LIFECYCLE_CONFIRM_002 goes against its assumption | Is the step from today's business to the projected business set out as a project, with a budget, a timetable ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_LIFECYCLE_001 opens the topic, and `greenfield` calls for a project. OBS_CAPEX_PLAN_001 calls for one where a large programme is planned or under way. OBS_LIFECYCLE_CONFIRM_002, due by the concept stage, is a risk signal on `future_state` and opens OBS_LIFECYCLE_MIT_001; both `future_state` and `blended` call for a project, and a `blended` answer records the lowest cover of debt service by today's business alone. OBS_LIFECYCLE_MIT_001 goes against the statement when the step has no budget, timetable or party that answers for it in documents. OBS_LIFECYCLE_003 is asked only of a business recorded as `established` or `expanding`; a loss or late payment goes against the statement and reopens it.
 
@@ -36,7 +54,7 @@ The lender relies on repayment that rests on the business as it runs today, or e
 
 **History.** A check of version 3 is now asked through OBS_CAPEX_PLAN_001, and the options of OBS_LIFECYCLE_001 changed, so an answer recorded under version 3 is given again (CHANGES.md, version 4.0.1). The rebuild gave the topic a statement type and a basis, made OBS_LIFECYCLE_CONFIRM_002 a risk signal tested by OBS_LIFECYCLE_MIT_001, which became the test, and added a reopening trigger on OBS_LIFECYCLE_003 (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - A `distressed` answer to OBS_LIFECYCLE_001 gives no adverse finding in this topic, and OBS_LIFECYCLE_003 is not asked then. Not built: OBS_LIFECYCLE_001 is protected, and asking OBS_LIFECYCLE_003 would only repeat the answer; for the owner to decide.
 - The lowest cover behind a `blended` answer is recorded in the reason of OBS_LIFECYCLE_CONFIRM_002, not as a number question of its own, since nothing else reuses it.
@@ -47,7 +65,7 @@ The lender relies on repayment that rests on the business as it runs today, or e
 - That OBS_LIFECYCLE_003 stays a test rather than a risk signal, and that one loss year should give the topic an adverse finding, even for an `expanding` business whose step is a defined project.
 - The size in OBS_CAPEX_PLAN_001 (more than one year of operating cash flow).
 
-## Sources
+**Sources.**
 
 - Paper, section 5, section 6 ("What a test can establish"), Annex A.1 (rules 1 and 5).
 - FRAMEWORK.md, section 7.

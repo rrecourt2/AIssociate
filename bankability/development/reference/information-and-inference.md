@@ -1,7 +1,6 @@
 ---
 title: Information and inference
 about: reference
-area: investigating
 ---
 
 # Information and inference

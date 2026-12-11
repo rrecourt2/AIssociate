@@ -1,7 +1,6 @@
 ---
 title: Record and wiki
 about: reference
-area: knowledge
 ---
 
 # Record and wiki

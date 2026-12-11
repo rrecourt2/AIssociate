@@ -1,5 +1,9 @@
 id: CAS_SANCTIONS_001
 title: Sanctions
+description: Sanctions bind the business and those who finance it, and a breach can freeze accounts and stop payments. The
+  business, its directors and managers, and everyone who owns or controls it are checked against the sanctions lists. The
+  topic also asks whether the business has recently dealt with embargoed countries or listed persons, under what licence or
+  exemption, and whether it screens its own counterparties.
 assessment_area: governance
 testable_statement: Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal
   with anyone who is.

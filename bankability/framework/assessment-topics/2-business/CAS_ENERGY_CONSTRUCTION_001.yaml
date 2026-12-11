@@ -1,5 +1,9 @@
 id: CAS_ENERGY_CONSTRUCTION_001
 title: Construction
+description: New capacity earns nothing until it is built and working, so delay and overrun fall straight on repayment. The
+  topic asks whether signed contracts cover all the works, with handover tied to performance tests and delay damages that
+  would meet the debt service. It compares the budget with an independent estimate to complete, and the expected completion
+  date with the first repayment. Sponsor support is examined under Completion support.
 assessment_area: business
 testable_statement: The project will be complete and performing as designed before the first repayment falls due, for no more money than
   is committed.

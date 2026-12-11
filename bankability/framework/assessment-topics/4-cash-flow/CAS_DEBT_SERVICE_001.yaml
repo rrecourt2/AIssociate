@@ -1,5 +1,9 @@
 id: CAS_DEBT_SERVICE_001
 title: Cash flow against debt service
+description: The cash a business generates after tax, working capital and maintenance capital spending is what pays its lenders.
+  The topic sets that cash against interest and principal on all its debt, this loan included, using last year's figures,
+  the worst recent year and the base case. It also looks at leverage, cash conversion and any reserve account or sponsor support.
+  The forecast itself is tested under Projections and downside.
 assessment_area: cash_flow
 testable_statement: The party's own cash flow covers the service of all its debt, this loan included, with room to spare in a bad year.
 statement_type: resilience_assumption
@@ -79,7 +83,7 @@ checks:
   if_unknown: Until the cover is worked out, nobody has shown that the loan can be repaid from cash flow.
   note: Divide the answer to OBS_DS_001 by the answer to OBS_DS_002. A cover worked out from EBITDA (profit before interest,
     tax, depreciation and amortisation), before tax, working capital and capital spending, is not this figure. The test
-    does not wait for the terms of the loan. If the cover is already below the reference point on the debt the party owes
+    does not wait for the terms of the loan. If the cover is already below the threshold on the debt the party owes
     today, record that figure now and say that it is before the new loan. Record it again when the terms are known. Where
     the party reports a cover of its own, or an existing loan sets one, record that figure as well, with how it is worked
     out, and say in the reason why the two differ.
@@ -162,7 +166,7 @@ checks:
     of shares, take the debt after that and say so. Take EBITDA without one-off items. Record in the reason the multiple
     before the loan, and the multiple on net debt (after the cash the party is free to use). Where the multiple stays below
     the guide, the answer still records it and the EBITDA it was measured against. The test does not wait for the terms
-    of the loan. If the multiple is already above the reference point on the debt the party owes today, record that figure
+    of the loan. If the multiple is already above the threshold on the debt the party owes today, record that figure
     now and say that it is before the new loan. Record it again when the terms are known.
 - id: OBS_DS_006
   question: Over the last three financial years taken together, was the party's cash from operations (before interest and

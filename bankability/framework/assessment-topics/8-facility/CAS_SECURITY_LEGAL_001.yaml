@@ -1,5 +1,9 @@
 id: CAS_SECURITY_LEGAL_001
 title: Security in law
+description: Security has to work under the law that governs it. The topic asks whether each kind in the package can be created,
+  registered and made to hold against other creditors and a liquidator, and whether lenders there have enforced it through
+  to a sale. It also looks at claims that would rank ahead, at insolvency rules that could stall enforcement or keep proceeds
+  in the country, and at counsel's opinion.
 assessment_area: facility
 testable_statement: The security can be created, registered and enforced under the law that governs it, and lenders have done so in practice.
 statement_type: necessary_condition

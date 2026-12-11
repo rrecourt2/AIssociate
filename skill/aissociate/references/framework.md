@@ -55,7 +55,7 @@ A check is answered by an entry, in its `answers`. In `status`, a check that sta
 - `conflicting evidence`: two entries answer it differently, or the entry is disputed.
 - `deferred`, `excluded`, `closed by decision`: switched off for now, or for this deal, or settled for one entity.
 
-A reference point such as "above 20" is the framework's own, with its reason in `why`. `adjust` can change it.
+A threshold such as "above 20" is the framework's own, with its reason in `why`. `adjust` can change it.
 
 ## The page of checks
 

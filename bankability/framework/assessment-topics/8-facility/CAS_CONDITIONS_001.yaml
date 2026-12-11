@@ -1,5 +1,9 @@
 id: CAS_CONDITIONS_001
 title: Conditions and follow-up
+description: 'Few deals are approved with every question settled. The topic asks whether each open point is tied to a condition
+  precedent, a covenant or an agreed action with an owner and a date. It then follows the deal: what has changed since approval,
+  whether conditions were met or waived in writing before each drawing, whether the money went where agreed, and whether reports
+  and actions came on time.'
 assessment_area: facility
 testable_statement: Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met
   when it falls due, before the money moves or by its date after.

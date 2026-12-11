@@ -1,5 +1,9 @@
 id: CAS_DISCOVERY_BORROWER_001
 title: Who is in the deal
+description: Repayment often depends on companies, assets and contracts beyond the borrower. The topic maps the parties and
+  contracts in the deal, the group around the borrower and any support one party gives another. It tests whether the borrower
+  is the operating company or single-project vehicle it is said to be, and looks for an unmentioned party that the cash passes
+  through, or a structure still changing before signing.
 assessment_area: deal
 testable_statement: Every party, asset and contract that repayment depends on is in the structure, and the borrower is the kind of party
   it is said to be.

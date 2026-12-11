@@ -1,5 +1,9 @@
 id: CAS_COST_001
 title: Profitability
+description: A margin earned from the ordinary business, and kept through weaker years, is what the rest of the cash flow
+  analysis rests on. The topic looks at gross and operating margins over several years, their lowest point and their recent
+  direction, and at whether costs are mostly fixed or variable. It also separates profit from the core trade from one-off
+  gains such as asset sales, grants or insurance payouts.
 assessment_area: cash_flow
 testable_statement: The party earns its margin from its ordinary business, and that margin has held through good years and bad.
 statement_type: resilience_assumption

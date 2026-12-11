@@ -1,5 +1,9 @@
 id: CAS_KYC_AML_001
 title: Integrity record
+description: The record of a business and of the people who run it follows them into every financing. The topic looks for
+  fines, debarments, convictions and open charges for fraud, bribery, money laundering or other financial crime, and for allegations
+  in the press or the courts not yet ruled on. It also asks whether the business has written rules against bribery and money
+  laundering and knows whom it deals with.
 assessment_area: governance
 testable_statement: Nothing in the record of the party or of the people who direct and manage it points to fraud, corruption or money
   laundering, and the party has its own rules against bribery.

@@ -5,17 +5,25 @@ about: CAS_BOARD_001
 
 # Board
 
-## What it is
+<!-- build:begin description -->
+A board separate from management is the main check on the people who run a business and on its largest shareholder. The topic asks whether such a body exists and has an independent member, how often it meets and sees the figures, and whether minutes record decisions and dissent. It also asks whether borrowing, large investments and dealings with owners need its approval, and whether it has ever said no.
+<!-- build:end -->
 
-The lender relies on a body other than management that must approve the party's borrowing, large investments and dealings with its owners, has at least one independent member and sees the figures each quarter. Large decisions taken without such a body show it wrong, and so does a body with no independent member.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body that has at least one member independent of management and of the main shareholder, and that body sees the party's figures at least every quarter.
+- **Condition:** The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body that has at least one member independent of management and of the main shareholder, and that body sees the party's figures at least every quarter.
 - **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 2 questions, 5 tests, 1 risk signal. With a condition of their own: 6 of 8.
+- **Matters more when:**
+  - OBS_BORROWER_001 is `operating_entity`. In an operating business the board is the main check on the people who run it.
+  - OBS_INVESTOR_ROLE_001 is `common_equity`. A shareholder has no covenants: the board is where it is heard.
+- **Matters less when:**
+  - OBS_BORROWER_001 is `spv`. A special-purpose company often has no working board: the sponsor and the project agreements do the overseeing.
+- **Looked at again when a new source arrives:**
+  - Board minutes. New minutes show what the board was asked and what it decided.
+  - Board composition. A change of directors can remove the one who was independent.
+- **Checks:** 2 questions, 5 tests, 1 risk signal. Conditional: 6 of 8.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +37,9 @@ The lender relies on a body other than management that must approve the party's 
 | OBS_BOARD_009 | test | yes/no | OBS_BOARD_001 or OBS_BOARD_006 is yes | Do the articles, a shareholders' agreement or a written delegation of authority require the approval of the ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** With a board (OBS_BOARD_001), three tests follow: an independent member (OBS_BOARD_003), signed minutes with decisions and dissent (OBS_BOARD_005), and whether the articles, a shareholders' agreement or a delegation of authority reserve borrowing, large investments and dealings with the owners to the body (OBS_BOARD_009). OBS_BOARD_004 asks whether the board met four times in each of two years; a no opens OBS_BOARD_008, which asks whether the figures reached the board in every quarter of the last year, at a meeting or in writing. Without a board, which includes a sole director, OBS_BOARD_006 asks whether another body oversees management, which may be a parent's board, and OBS_BOARD_009 is asked of that body too. OBS_BOARD_007, on either route, asks whether the body turned a proposal down in three years. No check is a mitigation check. A parent recorded as a member of the group the loan relies on is asked these checks itself (FRAMEWORK.md, section 5; CHANGES.md, version 4.2.2).
 
@@ -39,7 +49,7 @@ The lender relies on a body other than management that must approve the party's 
 
 **History.** Version 4.0.1 rewrote the statement and made OBS_BOARD_007 a question, because a board that never said no gave an adverse finding on almost every sound deal (CHANGES.md, version 4.0.1). After a trial on a company overseen by its parent's board, 4.2.2 said that one office-holder is no board, set when a parent's board counts, and narrowed OBS_BOARD_003 to significant shareholders (CHANGES.md, version 4.2.2). The rebuild gave the topic its statement type and basis, made OBS_BOARD_004 a risk signal settled by a new test of quarterly figures (OBS_BOARD_008), and added a test that the large decisions are reserved to the body (OBS_BOARD_009) (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a check that reconciles a period's large decisions to the body's resolutions. It would need a list of every such decision, which the lender rarely has by due diligence; OBS_BOARD_009 tests the reservation on paper instead.
 - Open since version 4.2.2: whether a body counts when most, and not all, of its members manage the party. Nothing tests it today.
@@ -51,7 +61,7 @@ The lender relies on a body other than management that must approve the party's 
 - To confirm: OBS_BOARD_005 kept as a test, so that a board without signed minutes gives the topic an adverse finding.
 - To confirm: about a twentieth of the votes as the guide to a significant shareholder in OBS_BOARD_003, where the statement says "the main shareholder".
 
-## Sources
+**Sources.**
 
 - Paper, sections 5 and 6, Annex A.1 (rules 1, 2 and 5).
 - FRAMEWORK.md, section 5 (assessment area 3 asked of each legal entity).

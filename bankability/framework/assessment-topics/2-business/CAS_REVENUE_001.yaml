@@ -1,5 +1,8 @@
 id: CAS_REVENUE_001
 title: Revenue and customers
+description: 'Where the revenue comes from, and how much of it rests on a single customer, contract, product or market. Concentration
+  is not a weakness in itself: a long relationship with a strong buyer can be an asset. The question is what would be left
+  of the cash flow if the largest relationship were lost or went unpaid.'
 assessment_area: business
 testable_statement: No single customer, contract or product, if lost or left unpaid, would stop the party from servicing its debt.
 statement_type: resilience_assumption

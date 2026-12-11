@@ -1,7 +1,6 @@
 ---
 title: Source
 about: reference
-area: investigating
 ---
 
 # Source

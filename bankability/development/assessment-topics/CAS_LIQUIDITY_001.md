@@ -5,18 +5,29 @@ about: CAS_LIQUIDITY_001
 
 # Liquidity
 
-## What it is
+<!-- build:begin description -->
+A profitable business can still run out of cash. This topic looks twelve months ahead, month by month: what falls due, how much cash is free to use, which credit lines are committed, and whether the weakest month is covered without new borrowing. Cash that is pledged, held where it cannot be brought back or held on behalf of customers is left out.
+<!-- build:end -->
 
-The lender relies on the party having the cash to pay all it owes over the next twelve months, month by month, without having to borrow again. A monthly forecast in which cash runs out, once blocked cash and lines a bank can cancel are left out, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.
+- **Assumption:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.
 - **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 6 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 4 of 10.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `distressed`. A business in distress fails on the day it cannot pay, whatever its balance sheet says.
+  - OBS_LIFECYCLE_001 is `greenfield`. A business that is not yet selling has no cash coming in, so cash and committed lines are all there is.
+  - OBS_BORROWER_001 is `holding_company`. A holding company's cash sits in its subsidiaries and reaches it only as dividends.
+- **Looked at again when a new source arrives:**
+  - Management accounts. New monthly figures show the cash position at a new date.
+  - Debt schedule. New or rescheduled debt changes what falls due in the next twelve months.
+  - Facility agreement. A credit line that is signed, renewed or cancelled changes what the party can draw.
+- **Leads to:**
+  - [Existing debt](CAS_DEBT_001.md), when OBS_LIQ_004 is yes. A party that ran short of cash has often asked its lenders for more time as well.
+  - [Support undertaking](CAS_SUPPORT_UNDERTAKING_001.md), when OBS_LIQ_MIT_001 is yes. An owner's undertaking counts only as far as the lender can enforce it and the owner can pay.
+- **Checks:** 2 questions, 6 tests, 1 risk signal, 1 mitigation check. Conditional: 4 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -32,7 +43,9 @@ The lender relies on the party having the cash to pay all it owes over the next 
 | OBS_LIQ_MIT_001 | mitigation check | yes/no | OBS_LIQ_007 or OBS_REV_009 goes against its assumption | Is the shortfall covered by money that is promised in writing and has not been counted: a signed undertaking ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_LIQ_006, due at screening, records the free cash. OBS_LIQ_008 tests whether cash out of reach was left out, and OBS_LIQ_003 whether every line counted on is committed. The note of OBS_LIQ_007 leaves out cash and lines that fail those two, so they shape the inputs of the monthly forecast it asks for; it also asks for the repayments to be reconciled to the debt schedule and to reported debt, and for the case, its inputs, the model version and the date to be recorded. Once OBS_LIQ_007 is answered, OBS_LIQ_009 records the lowest balance of that forecast. An adverse answer to OBS_LIQ_007 opens the one mitigation check, OBS_LIQ_MIT_001, whose yes calls for a `supports` or `lends_to` relationship and a rerun of the forecast with the promised money. OBS_LIQ_004 looks back two years. Where the party has debt (OBS_DEBT_001 in [CAS_DEBT_001](CAS_DEBT_001.md)), OBS_DEBT_010 asks whether its debt due within twelve months is larger than its stock and trade receivables together. OBS_LIQ_MIT_001 also opens on OBS_REV_009 in [CAS_REVENUE_001](CAS_REVENUE_001.md), the lowest cash after the loss of one large customer, and is then answered by running that case again with the promised money.
 
@@ -44,7 +57,7 @@ The lender relies on the party having the cash to pay all it owes over the next 
 
 **History.** OBS_LIQ_006 replaced a yes or no on "cash reserves", and two questions whose answer nothing used were dropped (CHANGES.md, version 4.0.1). OBS_LIQ_004 had been asked only where there were no cash reserves, and is now always asked (CHANGES.md, version 3.0.1). The rebuild gave the topic its statement type and basis, added OBS_LIQ_009 for the lowest balance, added to the notes the reconciliation and record of the forecast, the base case as a default, the basis of blocked cash and the rerun of the mitigation check, and said for OBS_LIQ_008, OBS_LIQ_003 and OBS_LIQ_004 what not knowing means (CHANGES.md, version 5.0.0). For the whole framework, OBS_DEBT_010 moved here from [CAS_DEBT_001](CAS_DEBT_001.md) with its ID, since it tests paying what falls due without new borrowing and not the debt record, and OBS_LIQ_MIT_001 now also opens on OBS_REV_009, the funding step of Example A (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a test of the lowest balance under a shock the institution chooses (paper, section 6, Example A). A shock with no named risk driver would add little to the weaker case an institution can already run in OBS_LIQ_007; each risk driver is tested with its own shock in its own topic, such as the currency in [CAS_FX_001](CAS_FX_001.md), and a bad year for debt service in [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md).
 - To confirm: whether monthly liquidity needs a stress case of its own (receipts delayed, a line withdrawn), beyond the cases other topics run for a single risk driver.
@@ -58,7 +71,7 @@ The lender relies on the party having the cash to pay all it owes over the next 
 - To confirm: that money promised in writing (OBS_LIQ_MIT_001) is the mitigation check a credit analyst would ask for after the worst customer case of OBS_REV_009, as in Example A.
 - To confirm: for OBS_LIQ_010 and OBS_LIQ_011, the guide of a tenth of a year's profit before tax, and the severe case of paying in the weakest month. And that OBS_LIQ_010 has no `when`: the rules ask one of every new check, and here it would hide the check where it is needed. It is one more check to answer on every deal. Not built: OBS_LIQ_MIT_001 opening on OBS_LIQ_011 as well, and a case over the life of the loan for an amount that cannot fall due within twelve months, which belongs to [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md).
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types, the blocked-cash example), section 6, Example A, Annex A.1.
 - CHANGES.md, versions 3.0.1, 4.0.1, 4.5.0 and 5.0.0.

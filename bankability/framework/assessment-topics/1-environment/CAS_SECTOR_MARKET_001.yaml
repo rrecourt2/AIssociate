@@ -1,5 +1,9 @@
 id: CAS_SECTOR_MARKET_001
 title: Sector and market
+description: Every business sells into a market it does not control. The topic follows the market's volume and the depth of
+  its worst recent price fall, and asks whether the business would still cover cash costs and debt service at that low point.
+  It also looks at failed competitors, substitutes and new capacity, lost market share, government support that could end,
+  and sales contracts that fix price and volume.
 assessment_area: environment
 testable_statement: For the life of the loan, the market the party sells into will take its output at a price that covers its costs and
   its debt service.

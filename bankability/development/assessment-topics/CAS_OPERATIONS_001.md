@@ -5,18 +5,30 @@ about: CAS_OPERATIONS_001
 
 # Operations
 
-## What it is
+<!-- build:begin description -->
+Projections are only as good as the plant and people behind them. This topic compares the volumes the projections assume with the capacity the business has and has actually used, and with how its output has held up against its own budgets. It also asks what a breakdown at one site, a cut in power, water or transport, or a product recall would do, and what back-up exists.
+<!-- build:end -->
 
-The lender relies on the party producing and delivering the volume, at the quality, that its projections assume. Plant, equipment and staff that cannot reach the highest projected volume show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party can keep producing and delivering at the volume and quality its projections assume.
+- **Assumption:** The party can keep producing and delivering at the volume and quality its projections assume.
 - **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 5 tests, 2 risk signals, 2 mitigation checks. With a condition of their own: 4 of 11.
+- **Matters more when:**
+  - OBS_VALUE_CHAIN_001 is `manufacturer`. A manufacturer earns only while its plant runs.
+  - OBS_COLLATERAL_001 is `single_asset`. The asset that secures the loan is also the one that earns the money to repay it.
+  - OBS_CASHFLOW_BASIS_001 is `projected`. Repayment rests on a volume that the party has not yet reached.
+- **Looked at again when a new source arrives:**
+  - Technical feasibility. An engineer's report can change the view of capacity and of the weak points.
+  - Financial model. New projections can assume a different volume.
+- **Leads to:**
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_OPS_002 or OBS_OPS_008 is no. The volumes in the projections then have to be cut, or the missing investment added. The volumes in the projections then have to be cut to what the party has shown it can produce.
+  - [Operating assets](CAS_ASSET_CONDITION_001.md), when OBS_OPS_003 is yes. The condition of that one asset then decides the party's output.
+  - [Insurance](CAS_COVERAGE_001.md), when OBS_OPS_003 or OBS_OPS_MIT_002 is yes. Cover for the asset and for lost profit counts most where everything hangs on one asset. The cover counts only if the policies are in force, the peril is not excluded and the insurer can pay.
+  - [Material contract](CAS_CONTRACT_REVIEW_001.md), when OBS_OPS_007 is yes. The lease, the operating contract or the licence is then a contract the party cannot afford to lose.
+- **Checks:** 2 questions, 5 tests, 2 risk signals, 2 mitigation checks. Conditional: 4 of 11.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -33,7 +45,9 @@ The lender relies on the party producing and delivering the volume, at the quali
 | OBS_OPS_MIT_002 | mitigation check | yes/no | OBS_OPS_003 goes against its assumption | Do property and business interruption policies in force cover the cost of rebuilding the site or line as new ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_OPS_001 records the share of capacity in use. OBS_OPS_002 sets the highest projected volume against what the party can produce, counting new capacity only where the plan pays for it. A no leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md), and a yes opens OBS_OPS_009, the headroom between the two. OBS_OPS_003 asks whether one site, line or machine carries most of the output; a yes calls for the asset and leads to [CAS_ASSET_CONDITION_001](CAS_ASSET_CONDITION_001.md) and [CAS_COVERAGE_001](CAS_COVERAGE_001.md). Failures of power, water or transport (OBS_OPS_004) and output short of budget (OBS_OPS_005) each open OBS_OPS_008, which asks whether the projections count on no greater use of capacity than the party achieved on average over three years; a no leads to CAS_PROJECTIONS_001. OBS_OPS_006 asks about recalls and rejections, and OBS_OPS_007 about production on someone else's plant, technology or brand, leading to [CAS_CONTRACT_REVIEW_001](CAS_CONTRACT_REVIEW_001.md). The back-up in OBS_OPS_MIT_001 is asked after OBS_OPS_003, OBS_OPS_004 or OBS_OPS_008 goes against its assumption, and the insurance in OBS_OPS_MIT_002 after OBS_OPS_003. The note of OBS_OPS_MIT_002 sends the sums insured and the cost of replacing the assets as new to OBS_INS_003 of [CAS_COVERAGE_001](CAS_COVERAGE_001.md), where they are recorded once for all the party's operating assets, and answers here from the same figures for the one site or line, with the months of cover for lost profit set against the time to rebuild it.
 
@@ -43,7 +57,7 @@ The lender relies on the party producing and delivering the volume, at the quali
 
 **History.** The reviews of version 4.0.1 added OBS_OPS_MIT_002. OBS_OPS_003 goes against the statement in many sound deals by design, so that the mitigation check is asked (CHANGES.md, version 4.0.1). The rebuild gave the topic a statement type and a basis, made OBS_OPS_004 and OBS_OPS_005 risk signals with OBS_OPS_008 as their test, added the headroom in OBS_OPS_009, opened OBS_OPS_MIT_001 on OBS_OPS_003 too, defined the set behind OBS_OPS_003 and said what not knowing means for four tests and a risk signal (CHANGES.md, version 5.0.0). For the whole framework, the note of OBS_OPS_MIT_002 now says to answer from the figures set out for OBS_INS_003, which asks the same comparison of all the party's operating assets (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Where a utility is the critical input, OBS_OPS_004 and OBS_INPUT_005 can record the same event, as its note says. Two tests on one event are not two findings.
 - The topic is not asked of the financed project, whose operation belongs to [CAS_FEASIBILITY_001](CAS_FEASIBILITY_001.md).
@@ -54,7 +68,7 @@ The lender relies on the party producing and delivering the volume, at the quali
 - Both OBS_OPS_MIT_002 and OBS_INS_003 stay: earlier folders hold answers to each, OBS_OPS_MIT_002 is the mitigation check this topic needs after OBS_OPS_003, and its question is about one site or line and the time its rebuild takes, where OBS_INS_003 takes all assets and at least twelve months.
 - To confirm: "half" and "a month" in OBS_OPS_003 and OBS_OPS_MIT_001 as guides, "a week" in OBS_OPS_004 and "about a tenth" in OBS_OPS_005.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types), section 6 ("What a test can establish").
 - CHANGES.md, versions 4.0.1 and 5.0.0.

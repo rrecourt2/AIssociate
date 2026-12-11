@@ -1,7 +1,6 @@
 ---
 title: Discovery
 about: reference
-area: investigating
 ---
 
 # Discovery

@@ -5,17 +5,24 @@ about: CAS_INTERNAL_CONTROLS_001
 
 # Internal controls
 
-## What it is
+<!-- build:begin description -->
+Fraud and error are most likely where one person can both make a payment and record it. What protects a business is written rules on who may commit it, approve payments and post to the books, duties that are split, and two people to release a large payment. The topic also asks who tests the controls, and looks at past frauds and at open weaknesses the auditors reported.
+<!-- build:end -->
 
-The lender relies on the party's cash and books being safe from any one person acting alone and unnoticed. A person who can both make a payment and record it shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** No one person can move the party's money or change its books unseen.
+- **Condition:** No one person can move the party's money or change its books unseen.
 - **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 6 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 2 of 8.
+- **Matters more when:**
+  - OBS_VALUE_CHAIN_001 is `trader`. A trader moves large sums on thin margins: one unseen payment can cost a year's profit.
+  - OBS_LIFECYCLE_001 is `expanding`. A business that grows fast outgrows controls that rested on the owner seeing everything.
+- **Looked at again when a new source arrives:**
+  - Audit management letter. A new letter from the auditor shows which weaknesses are open now.
+- **Looked at again when another check is answered:**
+  - OBS_IC_004 is yes. A failure shows that a control did not work as described.
+- **Checks:** 6 tests, 1 risk signal, 1 mitigation check. Conditional: 2 of 8.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +36,9 @@ The lender relies on the party's cash and books being safe from any one person a
 | OBS_IC_007 | mitigation check | yes/no | OBS_IC_004 goes against its assumption | Has the cause of the failure been found and the control changed, and has the auditor or a later internal ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Four tests, asked of every party, look at the design: written rules with limits (OBS_IC_001), separate people for ordering, approving, paying and recording (OBS_IC_002), two people to release a large payment at the bank (OBS_IC_006), and a yearly check by someone outside finance (OBS_IC_003). Two look at the record. OBS_IC_004, a test, asks for a fraud, an unauthorised payment or an unexplained loss in three years, with the search to make. OBS_IC_005, a risk signal, asks for open weaknesses in the latest management letter or internal audit report; a yes opens OBS_IC_008, which asks whether any of them lets one person act alone and unseen. A yes to OBS_IC_004 opens the mitigation check OBS_IC_007, after which the control that failed is tested again on a new date. That yes, and a new management letter, mark the topic for review.
 
@@ -39,7 +48,7 @@ The lender relies on the party's cash and books being safe from any one person a
 
 **History.** The topic was given its statement type and basis; OBS_IC_005 became a risk signal opening the new test OBS_IC_008; the tests said what not knowing means, and which accounts, people or records the reason must name; and the mitigation check said what follows once it holds (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - In a small finance team, the owner's or an outside accountant's monthly check is folded into the answer to OBS_IC_002 (its note), not recorded as a mitigation check.
 - Proposal: a test of whether anyone can post or change entries in closed periods without review. Not built as its own check: it would be asked of every party, and no answer calls for it; OBS_IC_008 counts such a gap where the auditor has found one.
@@ -47,7 +56,7 @@ The lender relies on the party's cash and books being safe from any one person a
 - To confirm: OBS_IC_001, OBS_IC_003, OBS_IC_004 and OBS_IC_006 as tests rather than risk signals.
 - To confirm: the three-year window of OBS_IC_004.
 
-## Sources
+**Sources.**
 
 - Paper, sections 5 and 6, Annex A.1 (rules 2 and 7).
 - FRAMEWORK.md, section 8 (an admission, reported only).

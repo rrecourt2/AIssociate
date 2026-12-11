@@ -1,5 +1,9 @@
 id: CAS_SOURCE_OF_FUNDS_001
 title: Source of the owners' funds
+description: When owners put equity or a shareholder loan into a business, the money should be their own and come from a lawful
+  source. That calls for a named source, records showing that they could have earned or saved the amount, and bank statements
+  that trace the money to the business by a direct route. The topic also asks whether the money was borrowed or can be claimed
+  back.
 assessment_area: governance
 testable_statement: The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.
 statement_type: necessary_condition

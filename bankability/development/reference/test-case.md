@@ -1,7 +1,6 @@
 ---
 title: Test case
 about: reference
-area: system
 ---
 
 # Test case

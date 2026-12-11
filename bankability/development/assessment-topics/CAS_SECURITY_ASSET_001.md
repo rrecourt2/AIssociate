@@ -5,17 +5,27 @@ about: CAS_SECURITY_ASSET_001
 
 # Asset given as security
 
-## What it is
+<!-- build:begin description -->
+Ownership, value and freedom to sell make an asset good security. The topic asks whether the giver owns it, what a forced sale would fetch on independent valuation and recent sales, and what claims, rules or consents stand in the way. It asks whether the lender can sell out of court, what a court sale would cost in time and money, and whether the charge is registered at first rank.
+<!-- build:end -->
 
-The lender relies on each asset given as security being the giver's to give, worth in a forced sale what the lender counts on, and open to the lender to take and sell. Another owner on the register, a rule against selling it, or security not effective against other creditors would show this wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The asset belongs to the one who gives it as security, would fetch the value counted on in a forced sale, and can be taken and sold by the lender.
+- **Condition:** The asset belongs to the one who gives it as security, would fetch the value counted on in a forced sale, and can be taken and sold by the lender.
 - **Assessment area:** The facility. **Asked of:** secures. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 2 questions, 8 tests, 2 risk signals. With a condition of their own: 3 of 12.
+- **Matters more when:**
+  - OBS_COLLATERAL_001 is `single_asset`. The whole secondary source of repayment rests on this one asset.
+  - OBS_LIFECYCLE_001 is `distressed`. The asset may have to be taken and sold soon.
+- **Looked at again when a new source arrives:**
+  - Valuation report. A new valuation changes the value counted on.
+  - Registry extract. A new search can show a charge that was not there before.
+  - Insurance policy. Cover is renewed each year and can lapse or change.
+- **Leads to:**
+  - [Other lenders](CAS_OTHER_LENDERS_001.md), when OBS_SECASSET_006 is yes. Where the holder of the claim is another lender, its rights are examined there.
+  - [Insurance](CAS_COVERAGE_001.md), when OBS_SECASSET_010 is no. The party's insurance as a whole is examined there.
+- **Checks:** 2 questions, 8 tests, 2 risk signals. Conditional: 3 of 12.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -33,7 +43,9 @@ The lender relies on each asset given as security being the giver's to give, wor
 | OBS_SECASSET_010 | test | yes/no | OBS_SECASSET_001 is `real_estate`; or OBS_SECASSET_001 is `equipment`; or OBS_SECASSET_001 is `inventory` | Is the asset insured against loss and damage for at least its replacement value, and is the lender named on ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of each `secures` relationship, which OBS_SECPKG_001 and OBS_COLLATERAL_001 call for. OBS_SECASSET_001 records the kind of asset and gates only the insurance test, OBS_SECASSET_010. Any answer to OBS_SECASSET_002 calls for an `owns` relationship to the owner. OBS_SECASSET_004 gives the forced-sale figure that OBS_SECPKG_006 adds up in [CAS_SECURITY_PACKAGE_001](CAS_SECURITY_PACKAGE_001.md). A yes to OBS_SECASSET_006 is a risk signal: it opens OBS_SECASSET_011, which asks whether the claims found leave the lender free to sell and are deducted in the forced-sale value, and it leads to [CAS_OTHER_LENDERS_001](CAS_OTHER_LENDERS_001.md) where the holder is a lender. A no to OBS_SECASSET_008 is a risk signal: it opens OBS_SECASSET_012, which asks whether the forced-sale value allows for the time and costs of a sale through the courts. Registration (OBS_SECASSET_009) is due by the legal stage and insurance by disbursement. After a new valuation, registry extract or insurance policy, the tool says to review the topic.
 
@@ -43,7 +55,7 @@ The lender relies on each asset given as security being the giver's to give, wor
 
 **History.** Since version 4, a dropped check of version 3 is asked in OBS_SECASSET_006 and OBS_SECPKG_007 (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made OBS_SECASSET_006 and OBS_SECASSET_008 risk signals with the new tests OBS_SECASSET_011 and OBS_SECASSET_012, and said what not knowing means for each test (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: splitting OBS_SECASSET_009 into a test on whether the security holds against other creditors and a risk signal on rank. The split would need a new check beside 009 that asks its first half again; rank across the package is asked in OBS_SECPKG_007. As it stands, a lender that takes a lower rank on purpose answers 009 no and the topic has an adverse finding.
 - The statement joins title and the power to sell, which are observed, with the forced-sale value, which rests on a model. Whether to split it is for the whole framework.
@@ -53,7 +65,7 @@ The lender relies on each asset given as security being the giver's to give, wor
 - To confirm: OBS_SECASSET_006 and OBS_SECASSET_008 as risk signals rather than tests.
 - To confirm: OBS_SECASSET_003, OBS_SECASSET_005 and OBS_SECASSET_009, which the earlier reading took as risk signals, kept as tests for the reasons above.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4 to 6, Annex A.1, Annex A.3.
 - CHANGES.md, versions 4.0.1 and 5.0.0.

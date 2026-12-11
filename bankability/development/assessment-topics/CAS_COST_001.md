@@ -5,18 +5,31 @@ about: CAS_COST_001
 
 # Profitability
 
-## What it is
+<!-- build:begin description -->
+A margin earned from the ordinary business, and kept through weaker years, is what the rest of the cash flow analysis rests on. The topic looks at gross and operating margins over several years, their lowest point and their recent direction, and at whether costs are mostly fixed or variable. It also separates profit from the core trade from one-off gains such as asset sales, grants or insurance payouts.
+<!-- build:end -->
 
-The lender relies on the party earning its margin from its ordinary business, and on that margin having held through the bad years as well as the good. An operating loss in any of the last five years, or profit that rests on one-off gains, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party earns its margin from its ordinary business, and that margin has held through good years and bad.
+- **Assumption:** The party earns its margin from its ordinary business, and that margin has held through good years and bad.
 - **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 4 questions, 3 tests. With a condition of their own: 1 of 7.
+- **Matters more when:**
+  - OBS_VALUE_CHAIN_001 is `trader`. A trader lives on a thin margin, so a small fall takes most of the profit.
+  - OBS_VALUE_CHAIN_001 is `manufacturer`. A manufacturer carries fixed costs, so a fall in volume cuts profit faster than revenue.
+  - OBS_CASHFLOW_BASIS_001 is `projected`. A projected margin has to be measured against the margin the party has earned before.
+- **Matters less when:**
+  - OBS_BORROWER_001 is `spv`. A single-purpose company has few costs of its own, and contracts fix most of them.
+- **Looked at again when a new source arrives:**
+  - Audited financial statements. A new year can be the new worst year, or show the margin turning.
+  - Management accounts. Interim figures show the margin since the last audit.
+- **Leads to:**
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_COST_002 is `fixed_dominant`. The downside case should show what a fall in volume does to profit when the costs stay.
+  - [Inputs and suppliers](CAS_INPUT_CONC_001.md), when OBS_COST_004 is yes. A falling margin often starts with input costs that could not be passed on.
+  - [Sector and market](CAS_SECTOR_MARKET_001.md), when OBS_COST_004 is yes. A falling margin can also come from prices that competition has pushed down.
+- **Checks:** 4 questions, 3 tests. Conditional: 1 of 7.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +42,9 @@ The lender relies on the party earning its margin from its ordinary business, an
 | OBS_COST_008 | test | yes/no |  | In any of the last three years, did items outside the ordinary business make up more than about a quarter of ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies once OBS_SECTOR_001 says the credit is corporate or a project. Three questions set the figures: the latest gross margin (OBS_COST_001), the lowest of five years (OBS_COST_006) and whether costs are mostly fixed (OBS_COST_002, which leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md) when they are). Three tests can go against the statement: a gross margin lower than two years earlier (OBS_COST_004, which leads to [CAS_INPUT_CONC_001](CAS_INPUT_CONC_001.md) and [CAS_SECTOR_MARKET_001](CAS_SECTOR_MARKET_001.md)), an operating loss in any of five years (OBS_COST_007), and items outside the ordinary business above about a quarter of profit before tax in any of three years (OBS_COST_008). Each test says what not knowing means, and OBS_COST_007 and OBS_COST_008 say that a favourable answer needs every year read and named. Where OBS_COST_007 finds a profit in every year, OBS_COST_009 records the lowest operating margin of the five, so that the room left in the worst year shows. There is no mitigation check. OBS_CHG_002 in [CAS_CHANGES_001](CAS_CHANGES_001.md) leads here.
 
@@ -39,7 +54,7 @@ The lender relies on the party earning its margin from its ordinary business, an
 
 **History.** The topic was given its statement type and basis; OBS_COST_007 and OBS_COST_008 said what not knowing means and that a favourable answer needs every year read; and OBS_COST_009 was added to record the lowest operating margin where every year made a profit (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal: record the gap between OBS_COST_001 and OBS_COST_006 as the measure of whether the margin "held". Not built: both figures are already recorded, so a third check would ask the same thing again; the room in the worst year is now OBS_COST_009.
 - Proposal: treat OBS_COST_004 as a risk signal. Not built: no test a lender can answer would show a given fall harmless to the statement, and the example deal relies on its answer giving the topic an adverse finding.
@@ -49,7 +64,7 @@ The lender relies on the party earning its margin from its ordinary business, an
 - To confirm: OBS_COST_009, the lowest operating margin of five years, asked where every year made a profit.
 - To confirm: a quarter in OBS_COST_008, and two years in OBS_COST_004.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types), section 6 ("What a test can establish"), Annex A.1 (rule 6, margins).
 

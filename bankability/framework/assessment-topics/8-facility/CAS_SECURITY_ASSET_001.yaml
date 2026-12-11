@@ -1,5 +1,9 @@
 id: CAS_SECURITY_ASSET_001
 title: Asset given as security
+description: Ownership, value and freedom to sell make an asset good security. The topic asks whether the giver owns it, what
+  a forced sale would fetch on independent valuation and recent sales, and what claims, rules or consents stand in the way.
+  It asks whether the lender can sell out of court, what a court sale would cost in time and money, and whether the charge
+  is registered at first rank.
 assessment_area: facility
 testable_statement: The asset belongs to the one who gives it as security, would fetch the value counted on in a forced sale, and can
   be taken and sold by the lender.

@@ -1,5 +1,9 @@
 id: CAS_INTERNAL_CONTROLS_001
 title: Internal controls
+description: Fraud and error are most likely where one person can both make a payment and record it. What protects a business
+  is written rules on who may commit it, approve payments and post to the books, duties that are split, and two people to
+  release a large payment. The topic also asks who tests the controls, and looks at past frauds and at open weaknesses the
+  auditors reported.
 assessment_area: governance
 testable_statement: No one person can move the party's money or change its books unseen.
 statement_type: necessary_condition

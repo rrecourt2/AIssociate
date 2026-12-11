@@ -1,7 +1,6 @@
 ---
 title: Risk families
 about: reference
-area: framework
 ---
 
 # Risk families

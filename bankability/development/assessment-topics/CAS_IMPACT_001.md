@@ -5,18 +5,28 @@ about: CAS_IMPACT_001
 
 # Impact and additionality
 
-## What it is
+<!-- build:begin description -->
+Development lenders are expected to finance what commercial money would not, and to show a benefit that can be measured. The topic asks who gains and how, what the lender adds besides money, whether commercial banks or investors would fund the same purpose, and whether each impact claimed has a baseline, a target and a data source. It also covers Paris alignment, climate finance and the participation of women.
+<!-- build:end -->
 
-The lender relies on the loan adding something that commercial money would not, on its benefits being measurable, and on nothing it pays for breaking the lender's climate commitment. A comparable commercial offer to the borrower, or an activity out of line with the Paris Agreement, shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The loan makes possible something that would not happen without the lender, the impact claimed for it can be measured, and nothing it finances runs against the lender's climate commitment.
+- **Condition:** The loan makes possible something that would not happen without the lender, the impact claimed for it can be measured, and nothing it finances runs against the lender's climate commitment.
 - **Assessment area:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Concept note.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_ESG_MANDATE_001 is `dfi_impact`.
-- **Checks:** 4 questions, 1 risk signal, 3 tests. With a condition of their own: 1 of 8.
+- **Matters more when:**
+  - OBS_INVESTOR_ROLE_002 is yes. Where other financing is in place, the question is what this lender adds to it.
+  - OBS_LIFECYCLE_001 is `established`. An established business is the most likely to have offers from commercial lenders.
+  - OBS_SECTOR_001 is `financial_institution`. Money lent to a financial institution mixes with its other funds, so the impact has to be traced to the loans it then makes.
+- **Looked at again when a new source arrives:**
+  - Term sheet. An offer from another financier bears directly on whether the lender is needed.
+- **Looked at again when another check is answered:**
+  - OBS_INVESTOR_ROLE_002 is yes. Other financing that comes to light changes what the lender adds.
+- **Leads to:**
+  - [Development outcomes reached](CAS_OUTCOME_TARGET_001.md), when OBS_IMPACT_009 is yes. Once every impact has a baseline, a target and a date, whether each is reached by its date is tested at monitoring.
+- **Checks:** 4 questions, 1 risk signal, 3 tests. Conditional: 1 of 8.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -30,7 +40,9 @@ The lender relies on the loan adding something that commercial money would not, 
 | OBS_IMPACT_012 | question | yes/no |  | Are figures available for the share of women among the owners, the board and senior management, the employees ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked once, of the deal, and applies only where OBS_ESG_MANDATE_001 in [CAS_ES_SCREENING_001](CAS_ES_SCREENING_001.md) says the lender's mandate asks for a development impact (dfi_impact). Until that is answered its checks show as awaiting an earlier answer; an answer recorded meanwhile still counts. An institution whose mandate always asks for impact, or which holds a climate commitment whatever the mandate answer, can make the topic apply to every deal in its own adjustments, with a change that takes off `applies_when` (bankability/README.md, "Change it"; [customising the framework](../reference/customising-the-framework.md)). Two text questions open it: who is better off, and how many (OBS_IMPACT_006), and what the lender adds besides money (OBS_IMPACT_007). OBS_IMPACT_008 asks whether commercial money is on offer for the purpose, to the borrower or to comparable borrowers in its market. A yes opens OBS_IMPACT_013: can this borrower itself get financing on terms on which the investment could go ahead. Two more tests ask whether every benefit has an indicator, baseline, target and data source (OBS_IMPACT_009), and whether anything financed is out of line with the Paris Agreement by the lender's method (OBS_IMPACT_010, due at screening). OBS_IMPACT_011 and OBS_IMPACT_012 are questions. A yes to OBS_IMPACT_009 leads to [CAS_OUTCOME_TARGET_001](CAS_OUTCOME_TARGET_001.md), which tests at monitoring whether each outcome reaches its target by its date.
 
@@ -40,7 +52,7 @@ The lender relies on the loan adding something that commercial money would not, 
 
 **History.** The rebuild gave the topic its statement type and basis, made OBS_IMPACT_008 a risk signal with the new test OBS_IMPACT_013 on this borrower, and gave OBS_IMPACT_009 and OBS_IMPACT_010 an answer for not knowing and a note on the set each covers (CHANGES.md, version 5.0.0). The rebuild of the whole framework then made the topic apply only where the lender's mandate asks for impact (OBS_ESG_MANDATE_001 is dfi_impact), so that a commercial lender is no longer asked about additionality, and led a yes to OBS_IMPACT_009 to the new outcome-target topic CAS_OUTCOME_TARGET_001 (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - The paper keeps impact targets, attribution, additionality and compliance apart (paper, Annex B). This topic joins three parts, so one adverse answer gives the whole topic an adverse finding. A split is for the whole framework to decide.
 - OBS_IMPACT_011 and OBS_IMPACT_012 serve the lender's own reporting. A practitioner should confirm whether they belong in a lender's own adjustments.
@@ -48,7 +60,7 @@ The lender relies on the loan adding something that commercial money would not, 
 - To confirm: that a missing indicator, baseline, target or data source at diligence is a finding against the statement (OBS_IMPACT_009), to be answered again once set.
 - To confirm: that the topic applies only where the mandate is dfi_impact, and not also on integration, where a lender may still hold a climate commitment that OBS_IMPACT_010 tests.
 
-## Sources
+**Sources.**
 
 - Paper, sections 3, 4 and 5; worked example D; Annex B.
 

@@ -1,5 +1,9 @@
 id: CAS_FI_CAPITAL_001
 title: 'Bank: capital'
+description: A bank's capital stands between losses on its loans and the money it owes depositors and lenders. The topic measures
+  the headroom above the regulator's minimum, in total and in tier 1 capital, and what would remain once bad loans not covered
+  by provisions are written off. It also follows dividends and the business plan through the years ahead, counting only retained
+  profit and new capital committed in writing.
 assessment_area: cash_flow
 testable_statement: The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory
   minimum.

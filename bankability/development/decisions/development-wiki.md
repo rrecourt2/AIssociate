@@ -24,6 +24,7 @@ The development of Bankability has a wiki of its own, with a page for every indi
 ## Assumptions and open points
 
 - The repository is public, so the wiki is too. If the owner prefers it private, it needs a private repository of its own, which only he can create.
+- Superseded on 10 December 2026 in the shape of its pages and in its contents page. See [The wiki in three areas, a description for every topic, and the specific word](the-wiki-in-three-areas.md).
 
 ## Sources
 

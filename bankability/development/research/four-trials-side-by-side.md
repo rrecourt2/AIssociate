@@ -1,6 +1,8 @@
 ---
 title: What four trials show side by side
 about: research
+group: worked-examples
+order: 3
 ---
 
 # What four trials show side by side

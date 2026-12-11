@@ -1,5 +1,9 @@
 id: CAS_TERM_SHEET_001
 title: Terms
+description: Each instalment should fall due after the cash to pay it has come in. The topic sets the tenor, grace period
+  and instalments against a month-by-month cash flow, and asks whether the final payment depends on a refinancing or a sale.
+  It also asks how settled the terms are, how they compare with similar loans in the sector and country, and whether the price
+  fits the risk.
 assessment_area: facility
 testable_statement: The loan's tenor and repayment schedule fit the cash flow that repays it.
 statement_type: resilience_assumption

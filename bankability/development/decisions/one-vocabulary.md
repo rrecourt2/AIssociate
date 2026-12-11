@@ -36,6 +36,7 @@ The framework, the tool, the record, the guide and this wiki use one set of word
 
 ## Assumptions and open points
 
+- Superseded in one point on 10 December 2026: the specific word is now used where it is meant. See [The wiki in three areas, a description for every topic, and the specific word](the-wiki-in-three-areas.md).
 - **A reading of ours, for the owner to confirm:** on the page of a topic and inside the checks, the sentence is "the statement" and the unit "the topic", also where the statement type would allow "the condition" or "the assumption". Those two words already name parts of a check: the condition under which it is asked, and the answer it assumes. On 10 December 2026 the owner left this to our recommendation, so the two words stand.
 - The paper keeps its words until its author writes a new version. [Feedback on the methodology paper](../paper-feedback.md) lists the words that changed.
 - The open points of [Names](names.md) on wordings that read as one institution's stay open.

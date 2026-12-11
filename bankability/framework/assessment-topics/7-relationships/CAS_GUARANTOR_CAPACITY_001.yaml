@@ -1,5 +1,9 @@
 id: CAS_GUARANTOR_CAPACITY_001
 title: The guarantor's capacity
+description: Behind every guarantee stands a balance sheet or personal fortune that must turn into cash when called. The topic
+  measures the guarantor's net worth without its stake in the borrower, the guarantees it has already given, and the assets
+  it holds free and in its own name. It also asks how it behaved when called before, and whether it could still pay if the
+  borrower's trouble cut its own income.
 assessment_area: relationships
 testable_statement: The guarantor can pay the guaranteed amount when it is called, and would not fail for the same reason as the borrower.
 statement_type: resilience_assumption

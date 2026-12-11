@@ -1,7 +1,7 @@
 ---
 title: What needs to be true?
 about: explanation
-area: investigating
+group: investigation
 order: 1
 ---
 

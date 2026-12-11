@@ -1,5 +1,33 @@
 # Changes
 
+## Framework 6.1.0 and tool 0.14.1: a description for every topic, and the wiki in three areas
+
+The owner asked on 10 December 2026 for the development wiki to be reconsidered. It read as a repository put on display: a contents page that listed every page, topics that all began "The lender relies on", and the same three headings on every page. He wanted a reference that an investment professional or a bank executive reads with profit, with the precise material kept for those who develop the framework. He approved the proposal, with its sample pages, on the same day. The decision is on `bankability/development/decisions/the-wiki-in-three-areas.md`.
+
+**What changed.**
+
+- **A description for every assessment topic.** A topic has a new field, `description`: what is examined and why, in 40 to 70 words, in the language of practice. It is written from the subject's side, has no fixed opening and need not be falsifiable. The testable statement stays beneath it, word for word, with every check. `bankability/README.md` gives the rule under "Writing a description", and the build refuses a description that breaks it.
+- **The nine assessment areas** each have a short lead in place of their earlier description.
+- **"Threshold" for "reference point"**, in the note or the reason of six checks (`OBS_DS_003`, `OBS_DS_005`, `OBS_EGEN_009`, `OBS_RP_EXPOSURE_001`, `OBS_RP_PEAK_002`, `OBS_SECPKG_009`), in the memo index, in one message of the tool, in three sentences of the guide and in the documents. No question and no figure changed.
+- **The specific word.** A page says "condition", "assumption" or "target" where one of them is meant, and "the statement" where all three are. The vocabulary page has rows for them, and for description, hypothesis, conditional check, adverse answer and threshold.
+- **The wiki has three areas and a technical reference.** Understanding Bankability explains the approach. Due diligence framework has an overview, a page for each assessment area and the page of each topic. Research and development holds the methodology paper, the worked examples, the open questions and the decisions. `index.md` is now a landing page, written by hand, and `contents.md` lists every page.
+- **The page of an assessment topic** opens with its description and with what is tested, labelled as a condition, an assumption or a target. The checks follow under "How the framework examines it", and what a maintainer needs under "Development notes". Currency risk and the guarantee are written in full to this shape. The other 70 pages have the shape and keep the text they had, until each is rewritten.
+- **New pages.** An overview of each area, "What is not yet known", "Worked examples", and the first open question with a page of its own, "When is a risk too small to pursue?". "What evidence can and cannot establish" and the reference entry on evidence quality are rewritten.
+- **The build writes more and checks more.** It writes the contents page, the page of each assessment area, the overview of the framework and the lists of the reference entries and the decisions, from the framework and from `bankability/development/wiki.json`. It now also reports a link to a heading that its page does not have, a page that the contents page does not list exactly once, and a page that names a group which `wiki.json` does not hold.
+- **The standing instructions.** `AGENTS.md`, the wiki's README and `bankability/README.md` describe the wiki as it now is.
+
+**What it costs.** The tool has no new line: it stays at 2,900, and its one changed message is why it is 0.14.1. The build has 496 lines, from 353; the proposal had estimated 90 to 120 more. The descriptions come to about 4,900 words, where the proposal had estimated 3,600. They are in `aissociate/framework.json` and in the copy of the framework in a deal folder. The tool prints none of them, so `status` on the Cedar Foods example stays at 1,456 words. The guide is at 14,395 of 14,400 words.
+
+**A deal that runs on framework 6.0.0.** Run `upgrade` once. It puts framework 6.1.0 into the folder and names the six checks whose wording changed. Every answer, decision and question is kept. This was tried on the Cedar Foods example, made with the earlier version: `check` printed "No problems found." before and after.
+
+**Not done.**
+
+- The field `assumption` of a check keeps its name, although a check of a condition carries it too. Renaming it would change every deal folder for one word.
+- The methodology paper and the editorial guide keep their words. The feedback on the paper has three new points.
+- The tool does not print the description of a topic. Whether `show` should is for a trial to say.
+
+**For the owner to confirm.** The 72 descriptions and the nine leads were written and checked against the checks of each topic, and were not shown to him one by one before they went in: he approved the proposal as a whole and asked for the complete wiki.
+
 ## Framework 6.0.0 and tool 0.14.0: one vocabulary
 
 The owner asked on 9 December 2026 for a rewrite to an editorial guide of that date, and for the schemas to follow it. The guide fixes the words of Bankability, so that a lender or an analyst can read a page without first learning the project's own terms. It is in `editorial/`. This entry is the first in those words. The entries below keep the words of their date.

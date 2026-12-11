@@ -1,5 +1,9 @@
 id: CAS_INPUT_CONC_001
 title: Inputs and suppliers
+description: 'Most businesses depend on something they cannot work without: a feedstock, a fuel, a utility, a component or
+  goods bought for resale. What matters is how much rests on one input or supplier, whether others could deliver it, and whether
+  the state sets its price or allocation. The test is whether the business could carry a price rise as sharp as its worst
+  on record, or switch to another source.'
 assessment_area: business
 testable_statement: The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.
 statement_type: resilience_assumption

@@ -1,5 +1,9 @@
 id: CAS_TAX_STRUCTURE_001
 title: Tax
+description: Tax reaches cash flow through a bill that has been neither paid nor provided for, or through a relief that ends
+  before the loan is repaid. The questions are whether returns have been filed and tax paid on time, what assessments or disputes
+  are open and whether the accounts provide for them, and whether any tax holiday or reduced rate will last. Cross-border
+  withholding and transfer pricing are examined too.
 assessment_area: cash_flow
 testable_statement: The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken
   away before the loan is repaid.

@@ -1,5 +1,9 @@
 id: CAS_COMPLETION_SUPPORT_001
 title: Completion support
+description: Until a project is built and proved complete it earns nothing, and someone must pay for delays and overruns.
+  What the support is worth depends on what obliges the sponsor or other giver to pay, whether any cap covers a plausible
+  overrun, whether it outlasts the latest permitted completion date, what proof releases it, and whether the lender can enforce
+  it. The giver's means to pay are a separate question.
 assessment_area: relationships
 testable_statement: The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers
   a plausible overrun.

@@ -1,5 +1,8 @@
 id: CAS_OTHER_LENDERS_001
 title: Other lenders
+description: Few borrowers owe money to one lender only, and the terms of another loan can decide what is left for this one.
+  The topic looks at where the other loan ranks, what it is secured on, whether it can be called at will or falls due early,
+  and whether its covenants would be breached first. It also asks what the lenders have agreed on standstill, voting and subordination.
 assessment_area: relationships
 testable_statement: The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party
   down, without the lender having a say.

@@ -1,5 +1,9 @@
 id: CAS_SUPPLIER_LINK_001
 title: Key supplier
+description: Production stops when an essential input stops arriving. Here the questions are how much of the need one supplier
+  meets, whether it shows signs of strain, and whether a contract binds it to deliver for the life of the loan. The topic
+  also looks at what would keep production going if it failed, such as stock or a second supplier under contract, and at advances
+  paid to it without security.
 assessment_area: relationships
 testable_statement: The supplier will keep delivering until the loan is repaid, or the buyer can replace it before its own production
   stops.

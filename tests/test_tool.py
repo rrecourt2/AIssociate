@@ -485,7 +485,7 @@ class Deal(unittest.TestCase):
 
         self.assertEqual(len(again()), 1)
         self.assertEqual((assess.differs(fw["checks"]["OBS_DS_002"], 1300, 1296), assess.differs(fw["checks"]["OBS_REV_004"], 4, -2)),
-                         (False, True))  # a figure made more precise differs in nothing, unless it crosses the reference point of a test
+                         (False, True))  # a figure made more precise differs in nothing, unless it crosses the threshold of a test
         self.assertFalse(assess.differs(fw["checks"]["OBS_ACTIVITY_001"], ["none", "farm_produce"], ["farm_produce", "none"]))  # nor
         # the same options in another order
         memory["recorded_information"]["F-005"]["answers"] = [{"check": "OBS_REV_001", "value": False}]  # had they answered a check differently,
@@ -692,7 +692,7 @@ class Deal(unittest.TestCase):
         run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cedar owns its trucks.", "source": "S-002", "place": "page 47"}]}))
         self.assertEqual(found("Revenue was KES 4,060m (p. 22), and the debt is on pages 31 to 33 [F-008].\n"), [])
         self.assertTrue(found("Cedar has 47 trucks [F-021].\n")[0].endswith("paragraph holds"))
-        # The framework's own figure, such as a reference point, passes beside the check it belongs to.
+        # The framework's own figure, such as a threshold, passes beside the check it belongs to.
         self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times: see OBS_DS_003.\n"), [])
         self.assertIn("has 1.2, which no record", found("Revenue was KES 4,060m [F-008]. The cover is to be at least 1.2 times.\n")[0])
         run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cash flow covered debt service 0.9 times in 2025.", "source": "S-002",
@@ -704,7 +704,7 @@ class Deal(unittest.TestCase):
                          [set(), {5.0}, {4060.0}])  # a figure after a page is still read
         self.assertEqual(found("The cover was 0.9 times, against 1.2 (OBS_DS_003, CAS_COST_001) [F-022].\n", "Internal/outputs/cip.md"), [
             "Internal/outputs/cip.md: names CAS_COST_001, OBS_DS_003. Whoever reads a draft does not know a check or an assessment topic by its ID: say what it asks"])
-        # In a draft a check is named only as a citation, in square brackets: its reference point then passes while its test is open.
+        # In a draft a check is named only as a citation, in square brackets: its threshold then passes while its test is open.
         self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is still to work out, against 1.2 times [OBS_DS_003].\n", "Internal/outputs/cip.md"), [])
         os.remove(os.path.join(deal, "Internal", "outputs", "cip.md"))
         # The drafts are read the same way.

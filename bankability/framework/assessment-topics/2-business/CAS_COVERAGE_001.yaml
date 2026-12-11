@@ -1,5 +1,8 @@
 id: CAS_COVERAGE_001
 title: Insurance
+description: Insurance turns a loss that would sink a business into one it can survive, if the cover is adequate and the insurer
+  pays. The policies in force are set against the cost of rebuilding and of lost profit, and their exclusions are read. The
+  topic also asks how large an uninsured loss could be absorbed, how strong the insurer is, and how past claims were handled.
 assessment_area: business
 testable_statement: A loss the party could not absorb is insured, and the insurer would pay.
 statement_type: resilience_assumption

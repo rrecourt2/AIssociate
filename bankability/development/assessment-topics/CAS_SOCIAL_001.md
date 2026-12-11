@@ -5,17 +5,27 @@ about: CAS_SOCIAL_001
 
 # Labour and community
 
-## What it is
+<!-- build:begin description -->
+The people who work for a business and live around its sites are affected by how it is run: contracts and pay, safety, the treatment of seasonal and contract workers, and the handling of complaints. These matter in their own right. A failure can also stop operations and damage the standing of its lenders.
+<!-- build:end -->
 
-The lender relies on the party treating its workers lawfully and safely and being at peace with its neighbours. A breach of labour law, or an unresolved complaint from people near a site, shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party employs its workers lawfully and safely and has no unresolved conflict with the people around its sites, so that no strike, protest or sanction over either could stop its operations or discredit its lenders.
+- **Condition:** The party employs its workers lawfully and safely and has no unresolved conflict with the people around its sites, so that no strike, protest or sanction over either could stop its operations or discredit its lenders.
 - **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 8 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 3 of 10.
+- **Matters more when:**
+  - OBS_SECTOR_002 is `agribusiness`. Field and packing work relies on seasonal and migrant workers, whose terms are the weakest.
+  - OBS_LIFECYCLE_001 is `greenfield`. Construction brings contractors' workers, the highest accident rates and new neighbours.
+- **Looked at again when a new source arrives:**
+  - Adverse media screen. A press report of a strike, an accident or a protest bears directly on the statement.
+  - Regulatory document. A labour inspection report or an order from an authority can show a breach.
+  - Grievance mechanism. A complaints log shows what workers and neighbours have raised and what was done about it.
+- **Leads to:**
+  - [Litigation and disputes](CAS_LITIGATION_001.md), when OBS_SOC_004 is yes. A claim by workers or a sanction can turn into proceedings and a cost.
+  - [Land and supply chain](CAS_LAND_SUPPLY_CHAIN_001.md), when OBS_SOC_002 is yes. Where the complaint is about land or lost livelihoods, how the land was acquired is tested there.
+- **Checks:** 8 tests, 1 risk signal, 1 mitigation check. Conditional: 3 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -31,7 +41,9 @@ The lender relies on the party treating its workers lawfully and safely and bein
 | OBS_SOC_008 | mitigation check | yes/no | OBS_SOC_001 or OBS_SOC_005 or OBS_SOC_010 or OBS_SOC_006 or OBS_SOC_009 or OBS_SOC_004 or OBS_SOC_002 or OBS_SOC_007 or OBS_SOC_003 goes against its assumption | Has the party agreed with the lender a written action plan that deals with every labour and community ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Seven checks are asked of every deal: on labour law (OBS_SOC_001), deaths and disabling accidents at work (OBS_SOC_005), workers who are not permanent staff (OBS_SOC_006), collective disputes and labour sanctions (OBS_SOC_004), neighbours (OBS_SOC_002), armed guards (OBS_SOC_007) and the channel for complaints (OBS_SOC_003). Where the lender's category for the deal is A or B (OBS_ES_004 in [CAS_ES_SCREENING_001](CAS_ES_SCREENING_001.md)), OBS_SOC_010 asks whether every machine guard and other measure that the safety rules require was in place at each site at its latest inspection. A yes to OBS_SOC_006 asks OBS_SOC_009, whether any of those workers paid for the job, gave up papers or gets less than the law and safety rules require. An adverse answer to any of these asks OBS_SOC_008, an action plan agreed with the lender. A financed project is asked only OBS_SOC_002, OBS_SOC_007 and OBS_SOC_008.
 
@@ -41,7 +53,7 @@ The lender relies on the party treating its workers lawfully and safely and bein
 
 **History.** Version 4.0.1 replaced a check on authorities in general by a check for each authority, here OBS_SOC_004. Version 4.1.1 took five checks off the financed project, and the notes of three count the workers who build what the loan pays for (CHANGES.md, versions 4.0.1 and 4.1.1). The rebuild gave the topic its statement type and basis, made OBS_SOC_006 a risk signal that opens the new test OBS_SOC_009, and said in the notes which set each test covers (CHANGES.md, version 5.0.0). For the whole framework, the new test OBS_SOC_010 asks whether the workplaces meet the safety rules today, as in worked example B, and OBS_SOC_008 opens on it and asks why the safety system let a measure be missing (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a discovery question on the workforce by kind of contract and by site. It would be asked of every deal, and the workers belong in the structure of the deal, not in a list question. The notes of OBS_SOC_001, OBS_SOC_005 and OBS_SOC_009 say which set must be examined instead.
 - Not built as proposed: letting all five checks read as risk signals call for OBS_SOC_008 without giving the topic an adverse finding. Only OBS_SOC_006 became a risk signal. OBS_SOC_008 already opens on every check, OBS_SOC_009 included.
@@ -53,7 +65,7 @@ The lender relies on the party treating its workers lawfully and safely and bein
 - To confirm: OBS_SOC_005, OBS_SOC_004 and OBS_SOC_007 kept as tests. The first two look back three years while the statement speaks of today: should a death at work, a settled strike or a lawful collective dismissal contradict it? OBS_SOC_007 also turns on missing rules for guards who have harmed no one.
 - To confirm: OBS_SOC_003 kept as a test, though a missing channel for complaints shows only that a conflict may go unheard.
 
-## Sources
+**Sources.**
 
 - Paper, sections 3, 5 and 6 ("What a test can establish"); worked example B.
 - CHANGES.md, versions 4.0.1, 4.1.1 and 5.0.0.

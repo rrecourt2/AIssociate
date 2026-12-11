@@ -5,17 +5,20 @@ about: CAS_SANCTIONS_001
 
 # Sanctions
 
-## What it is
+<!-- build:begin description -->
+Sanctions bind the business and those who finance it, and a breach can freeze accounts and stop payments. The business, its directors and managers, and everyone who owns or controls it are checked against the sanctions lists. The topic also asks whether the business has recently dealt with embargoed countries or listed persons, under what licence or exemption, and whether it screens its own counterparties.
+<!-- build:end -->
 
-The lender relies on not lending to anyone under sanctions, nor being repaid from business with anyone under sanctions. A listed party, owner, controller or director, or a dealing with a listed person, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.
+- **Condition:** Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.
 - **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Screening.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 3 tests, 2 mitigation checks. With a condition of their own: 2 of 5.
+- **Looked at again when a new source arrives:**
+  - AML and sanctions screening. A new screening is run against the lists as they stand now, and lists change.
+  - Shareholder register. A new holder has not been screened.
+- **Checks:** 3 tests, 2 mitigation checks. Conditional: 2 of 5.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -26,7 +29,9 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 | OBS_SANC_004 | mitigation check | yes/no | OBS_SANC_003 goes against its assumption | Does the party screen its customers, suppliers and banks against sanctions lists before it deals with them, ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Nothing opens the topic. It is due at screening, for a party or person in any of six roles. OBS_SANC_001 asks whether the lender has screened the party and those who direct it, and OBS_SANC_002 whether a list names them or their owners. Owners and controllers are screened as parties of their own, once [CAS_BENEFICIAL_OWNERSHIP_001](CAS_BENEFICIAL_OWNERSHIP_001.md) has put them in the structure. The note of OBS_SANC_002 names that set and asks for all of it before a no. Where an owner or controller is listed, it records the share held, and leaves whether that makes the party itself subject to sanctions to the lender's compliance function or counsel, under the rules of each list. OBS_SANC_003 asks the borrower and the repayment source about dealings over three years, and its note asks whether each goes on today. A yes opens two mitigation checks: OBS_SANC_006, a lawyer or the authority confirms every dealing was allowed, and OBS_SANC_004, the party screens its own counterparties.
 
@@ -36,7 +41,7 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 
 **History.** A natural person, an entity of its own since version 4.1.0, is asked this topic (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, kept every check's type, and wrote into the notes the set for OBS_SANC_002 and the share a listed owner holds, what not knowing and a no mean for OBS_SANC_003, and what follows each mitigation check (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal, not built: word the second half as dealings that the sanctions binding the party or the lender forbid, with OBS_SANC_006 as its test and OBS_SANC_003 as its risk signal. It would stop a licensed dealing with a listed person from contradicting the statement, a change of what the statement relies on that is for the owner to decide.
 - Proposal, not built: record an unconfirmed dealing as unknown in OBS_SANC_006. While OBS_SANC_006 is a mitigation check, both mean it does not hold; its note now asks the reason to say which.
@@ -50,7 +55,7 @@ The lender relies on not lending to anyone under sanctions, nor being repaid fro
 - That a yes to OBS_SANC_003 for a dealing that has ended, or was licensed, is a finding against the statement.
 - That three years is the right look-back for OBS_SANC_003.
 
-## Sources
+**Sources.**
 
 - Paper, sections 3, 5 and 6, and Annex A.1 and A.3.
 - CHANGES.md, versions 4.1.0 and 5.0.0.

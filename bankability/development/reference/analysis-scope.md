@@ -1,7 +1,6 @@
 ---
 title: Analysis scope
 about: reference
-area: understanding
 ---
 
 # Analysis scope

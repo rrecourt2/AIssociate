@@ -1,7 +1,6 @@
 ---
 title: Materiality
 about: reference
-area: framework
 ---
 
 # Materiality

@@ -1,5 +1,9 @@
 id: CAS_DISCOVERY_INVESTOR_ROLE_001
 title: The request
+description: A financing request has an amount, a currency, a tenor and a purpose. The first questions are whether it fits
+  the lender's limits, whether the money pays for a named project or asset, how its use is itemised, and where the loan ranks
+  beside existing financing. It also covers what the owners pay in cash, whether money goes to shareholders or existing lenders,
+  and whether the plan is fully funded.
 assessment_area: deal
 testable_statement: The lender can provide what is asked for, the money goes to a use that can be checked and not to someone who is already
   in the business, and with the other sources it pays for the whole plan.

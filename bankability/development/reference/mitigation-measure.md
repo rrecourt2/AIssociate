@@ -1,7 +1,6 @@
 ---
 title: Mitigation measure
 about: reference
-area: framework
 ---
 
 # Mitigation measure

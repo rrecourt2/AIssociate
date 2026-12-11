@@ -1,5 +1,9 @@
 id: CAS_REPAYMENT_THESIS_001
 title: How the loan is repaid
+description: Every loan needs a source of repayment that can be named, and a second one if that fails. That starts with whose
+  cash flow repays the debt, whether it is earned, contracted or projected, and which few assumptions it rests on. The topic
+  then asks whether the secondary source, from security, guarantors or the owners, would still repay the debt if the primary
+  one failed for its most likely reason.
 assessment_area: deal
 testable_statement: The loan has a primary source of repayment in cash flow that can be named and checked, a secondary source of repayment if that fails, and the
   two would not fail for the same reason.

@@ -1,6 +1,8 @@
 ---
 title: What the pages propose
 about: research
+group: open-questions
+order: 3
 ---
 
 # What the pages propose

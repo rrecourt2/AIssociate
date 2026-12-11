@@ -1,7 +1,6 @@
 ---
 title: Sources of repayment
 about: reference
-area: understanding
 ---
 
 # Sources of repayment

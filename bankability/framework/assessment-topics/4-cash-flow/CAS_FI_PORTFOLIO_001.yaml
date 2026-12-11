@@ -1,5 +1,9 @@
 id: CAS_FI_PORTFOLIO_001
 title: 'Bank: loan quality'
+description: Reported bad loans are only as reliable as the way a bank counts them. The topic asks how non-performing and
+  restructured loans are defined, whether provisions and collateral cover them, whether write-offs follow a policy and whether
+  recent lending is going bad faster than older loans. It then looks at concentration by sector, region, connected borrowers
+  and foreign-currency lending, and at whether capital would survive a loss in the largest.
 assessment_area: cash_flow
 testable_statement: The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of
   borrowers could bring a loss that its capital cannot take.

@@ -1,5 +1,9 @@
 id: CAS_DEBT_001
 title: Existing debt
+description: A new loan has to sit beside everything the company already owes. The topic gathers all borrowing, leases and
+  shareholder loans included, and compares what the company has disclosed with its audited accounts, the security registry
+  and a credit report. It looks for guarantees given for others, and asks whether any payment has been missed, a covenant
+  breached or a loan rescheduled, and whether that has been cured.
 assessment_area: cash_flow
 testable_statement: The party has paid its lenders as agreed, and what it already owes is all known to the lender.
 statement_type: necessary_condition

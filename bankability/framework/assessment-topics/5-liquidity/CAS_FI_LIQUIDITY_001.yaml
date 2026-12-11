@@ -1,5 +1,9 @@
 id: CAS_FI_LIQUIDITY_001
 title: 'Bank: funding and liquidity'
+description: A bank funds loans that run for years with deposits and borrowings that can leave much sooner. The topic asks
+  what liquid assets the institution holds, how much of its funding comes from a few large depositors or from other banks
+  and lenders, and whether it could meet withdrawals and repay what falls due, in each currency, if wholesale funding were
+  not renewed and its largest depositors withdrew.
 assessment_area: liquidity
 testable_statement: The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling
   assets at a loss.

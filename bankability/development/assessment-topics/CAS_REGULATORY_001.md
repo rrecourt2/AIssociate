@@ -5,17 +5,29 @@ about: CAS_REGULATORY_001
 
 # Licences and regulation
 
-## What it is
+<!-- build:begin description -->
+Many businesses trade only under a licence, permit or concession, and for a bank or a concessionaire it is the business itself. The topic asks whether each is held in the right name, whether any expires before maturity or lapses on a change of control or on enforcement, and whether a regulator has acted against the business. Proposed rules that would raise costs or cap prices are weighed too.
+<!-- build:end -->
 
-The lender relies on the party having, in its own name, every licence, permit and concession its main business needs, for as long as the loan runs. A licence that is missing, that lapses before maturity or that an authority can withdraw shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken by a new rule before the loan is repaid.
+- **Condition:** The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken by a new rule before the loan is repaid.
 - **Assessment area:** Environment. **Asked of:** borrower, repayment_source. **Ideally by:** Concept note.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 1 question, 5 tests, 2 risk signals, 1 mitigation check. With a condition of their own: 6 of 9.
+- **Matters more when:**
+  - OBS_SECTOR_003 is yes. A supervised financial institution cannot trade for a day without its licence.
+  - OBS_VALUE_CHAIN_001 is `concessionaire`. The concession is the business, and its terms say when the grantor can end it.
+  - OBS_SECTOR_002 is `infrastructure`. Infrastructure is usually run under a licence or a concession from the state.
+- **Looked at again when a new source arrives:**
+  - Operational license. A new or renewed licence can carry a new expiry date and new conditions.
+  - Regulatory document. A letter, a notice or an order from an authority bears directly on the statement.
+  - Legal opinion. Counsel's review can find a licence that is missing or a condition that is not met.
+- **Leads to:**
+  - [Litigation and disputes](CAS_LITIGATION_001.md), when OBS_REG_003 is yes. A notice from a regulator can turn into proceedings.
+  - [Security package](CAS_SECURITY_PACKAGE_001.md), when OBS_REG_006 is yes. A lender that cannot pass the licence to a buyer needs a direct agreement with the authority, or other security.
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_REG_004 is yes. A measure that raises costs or caps prices belongs in the lender's base case and its downside.
+- **Checks:** 1 question, 5 tests, 2 risk signals, 1 mitigation check. Conditional: 6 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -30,7 +42,9 @@ The lender relies on the party having, in its own name, every licence, permit an
 | OBS_REG_008 | mitigation check | yes/no | OBS_REG_002 or OBS_REG_003 goes against its assumption | Has the authority concerned confirmed in writing that the breach is put right, or that the missing licence is ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_REG_001 asks whether a licence is needed. Its answer does not close the topic: OBS_REG_002, whether every required licence is held and in force, and OBS_REG_004, on pending rules, are asked whatever it says. Where OBS_REG_002 finds a required licence that the party said it did not need, OBS_REG_001 is answered again. A yes to OBS_REG_001 opens three more checks: notices of breach in three years (OBS_REG_003), expiry before maturity (OBS_REG_005) and withdrawal on a change of owner or on enforcement (OBS_REG_006), which leads to [CAS_SECURITY_PACKAGE_001](CAS_SECURITY_PACKAGE_001.md). An expiry asks whether renewal is a right or has always been granted (OBS_REG_007). A pending rule asks whether the party could still carry on its main business under it (OBS_REG_010), and leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md) for its effect on costs and prices. A missing licence or a breach asks OBS_REG_008, the authority's written confirmation that it is put right.
 
@@ -40,7 +54,7 @@ The lender relies on the party having, in its own name, every licence, permit an
 
 **History.** The copy of version 3.0.0 asked OBS_REG_004 only when the industry was not regulated. Since 3.0.1 it is always asked (CHANGES.md, version 3.0.1). In version 4, OBS_REG_002 and OBS_REG_003 took over the questions of two dropped checks (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made OBS_REG_005 and OBS_REG_004 risk signals with OBS_REG_007 and the new OBS_REG_010 as their tests, turned OBS_REG_007 from a mitigation check into a test, and asked OBS_REG_002 to name the list of required licences it was checked against (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal not built: let a no to OBS_REG_002 also open OBS_REG_003, OBS_REG_005 and OBS_REG_006. A no to OBS_REG_002 where the party said it needs no licence shows OBS_REG_001 to be wrong; its note now says to answer OBS_REG_001 again, which opens them.
 - Proposal built in part: OBS_REG_005 and OBS_REG_004 are risk signals. OBS_REG_003 stays a test: a breach found by an authority is a breach of law, and the authority's confirmation that it is put right (OBS_REG_008) answers it. OBS_REG_006 stays a test: no test in this topic can show that the authority would let the licence pass on enforcement.
@@ -52,7 +66,7 @@ The lender relies on the party having, in its own name, every licence, permit an
 - To confirm: OBS_REG_005 and OBS_REG_004 as risk signals, which no longer give the topic an adverse finding on their own. A pending measure that only raises costs or caps prices now gives no adverse finding here, and is left to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md).
 - To confirm: the statement type necessary condition and the basis observed, for a statement that also speaks of the life of the loan.
 
-## Sources
+**Sources.**
 
 - Paper, section 4 (mitigation measures), section 5 (statement types), section 6 ("What a test can establish"), Annex A.1 (rules 3, 5 and 7).
 - CHANGES.md, versions 3.0.1, 4.0.1 and 5.0.0.

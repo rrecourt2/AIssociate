@@ -1,7 +1,6 @@
 ---
 title: Reported only
 about: reference
-area: investigating
 ---
 
 # Reported only

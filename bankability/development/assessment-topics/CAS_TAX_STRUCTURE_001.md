@@ -5,17 +5,32 @@ about: CAS_TAX_STRUCTURE_001
 
 # Tax
 
-## What it is
+<!-- build:begin description -->
+Tax reaches cash flow through a bill that has been neither paid nor provided for, or through a relief that ends before the loan is repaid. The questions are whether returns have been filed and tax paid on time, what assessments or disputes are open and whether the accounts provide for them, and whether any tax holiday or reduced rate will last. Cross-border withholding and transfer pricing are examined too.
+<!-- build:end -->
 
-The lender relies on the party having no tax bill that it has neither paid nor provided for, and on its cash flow not resting on a tax break that may end or be withdrawn before the loan is repaid. A claim by the tax authority that the accounts do not cover, or a tax holiday that ends during the loan, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
+- **Condition:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
 - **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 4 tests, 1 risk signal, 1 question. With a condition of their own: 1 of 6.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `distressed`. A business short of cash often stops paying the tax authority before it stops paying anyone else.
+  - OBS_BORROWER_003 is yes. In a group, prices and loans between companies in different countries draw the tax authorities' attention.
+  - OBS_CASHFLOW_BASIS_001 is `projected`. Projected cash flow may count on a tax holiday or a reduced rate that does not last.
+- **Looked at again when a new source arrives:**
+  - Tax clearance. A clearance certificate is good for a short time only.
+  - Regulatory document. A notice or an assessment from the tax authority changes what is owed.
+  - Audited financial statements. New accounts show new tax provisions and contingent liabilities.
+  - Tax returns. A new return shows the tax charged and whether a tax holiday or reduced rate was still claimed.
+- **Leads to:**
+  - [Liquidity](CAS_LIQUIDITY_001.md), when OBS_TAX_006 is yes. Tax arrears are a sign that cash is short.
+  - [Litigation and disputes](CAS_LITIGATION_001.md), when OBS_TAX_005 is yes. An open tax dispute is a claim against the party like any other.
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_TAX_008 is yes. The projections have to charge tax in full from the day the regime ends.
+  - [Terms](CAS_TERM_SHEET_001.md), when OBS_TAX_003 is yes. Who bears tax withheld on interest paid to the lender is a term of the loan.
+  - [Related parties](CAS_RELATED_PARTY_001.md), when OBS_TAX_003 is yes. Prices and loans between the party and related parties abroad are tested there.
+- **Checks:** 4 tests, 1 risk signal, 1 question. Conditional: 1 of 6.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -27,7 +42,9 @@ The lender relies on the party having no tax bill that it has neither paid nor p
 | OBS_TAX_007 | test | yes/no | OBS_TAX_005 goes against its assumption | Is the full amount that the tax authority claims, with penalties and interest, either paid or provided for in ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Overdue tax (OBS_TAX_006) is due at screening, unfiled returns (OBS_TAX_004) at concept. OBS_TAX_005 asks about an assessment or open dispute above about a tenth of profit. A yes there does not go against the statement: it opens OBS_TAX_007, which asks whether everything the tax authority claims is paid or provided for in full. OBS_TAX_008 asks about a tax break that ends before repayment or whose conditions are not met now, and points to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). OBS_TAX_003 finds tax across a border and points to [CAS_TERM_SHEET_001](CAS_TERM_SHEET_001.md) and [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md). A new tax return [reopens](../reference/reassessment.md) the topic, since it shows whether a tax break was still claimed.
 
@@ -37,7 +54,7 @@ The lender relies on the party having no tax bill that it has neither paid nor p
 
 **History.** OBS_TAX_004 replaced an earlier check, tax disputes moved here as OBS_TAX_005 and were reworded because the test gave an adverse finding on almost every sound deal, and a question whose answer nothing used was dropped (CHANGES.md, version 4.0.1). OBS_TAX_008 then asked about an amount that matters, and a yes on a small amount became a no (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, made OBS_TAX_005 a risk signal and OBS_TAX_007 the test it opens, and added a trigger on new tax returns (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: asking OBS_TAX_007 after OBS_TAX_006 too. OBS_TAX_006 stays a test, and OBS_TAX_007 reads the latest audited accounts, which may not show current arrears.
 - Not built: marking OBS_TAX_004 and OBS_TAX_006 as risk signals. Each is a breach of tax law, and for OBS_TAX_004 no test can show unassessed tax provided for.
@@ -47,7 +64,7 @@ The lender relies on the party having no tax bill that it has neither paid nor p
 - To confirm: OBS_TAX_004 and OBS_TAX_006 kept as tests, although the statement as worded speaks of provision, not of filing or paying on time.
 - To confirm: whether OBS_TAX_005 adds together assessments that are each below a tenth of profit.
 
-## Sources
+**Sources.**
 
 - Paper, section 6.
 - CHANGES.md, versions 4.0.1, 4.1.0 and 5.0.0.

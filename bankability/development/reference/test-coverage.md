@@ -1,7 +1,6 @@
 ---
 title: Test coverage
 about: reference
-area: investigating
 ---
 
 # Test coverage

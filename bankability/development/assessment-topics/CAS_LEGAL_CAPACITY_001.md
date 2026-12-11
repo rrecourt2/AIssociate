@@ -5,17 +5,29 @@ about: CAS_LEGAL_CAPACITY_001
 
 # Legal standing
 
-## What it is
+<!-- build:begin description -->
+Before anything else, a borrower or guarantor has to exist in law and be able to commit itself. That means being incorporated and registered, in good standing at the registry with no notice of striking off, and free of insolvency proceedings or a petition to wind it up. Its constitution must also allow it to borrow, guarantee or give security as the deal requires.
+<!-- build:end -->
 
-The lender relies on each borrower and guarantor being a legal person that exists, is kept in order at its registry, is not in insolvency and has the power to take on what it signs. A missing registration, a lapse at the registry, proceedings or a pending petition, or articles that do not allow the act would show this wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what it signs in this deal.
+- **Condition:** The party exists in law, is in good standing, is not in insolvency proceedings, and has the power to take on what it signs in this deal.
 - **Assessment area:** The facility. **Asked of:** borrower, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 4 tests. With a condition of their own: 1 of 4.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `distressed`. A business in distress is the one most likely to face a creditor's petition or to have let its filings lapse.
+  - OBS_BORROWER_001 is `spv`. A company set up for the deal has no record to show that it exists and is kept in order.
+- **Looked at again when a new source arrives:**
+  - Registry extract. A new extract shows the party's standing at a new date.
+  - Memorandum and articles. Amended articles can widen or narrow what the party may do.
+  - Legal opinion. Counsel's opinion can confirm the party's existence and powers, or qualify them.
+  - Conditions precedent checklist. The documents delivered at signing, usually with a fresh extract, and the certificates delivered before a drawing show the party's standing at the date the lender relies on it.
+- **Leads to:**
+  - [Litigation and disputes](CAS_LITIGATION_001.md), when OBS_LEGAL_006 is yes. A petition is a claim in court, and it is seldom the only one.
+  - [Existing debt](CAS_DEBT_001.md), when OBS_LEGAL_006 is yes. Proceedings follow from debts that were not paid.
+  - [Conditions and follow-up](CAS_CONDITIONS_001.md), when OBS_LEGAL_002 is no. A lapse that is not cured by approval has to become a condition precedent.
+- **Checks:** 4 tests. Conditional: 1 of 4.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -25,7 +37,9 @@ The lender relies on each borrower and guarantor being a legal person that exist
 | OBS_LEGAL_003 | test | yes/no |  | Do the party's constitutional documents give it the power to do its part in this deal (to borrow, to ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of each borrower and guarantor: four tests, no question and no mitigation check. OBS_LEGAL_001 and OBS_LEGAL_006 are due at screening, and the note of OBS_LEGAL_006 says it does not wait for OBS_LEGAL_001. OBS_LEGAL_002 waits for a yes to OBS_LEGAL_001. Each test says in `if_unknown` what not knowing means for the topic. A yes to OBS_LEGAL_006 leads to [CAS_LITIGATION_001](CAS_LITIGATION_001.md) and [CAS_DEBT_001](CAS_DEBT_001.md), and a no to OBS_LEGAL_002 to [CAS_CONDITIONS_001](CAS_CONDITIONS_001.md). The topic is marked for review on a new registry extract, amended articles, counsel's opinion, and the documents delivered at signing and before a drawing.
 
@@ -35,7 +49,7 @@ The lender relies on each borrower and guarantor being a legal person that exist
 
 **History.** A person, once asked whether it is incorporated, is now a kind of entity of its own and is not asked this topic (CHANGES.md, version 4.1.0). Two earlier checks on legal standing were dropped: one because nothing used its answer, one because it repeated a neighbour (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, gave three tests `if_unknown`, said in the notes why a pending petition counts against the statement and who makes the classifications, removed from OBS_LEGAL_001 a sentence on natural persons, who are not asked this topic, and added a review rule on the documents delivered at signing and before a drawing (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - A guarantor who is a person is not tested here, and no topic asked of a person asks directly whether it is bankrupt. [CAS_LITIGATION_001](CAS_LITIGATION_001.md) searches the insolvency registers, but only for cases the party had not mentioned.
 - A public body does not fit every check on legal standing (CHANGES.md, version 4.0.1, known gaps).
@@ -44,7 +58,7 @@ The lender relies on each borrower and guarantor being a legal person that exist
 - To confirm: that a pending petition should count against the statement, as the note of OBS_LEGAL_006 now says, including a creditor's petition that the party disputes.
 - To confirm: that the conditions precedent checklist is the right document to reopen the topic at signing and before a drawing.
 
-## Sources
+**Sources.**
 
 - Paper, section 5, section 6 ("What a test can establish"), Annex A.1, Annex A.3.
 - CHANGES.md, versions 4.0.1 and 4.1.0.

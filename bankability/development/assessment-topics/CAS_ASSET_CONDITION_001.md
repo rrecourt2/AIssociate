@@ -5,17 +5,24 @@ about: CAS_ASSET_CONDITION_001
 
 # Operating assets
 
-## What it is
+<!-- build:begin description -->
+Machines, buildings and networks wear out, and the cost of keeping them running rarely comes at a convenient time. The topic asks who owns each asset that earns the cash flow or secures the loan, what an independent inspection found, whether maintenance has been put off, and whether the asset will outlast the loan. Repair or replacement due before then should be in the projections, realistically costed and funded.
+<!-- build:end -->
 
-The lender relies on each asset that carries repayment or secures the loan working until the last repayment, with its upkeep and replacement already in the projections. Repair, overhaul or replacement that falls due before maturity and that the projections leave out shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The asset can do its work until the loan is repaid without spending that the projections do not show.
+- **Assumption:** The asset can do its work until the loan is repaid without spending that the projections do not show.
 - **Assessment area:** Business. **Asked of:** asset. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
-- **Checks:** 3 questions, 3 risk signals, 3 tests. With a condition of their own: 7 of 9.
+- **Matters more when:**
+  - OBS_COLLATERAL_001 is `single_asset`. One asset secures the loan, so its condition decides both the cash flow and the value of the security.
+  - OBS_SECTOR_002 is `real_estate`. In real estate the building is the business, and its condition sets the rent and the value.
+  - OBS_SECTOR_002 is `infrastructure`. An infrastructure asset has to stay available to earn its payments and to keep its concession.
+- **Looked at again when a new source arrives:**
+  - Technical feasibility. An engineer's report can change the view of the condition, the remaining life and the spending needed.
+  - Valuation report. A valuer who has inspected the asset reports on its condition and its remaining life.
+- **Checks:** 3 questions, 3 risk signals, 3 tests. Conditional: 7 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -30,7 +37,9 @@ The lender relies on each asset that carries repayment or secures the loan worki
 | OBS_ASSET_008 | question | number | OBS_ASSET_MIT_001 is answered | By how much does the amount that the projections carry for the repair, overhaul or replacement of the asset ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_ASSET_005 records the owner and calls for an `owns` relationship. The other checks wait for OBS_ASSET_007, on whether repayment or security rests on the asset, and a no leaves them unasked. OBS_ASSET_002 asks for an independent inspection and OBS_ASSET_003 for a maintenance budget in the projections. Poor condition (OBS_ASSET_001), a backlog (OBS_ASSET_004) or a life shorter than the loan (OBS_ASSET_006) each open OBS_ASSET_MIT_001, which asks whether the projections carry and fund the spending that the engineer or the valuer says the asset needs before the final repayment. Where the life ends with a lease or a concession, that spending is the cost of renewing it, and a yes needs a right to renew that the party can use on its own. OBS_ASSET_008 records by how much the projections carry more or less than that estimate.
 
@@ -40,7 +49,7 @@ The lender relies on each asset that carries repayment or secures the loan worki
 
 **History.** OBS_ASSET_007 is new in version 4.2.0, after every plant was examined as if repayment hung on it. Since 4.2.2 the earnings are the asset's own before financing costs (CHANGES.md, versions 4.2.0 and 4.2.2). The rebuild gave the topic a statement type and a basis, made OBS_ASSET_001, OBS_ASSET_004 and OBS_ASSET_006 risk signals with OBS_ASSET_MIT_001 as their test instead of a mitigation check, added the margin in OBS_ASSET_008 and said what not knowing means for four checks (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: opening OBS_ASSET_MIT_001 when OBS_ASSET_003 goes against the statement. OBS_ASSET_003 is itself a test, on routine maintenance, while OBS_ASSET_MIT_001 asks about repair, overhaul and replacement.
 - OBS_ASSET_MIT_001 also asks for funding, which the statement does not name. Its note reads funding as the source the projections show, so spending carried in the cash flow counts as funded. Its ID still reads as a mitigation check.
@@ -53,7 +62,7 @@ The lender relies on each asset that carries repayment or secures the loan worki
 - To confirm: that OBS_ASSET_MIT_001 settles a life cut short by a lease or a concession only where the party can renew on its own and the projections carry the cost. The end of the term itself is asked in CAS_CONTRACT_REVIEW_001 and CAS_REGULATORY_001.
 - To confirm: whether about a tenth of output or earnings is the right point at which an asset matters, and three years as the guide for an inspection in OBS_ASSET_002.
 
-## Sources
+**Sources.**
 
 - Paper, sections 5 and 6, and Annex A.1.
 - CHANGES.md, versions 4.2.0, 4.2.2 and 5.0.0.

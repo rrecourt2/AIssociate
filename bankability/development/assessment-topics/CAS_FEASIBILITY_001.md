@@ -5,17 +5,28 @@ about: CAS_FEASIBILITY_001
 
 # Feasibility
 
-## What it is
+<!-- build:begin description -->
+Until a project is built, its studies are all there is to go on. The topic asks what the project is, whether a feasibility study covers its design, site, cost and schedule, and whether its technology and operator have worked at this scale before. It also looks at access to the site, how much of the cost is contracted, open technical risks and an independent expert's review.
+<!-- build:end -->
 
-The lender relies on the project it pays for being built for its estimated cost and run as planned, with a technology that has already worked at that scale. A core technology that has not yet run commercially at this scale shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.
+- **Assumption:** The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.
 - **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
-- **Checks:** 1 question, 7 tests, 1 mitigation check. With a condition of their own: 3 of 9.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `greenfield`. Nothing has been built yet, so the studies are all there is to rely on.
+  - OBS_CASHFLOW_BASIS_001 is `projected`. Repayment rests on cash flows that exist only if the project works as planned.
+- **Looked at again when a new source arrives:**
+  - Technical feasibility. A new study or engineer's report can change the design, the cost or the risks that are known.
+  - EPC contract. A signed construction contract replaces estimates with prices.
+- **Leads to:**
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_FEAS_009 is no. A party that learns a new product as it goes needs a slower start of the new line in the lender's case.
+  - [Land and supply chain](CAS_LAND_SUPPLY_CHAIN_001.md), when OBS_FEAS_005 is no. A right of way that is not yet secured may still have to be acquired from people who live on the land or use it.
+  - [Construction](CAS_ENERGY_CONSTRUCTION_001.md), when OBS_FEAS_006 is no. A cost that is not fixed has to be met from committed funding or from support for overruns.
+  - [Builder and operator](CAS_BUILDER_OPERATOR_001.md), when OBS_FEAS_007 is yes. The warranty is worth what the supplier behind it can pay.
+- **Checks:** 1 question, 7 tests, 1 mitigation check. Conditional: 3 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -30,7 +41,9 @@ The lender relies on the project it pays for being built for its estimated cost 
 | OBS_FEAS_007 | mitigation check | yes/no | OBS_FEAS_002 goes against its assumption | Does the supplier of the technology warrant the plant's output and availability for at least two years after ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_FEAS_008 describes the project and tests nothing. OBS_FEAS_001 asks for a written study and OBS_FEAS_003 for an independent expert who confirms it. A yes to either opens OBS_FEAS_004, on a technical risk left open. OBS_FEAS_002 asks whether the technology is proven at this scale; a no opens a mitigation check, the supplier's performance warranty (OBS_FEAS_007). OBS_FEAS_005 asks for every right of way to the site and connection to water and transport, signed beyond the final maturity, and OBS_FEAS_006 whether most of the cost is fixed, with a contingency for the rest. A no to OBS_FEAS_006 leads to [CAS_ENERGY_CONSTRUCTION_001](CAS_ENERGY_CONSTRUCTION_001.md), and a no to OBS_FEAS_005 to [CAS_LAND_SUPPLY_CHAIN_001](CAS_LAND_SUPPLY_CHAIN_001.md). An adverse answer to any of the tests gives the topic an adverse finding.
 
@@ -42,7 +55,7 @@ The lender relies on the project it pays for being built for its estimated cost 
 
 **History.** OBS_FEAS_003 is asked of every project since version 3.0.1, and before only when technical risks were found. OBS_FEAS_002 took over the question of a dropped power check (CHANGES.md, checks that were dropped). Since 4.1.0 the topic is asked of the financed project, and OBS_FEAS_008 is new. The rebuild gave the topic a statement type and a basis, said what not knowing means for four tests, defined the set behind OBS_FEAS_005, recorded the share fixed in OBS_FEAS_006 and said what follows from the warranty in OBS_FEAS_007 (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - A cost that is not fixed, or a right not signed, opens no mitigation check here. Not built: support for an overrun is examined in CAS_ENERGY_CONSTRUCTION_001, and the remedy for a missing right is to answer OBS_FEAS_005 again once it is signed.
 - Proposal not built: count OBS_FEAS_001 and OBS_FEAS_003 as evidence behind the other tests, not as tests that give the topic an adverse finding. A risk signal needs a test of its own to open, and here the study and the review are that evidence.
@@ -52,7 +65,7 @@ The lender relies on the project it pays for being built for its estimated cost 
 - To confirm: that OBS_FEAS_001, OBS_FEAS_005, OBS_FEAS_006, OBS_FEAS_003 and OBS_FEAS_004 stay tests, though an earlier reading took them for risk signals.
 - To confirm: two years of operation at several plants as the guide for proven technology (OBS_FEAS_002), and "the larger part" of the cost as the guide in OBS_FEAS_006.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types), section 6 ("What a test can establish").
 - CHANGES.md, versions 3.0.1, 4.0.1, 4.1.0 and 5.0.0.

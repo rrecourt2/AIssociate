@@ -1,7 +1,6 @@
 ---
 title: Risk driver
 about: reference
-area: understanding
 ---
 
 # Risk driver

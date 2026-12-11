@@ -5,18 +5,27 @@ about: CAS_DEBT_001
 
 # Existing debt
 
-## What it is
+<!-- build:begin description -->
+A new loan has to sit beside everything the company already owes. The topic gathers all borrowing, leases and shareholder loans included, and compares what the company has disclosed with its audited accounts, the security registry and a credit report. It looks for guarantees given for others, and asks whether any payment has been missed, a covenant breached or a loan rescheduled, and whether that has been cured.
+<!-- build:end -->
 
-The lender relies on the party having paid its lenders as agreed, and on knowing everything the party already owes. A missed payment, a breach, a waiver or a rescheduling in recent years, or borrowing that the party did not mention, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party has paid its lenders as agreed, and what it already owes is all known to the lender.
+- **Condition:** The party has paid its lenders as agreed, and what it already owes is all known to the lender.
 - **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 2 questions, 3 tests, 1 mitigation check. With a condition of their own: 3 of 6.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `distressed`. A business in distress has usually already missed a payment or asked for a waiver.
+  - OBS_INVESTOR_ROLE_002 is yes. Other financing is in place, so the new loan has to fit beside it.
+- **Looked at again when a new source arrives:**
+  - Debt schedule. A new debt schedule shows the debt at a new date.
+  - Audited financial statements. New accounts can show borrowings, charges or a breach that were not there before.
+- **Leads to:**
+  - [Covenants](CAS_COVENANT_DESIGN_001.md), when OBS_DEBT_001 is yes. The new covenants have to fit beside the existing ones.
+  - [Other lenders](CAS_OTHER_LENDERS_001.md), when OBS_DEBT_001 is yes. A lender with covenants can call its loan before this lender can act.
+- **Checks:** 2 questions, 3 tests, 1 mitigation check. Conditional: 3 of 6.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -28,7 +37,9 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 | OBS_DEBT_MIT_001 | mitigation check | yes/no | OBS_DEBT_008 goes against its assumption | Have the lenders concerned confirmed in writing that the missed payment or breach is cured or waived? |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies once OBS_SECTOR_001 says the credit is corporate or a project. OBS_DEBT_001, due at screening, asks whether the party owes anything. A yes calls for a `lends_to` relationship to each lender and opens the total (OBS_DEBT_002) and the record of payment (OBS_DEBT_008). A breach asks for the lenders' written cure or waiver (OBS_DEBT_MIT_001), which keeps the earlier answer beside it. Two tests are asked in any case: borrowing the party did not mention (OBS_DEBT_007), which does not wait for OBS_DEBT_001 so that the topic cannot close on one answer, and, except of a guarantor, guarantees for others (OBS_DEBT_009). Each test says in `if_unknown` what not knowing means.
 
@@ -38,7 +49,7 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 
 **History.** OBS_DEBT_009 now asks about an amount that matters and leaves out guarantees within the group that repayment relies on, after such a guarantee overstated an adverse finding in a trial (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, gave each test an `if_unknown`, and wrote into the notes of OBS_DEBT_007 and OBS_DEBT_008 the set, the reconciliation and the searches that a no needs, and wrote into the note of OBS_DEBT_MIT_001 that a cure is a remedy that keeps the earlier answer (CHANGES.md, version 5.0.0). OBS_DEBT_010, short-term debt that finances fixed assets, losses or loans to others, moved with its ID to [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md): it says nothing of the payment record or of whether all debt is known, and bears on paying what falls due without new borrowing (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a separate test that sets the recorded `lends_to` relationships against OBS_DEBT_002 and the accounts. OBS_DEBT_007 already asks whether the accounts show debt not mentioned; its note now asks for the reconciliation.
 - Not built: OBS_DEBT_009 as a risk signal. The test that would settle it answers another topic (Cash flow against debt service), not this one, so here it stays a test. Moving it is left to the owner, since it is not asked of a guarantor and its new home would need a test of debt service with the guarantees called.
@@ -48,7 +59,7 @@ The lender relies on the party having paid its lenders as agreed, and on knowing
 - To confirm: that OBS_DEBT_009 should give this topic an adverse finding, or move to the statement it tests.
 - To confirm: the searches that the note of OBS_DEBT_007 asks for a no (accounts, security registry, credit bureau where one exists).
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (reconcile to reported debt), Annex A.3 (searches).
 - FRAMEWORK.md, section 8 (an admission stands on the speaker's word).

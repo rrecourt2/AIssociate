@@ -1,5 +1,9 @@
 id: CAS_PORTFOLIO_SUPPORT_001
 title: Support between projects
+description: A sponsor with several projects may commit the cash of one to cover a shortfall in another. Its value depends
+  on whether a signed agreement obliges the supporting project to pay whenever the other falls short, without a further board
+  decision and ahead of payments to the owners, whether its own lenders could block it, how long the obligation lasts, and
+  whether one event could weaken both at once.
 assessment_area: relationships
 testable_statement: When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the
   owners.

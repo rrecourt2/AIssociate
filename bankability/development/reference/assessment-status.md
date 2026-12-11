@@ -1,7 +1,6 @@
 ---
 title: Assessment status
 about: reference
-area: investigating
 ---
 
 # Assessment status

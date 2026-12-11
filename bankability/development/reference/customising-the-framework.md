@@ -1,7 +1,6 @@
 ---
 title: Customising the framework
 about: reference
-area: framework
 ---
 
 # Customising the framework

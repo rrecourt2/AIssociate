@@ -707,7 +707,7 @@ def problems(deal, memory, checks):
                       if all(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", sentence, re.I) for word in words.split())]
         stale = {}
         for block in blocks(body):
-            marks, held = list(MARKED.finditer(block)), " ".join(  # the framework's own figures, such as a reference point
+            marks, held = list(MARKED.finditer(block)), " ".join(  # the framework's own figures, such as a threshold
                 f"{checks[cid]['question']} {checks[cid].get('flag_when', '')}" for cid in set(re.findall(r"\b[A-Z]+_\w+", block)) & set(checks))
             for cite in ID.finditer(block):
                 entry = memory.get(table_of(memory, cite.group()), {}).get(cite.group(), {})

@@ -1,6 +1,8 @@
 ---
 title: Reference standards
 about: research
+group: paper
+order: 3
 ---
 
 # Reference standards

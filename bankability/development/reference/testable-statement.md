@@ -1,7 +1,6 @@
 ---
 title: Testable statement
 about: reference
-area: investigating
 ---
 
 # Testable statement

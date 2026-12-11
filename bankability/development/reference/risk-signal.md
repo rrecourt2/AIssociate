@@ -1,7 +1,6 @@
 ---
 title: Risk signal
 about: reference
-area: investigating
 ---
 
 # Risk signal

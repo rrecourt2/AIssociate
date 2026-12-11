@@ -5,17 +5,27 @@ about: CAS_PROJECTIONS_001
 
 # Projections and downside
 
-## What it is
+<!-- build:begin description -->
+Where repayment depends on future results, the forecast deserves the same scrutiny as the accounts. The topic asks whether its assumptions are written down and independently reviewed, how its growth and margins compare with the record, and how well the business met last year's budget. It then tests whether debt service is still paid when revenue, margins and timing are as bad as the business has already seen.
+<!-- build:end -->
 
-The lender relies on a forecast whose assumptions can be traced to the party's own past, and on debt service still being paid when revenue, margin and timing turn out as bad as the party has already seen. A downside case of that depth in which a payment is missed would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.
+- **Assumption:** The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.
 - **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
-- **Checks:** 3 questions, 5 tests. With a condition of their own: 4 of 8.
+- **Matters more when:**
+  - OBS_CASHFLOW_BASIS_001 is `projected`. The primary source of repayment is a forecast, so the forecast is what the lender is lending against.
+  - OBS_LIFECYCLE_001 is `greenfield`. A new business has no record to hold the forecast against.
+  - OBS_CAPEX_PLAN_001 is yes. Repayment counts on capacity that is not yet built.
+- **Looked at again when a new source arrives:**
+  - Financial model. A new version of the model can change the assumptions and the downside.
+  - Audited financial statements. A new year of actual figures shows whether the forecast was met.
+  - Management accounts. Interim figures show whether the current year is on budget.
+- **Leads to:**
+  - [Terms](CAS_TERM_SHEET_001.md), when OBS_PROJ_006 is no. The amount and the profile of the loan can still be changed.
+- **Checks:** 3 questions, 5 tests. Conditional: 4 of 8.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +39,9 @@ The lender relies on a forecast whose assumptions can be traced to the party's o
 | OBS_PROJ_007 | question | number |  | By what share can revenue fall below the base case, with costs behaving as they did in the party's past, ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_PROJ_001 opens the topic. A yes opens OBS_PROJ_002 and three tests: written assumptions (OBS_PROJ_003), an independent review (OBS_PROJ_004), and growth and margin against the last five years (OBS_PROJ_005). A no does not close the topic: last year's budget (OBS_PROJ_008), the downside case (OBS_PROJ_006) and the room for a fall in revenue (OBS_PROJ_007) are asked either way. OBS_PROJ_006 runs to the final repayment of this loan, records the case and the model's version, and stays open until a downside case is run. A case that stops earlier settles it only if it misses a payment. OBS_PROJ_007 is taken from the same model and base case. A no to OBS_PROJ_006 points to [CAS_TERM_SHEET_001](CAS_TERM_SHEET_001.md). No mitigation check follows.
 
@@ -39,7 +51,7 @@ The lender relies on a forecast whose assumptions can be traced to the party's o
 
 **History.** The statement was rewritten to say what a lender relies on, and a check of version 3 was dropped because OBS_PROJ_006 asks it (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, tied OBS_PROJ_007 to the model of OBS_PROJ_006, and had OBS_PROJ_006 run to the final repayment and record its case (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - The statement joins two statements: an observed one about the forecast and a modelled one about the downside. Whether to split it is for the whole framework to decide.
 - Not built as a separate test: that the projections reach the final repayment. OBS_PROJ_006 asks for all debt service, and its note now says the case runs to the final repayment and stays open where it stops earlier.
@@ -48,7 +60,7 @@ The lender relies on a forecast whose assumptions can be traced to the party's o
 - To confirm: that OBS_PROJ_004, OBS_PROJ_005 and OBS_PROJ_008 should count against the statement as tests, rather than as risk signals.
 - To confirm: that a downside case stopping before the final repayment should leave OBS_PROJ_006 open rather than answer it for the years covered.
 
-## Sources
+**Sources.**
 
 - Paper, sections 5 and 6, and Annex A.1.
 - CHANGES.md, versions 4.0.1 and 5.0.0.

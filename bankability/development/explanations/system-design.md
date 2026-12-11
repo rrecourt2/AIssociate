@@ -1,7 +1,7 @@
 ---
 title: How the system is built
 about: explanation
-area: system
+group: system
 order: 1
 ---
 
@@ -13,7 +13,7 @@ Bankability is data and a small program: a due diligence framework written as pl
 
 The framework lives in `bankability/`. Its name and version are in `bankability/framework.yaml`. Under `bankability/framework/` are the assessment areas, the stages, and one YAML file for each assessment topic, in a folder for each area. Each file holds the topic's testable statement, its statement type and basis, who it is asked of, when it applies, and its checks with their questions, conditions, evidence tiers and notes. `bankability/ontology/` holds the kinds of entity, the types of relationship and the kinds of source. `bankability/indexes/` holds the data room and the memo index.
 
-`bankability/build.py` checks the framework and writes `aissociate/framework.json`, the one file the tool reads. The build needs PyYAML; the tool does not. It refuses a framework in which, among other faults, an identifier is used twice, a reference points at nothing, a test has no answer that could go against it, a reference point has no reason, or a risk signal does not name a test of its own topic that opens on it. It also keeps this wiki in step: it writes the part of each assessment topic's page that shows what the framework holds, writes the contents page, and reports a page that names a topic or a check the framework does not hold.
+`bankability/build.py` checks the framework and writes `aissociate/framework.json`, the one file the tool reads. The build needs PyYAML; the tool does not. It refuses a framework in which, among other faults, an identifier is used twice, a reference points at nothing, a test has no answer that could go against it, a threshold has no reason, or a risk signal does not name a test of its own topic that opens on it. It also keeps this wiki in step: it writes on each assessment topic's page the topic's description and what the framework holds on it, writes a page for each assessment area, the overview of the framework and [the contents page](../contents.md), and reports a page that names a topic or a check the framework does not hold, a link that leads nowhere, and a page that the contents page does not list.
 
 What the fields mean, how to write a topic and its checks, and how to change the framework are in `bankability/README.md`. The reasoning behind its organisation is in `bankability/FRAMEWORK.md`.
 

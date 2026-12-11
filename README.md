@@ -86,7 +86,7 @@ Cedar earns shillings and asks for a loan in euros. That is a risk signal. The t
 
 **It has the potential to add up across deals.** Every deal is held against the same testable statements, so the answers could be read across a portfolio. Take currency risk again: on which deals is there an adverse finding, on which does a hedge cover it, and on which was the statement never tested? The same reading would show concentrations that no single deal reveals, such as how many deals rest on one buyer, one commodity price or one country's rules on moving money abroad. When a statement fails on one deal, say because a currency falls, it would show which other deals rest on the same statement in the same country. Over time the records could also support a Bayesian approach to risk: start from how often a statement has failed across past deals, and let each deal's own evidence move that estimate up or down. The tool does not do any of this yet. It works on one deal at a time. But every deal keeps its record in the same form, which is what makes it possible.
 
-Version 6.0.0 has 72 assessment topics and 643 checks in nine assessment areas: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the relationships between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the framework is in the [`bankability/`](bankability/README.md) folder.
+Version 6.1.0 has 72 assessment topics and 643 checks in nine assessment areas: the opportunity; country, sector and market; the business; people and governance; cash flow and debt; liquidity and financial risks; environmental, social and impact matters; the relationships between parties; and the loan itself. More than half of the checks carry a wording for putting the question to the company, from which a questionnaire can be drafted. In this repository the framework is in the [`bankability/`](bankability/README.md) folder.
 
 ## One record, many documents
 
@@ -102,7 +102,7 @@ The tool is not an AI and does not read the documents. It gives no rating and ta
 
 ## Where it stands
 
-This is version 0.14.0. It gave the framework, the record and the tool's commands the names used on this page, and a deal folder made by an earlier version is brought up to date with the `upgrade` command. The tool has been tried on four real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The framework still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
+This is version 0.14.1. Version 0.14.0 gave the framework, the record and the tool's commands the names used on this page, and a deal folder made by an earlier version is brought up to date with the `upgrade` command. The tool has been tried on four real companies, in several rounds, from public documents only, by AI assistants that had nothing but the guide and the tool. It has not yet been used on a live deal with an analyst. It has not yet run inside Microsoft Copilot Cowork: how Cowork runs the tool and saves its files has to be tested in the institution's own tenant, its space in Microsoft's cloud. The framework still needs a review by someone who does credit work. What each round showed is in [bankability/CHANGES.md](bankability/CHANGES.md). Its licence is under discussion, and the MIT licence is proposed. It comes without warranty.
 
 ## For those who approve software
 
@@ -148,7 +148,7 @@ The repository has two parts. Bankability says what to investigate, how what is 
 
 | Part | Folder | What it holds |
 |---|---|---|
-| Bankability | [`bankability/`](bankability/README.md) | The due diligence framework, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the framework is built, and [a wiki of its development](bankability/development/index.md): [the methodology paper](bankability/development/methodology.md), pages that explain the approach, and a page for every assessment topic and concept |
+| Bankability | [`bankability/`](bankability/README.md) | The due diligence framework, the ontology and the indexes, with [FRAMEWORK.md](bankability/FRAMEWORK.md) on how the framework is built, and [a wiki of its development](bankability/development/index.md): [the methodology paper](bankability/development/methodology.md), pages that explain the approach, and a page for every assessment area, assessment topic and concept |
 | AIssociate | [`skill/aissociate/`](skill/aissociate/SKILL.md) | The guide for the AI assistant |
 | | `aissociate/` | The tool |
 | | `examples/` | The invented deal and institution |

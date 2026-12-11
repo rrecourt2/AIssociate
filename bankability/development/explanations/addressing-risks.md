@@ -1,7 +1,7 @@
 ---
 title: Addressing risks
 about: explanation
-area: framework
+group: how-the-framework-works
 order: 2
 ---
 

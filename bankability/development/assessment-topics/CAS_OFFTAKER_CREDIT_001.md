@@ -5,17 +5,25 @@ about: CAS_OFFTAKER_CREDIT_001
 
 # Key customer
 
-## What it is
+<!-- build:begin description -->
+A large customer can anchor a business for as long as it keeps buying and paying. The topic weighs how much revenue depends on it, its credit standing and payment record, and any pressure it has put on prices or terms. It asks how quickly the volume could be sold elsewhere and what stands behind the customer's payments. The contract itself is read under Material contract.
+<!-- build:end -->
 
-The lender relies on a large customer buying and paying until the loan is repaid, or on the seller finding other buyers if it stops. A weak or late-paying customer whose volume could not be placed elsewhere soon shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
+- **Assumption:** The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
 - **Assessment area:** Relationships. **Asked of:** sells_to. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
-- **Checks:** 3 questions, 3 risk signals, 2 tests, 1 mitigation check. With a condition of their own: 7 of 9.
+- **Matters more when:**
+  - OBS_CASHFLOW_BASIS_001 is `contracted`. The primary source of repayment rests on what this customer has signed.
+  - OBS_SECTOR_001 is `project`. A project usually sells to one customer or to a few.
+- **Looked at again when a new source arrives:**
+  - Offtake agreement. A new draft or an amendment can change the price, the volume, the term or the right to end the contract.
+  - Credit rating report. A change in the customer's rating changes what its promise to pay is worth.
+- **Leads to:**
+  - [Material contract](CAS_CONTRACT_REVIEW_001.md), when OBS_OFFTAKER_006 is yes. The contract is reviewed as an entity of its own.
+- **Checks:** 3 questions, 3 risk signals, 2 tests, 1 mitigation check. Conditional: 7 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -30,7 +38,9 @@ The lender relies on a large customer buying and paying until the loan is repaid
 | OBS_OFFTAKER_MIT_001 | mitigation check | yes/no | OBS_OFFTAKER_009 or OBS_OFFTAKER_004 goes against its assumption | Are the customer's payments backed by something other than its own promise: a letter of credit or a bank ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of each `sells_to` relationship, and matters more for contracted cash flow or a project. OBS_OFFTAKER_001 opens it: about a tenth of revenue, or a contract the projections rest on. OBS_OFFTAKER_002 records the share and does not wait. A yes to OBS_OFFTAKER_001 opens OBS_OFFTAKER_006, OBS_OFFTAKER_009, OBS_OFFTAKER_004 and OBS_OFFTAKER_010. A yes to OBS_OFFTAKER_006, a contract of more than a year, calls for a contract, leads to [the contract review](CAS_CONTRACT_REVIEW_001.md) and opens OBS_OFFTAKER_005 on what the customer pays if it walks away. OBS_OFFTAKER_007, whether the volume could be sold to others, opens when no such contract holds the customer, or when OBS_OFFTAKER_009, OBS_OFFTAKER_004, OBS_OFFTAKER_010 or OBS_OFFTAKER_005 goes the wrong way. OBS_OFFTAKER_MIT_001 follows a weak standing (OBS_OFFTAKER_009) or late payment (OBS_OFFTAKER_004) only.
 
@@ -40,7 +50,7 @@ The lender relies on a large customer buying and paying until the loan is repaid
 
 **History.** OBS_OFFTAKER_009 replaced a check that passed a single-B customer, and OBS_OFFTAKER_010 is new (CHANGES.md, version 4.0.1). OBS_OFFTAKER_004 has waited for OBS_OFFTAKER_001 since version 4.2.0 (CHANGES.md). The statement became a resilience assumption, observed; OBS_OFFTAKER_009, OBS_OFFTAKER_010 and OBS_OFFTAKER_005 became risk signals that open OBS_OFFTAKER_007, which is no longer asked of every key customer (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a risk signal on whether the customer and the seller depend on the same risk driver. Whether the customer could still pay under the seller's shock needs the customer's own cash flow under it, which a lender seldom has, and whether such an exposure is a risk signal or a joint test is an open question for the paper. OBS_OFFTAKER_007 now asks whether other buyers would take the volume under a shock to the whole market.
 - Not built: OBS_OFFTAKER_004 as a risk signal. Its type is fixed by the example deal and the tests; the owner decides.
@@ -49,7 +59,7 @@ The lender relies on a large customer buying and paying until the loan is repaid
 - To confirm: that OBS_OFFTAKER_007 need not be asked of a strong, punctual customer held by a contract that makes it pay to leave, even where the contract ends before the loan is repaid or the payment would not cover the debt.
 - To confirm: the guides in OBS_OFFTAKER_007, six months and a tenth of the price.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4, 5 and 6.
 - CHANGES.md, versions 4.0.1, 4.2.0 and 5.0.0.

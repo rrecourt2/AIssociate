@@ -1,7 +1,7 @@
 ---
 title: How the wikis relate
 about: explanation
-area: how-it-works
+group: method
 order: 3
 ---
 

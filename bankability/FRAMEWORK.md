@@ -87,7 +87,7 @@ A check is of one of four types:
 
 - **A question** opens the topic or describes it. It tests nothing. "What is the total debt outstanding?"
 - **A risk signal** shows an exposure, and names the test that settles it. That test opens on the signal. Debt in a currency the party does not earn is a risk signal: it calls for the test of a fall of that currency, and does not by itself go against the statement. A check is a risk signal only where such a test exists and a lender can answer it. An exposure that nobody can test further stays a test of the statement.
-- **A test** can show that the statement is false. It states its own assumption and which answer contradicts it, or a reference point with a reason.
+- **A test** can show that the statement is false. It states its own assumption and which answer contradicts it, or a threshold with a reason.
 - **A mitigation check** is asked once a risk signal or a test has gone against its assumption. It asks about the mitigation measure that limits the damage.
 
 From the answers AIssociate's tool works out the assessment status of each topic, for each party or relationship it is asked about:
@@ -144,7 +144,7 @@ Stages say when an answer is ideally there. Nothing waits for a stage.
 
 A check that is not yet due is not a gap.
 
-A test is answered as soon as it is decided, whatever the terms of the loan turn out to be. Debt that is above the reference point before the new loan has already decided the test on leverage.
+A test is answered as soon as it is decided, whatever the terms of the loan turn out to be. Debt that is above the threshold before the new loan has already decided the test on leverage.
 
 A check can end in a third way besides answered and open: **a gap with an agreed action**, an owner and a date. That is how an action plan, a condition or a covenant is recorded. An open check with an agreed action is acceptable at approval. And in a fourth: **closed by decision** for one entity, by a decision that gives the reason and names no owner and no date. The check is then closed for that entity and still asked of the others.
 

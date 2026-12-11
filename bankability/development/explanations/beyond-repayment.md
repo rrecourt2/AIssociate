@@ -1,7 +1,7 @@
 ---
 title: Objectives beyond repayment
 about: explanation
-area: knowledge
+group: institutions
 order: 2
 ---
 

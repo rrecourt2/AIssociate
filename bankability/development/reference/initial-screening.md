@@ -1,7 +1,6 @@
 ---
 title: Initial screening
 about: reference
-area: framework
 ---
 
 # Initial screening

@@ -5,18 +5,20 @@ about: CAS_OUTCOME_TARGET_001
 
 # Development outcomes reached
 
-## What it is
+<!-- build:begin description -->
+Once the loan is made, each development outcome agreed for it is measured at its target date on the same definition, boundary and method as its baseline, so that a change of method cannot pass for progress. The topic also asks how far the weakest outcome got, and whether a corrective plan has been agreed for any that fell short. The targets themselves are set under Impact and additionality.
+<!-- build:end -->
 
-The lender relies on each development outcome agreed for the loan reaching its target by its date, measured as its baseline was. One outcome that misses its target at its date, measured on the same basis, shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as its baseline.
+- **Target:** Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as its baseline.
 - **Assessment area:** Environmental, social and impact. **Asked of:** deal. **Ideally by:** Monitoring.
 - **Statement type:** outcome target, observed.
 - **Applies only when:** OBS_ESG_MANDATE_001 is `dfi_impact`.
-- **Checks:** 1 test, 1 question, 1 mitigation check. With a condition of their own: 3 of 3.
+- **Looked at again when a new source arrives:**
+  - Facility agreement. An amendment can change the outcomes agreed, their targets or their dates.
+- **Checks:** 1 test, 1 question, 1 mitigation check. Conditional: 3 of 3.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -25,7 +27,9 @@ The lender relies on each development outcome agreed for the loan reaching its t
 | OBS_OUTCOME_MIT_001 | mitigation check | yes/no | OBS_OUTCOME_001 goes against its assumption | For each outcome that missed its target, has the borrower agreed with the lender a corrective plan, with the ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic is asked of the deal, due at monitoring, and applies where the lender's mandate asks for impact (OBS_ESG_MANDATE_001 is `dfi_impact`), as [CAS_IMPACT_001](CAS_IMPACT_001.md) does. OBS_OUTCOME_001 opens once OBS_IMPACT_009 there is yes: every impact claimed has an indicator, a baseline, a target, a date and a source of data. It asks, at each target date, whether every outcome reached its target, measured on the same definition, boundary and method as its baseline. Once it is answered, OBS_OUTCOME_002 records how far the outcome furthest from its target got, as a share of the change targeted. A no opens OBS_OUTCOME_MIT_001: a corrective plan with actions, a party responsible and a new date. A change to the facility agreement is a reason to review the topic, since it can change the outcomes, their targets or their dates.
 
@@ -35,7 +39,7 @@ The lender relies on each development outcome agreed for the loan reaching its t
 
 **History.** Created in the rebuild from the open point on CAS_IMPACT_001 that its statement says the impact can be measured, not that it is reached, and that the test of an outcome against its dated target belongs in a topic of its own (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: number questions for the baseline, the target and the result of each outcome (Annex A.1 rule 1; worked example D). A deal can have several outcomes, and the framework has no entity for one outcome, so they would hold one figure for many. An entity kind for an outcome is for the owner to decide (bankability/ontology/).
 - Not built: a risk signal on an interim result that falls behind the path to the target. It would open on a figure that is not a test of the statement, and no test could settle it before the target date.
@@ -44,7 +48,7 @@ The lender relies on each development outcome agreed for the loan reaching its t
 - To confirm: OBS_OUTCOME_002 as the share of the change targeted, rather than a gap in percentage points, so that it also serves targets that are counts, such as people reached, and baselines of zero.
 - To confirm: OBS_OUTCOME_MIT_001 as a remedy, and that a target lowered or a date moved without a plan does not count.
 
-## Sources
+**Sources.**
 
 - Paper, section 3 (whose objective), section 4 ("Test development outcomes against dated targets"), section 5 and Annex A.1 rules 1, 6 and 7, worked example D, Annex B.
 - The page of CAS_IMPACT_001, its open point on an outcome test.

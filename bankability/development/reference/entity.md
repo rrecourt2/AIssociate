@@ -1,7 +1,6 @@
 ---
 title: Entity
 about: reference
-area: understanding
 ---
 
 # Entity

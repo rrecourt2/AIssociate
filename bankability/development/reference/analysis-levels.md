@@ -1,7 +1,6 @@
 ---
 title: Analysis levels
 about: reference
-area: understanding
 ---
 
 # Analysis levels

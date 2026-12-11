@@ -1,7 +1,6 @@
 ---
 title: Index and mapping
 about: reference
-area: framework
 ---
 
 # Index and mapping

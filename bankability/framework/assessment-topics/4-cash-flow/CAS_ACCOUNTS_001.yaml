@@ -1,5 +1,9 @@
 id: CAS_ACCOUNTS_001
 title: The accounts
+description: Every figure in the analysis starts from the accounts, so their quality comes first. That depends on who audits
+  them and how independent that firm is, what the latest opinion says, which companies the accounts cover and how recent they
+  are. The topic also looks for changes of auditor, restatements and profit that never came in as cash, and tests reported
+  revenue against tax returns and bank statements.
 assessment_area: cash_flow
 testable_statement: 'The party''s accounts can be relied on: an independent auditor has signed them without reservation, they cover the
   companies the lender relies on, and the profit they show was earned in cash.'

@@ -1,8 +1,8 @@
 ---
 title: What to investigate next
 about: explanation
-area: how-it-works
-order: 2
+group: investigation
+order: 4
 ---
 
 # What to investigate next

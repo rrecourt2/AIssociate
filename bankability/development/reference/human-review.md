@@ -1,7 +1,6 @@
 ---
 title: Human review
 about: reference
-area: investigating
 ---
 
 # Human review

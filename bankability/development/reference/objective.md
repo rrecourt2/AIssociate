@@ -1,7 +1,6 @@
 ---
 title: Objective
 about: reference
-area: knowledge
 ---
 
 # Objective

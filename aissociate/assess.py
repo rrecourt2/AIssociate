@@ -125,7 +125,7 @@ def options(value):
 
 
 def meets(rule, value):
-    """Whether an answer meets a reference point such as "above 20" or "is not none"."""
+    """Whether an answer meets a threshold such as "above 20" or "is not none"."""
     limit = FLAG.match(rule)
     if limit.group(1):
         if isinstance(value, bool) or not isinstance(value, (int, float)):

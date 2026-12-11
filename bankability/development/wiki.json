@@ -1,15 +1,34 @@
 {
- "description": "The development wiki as data. `areas` gives the reader areas of the contents page, in order: an explanatory or a reference page names one in its top lines. `renamed` gives each folder and page that has moved, by the path it had, with the path it has now, both from this folder. A folder ends in /, and a page's own entry comes before its folder's. bankability/build.py reads this file and checks it.",
+ "description": "The development wiki as data. `areas` gives the areas of the wiki in order, each with its overview page, the sentence that the complete index says of it, and its groups. A group holds the pages that it names in `pages`, then the pages of its `folder`, then the pages whose top lines name it in `group`, by their `order`. The area with `assessment_areas` is followed by the assessment areas of the framework, each with its page and its topics. `topic_order` gives the order in which the topics of an assessment area are read. `renamed` gives each folder and page that has moved, by the path it had, with the path it has now, both from this folder. A folder ends in /, and a page's own entry comes before its folder's. bankability/build.py reads this file, checks it, and writes contents.md from it.",
  "areas": [
-  {"id": "problem", "title": "The problem", "purpose": "What an investment memorandum keeps and what it leaves out, and why that matters more once an AI assistant does the reading."},
-  {"id": "how-it-works", "title": "How Bankability works", "purpose": "The framework, the record, the investment wiki and the next steps, and where people decide."},
-  {"id": "investigating", "title": "Investigating investments", "purpose": "What has to be true, how an investigation develops, and what the evidence does and does not establish."},
-  {"id": "understanding", "title": "Understanding investments", "purpose": "Who and what is in a deal, how they relate, and what repayment depends on."},
-  {"id": "framework", "title": "Due diligence framework", "purpose": "Assessment topics and checks, when a check is asked, how a risk is addressed, and how an institution adjusts the framework."},
-  {"id": "knowledge", "title": "Knowledge and collaboration", "purpose": "How what is learned stays traceable and builds up, and how objectives other than repayment fit in."},
-  {"id": "system", "title": "System design", "purpose": "The record, the views the tool writes, the validation, and the limits that keep the tool small."},
-  {"id": "research", "title": "Research and development", "purpose": "What the trials showed, what is open and what is proposed. A comment on an open question is welcome."}
+  {"id": "understanding", "title": "Understanding Bankability", "page": "understanding.md", "purpose": "The problem that Bankability addresses and the method it proposes: how an investigation is organised, what evidence can establish, how an institution adapts the framework, and where people decide.", "groups": [
+    {"id": "problem", "title": "The problem"},
+    {"id": "method", "title": "The method"},
+    {"id": "investigation", "title": "Investigation"},
+    {"id": "evidence", "title": "Evidence and uncertainty"},
+    {"id": "institutions", "title": "Institutions"},
+    {"id": "judgment", "title": "Judgment"}]},
+  {"id": "framework", "title": "Due diligence framework", "page": "framework.md", "assessment_areas": true, "purpose": "What to investigate on an investment: nine assessment areas, their assessment topics, and the checks that test each condition and assumption.", "groups": [
+    {"id": "how-the-framework-works", "title": "How the framework works"}]},
+  {"id": "research", "title": "Research and development", "page": "research-and-development.md", "purpose": "The methodology paper, what worked examples and trials have shown, the questions that are open, and the decisions taken, each with its reasons.", "groups": [
+    {"id": "paper", "title": "The methodology paper", "pages": ["methodology.md", "paper-feedback.md"]},
+    {"id": "worked-examples", "title": "Worked examples and trials"},
+    {"id": "open-questions", "title": "Open questions"},
+    {"id": "decisions", "title": "Design decisions", "pages": ["decisions.md"], "folder": "decisions"},
+    {"id": "system", "title": "How the system is built"}]},
+  {"id": "reference", "title": "Technical reference", "page": "reference.md", "folder": "reference", "purpose": "Precise definitions and rules, one concept to a page, for those who work on the framework and the tool."}
  ],
+ "topic_order": {
+  "deal": ["CAS_DISCOVERY_INVESTOR_ROLE_001", "CAS_DISCOVERY_BORROWER_001", "CAS_DISCOVERY_SECTOR_001", "CAS_DISCOVERY_LIFECYCLE_001", "CAS_REPAYMENT_THESIS_001"],
+  "environment": ["CAS_COUNTRY_RISK_001", "CAS_SECTOR_MARKET_001", "CAS_REGULATORY_001", "CAS_ENERGY_REGULATORY_001"],
+  "business": ["CAS_REVENUE_001", "CAS_INPUT_CONC_001", "CAS_OPERATIONS_001", "CAS_ASSET_CONDITION_001", "CAS_COVERAGE_001", "CAS_FEASIBILITY_001", "CAS_ENERGY_CONSTRUCTION_001", "CAS_AGRI_SUPPLY_001", "CAS_ENERGY_RESOURCE_001", "CAS_ENERGY_GENERATION_001"],
+  "governance": ["CAS_BENEFICIAL_OWNERSHIP_001", "CAS_OWNERSHIP_001", "CAS_SOURCE_OF_FUNDS_001", "CAS_KYC_AML_001", "CAS_SANCTIONS_001", "CAS_PEP_001", "CAS_LITIGATION_001", "CAS_BOARD_001", "CAS_INTERNAL_CONTROLS_001", "CAS_SUCCESSION_001", "CAS_FI_GOVERNANCE_001"],
+  "cash_flow": ["CAS_ACCOUNTS_001", "CAS_CHANGES_001", "CAS_COST_001", "CAS_DEBT_SERVICE_001", "CAS_PROJECTIONS_001", "CAS_DEBT_001", "CAS_TAX_STRUCTURE_001", "CAS_FI_PORTFOLIO_001", "CAS_FI_EARNINGS_001", "CAS_FI_CAPITAL_001"],
+  "liquidity": ["CAS_LIQUIDITY_001", "CAS_WORKING_CAP_001", "CAS_FX_001", "CAS_RATE_PRICE_RISK_001", "CAS_CLIENT_FINANCE_001", "CAS_FI_LIQUIDITY_001"],
+  "es_impact": ["CAS_ES_SCREENING_001", "CAS_ENVIRONMENTAL_001", "CAS_SOCIAL_001", "CAS_LAND_SUPPLY_CHAIN_001", "CAS_IMPACT_001", "CAS_OUTCOME_TARGET_001"],
+  "relationships": ["CAS_GROUP_LINK_001", "CAS_RELATED_PARTY_001", "CAS_OFFTAKER_CREDIT_001", "CAS_SUPPLIER_LINK_001", "CAS_CONTRACT_REVIEW_001", "CAS_OTHER_LENDERS_001", "CAS_GUARANTEE_001", "CAS_GUARANTOR_CAPACITY_001", "CAS_SUPPORT_UNDERTAKING_001", "CAS_BUILDER_OPERATOR_001", "CAS_COMPLETION_SUPPORT_001", "CAS_PORTFOLIO_SUPPORT_001"],
+  "facility": ["CAS_TERM_SHEET_001", "CAS_COVENANT_DESIGN_001", "CAS_SECURITY_PACKAGE_001", "CAS_SECURITY_ASSET_001", "CAS_SECURITY_LEGAL_001", "CAS_LEGAL_CAPACITY_001", "CAS_AUTHORIZATION_001", "CAS_CONDITIONS_001"]
+ },
  "renamed": {
   "claims/": "assessment-topics/",
   "concepts/": "reference/",

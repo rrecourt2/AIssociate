@@ -4,7 +4,7 @@ Bankability says what to investigate on a deal, how what is learned is represent
 
 Its core is the Bankability due diligence framework, an adjustable set of due diligence checks. The tool, the guide and the files here call it the framework. It says what a deal folder holds and what needs to be known about a deal. It is data only: lists, a data-room structure and checks. No meaning lives in code.
 
-Version 6.0.0 holds 72 assessment topics with 643 checks in nine assessment areas, a data room of 10 folders with 64 slots, an index of a credit memo in nine parts, and 82 kinds of source. An assessment topic is one thing the lender relies on for repayment, worded as a testable statement: one sentence that evidence can show to be false. An assessment area groups the topics on one part of a credit analysis, such as the business or the facility.
+Version 6.1.0 holds 72 assessment topics with 643 checks in nine assessment areas, a data room of 10 folders with 64 slots, an index of a credit memo in nine parts, and 82 kinds of source. An assessment topic is a named subject of inquiry, such as currency risk or the guarantee. It has a description, which says what is examined and why, and a testable statement, which is what is tested: a condition, an assumption or a target, in one sentence that evidence can show to be false. An assessment area groups the topics on one part of a credit analysis, such as the business or the facility.
 
 - [FRAMEWORK.md](FRAMEWORK.md) explains how the framework is organised, and why. Read it first.
 - [CHANGES.md](CHANGES.md) lists what changed: after trials on four real companies, and from the first Bankability.
@@ -63,13 +63,14 @@ An institution gives the parts of its own memo as `memo` in its adjustments, in 
 
 ## An assessment topic
 
-An assessment topic is one testable statement: what the lender relies on, in a sentence that can turn out false. It holds the checks that try to show that the statement is false.
+An assessment topic is one subject of inquiry with one testable statement: a condition, an assumption or a target, in a sentence that can turn out false. Its description says what is examined and why. It holds the checks that try to show that the statement is false.
 
 | Field | Meaning |
 |---|---|
 | `id`, `title` | The ID never changes and is never used again for something else. |
+| `description` | What the topic examines and why, in 40 to 70 words, in the language of practice. It need not be falsifiable. See "Writing a description". |
 | `assessment_area` | The assessment area it belongs to. |
-| `testable_statement` | What the lender relies on, in one sentence of at most about 40 words. |
+| `testable_statement` | What is tested: a condition that must hold, an assumption about how the business withstands stress, or a target, in one sentence of at most about 40 words. |
 | `statement_type`, `basis` | The statement type: `necessary_condition`, a state of fact or law that must hold; `resilience_assumption`, what a shock, a price, a forecast or the loss of something relied on would do; or `outcome_target`, a dated target that can be measured. And what its tests rest on: `observed`, or `modelled` under assumptions. Every testable statement has both since version 5.0.0. |
 | `due_by` | The stage its checks are ideally answered by. A target, not a gate. |
 | `applies_to` | Who or what it is asked about: `deal`, a role such as `borrower` or `financed_project`, a kind of entity such as `facility`, or a type of relationship such as `guarantees`. |
@@ -95,8 +96,8 @@ A check is a risk signal only where three things hold. With the wrong answer, th
 | `answer` | `yes_no`, `number`, `choice` or `text`. A `choice` has `options`, and `many: true` if several may apply. A `number` has a `unit`. |
 | `assumption` | On a test or a mitigation check: the statement the check tests. It is good news when it holds. |
 | `contradicted_by` | On a yes/no check: the answer that contradicts the assumption, `yes` or `no`. |
-| `flag_when` | On a number or a choice: the reference point, such as `above 20`, `is merchant` or `is poor or end_of_life`. An answer that meets it goes against the assumption. |
-| `why` | Why the question is asked. With `flag_when`: why the reference point is where it is. |
+| `flag_when` | On a number or a choice: the threshold, such as `above 20`, `is merchant` or `is poor or end_of_life`. An answer that meets it goes against the assumption. |
+| `why` | Why the question is asked. With `flag_when`: why the threshold is where it is. |
 | `follow_up_test_ids` | On a risk signal: a list of the tests of the same topic that settle what it shows, and that open on it. |
 | `is_mitigation_check` | `true` on a mitigation check. |
 | `due_by` | Only if it differs from the topic's. |
@@ -125,9 +126,9 @@ python3 bankability/build.py
 
 This checks the framework and writes `aissociate/framework.json`, the one file the tool reads. It needs PyYAML. The tool does not.
 
-It also keeps [the development wiki](development/README.md) in step: it makes a page for an assessment topic that has none, writes on each such page what the framework holds, writes the contents page, and reports a page that names an assessment topic or a check the framework does not hold.
+It also keeps [the development wiki](development/README.md) in step. It makes a page for an assessment topic that has none, and writes on each topic's page its description and what the framework holds on it. It writes a page for each assessment area, the overview of the framework and the contents page. It reports a page that names an assessment topic or a check the framework does not hold, and a description that breaks its rule.
 
-It refuses a framework in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a reference point has no reason, a risk signal names no test of its own topic or a test that does not open on it, a statement type comes without a basis, a topic with a statement type has no test of the statement, a mitigation check has no `when`, a condition names an answer the check cannot have, a type of relationship counts for a kind of entity that does not exist, or a kind of entity is asked only a topic that does not exist.
+It refuses a framework in which an ID is used twice, a reference points at nothing, an assumption has no answer that can go against it, a threshold has no reason, a risk signal names no test of its own topic or a test that does not open on it, a statement type comes without a basis, a topic with a statement type has no test of the statement, a mitigation check has no `when`, a condition names an answer the check cannot have, a type of relationship counts for a kind of entity that does not exist, or a kind of entity is asked only a topic that does not exist.
 
 ```bash
 python3 bankability/build.py --site site
@@ -135,9 +136,23 @@ python3 bankability/build.py --site site
 
 This also writes one Markdown page per assessment topic and per data-room folder, an index and the lists. A site generator can publish that folder as it is.
 
+## Writing a description
+
+The description is the first thing a reader sees of an assessment topic: on its page, on the page of its assessment area and on a website. It says what is being investigated and why. What is tested stays in the testable statement beneath it.
+
+- **Two to four sentences, 40 to 70 words**, in the words a practitioner would use to a colleague.
+- **It says what is examined and why it matters.** It takes no side and need not be falsifiable.
+- **It is written from the subject's side.** An investment officer, a chief financial officer, a credit executive and an environmental, social or legal specialist should each recognise their own question in it. It names the lender or debt service only where the topic is about the loan itself.
+- **No fixed opening.** A run of descriptions that all begin the same way reads as a form.
+- **No identifier, no threshold and no mention of the tool.**
+- **Where a neighbouring topic takes over, it says so in a clause**, and names that topic by its title.
+- **It is true to the checks.** It promises nothing that no check asks, and leaves out no large part of what they ask.
+
+The description of an assessment area is a short lead, of at most 60 words, on what the area examines. The build refuses a description of a topic that is outside 40 to 70 words, that names an identifier, or that opens with "The lender relies".
+
 ## Writing a testable statement and its checks
 
-Version 5.0.0 rebuilt every testable statement by these rules, from its page in [the development wiki](development/index.md). They hold for every later change.
+Version 5.0.0 rebuilt every testable statement by these rules, from its page in [the development wiki](development/README.md). They hold for every later change.
 
 - **A testable statement** is one sentence of at most about 40 words that can turn out false, with a statement type and a basis. It is reworded only to repair a defect, never to make a check fit.
 - **The type of a check** follows from one question: if the answer goes the wrong way, is the testable statement false as worded? If so, the check is a test of the statement. Observed harm to people or to the environment, a breach of law, and a right or a permission that is missing are tests of the statement.
@@ -157,7 +172,7 @@ Edit the YAML and build. Give a new check or assessment topic a new ID. An ID is
 
 A deal folder holds a copy of the framework it started with. The tool's `upgrade` command puts the newer framework into it, names the recorded answers whose check is gone, and lists the checks that are new, gone or changed. It also brings a deal folder made by an earlier version of the tool to the present format of the record.
 
-An institution or a deal does not edit these files. It adjusts the framework in its own adjustments, which the tool applies on top of the base framework: it can add checks, change a reference point, and switch a check off with a reason.
+An institution or a deal does not edit these files. It adjusts the framework in its own adjustments, which the tool applies on top of the base framework: it can add checks, change a threshold, and switch a check off with a reason.
 
 ## Limits
 

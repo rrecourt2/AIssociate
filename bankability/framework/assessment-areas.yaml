@@ -2,43 +2,61 @@ assessment_areas:
 - id: deal
   title: The opportunity
   analysis_level: deal
-  description: The request, the primary and secondary sources of repayment, who is in the deal and the kind of business.
+  description: What is asked for and what the money will pay for, who and what repayment depends on, what kind of business this
+    is and at what stage, and how the loan is to be repaid. These topics frame the deal before the areas that follow examine
+    its parts.
 - id: environment
   title: Environment
   analysis_level: party
   asked_of: repayment_scope
-  description: Country, sector and market, licences and regulation.
+  description: The country, market and rules a business works under. These topics ask whether money can leave the country and
+    claims be enforced there, whether the market pays a price that covers costs and debt, and whether licences, concessions
+    and tariffs last as long as the loan. Price falls are modelled under Projections and downside.
 - id: business
   title: Business
   analysis_level: party
   asked_of: repayment_scope
-  description: Customers, inputs, operations and assets.
+  description: 'How the business earns its money and what it needs to keep earning it: customers, inputs and suppliers, plant
+    and operating assets, and insurance against a large loss. For a project, it also covers feasibility and construction. Farming,
+    food processing and power generation have topics of their own.'
 - id: governance
   title: People and governance
   analysis_level: party
   asked_of: legal_entity
-  description: Owners and control, integrity, board and controls, management.
+  description: Who owns and controls the business, where the owners' money comes from, and how it is governed and run. These
+    topics follow the chain of ownership to the people at the top, then look at the shareholders and their funds, at integrity,
+    sanctions, political ties and disputes, and at the board, internal controls and management.
 - id: cash_flow
   title: Cash flow and debt
   analysis_level: party
   asked_of: repayment_scope
-  description: The accounts, profitability, cash flow against debt service, existing debt.
+  description: What the business has earned, whether its accounts can be trusted, and whether its cash flow carries all its
+    debt over the life of the loan. For a bank, the questions turn to capital, earnings and loan quality. The next twelve months,
+    and particular shocks, are examined under Liquidity and financial risks.
 - id: liquidity
   title: Liquidity and financial risks
   analysis_level: party
   asked_of: repayment_scope
-  description: Liquidity and working capital, currency, interest rate and price risk.
+  description: Whether the business can pay what falls due in the coming year, and what a move in exchange rates, interest rates
+    or commodity prices would do to it. These topics look at the next twelve months and at particular shocks. Whether cash flow
+    carries the debt over the life of the loan is examined under Cash flow and debt.
 - id: es_impact
   title: Environmental, social and impact
   analysis_level: party
   asked_of: repayment_scope
-  description: E&S risk and its management, land and supply chain, impact and additionality.
+  description: How a business affects the environment, its workers, its neighbours and the people in its supply chain, and what
+    that could cost it and its lenders. For a development lender, the area also asks what the loan makes possible that would
+    not otherwise happen, and whether the outcomes agreed for it are reached.
 - id: relationships
   title: Relationships
   analysis_level: relationship
   asked_of: repayment_scope
-  description: Guarantee, group, key customer, key supplier, builder and operator, other lenders.
+  description: 'The parties a business depends on beyond its own operations: owners and related companies, large customers and
+    suppliers, the firms that build and run a project, other lenders, and those who guarantee or support the debt. The terms
+    and security of the loan itself are examined under The facility.'
 - id: facility
   title: The facility
   analysis_level: facility
-  description: Terms, covenants, security, legal standing, conditions.
+  description: 'The loan itself: its terms and price, the covenants that warn and protect, the security behind it, and the legal
+    standing and approvals of those who sign. Each point left open at approval is followed up to its date. Whether cash flow
+    carries the debt is examined under Cash flow and debt.'

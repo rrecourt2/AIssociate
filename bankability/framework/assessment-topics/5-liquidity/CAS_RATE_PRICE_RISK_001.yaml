@@ -1,5 +1,9 @@
 id: CAS_RATE_PRICE_RISK_001
 title: Interest rate and price risk
+description: Floating-rate debt and open commodity positions tie a business to markets it does not control. The topic tests
+  whether debt service would survive a rise in interest rates, and an adverse move in the price of a commodity that the business
+  holds in stock or has sold forward. It also asks whether its positions in futures and forwards are larger than its physical
+  trade requires.
 assessment_area: liquidity
 testable_statement: A rise in interest rates, or a move in commodity prices against the party's stock and forward contracts, would not
   stop the party from servicing its debt.

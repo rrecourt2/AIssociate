@@ -1,5 +1,9 @@
 id: CAS_OPERATIONS_001
 title: Operations
+description: Projections are only as good as the plant and people behind them. This topic compares the volumes the projections
+  assume with the capacity the business has and has actually used, and with how its output has held up against its own budgets.
+  It also asks what a breakdown at one site, a cut in power, water or transport, or a product recall would do, and what back-up
+  exists.
 assessment_area: business
 testable_statement: The party can keep producing and delivering at the volume and quality its projections assume.
 statement_type: resilience_assumption

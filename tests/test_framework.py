@@ -19,6 +19,9 @@ class Framework(unittest.TestCase):
     def test_every_reference_points_at_something(self):
         self.assertEqual(build.problems(build.load()), [])
 
+    def test_every_description_keeps_its_rule(self):
+        self.assertEqual(build.description_problems(build.load()), [])  # a topic's: 40 to 70 words, no identifier, no fixed opening
+
     def test_the_built_file_is_current(self):
         with open(build.JSON_PATH, encoding="utf-8") as f:
             self.assertEqual(json.load(f), build.load(), "run: python3 bankability/build.py")

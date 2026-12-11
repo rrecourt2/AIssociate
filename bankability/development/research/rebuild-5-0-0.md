@@ -1,6 +1,8 @@
 ---
 title: What the rebuild of version 5.0.0 changed
 about: research
+group: decisions
+order: 1
 ---
 
 # What the rebuild of version 5.0.0 changed

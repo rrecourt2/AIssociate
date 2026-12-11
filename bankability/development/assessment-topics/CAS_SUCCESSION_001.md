@@ -5,17 +5,27 @@ about: CAS_SUCCESSION_001
 
 # Management
 
-## What it is
+<!-- build:begin description -->
+Managers decide how a business comes through a bad year. The topic asks whether they have taken a business of this kind and size through a downturn, whether the chief executive or head of finance has recently changed, and whether any has led a business into default. It also asks whether the business could do without any one person, through a second line of managers, a succession plan or insurance.
+<!-- build:end -->
 
-The lender relies on managers who have led a business like this one before, and on the business carrying on if any one of them leaves. Managers new to such a business, or a business that could not carry on without one of them, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The people who run the party have run a business like this before, and it would survive the loss of any one of them.
+- **Assumption:** The people who run the party have run a business like this before, and it would survive the loss of any one of them.
 - **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
-- **Checks:** 4 tests, 3 mitigation checks. With a condition of their own: 3 of 7.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `greenfield`. A new business has no record of its own: the only record is that of its managers.
+  - OBS_LIFECYCLE_001 is `distressed`. A turnaround asks more of management than the years that led to it.
+- **Looked at again when a new source arrives:**
+  - Organizational chart. A new chart can show that a key person has left or that a function has changed hands.
+  - Registry extract. A new extract can show a change of directors.
+- **Leads to:**
+  - [The accounts](CAS_ACCOUNTS_001.md), when OBS_MGMT_002 is `unplanned_departure`. An unplanned change at the top often comes before bad news in the accounts.
+  - [The accounts](CAS_ACCOUNTS_001.md), when OBS_MGMT_002 is `dismissal_or_dispute`. A dismissal or a dispute at the top often comes before bad news in the accounts.
+  - [Insurance](CAS_COVERAGE_001.md), when OBS_SUCC_003 is yes. Whether the policy is in force and the insurer would pay is tested there.
+- **Checks:** 4 tests, 3 mitigation checks. Conditional: 3 of 7.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -28,7 +38,9 @@ The lender relies on managers who have led a business like this one before, and 
 | OBS_SUCC_003 | mitigation check | yes/no | OBS_SUCC_001 goes against its assumption | Is the life and the ability to work of each key person insured, with the party or the lender as beneficiary? |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Nothing opens the topic. Four tests are asked of every party. Three look at the record of those in charge: OBS_MGMT_001, a bad year handled in a business of this kind and size, the reason naming whose record it is; OBS_MGMT_002, how the chief executive or head of finance changed in two years, which also leads to CAS_ACCOUNTS_001 on an unplanned change, a dismissal or a dispute; OBS_MGMT_003, an insolvency or default led in ten, with the search to make. OBS_SUCC_001 asks whether one or two people hold something nobody could take over within about six months; its note defines the people to look at. A yes opens three mitigation checks: a second line of managers (OBS_SUCC_004) and a succession plan (OBS_SUCC_002), both remedies after which OBS_SUCC_001 is answered again on a new date, and insurance on key people (OBS_SUCC_003), a transfer that leads to CAS_COVERAGE_001.
 
@@ -38,7 +50,7 @@ The lender relies on managers who have led a business like this one before, and 
 
 **History.** The topic was given its statement type and basis; the four tests said what not knowing means; OBS_MGMT_001, OBS_MGMT_003 and OBS_SUCC_001 said whose record or which people the reason must name; OBS_MGMT_002 said how to find a change nobody mentions; the mitigation checks said what follows once they hold; and OBS_MGMT_002 and OBS_SUCC_003 gained links to CAS_ACCOUNTS_001 and CAS_COVERAGE_001 (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal: split the topic into the managers' record and the loss of one person. Not built: a split needs a new topic, which is decided for the whole framework.
 - Proposal: a test of the second half: would cash flow cover debt service for six months without the key person. Not built: what would follow one person (customers, licences, bank lines) is too uncertain to model, and OBS_SUCC_001 already decides that half.
@@ -49,7 +61,7 @@ The lender relies on managers who have led a business like this one before, and 
 - To confirm: the six months of OBS_SUCC_001 and the ten years of OBS_MGMT_003 are guides.
 - To confirm: the people a no to OBS_SUCC_001 must look at, as its note now names them.
 
-## Sources
+**Sources.**
 
 - Paper, section 4, and Annex A.1.
 - FRAMEWORK.md, section 8.

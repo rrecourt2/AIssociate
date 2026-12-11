@@ -5,18 +5,24 @@ about: CAS_COVERAGE_001
 
 # Insurance
 
-## What it is
+<!-- build:begin description -->
+Insurance turns a loss that would sink a business into one it can survive, if the cover is adequate and the insurer pays. The policies in force are set against the cost of rebuilding and of lost profit, and their exclusions are read. The topic also asks how large an uninsured loss could be absorbed, how strong the insurer is, and how past claims were handled.
+<!-- build:end -->
 
-The lender relies on insurance to pay for a loss too large for the party to carry, such as the destruction of its plant or a large claim by others. A loss of that size that no policy in force covers, or that the insurer would not pay, shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** A loss the party could not absorb is insured, and the insurer would pay.
+- **Assumption:** A loss the party could not absorb is insured, and the insurer would pay.
 - **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
-- **Checks:** 3 questions, 4 tests, 3 risk signals. With a condition of their own: 8 of 10.
+- **Matters more when:**
+  - OBS_COLLATERAL_001 is `single_asset`. One uninsured loss would take both the cash flow and the security.
+  - OBS_SECTOR_001 is `project`. A single project has no other business to carry it through a loss.
+- **Looked at again when a new source arrives:**
+  - Insurance policy. Policies are renewed each year, and the cover can change at each renewal.
+  - Insurance broker report. A broker's report can show gaps, unpaid premiums or a change of insurer.
+- **Checks:** 3 questions, 4 tests, 3 risk signals. Conditional: 8 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -32,7 +38,9 @@ The lender relies on insurance to pay for a loss too large for the party to carr
 | OBS_INS_009 | test | yes/no | OBS_INS_007 goes against its assumption | For each refusal, reduction, cancellation or refusal to renew found in OBS_INS_007, do the policies in force ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies to a corporate or a project credit (OBS_SECTOR_001). OBS_INS_001 opens the topic. OBS_INS_005, on policies in force and paid, does not wait for it, so the topic cannot close on one answer (FRAMEWORK.md, section 6): a party with no policy answers it no. A yes to OBS_INS_001 opens OBS_INS_002, on the kinds held, and four checks: sums insured against replacement cost and a year of gross profit (OBS_INS_003), an excluded peril (OBS_INS_004), the insurer's strength (OBS_INS_006) and refused claims or cancelled cover (OBS_INS_007). A shortfall in OBS_INS_003 or an uninsured peril in OBS_INS_004 opens OBS_INS_008: after a total loss of the largest site, or of the sites that one event of that peril could strike, could the party still pay its debt service of the next twelve months from its cash flow less the uninsured part, its unrestricted cash and the lines it could still draw? OBS_INS_010 records the point of failure of that case, the largest uninsured loss the party could carry. A yes to OBS_INS_007 opens OBS_INS_009: whether the cover in force today insures the kind of loss that was refused, with the cause gone and the history told to the present insurers; a claim refused for fraud or a false statement by the party answers it no. No mitigation check follows an adverse finding.
 
@@ -42,7 +50,7 @@ The lender relies on insurance to pay for a loss too large for the party to carr
 
 **History.** The rebuild gave the topic a statement type and a basis, made OBS_INS_003 and OBS_INS_004 risk signals tested by the new OBS_INS_008 with its point of failure in OBS_INS_010, made OBS_INS_007 a risk signal tested by the new OBS_INS_009, and said what not knowing means for OBS_INS_004, OBS_INS_005, OBS_INS_006 and OBS_INS_007 (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - OBS_OPS_MIT_002 in [CAS_OPERATIONS_001](CAS_OPERATIONS_001.md) asks nearly what OBS_INS_003 asks, for one site and for the time a rebuild takes, and leads here. To confirm whether one answer should serve both.
 - A [reassessment](../reference/reassessment.md) at each renewal date that OBS_INS_005 records was proposed. Not built: a renewal brings a new policy schedule, which the existing reopening trigger on a new insurance policy already names.
@@ -52,7 +60,7 @@ The lender relies on insurance to pay for a loss too large for the party to carr
 - To confirm: that OBS_INS_006 stays a test, though an earlier reading took it for a risk signal: no test that a lender could usually answer would show an unrated insurer able to pay a large claim.
 - To confirm: whether a year of gross profit and investment grade are the guides a lender uses.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4, 5 and 6, and Example A.
 - FRAMEWORK.md, section 6.

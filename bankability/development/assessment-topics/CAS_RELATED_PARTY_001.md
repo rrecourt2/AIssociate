@@ -5,17 +5,26 @@ about: CAS_RELATED_PARTY_001
 
 # Related parties
 
-## What it is
+<!-- build:begin description -->
+Shareholders, directors and the companies they control often trade with, lend to or borrow from the business they own. Such dealings are normal, and they are also a common route for value to leave a company. The topic looks at their size, terms, approval and disclosure, at whether what related parties owe can be recovered, and at businesses moved in or out at a price the owners set.
+<!-- build:end -->
 
-The lender relies on the party it counts on not to lose cash or value to its owners, its managers and the companies they control. A price that favours a related party, a loan to one that cannot be got back, or a business moved out at a price the owners set shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** Dealings with related parties take no cash or value out of the party that the lender counts on.
+- **Condition:** Dealings with related parties take no cash or value out of the party that the lender counts on.
 - **Assessment area:** Relationships. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 3 questions, 7 tests, 2 risk signals. With a condition of their own: 9 of 12.
+- **Matters more when:**
+  - OBS_BORROWER_003 is yes. A group gives more ways to move cash and value between companies.
+  - OBS_LIFECYCLE_001 is `distressed`. In distress, owners can move value out before the creditors reach it.
+- **Looked at again when a new source arrives:**
+  - Audited financial statements. New accounts carry a new note on related parties and new balances.
+  - Scheme of arrangement. A restructuring moves businesses or assets between related parties.
+- **Leads to:**
+  - [Existing debt](CAS_DEBT_001.md), when OBS_RP_006 is `guarantees_given`. A guarantee for a related party is a debt that the balance sheet may not show.
+  - [Changes that need a cause](CAS_CHANGES_001.md), when OBS_RP_PERIMETER_001 is yes. Changes in the figures across the transfer need restated accounts before they are read as a trend.
+- **Checks:** 3 questions, 7 tests, 2 risk signals. Conditional: 9 of 12.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -33,7 +42,9 @@ The lender relies on the party it counts on not to lose cash or value to its own
 | OBS_RP_PERIMETER_002 | test | yes/no | OBS_RP_PERIMETER_001 goes against its assumption | Was each business, subsidiary or plant moved between the party and a related party in the last 24 months ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** It is asked of the borrower and the repayment source, and follows the [repayment scope](../reference/analysis-scope.md) (FRAMEWORK.md, section 5). A yes to OBS_RP_001 calls for a relationship to each related party and opens OBS_RP_006, OBS_RP_002 and the tests OBS_RP_003, OBS_RP_004 and OBS_RP_EXPOSURE_001. Loans given, in OBS_RP_006, open the test OBS_RP_DEMAND_001 and the risk signal OBS_RP_PEAK_001; a peak above about 1.5 times the year-end balance opens OBS_RP_PEAK_002, the peak as a share of tangible equity. OBS_RP_005 and the risk signal OBS_RP_PERIMETER_001 have no condition; a business, subsidiary or plant moved in or out opens OBS_RP_PERIMETER_002, whether each transfer with a related party was at a price that an independent valuation supports. After a no to OBS_RP_001 the tool marks the eight checks that hang on it not applicable, and the statement rests on OBS_RP_005 and, where a business was moved, OBS_RP_PERIMETER_002. No mitigation check follows.
 
@@ -43,7 +54,7 @@ The lender relies on the party it counts on not to lose cash or value to its own
 
 **History.** Since version 3.0.1 OBS_RP_005 is asked always, not only when dealings were off arm's length (CHANGES.md, version 3.0.1). A trial found no option in OBS_RP_006 for the owners' guarantees and security for the party's debt. Version 4.1.0 added it, with pay and advances to insiders, and set the topic to follow the repayment scope (CHANGES.md, version 4.1.0). The topic was given its statement type and basis; OBS_RP_PEAK_001 and OBS_RP_PERIMETER_001 became risk signals opening the new tests OBS_RP_PEAK_002 and OBS_RP_PERIMETER_002; the tests said what not knowing means; and OBS_RP_003 and OBS_RP_005 said what set a favourable answer must cover and what the reason names (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal: OBS_RP_004 and OBS_RP_EXPOSURE_001 do not by themselves give the topic an adverse finding. Not built: neither has a test of its own to open (see above). Built for OBS_RP_PEAK_001 and OBS_RP_PERIMETER_001.
 - Proposal: in OBS_RP_DEMAND_001, only a related party that could not pay goes against the statement. Not built: a check has one type, and a loan with nothing in writing cannot be called, so credit practice treats it as capital given away.
@@ -55,7 +66,7 @@ The lender relies on the party it counts on not to lose cash or value to its own
 - To confirm: a no to OBS_RP_003 also covers terms that favour the party, which take no value out.
 - To confirm: a tenth of tangible equity (OBS_RP_EXPOSURE_001, OBS_RP_PEAK_002) and 1.5 times the year-end balance (OBS_RP_PEAK_001) as guides.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4 to 6, Example C and Annex A.1.
 - FRAMEWORK.md, section 5.

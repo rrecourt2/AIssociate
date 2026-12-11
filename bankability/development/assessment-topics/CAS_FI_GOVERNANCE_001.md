@@ -5,18 +5,27 @@ about: CAS_FI_GOVERNANCE_001
 
 # Bank: supervision and governance
 
-## What it is
+<!-- build:begin description -->
+A bank or other lending institution answers to a supervisor, whose concerns often appear before the accounts show trouble. The topic asks about recent fines, restrictions and written orders and whether each is closed, and whether lending to insiders stays within the regulatory limit. It also asks whether risk control reports to the board, apart from those who make loans, and can stop a loan that shareholders or directors want.
+<!-- build:end -->
 
-Where the party is a bank or another lending institution, the lender relies on two things: its supervisor has no unresolved concern about it, and its risk control can stop a loan that the people who make its loans, or its owners, want. A special measure from the supervisor shows it wrong, and so does one person who can push a loan through against the credit process.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.
+- **Condition:** The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.
 - **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 5 tests, 2 risk signals, 2 mitigation checks. With a condition of their own: 4 of 9.
+- **Matters more when:**
+  - OBS_BORROWER_003 is yes. A bank that belongs to a group is under pressure to lend to its sister companies.
+  - OBS_LIFECYCLE_001 is `distressed`. A supervisor usually acts before the accounts show the trouble.
+- **Looked at again when a new source arrives:**
+  - Regulatory document. A new letter, inspection report or order from the supervisor changes where the institution stands with it.
+  - Audited financial statements. The related-party note and the auditor's remarks show insider lending at a new date.
+- **Leads to:**
+  - [Licences and regulation](CAS_REGULATORY_001.md), when OBS_FIG_001 is `not_supervised`. An institution outside prudential supervision still needs a licence to lend, and that topic asks whether it holds one.
+  - [Related parties](CAS_RELATED_PARTY_001.md), when OBS_FIG_003 is yes. Lending to insiders above the limit takes value out of the institution, and that topic asks on what terms and whether it can be called back.
+- **Checks:** 5 tests, 2 risk signals, 2 mitigation checks. Conditional: 4 of 9.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -31,7 +40,9 @@ Where the party is a bank or another lending institution, the lender relies on t
 | OBS_FIG_MIT_002 | mitigation check | yes/no | OBS_FIG_003 goes against its assumption | Has the institution brought its loans and guarantees to insiders back within the limit, as shown by its ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** It [applies](../reference/applicability.md) once OBS_SECTOR_001 is `financial_institution`. Three of the five options of OBS_FIG_001 go against the statement; `not_supervised` is not flagged and leads to [CAS_REGULATORY_001](CAS_REGULATORY_001.md). A yes to OBS_FIG_002, a fine, restriction or written order in the last three years, opens OBS_FIG_007, which asks whether each one is now closed on the supervisor's own record. An adverse answer to OBS_FIG_001, OBS_FIG_002 or OBS_FIG_007 opens the mitigation check OBS_FIG_MIT_001, which needs the supervisor's own confirmation that the concern is closed or the plan on schedule. For the second half, a no to OBS_FIG_004 (a risk committee meeting each quarter, the head of risk reporting to it) opens OBS_FIG_008, the line of the head of risk; OBS_FIG_006 asks whether one person can approve a loan alone. A yes to OBS_FIG_003, insider lending above the regulator's limit, opens the mitigation check OBS_FIG_MIT_002, the lending brought back within the limit at a later date, and leads to [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md).
 
@@ -41,7 +52,7 @@ Where the party is a bank or another lending institution, the lender relies on t
 
 **History.** By version 4.0.1 one check of the series was dropped: OBS_ACC_001 and OBS_ACC_003 in [CAS_ACCOUNTS_001](CAS_ACCOUNTS_001.md) ask it in a better place (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made OBS_FIG_002 and OBS_FIG_004 risk signals tested by the new OBS_FIG_007 and OBS_FIG_008, and added the mitigation check OBS_FIG_MIT_002 for insider lending (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built as proposed: letting OBS_FIG_002 open OBS_FIG_MIT_001 in place of a test. A mitigation check cannot settle a risk signal, so the new test OBS_FIG_007 does, and OBS_FIG_MIT_001 still follows when a finding is open.
 - Not built as proposed: splitting OBS_FIG_004. Its meaning is kept for earlier answers; OBS_FIG_008 asks the line of the head of risk beside it.
@@ -52,7 +63,7 @@ Where the party is a bank or another lending institution, the lender relies on t
 - To confirm: OBS_FIG_MIT_002, the new mitigation check for insider lending.
 - To confirm: whether [CAS_REGULATORY_001](CAS_REGULATORY_001.md) is enough without a supervisor, the guide of a tenth of capital (a yes against the guide is not a breach of law), and the three-year window of OBS_FIG_002.
 
-## Sources
+**Sources.**
 
 - Paper, sections 5 and 6, Annex A.1 (rules 5 and 7), Annex A.3.
 - CHANGES.md, versions 4.0.1 and 5.0.0.

@@ -5,18 +5,27 @@ about: CAS_FI_PORTFOLIO_001
 
 # Bank: loan quality
 
-## What it is
+<!-- build:begin description -->
+Reported bad loans are only as reliable as the way a bank counts them. The topic asks how non-performing and restructured loans are defined, whether provisions and collateral cover them, whether write-offs follow a policy and whether recent lending is going bad faster than older loans. It then looks at concentration by sector, region, connected borrowers and foreign-currency lending, and at whether capital would survive a loss in the largest.
+<!-- build:end -->
 
-The lender relies on a lending institution's accounts showing the full losses in its loan book, and on no single sector or group of borrowers being able to cause a loss larger than its capital. Bad loans that are not provided for, or a sector or group of borrowers whose losses would take the capital, would show it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of borrowers could bring a loss that its capital cannot take.
+- **Assumption:** The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of borrowers could bring a loss that its capital cannot take.
 - **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
-- **Checks:** 2 questions, 6 risk signals, 5 tests. With a condition of their own: 4 of 13.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `expanding`. A fast-growing loan book is young, and its bad loans have not yet shown.
+  - OBS_LIFECYCLE_001 is `distressed`. An institution under strain has every reason to put off recognising its bad loans.
+- **Looked at again when a new source arrives:**
+  - Audited financial statements. New accounts show the classification of loans, the provisions and the write-offs at a new date.
+  - Regulatory document. An inspection can reclassify loans and order more provisions.
+  - Company record. A new portfolio report shows arrears and restructured loans at a new date.
+- **Leads to:**
+  - [Bank: capital](CAS_FI_CAPITAL_001.md), when OBS_FIP_002 or OBS_FIP_010 is no. What is not provided for comes out of capital.
+- **Checks:** 2 questions, 6 risk signals, 5 tests. Conditional: 4 of 13.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -35,7 +44,9 @@ The lender relies on a lending institution's accounts showing the full losses in
 | OBS_FIP_013 | question | number | OBS_FIP_012 is answered | After the loss of OBS_FIP_012 in the concentration that costs most, by how many percentage points does the ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIP_001 records the non-performing ratio. Two tests are asked of every bank: provisions against the loans the institution counts as non-performing (OBS_FIP_002) and write-offs under a fixed rule (OBS_FIP_005). Three risk signals ask where bad loans may hide: the ninety-day rule (OBS_FIP_008), restructured loans (OBS_FIP_004) and fast growth (OBS_FIP_006). A no to OBS_FIP_008 or a flag on OBS_FIP_004 opens OBS_FIP_010, the same coverage worked out with those loans counted as non-performing. Fast growth opens OBS_FIP_011, which sets each year's loans against earlier loans at the same age. Three risk signals ask where one shock could fall on much of the book: a sector or region (OBS_FIP_003), the ten largest exposures (OBS_FIP_007) and foreign-currency loans to borrowers who do not earn it (OBS_FIP_009). Any of them opens OBS_FIP_012, which takes each concentration alone at a guide loss rate off capital, as in OBS_FIC_006, and OBS_FIP_013 records the capital ratio left above the minimum. No mitigation check follows. A no to OBS_FIP_002 or OBS_FIP_010 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md).
 
@@ -45,7 +56,7 @@ The lender relies on a lending institution's accounts showing the full losses in
 
 **History.** OBS_FIP_009 was added after the two reviews of version 4.0.0, and the five-percent guide of OBS_FIP_004 was listed for a credit reviewer to confirm (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made six tests risk signals, added the tests OBS_FIP_010, OBS_FIP_011 and OBS_FIP_012 with the margin OBS_FIP_013, and gave every test and risk signal an answer for not knowing (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Proposal not built here: split the topic in two, so that an adverse finding says which half failed. A split makes a new topic, which is decided for the whole framework.
 - The page proposed that a no to OBS_FIP_008 or a flag on OBS_FIP_004 mark a yes to OBS_FIP_002 for [reassessment](../reference/reassessment.md). It is built as the test OBS_FIP_010 instead, which leaves the earlier answer to OBS_FIP_002 as it is.
@@ -56,7 +67,7 @@ The lender relies on a lending institution's accounts showing the full losses in
 - To confirm: that OBS_FIP_008, OBS_FIP_004, OBS_FIP_006, OBS_FIP_003, OBS_FIP_007 and OBS_FIP_009 no longer give the topic an adverse finding by themselves.
 - To confirm: the five-percent guide of OBS_FIP_004, which borrows a level set for all non-performing loans.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4, 5 and 6, and Annex A.1.
 - CHANGES.md, versions 4.0.1 and 5.0.0.

@@ -5,17 +5,28 @@ about: CAS_GROUP_LINK_001
 
 # Owner and group
 
-## What it is
+<!-- build:begin description -->
+Ownership can work in either direction. A strong owner may put money in when the company is short, while an indebted holding company may need cash from the business it owns. The topic asks which way the tie runs, whether the owner can and would help, what stops cash moving up, and whether cash was taken out when the company could least afford it.
+<!-- build:end -->
 
-The lender relies on the tie between an owner and the company it owns or sponsors: money comes down when the company is short, or cash comes up to an owner whose debt needs it, and none is drained. An owner that would not or could not put money in, cash that cannot come up, or cash taken out of a weak company shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost.
+- **Assumption:** The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost.
 - **Assessment area:** Relationships. **Asked of:** owns, sponsors. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
-- **Checks:** 4 questions, 7 tests, 3 risk signals, 2 mitigation checks. With a condition of their own: 14 of 16.
+- **Matters more when:**
+  - OBS_BORROWER_001 is `holding_company`. A holding company repays from what the companies it owns send up.
+  - OBS_BORROWER_001 is `spv`. A special-purpose borrower has only what its sponsor puts in.
+  - OBS_LIFECYCLE_001 is `distressed`. In distress an owner decides whether to put money in or to take it out.
+- **Looked at again when a new source arrives:**
+  - Shareholder agreement. A new or changed shareholder agreement can change who must put money in and who can block a dividend.
+  - Audited financial statements. New accounts show dividends, loans to the owner and the owner's own means at a new date.
+- **Leads to:**
+  - [Other lenders](CAS_OTHER_LENDERS_001.md), when OBS_GROUP_007 is yes. The company's lenders are paid before the owner, and so before a lender to the owner.
+  - [Related parties](CAS_RELATED_PARTY_001.md), when OBS_GROUP_008 is yes. Cash taken out by the owner is a dealing with a related party, and there may be more.
+  - [Covenants](CAS_COVENANT_DESIGN_001.md), when OBS_GROUP_MIT_001 is no. Limits on dividends and on loans to the group belong in the covenants.
+- **Checks:** 4 questions, 7 tests, 3 risk signals, 2 mitigation checks. Conditional: 14 of 16.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -37,7 +48,9 @@ The lender relies on the tie between an owner and the company it owns or sponsor
 | OBS_GROUP_MIT_002 | mitigation check | yes/no | OBS_GROUP_006 or OBS_GROUP_007 or OBS_GROUP_013 goes against its assumption | Does the lender hold a direct claim on the company: a guarantee from it, security over its assets, or the ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** It is asked of each `owns` relationship to a party or a group, and each `sponsors` relationship (FRAMEWORK.md, section 4; CHANGES.md, version 4.1.1). OBS_GROUP_001, on which way the lender relies on the tie, opens the rest. OBS_GROUP_011 and OBS_GROUP_012 record what the owner owes on its own account and what it received from the company. For support coming down, OBS_GROUP_002 to OBS_GROUP_005 ask whether the owner is bound, has a reason, a record and the means. For cash coming up, OBS_GROUP_006 and OBS_GROUP_007 ask what stands in the way. Unless the answer is neither, OBS_GROUP_008 and OBS_GROUP_009 ask whether cash has left or is pooled. OBS_GROUP_010 is asked of every tie. A yes to OBS_GROUP_006, OBS_GROUP_007 or OBS_GROUP_010 opens OBS_GROUP_013: in the company's weakest of its last three years, would its cash, as far as the limits of OBS_GROUP_006 let it be paid up, cover first its own debt service and then what the owner's debt needs from it? OBS_GROUP_014 records the headroom or shortfall in that case. OBS_GROUP_MIT_001 (the lender's terms bind the company to limits on what the owner can take) is opened by OBS_GROUP_008, OBS_GROUP_009, OBS_GROUP_010 or OBS_GROUP_013 going wrong; OBS_GROUP_MIT_002 (a direct claim on the company) by OBS_GROUP_006, OBS_GROUP_007 or OBS_GROUP_013.
 
@@ -49,7 +62,7 @@ The page read OBS_GROUP_002, OBS_GROUP_003, OBS_GROUP_005, OBS_GROUP_006 and OBS
 
 **History.** OBS_GROUP_010 was new in version 4.0.1, and OBS_GROUP_011 and OBS_GROUP_012 in 4.1.0. Since 4.1.1 OBS_GROUP_011 is asked in either direction (CHANGES.md, versions 4.0.1 to 4.1.1). The rebuild gave the topic its statement type and basis, made OBS_GROUP_007 and OBS_GROUP_010 risk signals tested by the new OBS_GROUP_013, added the margin OBS_GROUP_014, and gave each test a meaning for unknown and, where a no could mean nobody looked, the search behind it. The final review of the rebuild made OBS_GROUP_006 a risk signal as well: almost every company has some limit on what it may pay up, so a yes had given the topic an adverse finding on nearly every deal where the lender relies on cash coming up. OBS_GROUP_013 now counts what the limits leave (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - The statement joins three: support coming down, cash coming up, and no drain. A split into a topic of its own on cash coming up was built in the rebuild and taken back after its final review: a shortfall then read, for a lender to the company, as the failure of a statement that lender does not rely on. Whether to split is for the owner and someone who does credit work.
 - Not built: marking OBS_GROUP_002, OBS_GROUP_003, OBS_GROUP_005 and OBS_GROUP_009 as risk signals, for the reasons above.
@@ -58,7 +71,7 @@ The page read OBS_GROUP_002, OBS_GROUP_003, OBS_GROUP_005, OBS_GROUP_006 and OBS
 - To confirm: OBS_GROUP_006, OBS_GROUP_007 and OBS_GROUP_010 as risk signals. A yes no longer gives the topic an adverse finding; OBS_GROUP_013 does if it fails.
 - To confirm: "about a fifth" in OBS_GROUP_003 and one year of debt service in OBS_GROUP_005 as guides.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4 to 6, and Annexes A.1 and A.3.
 - FRAMEWORK.md, section 4.

@@ -1,5 +1,9 @@
 id: CAS_ENERGY_RESOURCE_001
 title: 'Power: resource'
+description: The output of a wind, solar or hydro plant follows the weather, and a thermal plant runs only while its fuel
+  arrives. The questions are whether the yield estimate rests on site data reviewed by an independent specialist, and whether
+  debt service could be paid in a poor year as well as an average one. Equipment wear and the fuel supply contract are examined
+  too.
 assessment_area: business
 testable_statement: In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a
   year as poor as one in ten.

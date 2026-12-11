@@ -5,17 +5,28 @@ about: CAS_SECURITY_PACKAGE_001
 
 # Security package
 
-## What it is
+<!-- build:begin description -->
+Security is the second way out when cash flow fails. The topic sets what a forced sale would fetch against the most the lender can be owed, after creditors who share it or rank ahead. It asks whether the security covers the plant, site, contracts and revenue accounts, and whether contract payments can be assigned to an account the lender controls. Each asset is examined under Asset given as security.
+<!-- build:end -->
 
-The lender relies on the security, sold under pressure, bringing in enough to repay all it can be owed under the loan under review if the borrower's own cash flow fails. A forced-sale value below the most the lender can be owed would show this wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** If the primary source of repayment fails, a forced sale of the security would repay what the lender is then owed under the facility.
+- **Assumption:** If the primary source of repayment fails, a forced sale of the security would repay what the lender is then owed under the facility.
 - **Assessment area:** The facility. **Asked of:** facility. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
-- **Checks:** 2 questions, 4 tests, 1 risk signal, 1 mitigation check. With a condition of their own: 6 of 8.
+- **Matters more when:**
+  - OBS_INVESTOR_ROLE_001 is `senior_secured`. The lender's place as a secured lender is worth only what the security would fetch.
+  - OBS_CASHFLOW_BASIS_001 is `projected`. The primary source of repayment is a forecast, so more weight falls on the second.
+  - OBS_LIFECYCLE_001 is `distressed`. The security may have to be used, and soon.
+- **Looked at again when a new source arrives:**
+  - Valuation report. A new valuation changes what a forced sale would repay.
+  - Security agreement. A new draft can add or take out an asset, or change the rank.
+  - Term sheet. A change in the amount or the security changes the cover.
+- **Leads to:**
+  - [Other lenders](CAS_OTHER_LENDERS_001.md), when OBS_SECPKG_007 is yes. Whoever shares the security or ranks ahead on it decides, with the lender or before it, when and how it is sold.
+  - [The guarantee](CAS_GUARANTEE_001.md), when OBS_SECPKG_MIT_001 is yes. That part of the loan then rests on the guarantee, which is tested on its own relationship.
+- **Checks:** 2 questions, 4 tests, 1 risk signal, 1 mitigation check. Conditional: 6 of 8.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -29,7 +40,9 @@ The lender relies on the security, sold under pressure, bringing in enough to re
 | OBS_SECPKG_MIT_001 | mitigation check | yes/no | OBS_SECPKG_006 or OBS_SECPKG_009 goes against its assumption | Does a guarantee, or another promise to pay by someone other than the borrower (a standby letter of credit, ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** OBS_SECPKG_001 calls for a `secures` relationship for each kind offered, each asset examined under [CAS_SECURITY_ASSET_001](CAS_SECURITY_ASSET_001.md). The other checks on the security wait until it names a kind. OBS_FACILITY_EXPOSURE_001 gives the peak the lender can be owed. The statement turns on OBS_SECPKG_006: the forced-sale values of the assets (OBS_SECASSET_004), the lender's share only, less what ranks ahead of the package as a whole (OBS_SECLG_007, OBS_SECLG_008), divided by that peak, with the valuations, discounts and times of sale recorded. A yes to OBS_SECPKG_007 opens OBS_SECPKG_009, the same cover with every creditor that shares the security or ranks ahead on it taken at the most it can be owed, and leads to [CAS_OTHER_LENDERS_001](CAS_OTHER_LENDERS_001.md). Below 100 percent on OBS_SECPKG_006 or OBS_SECPKG_009 opens OBS_SECPKG_MIT_001, whether a guarantee covers the shortfall within its cap, taking the shortfall of OBS_SECPKG_009 where it was answered; a yes to it leads to [CAS_GUARANTEE_001](CAS_GUARANTEE_001.md). With "none", the checks on the security are not asked and the topic is not assessed here: an unsecured loan goes against OBS_COLLATERAL_001 in [CAS_REPAYMENT_THESIS_001](CAS_REPAYMENT_THESIS_001.md).
 
@@ -39,7 +52,7 @@ The lender relies on the security, sold under pressure, bringing in enough to re
 
 **History.** OBS_SECPKG_006 replaced a check that measured the security against "the risk profile" (CHANGES.md, version 4.0.1). OBS_SECPKG_004 and OBS_SECPKG_006 wait until something is offered as security (CHANGES.md, version 4.2.0). Since 4.2.1 the note of OBS_SECPKG_001 keeps "none" for a loan that is to be unsecured, and leaves the question open while the security is not settled. The topic was given a statement type and a basis, OBS_SECPKG_007 became a risk signal settled by the new test OBS_SECPKG_009, OBS_SECPKG_006 now deducts what ranks ahead of the package and records how its figure was made, and each test says what not knowing means (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: OBS_SECPKG_008 as a risk signal settled by OBS_SECPKG_006. A test asked anyway cannot settle a risk signal, and its why is about control of the business more than about value.
 - Open: OBS_SECPKG_004 asks about control of the revenue, a first-way-out matter, and is asked even where only land is offered. Whether it belongs to this topic is for the whole framework.
@@ -47,9 +60,9 @@ The lender relies on the security, sold under pressure, bringing in enough to re
 - To confirm: OBS_SECPKG_009, and its reading that other creditors are taken at their full commitment.
 - To confirm: OBS_SECPKG_007 as a risk signal.
 - To confirm: that a no to OBS_SECPKG_004 or OBS_SECPKG_008 should go against the statement. The page earlier read both as risk signals.
-- To confirm: the reference point of 100 percent in OBS_SECPKG_006 and OBS_SECPKG_009, which the `why` of OBS_SECPKG_006 says many lenders set higher.
+- To confirm: the threshold of 100 percent in OBS_SECPKG_006 and OBS_SECPKG_009, which the `why` of OBS_SECPKG_006 says many lenders set higher.
 
-## Sources
+**Sources.**
 
 - Paper, sections 4 and 5, Annex A.1.
 - CHANGES.md, versions 4.0.1, 4.2.0, 4.2.1 and 5.0.0.

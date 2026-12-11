@@ -1,5 +1,9 @@
 id: CAS_DISCOVERY_SECTOR_001
 title: Kind of business
+description: How a business is described decides how its figures are read. The topic places it by the kind of credit, its
+  sector, any supervision as a financial institution, its place in the value chain, how it earns its margin and what else
+  it does. It then asks whether the audited accounts bear this out, or whether the profit comes mainly from trading gains,
+  revaluation, financial income or related parties.
 assessment_area: deal
 testable_statement: The business earns its revenue and its profit from the activity it is described as, and not mainly from something
   else.

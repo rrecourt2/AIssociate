@@ -1,7 +1,6 @@
 ---
 title: Requirement
 about: reference
-area: framework
 ---
 
 # Requirement

@@ -1,5 +1,8 @@
 id: CAS_ENERGY_REGULATORY_001
 title: 'Power: tariff and regulation'
+description: Most power projects sell at a price that the state, a regulator or a state buyer has set and can change. The
+  topic asks how the tariff is fixed and for how long, whether changes are proposed or tariffs have been cut before, and whether
+  the project needs a subsidy to cover its debt. It also asks what contract or law would make good a change in tariff or rules.
 assessment_area: environment
 testable_statement: The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules
   change.

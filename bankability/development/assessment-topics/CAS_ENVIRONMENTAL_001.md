@@ -5,17 +5,31 @@ about: CAS_ENVIRONMENTAL_001
 
 # Environment
 
-## What it is
+<!-- build:begin description -->
+Emissions, effluent, waste and contaminated land can close a site or leave a clean-up bill that nobody has funded, and harm to the environment matters in its own right. The topic looks at assessments and permits, the monitoring record and recent incidents, contamination and the provision made to clean it up, how these matters are managed, exposure to flood, drought and heat, and whether greenhouse gas emissions are measured.
+<!-- build:end -->
 
-The lender relies on the party's operations leaving no environmental harm unremedied, and on its environmental record and duties never turning into a closed site, an unfunded clean-up or a liability that reaches the lender. Harm to the environment counts in its own right, not only for what it costs. A breach of a permit, a contaminated site, or a clean-up whose cost is not covered, shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.
+- **Condition:** No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.
 - **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
-- **Checks:** 6 tests, 2 questions, 2 mitigation checks. With a condition of their own: 3 of 10.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `greenfield`. A new site needs its assessment and its permits before work starts, and has no record to be judged by.
+  - OBS_SECTOR_002 is `manufacturing`. Process industry brings emissions, effluent, waste and, on old sites, contamination.
+  - OBS_SECTOR_002 is `agribusiness`. Processing farm produce brings effluent and waste, and growing it the use of water and chemicals.
+  - OBS_COLLATERAL_001 is `single_asset`. A site that is the only security loses its value, and may bring a clean-up cost, if it is contaminated.
+- **Looked at again when a new source arrives:**
+  - ESIA report. A new assessment can show harm, or a missing permit, that was not known.
+  - Regulatory document. A notice, a fine or an order from an environmental authority bears directly on the statement.
+- **Looked at again when another check is answered:**
+  - OBS_CAPEX_PLAN_001 is yes. An expansion can need a new assessment and new permits.
+- **Leads to:**
+  - [Licences and regulation](CAS_REGULATORY_001.md), when OBS_ENV_003 is no. A missing environmental permit can also mean the party may not operate at all.
+  - [Asset given as security](CAS_SECURITY_ASSET_001.md), when OBS_ENV_002 is yes. A contaminated site is worth less as security, and whoever takes it over may be asked to pay for the clean-up.
+  - [Insurance](CAS_COVERAGE_001.md), when OBS_ENV_005 is yes. The hazards found should be set against the insurance cover.
+- **Checks:** 6 tests, 2 questions, 2 mitigation checks. Conditional: 3 of 10.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -31,7 +45,9 @@ The lender relies on the party's operations leaving no environmental harm unreme
 | OBS_ENV_010 | question | number | OBS_ENV_009 is answered | By how much does what covers the clean-up or restoration cost (a provision, a funded reserve, an indemnity or ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** Six tests are asked at once: the impact assessment (OBS_ENV_001), permits and their limits (OBS_ENV_003), incidents and sanctions (OBS_ENV_006), contamination (OBS_ENV_002), the management system (OBS_ENV_007) and climate hazards (OBS_ENV_005). The notes of OBS_ENV_001, OBS_ENV_003 and OBS_ENV_002 define the set of sites that a favourable answer must cover, and say who judges which assessment or permit is required. An adverse answer to any but OBS_ENV_005 asks OBS_ENV_008, an action plan agreed with the lender. Contamination also asks OBS_ENV_009, whether an independent estimate of its cost is covered, and once that is answered OBS_ENV_010 records by how much the cover exceeds the estimate or falls short. A financed project is not asked OBS_ENV_004, OBS_ENV_006 or OBS_ENV_007.
 
@@ -41,7 +57,7 @@ The lender relies on the party's operations leaving no environmental harm unreme
 
 **History.** Since version 3.0.1, OBS_ENV_002, OBS_ENV_004 and OBS_ENV_005 no longer wait for an impact assessment. Version 4.0.1 replaced a check on authorities in general by a check for each authority, here OBS_ENV_006. Version 4.1.1 took three checks off the financed project, and the note of OBS_ENV_004 asks for the loan's expected emissions (CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.1). The rebuild reworded the statement so that unremedied harm counts in its own right, gave it its type and basis, added OBS_ENV_010 for the margin of the clean-up cover, added to the notes the set of sites, who judges what is required and what follows once a mitigation check holds, and said for five tests what not knowing means (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: letting the five tests that an earlier reading took for risk signals call for the action plan without giving the topic an adverse finding. A missing assessment, an incident or sanction and contamination are findings in their own right, and no test here could settle OBS_ENV_007 or OBS_ENV_005.
 - Not built: a separate test of the clean-up estimate against what covers it. OBS_ENV_009 already compares them as the mitigation check of OBS_ENV_002; OBS_ENV_010 now gives the margin.
@@ -53,7 +69,7 @@ The lender relies on the party's operations leaving no environmental harm unreme
 - To confirm: that OBS_ENV_001, OBS_ENV_006, OBS_ENV_002, OBS_ENV_007 and OBS_ENV_005, which an earlier reading took for risk signals, should give the topic an adverse finding, as tests do; most of all OBS_ENV_007 and OBS_ENV_005, which find no harm.
 - To confirm: that OBS_ENV_010, the cover less the independent estimate, is the margin a credit analyst would record.
 
-## Sources
+**Sources.**
 
 - Paper, sections 3, 4, 5 and 6 ("What a test can establish"); Example B; Annex A.1, rules 1, 2, 6 and 7.
 - CHANGES.md, versions 3.0.1, 4.0.1, 4.1.1 and 5.0.0.

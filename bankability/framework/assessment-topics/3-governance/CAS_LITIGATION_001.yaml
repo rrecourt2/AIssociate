@@ -1,5 +1,9 @@
 id: CAS_LITIGATION_001
 title: Litigation and disputes
+description: Court cases, arbitrations and official inquiries can take cash or assets that a business needs to pay its debts.
+  The topic asks what is pending and for how much, whether the accounts provide for likely losses, and whether register searches
+  show anything undisclosed. It then tests whether the business could bear the worst outcome and still meet what it owes its
+  lenders, and whether insurance or an indemnity covers it.
 assessment_area: governance
 testable_statement: No lawsuit or investigation could take away the cash or the assets the lender counts on.
 statement_type: resilience_assumption

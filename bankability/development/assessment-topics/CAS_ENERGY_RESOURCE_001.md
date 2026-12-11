@@ -5,18 +5,29 @@ about: CAS_ENERGY_RESOURCE_001
 
 # Power: resource
 
-## What it is
+<!-- build:begin description -->
+The output of a wind, solar or hydro plant follows the weather, and a thermal plant runs only while its fuel arrives. The questions are whether the yield estimate rests on site data reviewed by an independent specialist, and whether debt service could be paid in a poor year as well as an average one. Equipment wear and the fuel supply contract are examined too.
+<!-- build:end -->
 
-The lender relies on a power project getting enough wind, sun, water or fuel to pay its debt service in full in every year of the loan, even in a year as poor as one in ten. A case at the single-year P90 in which the project cannot pay shows it wrong, and so does a fuel plant whose fuel no one is bound to deliver.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.
+- **Assumption:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.
 - **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
-- **Checks:** 3 questions, 5 tests. With a condition of their own: 6 of 8.
+- **Matters more when:**
+  - OBS_LIFECYCLE_001 is `greenfield`. There is no operating record, so the yield estimate is the only measure of the resource.
+  - OBS_CASHFLOW_BASIS_001 is `contracted`. A fixed price leaves the quantity generated as the main thing that can move revenue.
+- **Looked at again when a new source arrives:**
+  - Technical feasibility. A new yield study or a longer measurement record can move the estimate and its uncertainty.
+  - Supply agreement. A new or amended fuel contract changes the quantity and the term that are secured.
+- **Leads to:**
+  - [Projections and downside](CAS_PROJECTIONS_001.md), when OBS_ERES_008 is no. The downside case has to show what a poor resource year does to debt service.
+  - [Cash flow against debt service](CAS_DEBT_SERVICE_001.md), when OBS_ERES_008 is no. A debt service reserve or a sponsor's undertaking may carry the project through a poor year.
+  - [Key supplier](CAS_SUPPLIER_LINK_001.md), when OBS_ERES_009 is yes. The contract is worth what the supplier can deliver.
+  - [Inputs and suppliers](CAS_INPUT_CONC_001.md), when OBS_ERES_009 is no. Fuel bought without a contract is exposed to price and to availability.
+- **Checks:** 3 questions, 5 tests. Conditional: 6 of 8.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -30,7 +41,9 @@ The lender relies on a power project getting enough wind, sun, water or fuel to 
 | OBS_ERES_009 | test | yes/no | OBS_ERES_006 is no | Is the fuel the plant needs secured under a signed supply contract, for the quantity the projections count on ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic opens when OBS_SECTOR_002 is power, or when OBS_ACTIVITY_001 records `power_for_sale`, and is asked of the financed project. OBS_ERES_006 splits the route. For a plant on a natural resource, OBS_ERES_001 and OBS_ERES_002 ask what the yield estimate rests on, OBS_ERES_007 records the P90 as a share of the P50, and OBS_ERES_008 tests debt service at the single-year P90, keeping the yearly loss of output for wear that the projections assume. OBS_ERES_010 records the lowest cover in that case. A no to OBS_ERES_008 leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md) and to [CAS_DEBT_SERVICE_001](CAS_DEBT_SERVICE_001.md), where the reserve and the sponsor's undertaking are asked. For a plant that burns fuel, OBS_ERES_009 asks for a signed supply contract, and a no leads to [CAS_INPUT_CONC_001](CAS_INPUT_CONC_001.md). OBS_ERES_005, on wear, is asked of both. No mitigation check is asked here.
 
@@ -40,7 +53,7 @@ The lender relies on a power project getting enough wind, sun, water or fuel to 
 
 **History.** OBS_ERES_007 replaced a check that asked for both yields in one answer (CHANGES.md, checks that were dropped). The power checks apply only to power since version 3.0.1, and are asked of the financed project since 4.1.0. The rebuild reworded the statement to a stated poor year and to debt service, asked OBS_ERES_008 to keep the projections' wear and to record its case, gave it its type and basis, added the margin OBS_ERES_010, and wrote down what not knowing means for each test (CHANGES.md, version 5.0.0). For the whole framework, the topic also opens where OBS_ACTIVITY_001 finds power sold by a business of another sector, or a plant for selling power that the loan pays for (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - A [mitigation check](../reference/mitigation-measure.md) on a debt service reserve, opened by a no to OBS_ERES_008, was not built: OBS_DS_MIT_001 in CAS_DEBT_SERVICE_001 asks it, and OBS_ERES_008 now leads there. That check does not yet open on OBS_ERES_008.
 - A test for a fuel plant on debt service with less fuel or dearer fuel was not built: CAS_INPUT_CONC_001 tests the supply and the price of a critical input, and OBS_ERES_009 leads there.
@@ -49,7 +62,7 @@ The lender relies on a power project getting enough wind, sun, water or fuel to 
 - To confirm: OBS_ERES_010 as the margin, recorded before any reserve is drawn, and OBS_ERES_008 keeping the wear the projections assume rather than a rate set by the lender.
 - To confirm: that OBS_ERES_001, OBS_ERES_002, OBS_ERES_005 and OBS_ERES_009 stay tests and not risk signals.
 
-## Sources
+**Sources.**
 
 - Paper, section 5 (statement types), section 6 ("What a test can establish"), Annex A.1 (rules 3 and 6).
 - CHANGES.md, versions 3.0.1, 4.0.1, 4.1.0 and 5.0.0.

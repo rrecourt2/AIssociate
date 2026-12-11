@@ -5,18 +5,28 @@ about: CAS_CLIENT_FINANCE_001
 
 # Financing given to customers and suppliers
 
-## What it is
+<!-- build:begin description -->
+Many agribusinesses and distributors finance the farmers, dealers and suppliers they depend on, through advances, inputs on credit or loans. The topic asks how large these amounts are against the company's own equity, how much is late or has been rolled over, and whether the business could still pay its debts if repayments came in as slowly as in its worst recent season and its largest borrower paid nothing.
+<!-- build:end -->
 
-The lender relies on a business that lends to its customers or pays its suppliers and farmers in advance still paying its own debts when those borrowers repay as badly as they already have once, and the one owing most pays nothing. A month-by-month case in which the party then misses a payment shows it wrong.
-
-## At a glance
+## How the framework examines it
 
 <!-- build:begin glance -->
-- **Testable statement:** The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came back as late and short as in its worst recent year, and the one owing most paid nothing.
+- **Assumption:** The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came back as late and short as in its worst recent year, and the one owing most paid nothing.
 - **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_ACTIVITY_001 is `finances_customers_or_suppliers`; or OBS_ACTIVITY_001 is `farm_produce`; or OBS_SECTOR_002 is `agribusiness`.
-- **Checks:** 4 risk signals, 1 test, 1 mitigation check. With a condition of their own: 2 of 6.
+- **Matters more when:**
+  - OBS_SECTOR_002 is `agribusiness`. Advances to farmers come back from a single harvest, and a bad season stops many of them at once.
+  - OBS_LIFECYCLE_001 is `expanding`. A book that grows fast is young, and its bad loans have not yet shown.
+- **Looked at again when a new source arrives:**
+  - Audited financial statements. New accounts show the loans and advances, what is overdue and the provisions at a new date.
+  - Management accounts. Monthly figures show the book at its seasonal peak, which a year-end balance sheet hides.
+- **Leads to:**
+  - [Key supplier](CAS_SUPPLIER_LINK_001.md), when OBS_WC_009 is yes. A supplier that holds the party's money and has not delivered is a credit risk of its own.
+  - [Terms](CAS_TERM_SHEET_001.md), when OBS_CLIENTFIN_005 is no. The amount, the repayment profile and the dates of the loan can still be set to when the book comes back.
+  - [Insurance](CAS_COVERAGE_001.md), when OBS_CLIENTFIN_MIT_001 is `credit_insurance`. The party now relies on the insurer to pay.
+- **Checks:** 4 risk signals, 1 test, 1 mitigation check. Conditional: 2 of 6.
 
 | Check | Type | Answer | Asked when | Question |
 |---|---|---|---|---|
@@ -28,7 +38,9 @@ The lender relies on a business that lends to its customers or pays its supplier
 | OBS_CLIENTFIN_MIT_001 | mitigation check | choice | OBS_CLIENTFIN_001 or OBS_WC_009 or OBS_CLIENTFIN_002 or OBS_CLIENTFIN_003 or OBS_CLIENTFIN_005 goes against its assumption | What would recover the loans and advances if the borrowers did not repay: deduction from what the party pays ... |
 <!-- build:end -->
 
-## What we know
+## Development notes
+
+For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
 
 **How it is tested today.** The topic opens when OBS_ACTIVITY_001 in [CAS_DISCOVERY_SECTOR_001](CAS_DISCOVERY_SECTOR_001.md) records `finances_customers_or_suppliers` or `farm_produce`, or when the sector is agribusiness, the same answers that open [CAS_AGRI_SUPPLY_001](CAS_AGRI_SUPPLY_001.md): a business that grows, buys, processes or trades farm produce commonly advances cash or inputs to growers, and the first risk signal measures whether it does. A party that has lent and advanced nothing answers 0 to OBS_CLIENTFIN_001 and OBS_CLIENTFIN_002 and no to OBS_WC_009 and OBS_CLIENTFIN_003, and the test is not opened. It is asked of the borrower and of a party that repays. Four risk signals look at the book: its size at its highest point against tangible equity (OBS_CLIENTFIN_001, about a quarter), advances not returned within a season (OBS_WC_009), the share more than ninety days overdue or rescheduled (OBS_CLIENTFIN_002, about a tenth), and one borrower or linked group owing more than about a tenth of tangible equity (OBS_CLIENTFIN_003). Any of them opens OBS_CLIENTFIN_005: the month-by-month forecast of OBS_LIQ_007 in [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md), with collections at the worst rate of the last three years or seasons and the largest borrower paying nothing. It counts a loan of the party that falls due as a payment unless its renewal is signed, so a book funded by borrowing that falls due before the book comes back shows in the case. An adverse risk signal or test opens the mitigation check OBS_CLIENTFIN_MIT_001: deduction from what the party pays the same borrowers, security, a guarantee or credit insurance; once one holds, the case is run again with it. Credit insurance leads to [CAS_COVERAGE_001](CAS_COVERAGE_001.md). OBS_SUPPLIER_005 in [CAS_SUPPLIER_LINK_001](CAS_SUPPLIER_LINK_001.md) leads here for advances to one supplier.
 
@@ -38,7 +50,7 @@ The lender relies on a business that lends to its customers or pays its supplier
 
 **History.** Created by the rebuild for the whole framework, from paper section 3. OBS_WC_009 moved here from [CAS_WORKING_CAP_001](CAS_WORKING_CAP_001.md) with its ID and became a risk signal of OBS_CLIENTFIN_005; the discovery question OBS_ACTIVITY_001 opens the topic, and OBS_SUPPLIER_005 leads here (CHANGES.md, version 5.0.0).
 
-## Assumptions and open points
+**Open points.**
 
 - Not built: a risk signal on how the book is funded, proposed by the design of the framework. The case of OBS_CLIENTFIN_005 already counts each loan of the party that falls due as a payment unless its renewal is signed, OBS_WC_008 asks whether the lines that finance the season fall due before it turns to cash, and OBS_LIQ_007 tests the twelve months on every company.
 - OBS_CLIENTFIN_003 measures one borrower against tangible equity, not against the book as the design proposed: the default of one borrower matters by what it takes from the party, and the guide of a tenth of capital has a published source.
@@ -50,7 +62,7 @@ The lender relies on a business that lends to its customers or pays its supplier
 - To confirm: OBS_WC_009, a test of working capital before, as a risk signal here.
 - To confirm: OBS_CLIENTFIN_MIT_001, and that a deduction from payments counts only as far as the bad year of the record shows it recovered.
 
-## Sources
+**Sources.**
 
 - Paper, section 3 ("What is discovered"), section 4 (common risk drivers, mitigation measures), section 5 (statement types), Annex A.1.
 - [Basel Committee, Supervisory framework for measuring and controlling large exposures (2014)](https://www.bis.org/publ/bcbs283.htm).

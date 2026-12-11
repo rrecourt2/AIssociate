@@ -1,5 +1,9 @@
 id: CAS_OUTCOME_TARGET_001
 title: Development outcomes reached
+description: Once the loan is made, each development outcome agreed for it is measured at its target date on the same definition,
+  boundary and method as its baseline, so that a change of method cannot pass for progress. The topic also asks how far the
+  weakest outcome got, and whether a corrective plan has been agreed for any that fell short. The targets themselves are set
+  under Impact and additionality.
 assessment_area: es_impact
 testable_statement: Each development outcome agreed for the loan reaches its target by the agreed date, measured on the same basis as
   its baseline.
