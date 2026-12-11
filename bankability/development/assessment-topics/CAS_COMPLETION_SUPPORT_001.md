@@ -78,5 +78,6 @@ For those who maintain the framework: how the checks open one another, what awai
 - To confirm: that a release at the start of commercial operation comes before the project is proved complete on most deals (OBS_COMPSUPPORT_003), and that "the last of several events" is the right way to record a release that needs them all. An earlier answer that chose commercial operation together with an event that had also to occur now goes against the condition, and needs reading again.
 - To confirm: OBS_COMPSUPPORT_007, a new test, and its threshold: the completion longstop date in the facility agreement, or the latest completion date in the engineer's downside case where there is none, with a date on or before it a no.
 - To confirm: that recording the weakest of alternative proofs in OBS_COMPSUPPORT_004 reads the undertaking as a lawyer would.
+- To settle: `flag_when: is not independent_engineer_certificate or lender_approval` on OBS_COMPSUPPORT_004 can be read two ways. The tool reads it as neither of the two, which is what the assumption says. It is the only threshold in the framework written in this form.
 
 **Sources.** Methodology paper, sections 5 and 6, and Annex A.1. `bankability/CHANGES.md`, versions 4.0.1, 4.1.0 and 5.0.0.

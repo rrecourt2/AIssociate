@@ -85,5 +85,6 @@ To confirm:
 - "More than half" in OBS_SECTOR_CONFIRM_004.
 - The statement type, a necessary condition: a business that trades more than it makes then shows a failed necessary condition on revenue alone.
 - That the share in OBS_SECTOR_CONFIRM_005 is taken over the years together, with each year in the reason, as what is left of profit before tax once the other sources are taken out.
+- Whether the texts of OBS_SECTOR_001 should speak of "the bank module" (`why`) and "the tool" (`if_unknown`). The framework is written to stand apart from any one implementation, and "module" is not one of its words.
 
 **Sources.** Methodology paper, section 3, section 6 ("What a test can establish") and Annex A.1, rule 6. FRAMEWORK.md, section 7. `bankability/CHANGES.md`, versions 4.0.1, 4.1.0 and 5.0.0.

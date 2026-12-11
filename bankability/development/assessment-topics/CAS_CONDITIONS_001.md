@@ -85,5 +85,6 @@ For those who maintain the framework: how the checks open one another, what awai
 - To confirm: that a change since approval (OBS_COND_003) should reopen this topic rather than give it an adverse finding.
 - To confirm: that OBS_COND_002 and OBS_COND_005 stay tests, and that a waiver in writing goes against the condition under OBS_COND_005 while it passes OBS_COND_004. A condition deferred with approval and met by its new date still gives the topic an adverse finding.
 - To confirm: OBS_COND_009 is now opened by a question as well as by a test. Where only OBS_COND_003 opened it, a no to it shows as an answer against the condition on the deal's list of checks, but not in the condition's own line.
+- To settle: the note of OBS_COND_001 says to "start from the tool's own list" of topics. The framework is written to stand apart from any one implementation.
 
 **Sources.** Methodology paper, section 5 (assessment and decision), section 6 ("What a test can establish", decision status) and Annex A.4. FRAMEWORK.md, section 9 (stages). `bankability/CHANGES.md`, versions 4.2.0, 4.2.1 and 5.0.0.
