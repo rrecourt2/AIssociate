@@ -52,5 +52,5 @@ Human review is designed and not built. The paper asks that a reviewed answer ke
 ## Read on
 
 - [Addressing risks](addressing-risks.md) explains what a mitigation measure changes and what it does not.
-- [What does the evidence establish?](what-does-the-evidence-establish.md) explains reported-only answers and their limits.
+- [What evidence can and cannot establish](what-does-the-evidence-establish.md) explains reported-only answers and their limits.
 - Reference: [assessment status](../reference/assessment-status.md), [assessment and decision](../reference/assessment-and-decision.md), [human review](../reference/human-review.md).

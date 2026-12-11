@@ -60,6 +60,6 @@ And it has been tried on few investments. What those trials showed, including wh
 ## Read on
 
 - [What needs to be true?](what-needs-to-be-true.md) explains the conditions, assumptions and targets that the framework tests.
-- [What does the evidence establish?](what-does-the-evidence-establish.md) explains how a report differs from a finding.
+- [What evidence can and cannot establish](what-does-the-evidence-establish.md) explains how a report differs from a finding.
 - [How the wikis relate](how-the-wikis-relate.md) explains which knowledge is public and which stays with an institution.
 - Reference: [vocabulary](../reference/vocabulary.md).

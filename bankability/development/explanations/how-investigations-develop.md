@@ -53,6 +53,6 @@ Hypotheses and investigations are not objects in the record. The CFO's explanati
 
 ## Read on
 
-- [What does the evidence establish?](what-does-the-evidence-establish.md) explains why the CFO's account is recorded accurately and still unverified.
+- [What evidence can and cannot establish](what-does-the-evidence-establish.md) explains why the CFO's account is recorded accurately and still unverified.
 - [Addressing risks](addressing-risks.md) follows what the mitigation checks ask and what they leave open.
 - Reference: [types of check](../reference/types-of-check.md), [risk signal](../reference/risk-signal.md), [discovery](../reference/discovery.md), [reassessment](../reference/reassessment.md).

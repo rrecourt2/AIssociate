@@ -31,4 +31,9 @@ Bankability starts from a modest proposition: keep more of what an investigation
 
 Whether this improves analysis or saves work is something to test on actual investments. What the trials so far have shown, including where the approach fell short, is recorded under [research](../research/four-trials-side-by-side.md).
 
-[How Bankability works](how-bankability-works.md) follows one invented example from three short documents to a first view of what is known and what to ask next.
+## Read on
+
+- [How Bankability works](how-bankability-works.md) follows one invented example from three short documents to a first view of what is known and what to ask next.
+- [How knowledge accumulates](how-knowledge-accumulates.md) explains the record and the wiki in which an investigation keeps what it establishes.
+- [What evidence can and cannot establish](what-does-the-evidence-establish.md) takes up the point that a correct citation is not yet a finding.
+- Reference: [record and wiki](../reference/record-and-wiki.md), [information and inference](../reference/information-and-inference.md).

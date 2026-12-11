@@ -47,7 +47,7 @@ The licence of the framework and the tool is under discussion. The MIT licence i
 
 ## Where experience would help
 
-The questions above are of method, and several turn on how practitioners already work. Three would gain most from it: how a credit or risk team decides that an unmet condition is not material, what an E&S or audit team treats as complete coverage where no register exists, and what a credit team would want a review of an answer to mean. A worked example from practice, with its names removed, would be more useful than a general view.
+The questions above are of method, and several turn on how practitioners already work. Three would gain most from it: how a credit or risk team decides that an unmet condition is not material, what an E&S or audit team treats as complete coverage where no register exists, and what a credit team would want a review of an answer to mean. A worked example from practice, with its names removed, would be more useful than a general view. It can be raised as an issue in [the repository](https://github.com/rrecourt2/AIssociate/issues). Confidential material should not be posted there.
 
 ## Read on
 

@@ -40,6 +40,9 @@ Nothing is learned across clients either. The tool sees one deal folder at a tim
 
 This wiki and an investment wiki are kept in the same way: linked pages, brought up to date as more is learned, with each statement tied to what it rests on. That is a shared discipline. The two share no data, and an investment wiki need not follow the layout of the pages here.
 
-## Contributing
+## Read on
 
-Suggestions on the framework and on this wiki are welcome. The most useful ones address a specific unresolved question, and [open questions](open-questions.md) lists those we know of. A suggestion about method needs no confidential material and should contain none.
+- [Adapting the framework](adapting-the-framework.md) explains what an institution can add, change, set aside or lock.
+- [Open questions](open-questions.md) sets out what is unresolved in the method, and where a view from practice would help. A view on method needs no confidential material.
+- [How the system is built](system-design.md) describes the files behind the framework, the tool and the deal folder.
+- Reference: [record and wiki](../reference/record-and-wiki.md), [customising the framework](../reference/customising-the-framework.md), [data room](../reference/data-room.md).
