@@ -5,21 +5,24 @@ about: reference
 
 # Test coverage
 
-## What it is
+Test coverage says how much of a set a test has examined. A testable statement about every member of a set is verified only when the whole set is examined on reliable evidence, and one member that fails contradicts it.
 
-Test coverage says how much of a set a test has examined. A testable statement about every member of a set is verified only when the whole set is examined on reliable evidence, and one member that fails contradicts it. [What does the evidence establish?](../explanations/what-does-the-evidence-establish.md) explains this with the paper's example of the guards.
+[What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md) explains this with the paper's example of the guards.
 
-## What we know
+## Rules
 
-**In the paper.** A statement about every member of a finite set can be verified, but only when every member is covered and the evidence is reliable. Coverage is untested, partial or complete within scope (paper, section 6). A set needs a boundary and a membership, reconciled to an independent total or register where possible, with gaps recorded (paper, Annex A.1, rules 2 and 6). In worked example B, one of 12 guards is missing and one is not inspected: the statement is contradicted and coverage stays partial. Maturity buckets reconcile to total principal (paper, Annex A.2). The paper's heading is the coverage of a set.
+- **In the methodology paper.** A statement about every member of a finite set can be verified, but only when every member is covered and the evidence is reliable. Coverage is untested, partial or complete within scope (paper, section 6). A set needs a boundary and a membership, reconciled to an independent total or register where possible, with gaps recorded (paper, Annex A.1, rules 2 and 6). In worked example B, one of 12 guards is missing and one is not inspected: the statement is contradicted and coverage stays partial. Maturity buckets reconcile to total principal (paper, Annex A.2). The paper's heading is the coverage of a set.
+- **One row per entity or relationship.** `assess` makes one row per check and per entity or relationship it is asked of: CAS_OFFTAKER_CREDIT_001 is asked of each `sells_to` relationship that counts.
+- **No field for the set.** An answer has no field for the set it covers. OBS_COST_007 asks about five years of operating profit, and its note says to answer for the years there are and say how many.
+- **A search that found nothing.** A search that found nothing is on the page [Evidence quality](evidence-quality.md).
+- **In the guide.** One case can decide a test against the statement. A favourable answer needs the whole: with three good years of five, the test stays open (`skill/aissociate/references/framework.md`, "Judgment").
 
-**In the framework and the tool today.** `assess` in `aissociate/assess.py` makes one row per check and per entity or relationship it is asked of: CAS_OFFTAKER_CREDIT_001 is asked of each `sells_to` relationship that counts. An answer has no field for the set it covers. OBS_COST_007 asks about five years of operating profit, and its note says to answer for the years there are and say how many. A search that found nothing is on the page [Evidence quality](evidence-quality.md).
+## Where it is implemented
 
-In the invented Cedar Foods deal, F-009 names two customers above a tenth of revenue. Only Bluegate is an entity (P-003, on the relationship R-003). D-001 records why Lakeside, at 14%, gets no checks.
+- `aissociate/assess.py`: `assess`, which makes the row for each check and each entity or relationship.
+- In the invented Cedar Foods deal, F-009 names two customers above a tenth of revenue. Only Bluegate is an entity (P-003, on the relationship R-003). D-001 records why Lakeside, at 14%, gets no checks.
 
-**In the guide.** One case can decide a test against the statement. A favourable answer needs the whole: with three good years of five, the test stays open (`skill/aissociate/references/framework.md`, "Judgment").
-
-## Assumptions and open points
+## Open points
 
 - What was put forward on it on 1 December 2026, for the owner to confirm, and what was rejected: [Coverage of a set is not built yet](../decisions/coverage-is-not-built-yet.md).
 - No field holds a set, its boundary or a reconciliation to a total.

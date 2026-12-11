@@ -5,21 +5,28 @@ about: reference
 
 # Record and wiki
 
-## What it is
+The record holds what is known about a deal, and the investment wiki explains what is understood and cites the record. [How knowledge accumulates](../explanations/how-knowledge-accumulates.md) explains how the two grow together.
 
-The record holds what is known about a deal, and the investment wiki explains what is understood and cites the record. Only the tool writes the record. The wiki can hold a hypothesis without treating it as a finding. [How knowledge accumulates](../explanations/how-knowledge-accumulates.md) explains how the two grow together.
+## Rules
 
-## What we know
+- **In the methodology paper.** Facts, test results, contradictions and open checks belong in the record, which the program checks and writes. The wiki explains findings and links back to them. The program holds the record to explicit rules of consistency. It does not judge whether a finding is sound (paper, section 2). The wiki needs less structure than the record (paper, Annex A.5). Findings and source versions used at approval are kept (paper, section 7).
+- **The record.** The record is `Internal/record/record.json`, in format 2: sources, recorded information, entities, relationships, decisions, questions and a log (`docs/design.md`, section 5).
+- **Only the tool writes the record.** Only the tool's commands write it. The wiki can hold a hypothesis without treating it as a finding.
+- **An entry.** An entry of the recorded information needs `about`, `statement` and `source` (`aissociate/store.py`).
+- **Nothing is deleted.** An entry becomes `outdated` or `disputed`.
+- **Changes outside the tool.** A fingerprint in each log entry shows a change made outside the tool.
+- **Computed, not stored.** Test results and open checks are not stored: the tool computes them on each run.
+- **The wiki pages.** The AI assistant writes the pages under `Internal/wiki`, and the tool writes their marked parts and the contents page.
+- **What `check` reports.** `check` reports a citation of a missing record, a page with text and no citation, a number no cited record holds, an unmarked citation of an outdated or disputed entry, and a quotation not in its source. It does not check meaning.
+- **In the guide.** An entry comes from a source, never from a wiki page or a draft (`skill/aissociate/SKILL.md`). An assumption goes under "Assumptions and open points" with what it rests on and what would test it (`skill/aissociate/references/pages.md`).
 
-**In the paper.** Facts, test results, contradictions and open checks belong in the record, which the program checks and writes. The wiki explains findings and links back to them. The program holds the record to explicit rules of consistency. It does not judge whether a finding is sound (paper, section 2). The wiki needs less structure than the record (paper, Annex A.5). Findings and source versions used at approval are kept (paper, section 7).
+## Where it is implemented
 
-**In the framework and the tool today.** The record is `Internal/record/record.json`, in format 2: sources, recorded information, entities, relationships, decisions, questions and a log (`docs/design.md`, section 5). Only the tool's commands write it. An entry of the recorded information needs `about`, `statement` and `source` (`aissociate/store.py`). Nothing is deleted: an entry becomes `outdated` or `disputed`. A fingerprint in each log entry shows a change made outside the tool. Test results and open checks are not stored: the tool computes them on each run.
+- `docs/design.md`, section 5: the record format.
+- `aissociate/store.py`: the record and what an entry needs.
+- `aissociate/pages.py`: `fill` puts lines between a pair of markers in a page.
 
-The AI assistant writes the pages under `Internal/wiki`, and the tool writes their marked parts and the contents page. `check` reports a citation of a missing record, a page with text and no citation, a number no cited record holds, an unmarked citation of an outdated or disputed entry, and a quotation not in its source. It does not check meaning.
-
-**In the guide.** An entry comes from a source, never from a wiki page or a draft (`skill/aissociate/SKILL.md`). An assumption goes under "Assumptions and open points" with what it rests on and what would test it (`skill/aissociate/references/pages.md`).
-
-## Assumptions and open points
+## Open points
 
 - The investment wiki stays as it is: [The wiki of a deal stays as it is](../decisions/the-deal-wiki-stays.md).
 - That an entry never comes from a wiki page is a rule of the guide. The tool does not enforce it.

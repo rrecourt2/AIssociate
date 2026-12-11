@@ -5,29 +5,35 @@ about: reference
 
 # Sources of repayment
 
-## What it is
+The sources of repayment are what repayment of the loan depends on: a primary and a secondary source of repayment, each pointing at something in the structure of the deal. [Understanding the investment](../explanations/understanding-the-investment.md) follows them on an invented deal.
 
-The sources of repayment are what repayment of the loan depends on: a primary and a secondary source of repayment, each pointing at something in the structure of the deal. The analysis follows these dependencies wherever they point, and nothing is tied to the word borrower. [Understanding the investment](../explanations/understanding-the-investment.md) follows them on an invented deal.
+## Rules
 
-## What we know
+- **In the methodology paper.** The framework follows the investment, not its apparent category. A working capital loan can be exposed to an unrelated construction project on the same cash flow, so dependencies are followed beyond the immediate parties (paper, section 3).
+- **Followed wherever they point.** The analysis follows these dependencies wherever they point, and nothing is tied to the word borrower.
+- **Structure to topics.** The structure leads to the sources of repayment, and they lead to the assessment topics (`FRAMEWORK.md`, sections 1 and 4).
 
-**In the paper.** The framework follows the investment, not its apparent category. A working capital loan can be exposed to an unrelated construction project on the same cash flow, so dependencies are followed beyond the immediate parties (paper, section 3).
+  | Repayment depends on | Relationship | What is examined |
+  |---|---|---|
+  | A party's cash flow | `borrows`, `relies_on` | The party on its own |
+  | A promise to pay | `guarantees`, `supports` | The promise, the capacity, a common cause |
+  | An owner or a group | `owns`, `sponsors`, `controls`, `member_of` | Who they are, support down, cash up |
+  | A customer, supplier, builder, operator | `sells_to`, `supplies_to`, `builds`, `operates` | Dependency, the contract |
+  | Another lender | `lends_to` | Who ranks ahead, what they hold, what lets them call |
+  | An asset | `secures` | Value in distress, the security |
+  | What the loan pays for | `finances` | Whether it is built and runs |
 
-**In the framework and the tool today.** The structure leads to the sources of repayment, and they lead to the assessment topics (`FRAMEWORK.md`, sections 1 and 4).
+- **The thesis.** The testable statement of `CAS_REPAYMENT_THESIS_001` is that the primary and the secondary source of repayment would not fail for the same reason.
+- **Which checks call for which relationship.** An answer to `OBS_WAYOUT_001` calls for `borrows` or `relies_on`, and a no to `OBS_WAYOUT_003` for `relies_on`. `OBS_WAYOUT_006` tests the secondary source when the primary fails for its most likely reason.
+- **Repayment scope.** What a facility `relies_on` is the repayment scope, one use of the [analysis scope](analysis-scope.md).
+- **The investment wiki** follows this map (`README.md`).
 
-| Repayment depends on | Relationship | What is examined |
-|---|---|---|
-| A party's cash flow | `borrows`, `relies_on` | The party on its own |
-| A promise to pay | `guarantees`, `supports` | The promise, the capacity, a common cause |
-| An owner or a group | `owns`, `sponsors`, `controls`, `member_of` | Who they are, support down, cash up |
-| A customer, supplier, builder, operator | `sells_to`, `supplies_to`, `builds`, `operates` | Dependency, the contract |
-| Another lender | `lends_to` | Who ranks ahead, what they hold, what lets them call |
-| An asset | `secures` | Value in distress, the security |
-| What the loan pays for | `finances` | Whether it is built and runs |
+## Where it is implemented
 
-The testable statement of `CAS_REPAYMENT_THESIS_001` is that the primary and the secondary source of repayment would not fail for the same reason. An answer to `OBS_WAYOUT_001` calls for `borrows` or `relies_on`, and a no to `OBS_WAYOUT_003` for `relies_on`. `OBS_WAYOUT_006` tests the secondary source when the primary fails for its most likely reason. What a facility `relies_on` is the repayment scope, one use of the [analysis scope](analysis-scope.md). The investment wiki follows this map (`README.md`).
+- `bankability/framework/assessment-topics/0-deal/CAS_REPAYMENT_THESIS_001.yaml`: the assessment topic with the testable statement of the thesis.
+- `bankability/FRAMEWORK.md`, sections 1 and 4: the structure, the sources of repayment and the assessment topics.
 
-## Assumptions and open points
+## Open points
 
 - The framework starts from repayment of a loan. The paper also names return, recovery and development objectives. See [Objective](objective.md).
 - Project checks are asked only of the project the loan `finances`. Another project on the same cash flow is described, not checked (`FRAMEWORK.md`, section 4).
