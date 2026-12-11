@@ -9,25 +9,83 @@ about: CAS_DEBT_SERVICE_001
 The cash a business generates after tax, working capital and maintenance capital spending is what pays its lenders. The topic sets that cash against interest and principal on all its debt, this loan included, using last year's figures, the worst recent year and the base case. It also looks at leverage, cash conversion and any reserve account or sponsor support. The forecast itself is tested under Projections and downside.
 <!-- build:end -->
 
-## From EBITDA to the cash that pays lenders
+## From profit to the cash that pays lenders
 
-EBITDA, profit before interest, tax, depreciation and amortisation, is the figure most often quoted for what a business earns, and it is a sensible measure of operating performance. It is not the cash available to a lender. Tax has to be paid. Working capital absorbs cash when sales grow or customers pay more slowly. Machines wear out and have to be replaced to keep the business as it is. What remains after these, before interest and repayments, is cash flow available for debt service. Revaluations and other gains without cash are left out, and so is money raised from new debt or new shares, since neither comes from the trade.
+EBITDA, profit before interest, tax, depreciation and amortisation, is the figure most often quoted for what a business earns, and it is a fair measure of how its operations perform. It is not cash, and lenders are paid in cash. Three calls on the business come first. Tax has to be paid. Working capital absorbs cash when sales grow, customers pay more slowly or stock builds up. And machines, vehicles and buildings wear out and have to be replaced if the business is to stay as it is. What remains, before interest and repayments, is cash flow available for debt service.
 
-Debt service cover is that cash flow divided by the interest and principal due in the same period on all the company's debt: bank loans, leases, shareholder loans that must be repaid, and the proposed loan. The year that matters is the first full year of repayment, because a year in which only interest is paid flatters the figure. A cover of 1.0 means that every unit of cash goes to lenders. Lenders to operating businesses commonly look for about 1.2 or more, which lets cash flow fall by a sixth before a payment is missed. A business with contracted revenue can carry less headroom, and one that sells at market prices needs more.
+The cash flow statement is the place to find it, read with some care. Cash from operations is reported after the change in working capital and usually after tax. Interest paid may sit within it or below it, depending on the company's accounting policy, and has to be added back where it was deducted. Gains without cash, such as a revaluation of land or livestock, add to profit and not to cash, and money raised from new loans or new shares is not earned by the trade at all. Under IFRS 16 the payments on most leases appear under financing, which raises cash from operations. Those payments then belong with the debt service, or the cover is overstated.
 
-Take a packaging manufacturer with EBITDA of 50. It pays tax of 6, puts 4 into working capital as sales grow, and spends 10 on keeping its machines running. Cash flow available for debt service is 30. With interest of 8 and repayments of 17, debt service is 25, and the cover is 1.2. Worked out from EBITDA, the same cover would read 2.0, and the business would appear to have far more room than it has.
+Capital spending is the hardest part. Accounts seldom divide it between upkeep and growth, and management has every reason to call most of it growth. Depreciation is the usual guide to what upkeep costs, and an imperfect one: where assets are old, or prices have risen since they were bought, it understates what replacing them will cost. Where the split is uncertain, the cautious reading counts depreciation as upkeep and records beside it the figure with no upkeep at all, so that the range shows.
+
+Working capital needs reading over several years. A single year can be flattered by paying suppliers later, running down stock or collecting hard before the year end, and none of these can be repeated for long. Cash from operations falling short of EBITDA year after year says more: either profit is booked that does not arrive, or growth consumes the cash as fast as it is earned.
+
+## What falls due, and when
+
+The other side of the ratio is the interest and principal due in a year on all the company's debt: bank loans, bonds, leases, shareholder loans that must be repaid, and the proposed loan. Debt service cover is the cash flow available divided by that sum. Interest on seasonal lines is better taken on the amounts drawn through the year than on the year-end balance, which in agriculture and food often comes after the peak. The principal of a revolving line committed beyond the year is usually left out, because it is expected to be drawn again, and that expectation is then worth stating.
+
+The year that matters is the first full year in which the new loan is repaid. A year in which only interest is paid flatters the cover. A repayment in a single sum, a bullet or a large final instalment, is debt service in the year it falls due. Leaving it out turns the loan into one that is repaid only if someone lends again.
+
+A cover of 1.0 means that every unit of cash goes to lenders. Lenders to operating businesses commonly look for about 1.2 or more, which lets cash flow fall by a sixth before a payment is missed. The figure is a convention. A project that sells under long contracts to a sound buyer may be sized at about that level, and a business that sells at market prices, or depends on the weather, is usually asked for more.
+
+Take a packaging manufacturer with EBITDA of 50. It pays tax of 6, puts 4 into working capital as sales grow, and spends 10 on keeping its machines running. Cash flow available for debt service is 30. With interest of 8 and repayments of 17, debt service is 25, and the cover is 1.2. Worked out from EBITDA, the same cover would read 2.0.
+
+A company's own reported cover, or the one defined in an existing loan agreement, is seldom calculated the same way: some start from EBITDA, some add the opening cash balance, some count only senior debt. The useful habit is to record the company's figure, its definition and why it differs from the cover worked out from cash. The difference is often where the first questions to management come from.
 
 ## A bad year, and the years ahead
 
-Last year's cover shows the present. The question is whether the cash flow would still pay in a bad year. The company's own worst year of the last five is a bad year that has already happened, and setting its cash flow against the coming debt service shows how much room there would be if it came again.
+Last year's cover describes the present. A loan of several years will meet bad years, and the assumption that matters is about them. The company's own worst year of the last five is a bad year that has already happened, in this business and under this management. Setting its cash flow against the coming debt service shows how much room there would be if it came again, and the margin or the shortfall is worth keeping as a figure, not only as a yes or a no. Five years may not contain a severe year, and an institution may look further back or apply a deeper shock.
 
-Two features of a business can leave last year's cover sound and a later year short. One is high leverage: European bank supervision uses total debt above about four times EBITDA as one marker of leveraged lending, and lenders elsewhere use similar rules of thumb. The other is profit that does not turn into cash, where cash from operations has stayed well below EBITDA for years because receivables and stock absorb it. In both cases, and for a project or a new business with no record, the test moves to the base case: the lowest yearly cover over the life of the loan, in a case the lender has built or an independent adviser has checked.
+Two features can leave last year's cover sound and a later year short. The first is high leverage. Bank supervisors in the euro area treat total debt above about four times EBITDA as one mark of a leveraged transaction, and supervisory guidance in the United States uses comparable measures. A heavily indebted business may pay comfortably in the year measured and still meet a step up in repayments, or a year in which a small fall in profit removes all the room. The second is profit that does not turn into cash. Where cash from operations has stayed well below EBITDA for years, a forecast in which it now converts assumes a change the business has not shown.
 
-Where the cover is thin, a debt service reserve account funded in cash holds the next payment or two and buys time; it does not mend a cash flow that stays short. An owner's written undertaking to pay in cash moves the shortfall to the owner, whose standing then has to be examined. A longer tenor, a grace period or a repayment profile sculpted to the cash flow can change the cover itself.
+In both cases, and for a project or a business with no record, the question moves to the forecast: the lowest yearly cover over the life of the loan, in the lender's base case. Whose case it is matters. A company's model as received is the company's statement about its own future. It becomes evidence when the lender has built its own case or an independent adviser has checked it. Even then a base case is what the business expects, not what it can withstand.
+
+## What separates thin cover from a weak credit
+
+A cover below the convention opens an inquiry rather than closing one. Four things usually decide how serious it is.
+
+**How stable the cash flow is.** A cover of 1.15 on revenue under long contracts is a different proposition from the same figure for a business that sells at market prices or buys its main input with no agreement on price.
+
+**Why the figure is low.** Heavy investment in working capital, a one-off cost, or cash flow measured before new capacity has started can each explain it. Management's explanation is where the work begins, because it says what evidence should show it: the management accounts of the months that followed, an invoice, the record of an earlier expansion.
+
+**The shape of the repayments.** Equal instalments ask most of the early years. Repayments that follow the expected cash flow ask more of later years, when the forecast is less certain. The lowest year, and when it falls, say more than an average.
+
+**What can be done before a payment is missed.** Spending that can be deferred, dividends that can be stopped, an unused committed line, an owner bound to put in cash. Those that are written down and enforceable count for most.
+
+Followed through, the cover often teaches more about the business than the ratio does. A gap between profit and cash leads to receivables, stock and particular customers. A worst year leads to its cause, and to whether it can recur. A base case that works only with new capacity running full leads to where the inputs and the buyers are to come from.
+
+## What can be done about it
+
+Each response changes something different and leaves something behind. [Addressing risks](../explanations/addressing-risks.md) sets out the general distinction between remedying a weakness, buffering it and transferring it.
+
+| Response | What it changes | What it leaves |
+|---|---|---|
+| A longer tenor, or repayments shaped to the cash flow | Lowers debt service in the tight years | More of the loan outstanding for longer, and later years carrying more on a less certain forecast |
+| A grace period matched to new capacity | Delays repayment until the capacity earns | Interest still falls due, and the first full year of repayment still has to hold |
+| A smaller loan, or more equity | Lowers debt service directly | A cost to the owners, and perhaps a smaller or slower project |
+| A debt service reserve account, funded in cash and pledged | Meets one or two payments while the cash flow recovers | A cash flow that stays short. A reserve funded from the loan itself adds to the debt it protects |
+| A cash sweep, or a limit on dividends | Keeps cash in the business, or repays early, in good years | Nothing in a year when the cash is not there |
+| An owner's written undertaking to pay a shortfall | Moves the shortfall to the owner | A dependence on the owner's ability to pay and on whether the undertaking can be enforced |
+| A covenant on cover | Gives the lender a say before a payment is missed | It warns, and adds no cash |
+
+A reserve or an undertaking that holds does not change the cover: the test's answer stands, and the measure limits what follows from it. One consequence is easily missed. A profile with a large final payment can make the cover look comfortable in every year but the last. Counted as debt service, the last year usually fails, and the loan in fact rests on refinancing, which depends on the state of the business and of credit markets on that date.
+
+## Cedar Foods: what the new line has to earn
+
+Cedar Foods is an invented dairy processor in Kenya. Its audited accounts for 2025 show revenue of KES 4,060 million and borrowings of KES 1,300 million, all from Kenyan banks and in shillings. It asks for a senior loan of EUR 12 million over seven years towards a second processing line that costs EUR 14 million, and is to pay the other EUR 2 million from its own cash. The CFO said on a call that the line would double capacity, that the first line has run close to full since 2024, and that start-up is planned for the third quarter of 2027. Nothing in the documents yet gives profit, cash flow or a schedule of debt service. The figures that follow are assumptions made for illustration.
+
+Suppose EBITDA in 2025 was KES 600 million. Tax of 50 million, 40 million absorbed by working capital and upkeep of 110 million leave cash flow available for debt service of 400 million. At an illustrative 150 shillings to the euro the loan comes to KES 1,800 million. Suppose a grace period to the end of 2027, then equal repayments over six years: principal of 300 million in 2028 and, at an illustrative 7%, about 115 million of interest. Suppose the existing debt then needs 285 million. Debt service in 2028, the first full year of repayment, is 700 million.
+
+On last year's cash flow the cover is 0.57. Without the new loan it would be 1.40: the business carries the debt it has. Debt after the loan would be 5.2 times EBITDA, above the guide of four. None of this is surprising. A loan of this size is repaid from what the new line earns, and the base case is where the question sits.
+
+The tempting conclusion is that a line that doubles capacity will double the cash flow, and the cover with it. Neither step holds. Cash flow of 800 million in 2028 would give a cover of 1.14; 1.0 needs 700 million, three quarters more than in 2025, and 1.2 needs 840 million. And capacity is not sales. The CFO said the plant receives about a third less milk from January to March, and nothing read so far shows where milk for a second line would come from, or who would buy its output. The line's first dry season would fall early in 2028. Growth absorbs cash too: if Bluegate, which took 31% of revenue in 2025, pays in 45 days as the CFO says, every further KES 100 million of sales to it ties up about 12 million. And Cedar must first find its own EUR 2 million, about KES 300 million, before the line earns anything.
+
+The bad year may already be on the record. The CFO said the gross margin fell in 2025 because the price of raw milk rose 18% in the drought, and the supply contracts fix volumes, not prices. If so, 2025 may be the worst of the five years, and a drought can recur in any year of the loan. The management accounts for 2025 and 2026 would show whether the margin has recovered.
+
+The investigation then puts a question to the financing itself. As assumed here, repayment begins before the line has shown, through a dry season, what it earns. A longer grace period, repayments that rise as the line fills, or a smaller loan with more paid by Cedar's owners would each bring the debt service closer to what the business can show, at the costs set out above. The parent guarantee that the teaser asks for is a second source of repayment, examined under [The guarantee](CAS_GUARANTEE_001.md), and does not change the cover. Nor does the cover allow for the currency: the euro instalments rise in shillings if the shilling falls, which [Currency risk](CAS_FX_001.md) tests.
 
 ## How the framework examines it
 
-The assumption is that the company's own cash flow covers all its debt service with room to spare in a bad year. Two questions record last year's cash flow available for debt service and the first full year's debt service. Two tests use them: last year's cover, against a threshold of 1.2, and the worst of five years. Two risk signals, leverage above four times EBITDA (for a corporate) and cash from operations below two thirds of EBITDA, lead to a third test, the lowest cover in the lender's base case, which is asked directly of projects, new businesses and any deal whose repayment rests on a forecast. After an adverse answer, two mitigation checks ask about a funded reserve and an owner's undertaking. The thresholds are indicative.
+What is tested is an assumption about how the cash flow bears a bad year. Two questions come first: last year's cash flow available for debt service and the debt service of the first full year of repayment. Two tests are asked of every deal: last year's cover, against an indicative threshold of 1.2, and whether the worst of the last five years would have paid. Neither waits for the terms of the loan where the debt owed today already decides it. Two risk signals, debt above about four times EBITDA (asked of a corporate) and cash from operations below about two thirds of EBITDA over three years, count against nothing on their own. They call for the third test, the lowest yearly cover in the lender's base case, which is also asked directly of projects, new businesses and any deal repaid from a forecast. It rests on a case the lender has built or an adviser has checked. After an adverse test, two mitigation checks ask about a funded reserve and an owner's written undertaking to pay.
 
 <!-- build:begin glance -->
 - **Assumption:** The party's own cash flow covers the service of all its debt, this loan included, with room to spare in a bad year.
@@ -65,10 +123,13 @@ The forward case, and what a stress does to it, is tested under [Projections and
 
 ## Limits and open questions
 
-- **The thresholds are conventions.** A cover of 1.2, four times EBITDA, two thirds of EBITDA and five years are guides, and an institution sets its own.
-- **The bad year is the company's own.** The worst of five years is not a stated shock, and five years may not include a severe one. An institution can set a longer period or a deeper shock.
-- **A modelled shortfall shows fragility, not a default**, and the base-case test is only as good as the base case. The company's own model as received does not count.
-- **A later rise in repayments** is not tested here for a business that trades on its record with neither risk signal adverse, since the base case is then not asked for.
+- **The thresholds are conventions.** A cover of 1.2, four times EBITDA, two thirds of EBITDA and five years are guides that practice recognises. An institution sets its own, and may set them by sector.
+- **The bad year is the company's own.** The worst of five years is not a stated shock, and five years may not include a severe one. A cover that holds in that year shows resilience to that year and to nothing deeper.
+- **A modelled cover is only as good as its case.** A shortfall in the base case shows fragility, not a default, and a cover that holds rests on the inputs of the case. The company's own model as received does not answer the test.
+- **Last year's cover takes no credit for what the loan pays for.** It sets the cash flow of the business as it was against debt service with the new loan. For an expansion an adverse answer may show only that the existing business cannot carry the new debt alone, and the cash flow of the new capacity is counted only in the base case.
+- **A later rise in repayments** is not tested for a business that trades on its record, with neither risk signal adverse, because the base case is then not asked for.
+- **"All its debt" is only as complete as the debt that has been found.** A cover worked out on an incomplete schedule is overstated, however carefully it was calculated.
+- **A reserve or an undertaking does not change the answer.** Where either holds, the adverse answer stays on the record beside it. Whether that is acceptable is for the institution to judge.
 
 ## Development notes
 
