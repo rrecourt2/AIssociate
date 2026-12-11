@@ -95,5 +95,6 @@ For those who maintain the framework: how the checks open one another, what awai
 - To confirm: OBS_INPUT_010 as a risk signal, so that a margin that fell no longer gives the topic an adverse finding until OBS_INPUT_011 is answered.
 - To confirm: that OBS_INPUT_003, OBS_INPUT_004, OBS_INPUT_005 and OBS_INPUT_007, which an earlier reading took for risk signals, should give the topic an adverse finding, as tests do. A regulated tariff makes OBS_INPUT_004 go against on many sound deals, and a brief past cut does the same for OBS_INPUT_005.
 - To confirm: the statement type resilience assumption, observed, where the earlier reading had a necessary condition.
+- To confirm: whether a fall in supply that returns with the season counts under OBS_INPUT_005. As worded, a business supplied by farmers answers yes every year: in the Cedar Foods example the plant receives about a third less milk in the dry months. The note does not say whether a fall that returns every year, and that the projections already carry, is an interruption.
 
 **Sources.** Methodology paper, section 4 (mitigation measures), section 5 (statement types), section 6 ("What a test can establish") and Annex A.1. `bankability/CHANGES.md`, versions 4.0.1 and 5.0.0.

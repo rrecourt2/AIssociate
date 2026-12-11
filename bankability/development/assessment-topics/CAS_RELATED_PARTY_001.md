@@ -89,5 +89,6 @@ For those who maintain the framework: how the checks open one another, what awai
 - To confirm: OBS_RP_004, OBS_RP_EXPOSURE_001 and OBS_RP_005 as tests rather than risk signals.
 - To confirm: a no to OBS_RP_003 also covers terms that favour the party, which take no value out.
 - To confirm: a tenth of tangible equity (OBS_RP_EXPOSURE_001, OBS_RP_PEAK_002) and 1.5 times the year-end balance (OBS_RP_PEAK_001) as guides.
+- To confirm: a written loan with a repayment date (`term_loan` in OBS_RP_DEMAND_001) does not go against the condition, whether or not the related party could repay it when due, although the question asks whether it could pay.
 
 **Sources.** Methodology paper, sections 4 to 6, Example C and Annex A.1. FRAMEWORK.md, section 5. CHANGES.md, versions 3.0.1, 4.1.0 and 5.0.0.

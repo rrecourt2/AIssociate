@@ -84,5 +84,6 @@ For those who maintain the framework: how the checks open one another, what awai
 - To confirm: that a right of the other side to end the contract or change its price or volume at will (OBS_CONT_006), a right to end it on a change of ownership or enforcement (OBS_CONT_003), or a forum whose decision cannot be enforced (OBS_CONT_007) should each contradict the condition rather than only signal an exposure.
 - To confirm: whether a contract that ends before the loan should give the topic an adverse finding where the projections already use market terms after it.
 - To confirm: the tail in OBS_CONT_009 has no threshold. Whether a tail of less than about a year or two should go against the condition is for someone who does credit work.
+- To confirm: the question of OBS_CONT_MIT_001 lets an assignment of the party's rights answer yes, while its note says that an assignment alone leaves the other side's right to end the contract in place, and that only a direct agreement, or a consent that waives that right, keeps the contract in force. Whether an assignment alone should count is for someone who does legal work.
 
 **Sources.** Methodology paper, sections 4, 5 and 6, and Annex A.1. FRAMEWORK.md, section 6. CHANGES.md, versions 4.0.1, 4.2.0, 4.5.0 and 5.0.0.

@@ -31,6 +31,7 @@ A mitigation measure is an action or arrangement that limits the damage if a ris
 - OBS_HEDGE_COUNTERPARTY_001 tests the new dependency a hedge brings, in our reading of a transfer. The framework does not name the type of a mitigation measure.
 - Proposal: record the type (`remedy`, `buffer`, `transfer`) on the 59 mitigation checks, and try it on Cedar Foods.
 - What a mitigation measure means for the decision: see [Assessment and decision](assessment-and-decision.md).
+- Four checks carry `_MIT_` in their identifier and are tests, not mitigation checks: OBS_LIFECYCLE_MIT_001, OBS_ASSET_MIT_001, OBS_LENDER_MIT_001 and OBS_SUPPLIER_MIT_001. An identifier is not changed once deals carry it, so the names stay. The field `is_mitigation_check` says what a check is.
 
 ## Sources
 
