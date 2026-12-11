@@ -15,7 +15,7 @@ A loan at a floating rate costs whatever the reference rate plus the margin come
 
 A rise in rates works on interest only, so its effect depends on how heavily the business is borrowed and how thin its cover already is. Take a company with operating cash flow of 30 million and debt service of 20 million, of which 6 million is interest on 100 million of floating-rate debt. A rise of three percentage points adds 3 million. Cover falls from 1.5 to about 1.3: uncomfortable, and perhaps close to a covenant, but paid. The same rise on a company whose cover was 1.1 leaves it short.
 
-An interest rate swap, a cap or a switch to a fixed rate removes the uncertainty for as long as it runs. A hedge that ends before the loan covers only its own years, and a swap passes the risk to the bank that wrote it, which then has to pay when rates are high.
+An interest rate swap, a cap or a switch to a fixed rate fixes or limits the cost of the debt it covers for as long as it runs. A hedge that ends before the loan covers only its own years, and a swap passes the risk to the bank that wrote it, which then has to pay when rates are high.
 
 ## Holding a commodity between two prices
 
@@ -23,11 +23,11 @@ A business that buys a crop at harvest and sells it over the year, or that sells
 
 Two things make the exposure larger than the stock report suggests. A forward contract fixes the price only as long as the other side performs, and when prices move sharply buyers and suppliers do walk away. And a business may hold futures, options or forwards larger than its physical trade, or in goods it does not deal in. That is no longer cover for its trade but a bet on the market, and the positions of one date say little about those its traders may take next month.
 
-A price move and a rate rise often arrive together for the same business, because its stock is usually financed with short-term debt, and a borrowing base shrinks as the price of the stock it finances falls.
+The two effects often compound for the same business, because its stock is usually financed with short-term debt that follows the market rate, and a borrowing base shrinks as the price of the stock it finances falls.
 
 ## What limits the damage
 
-Hedging on an exchange or with a bank fixes the value of the stock that is hedged. A written policy that sets position limits, with someone outside trading checking them each month, bounds the open position over time rather than on one date. A limit is only as good as its record: one that was raised each time it was reached does not bound anything.
+Hedging on an exchange or with a bank fixes the price of the stock that is hedged, apart from basis differences, though margin calls on an exchange position can strain cash when prices move. A written policy that sets position limits, with someone outside trading checking them each month, bounds the open position over time rather than on one date. A limit is only as good as its record: one that was raised each time it was reached does not bound anything.
 
 ## How the framework examines it
 
@@ -71,7 +71,7 @@ Where cover is too thin after a rate rise or a price move, the cash flow is exam
 
 ## Limits and open questions
 
-- **One shock, one year.** Each test applies one move to one year's cash flow, at a severity the institution can change: three percentage points on rates, a fifth on prices. Where the reference rate has stood higher within ten years, or the price has moved by more within a season, the larger figure is used.
+- **One shock, one year.** Each test applies one move to one year's cash flow, at a severity the institution can change: three percentage points on rates, a fifth on prices. Where the reference rate has stood more than three points above today's level within ten years, or the price has moved by more than a fifth within a season, the larger figure is used.
 - **Rates and prices are tested apart.** No check moves them together, although a trader's stock is often financed with short-term debt. How far to combine them is a choice of scenario left to the institution, and the two cases recorded give it the inputs.
 - **The search for speculative positions.** Finding no derivatives beyond the physical trade counts only as far as the search could have found them.
 - **The hedge counterparty is not examined.** A swap or a cap moves the risk to the bank that wrote it, and no check here asks whether that bank could pay.

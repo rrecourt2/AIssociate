@@ -9,7 +9,29 @@ about: CAS_ENERGY_CONSTRUCTION_001
 New capacity earns nothing until it is built and working, so delay and overrun fall straight on repayment. The topic asks whether signed contracts cover all the works, with handover tied to performance tests and delay damages that would meet the debt service. It compares the budget with an independent estimate to complete, and the expected completion date with the first repayment. Sponsor support is examined under Completion support.
 <!-- build:end -->
 
+This topic applies to a project that has not yet been built, and to an established business with a plan for capital spending, such as a new line or a new plant beside the existing one.
+
+## What the construction contract has to do
+
+A project financed by loans is usually built under a single contract for engineering, procurement and construction, often called an EPC or turnkey contract, under which one builder answers for the whole of the works at a fixed price and by a fixed date. Where the works are split between several contracts, for civil works, equipment and installation, each may be sound and the project still carry what falls between them: an interface nobody priced, a connection to the grid or to water left to the owner, a delay in one package that holds up the next. The first question a specialist asks is whether the signed contracts, taken together, cover the whole scope that the feasibility study or the engineer sets out.
+
+Two clauses decide what the contract is worth when things go wrong. Handover should depend on performance tests against stated figures, such as capacity, output or efficiency, with damages or a right to reject the works if they are not met. Without them, the project may have to accept and pay for a plant that underperforms for the life of the loan. And the builder should pay damages for delay, at a daily rate and up to a cap, usually set as a share of the contract price. A delay postpones the revenue but not the interest and the repayments, and those damages are what the project pays them with while it is late.
+
+## Delay, overrun and the first repayment
+
+Take, as an illustration, a single-purpose company building a feed mill under a contract of 50 million, with delay damages of 25,000 a day capped at 10 per cent of the price, and debt service of 1.5 million a quarter from the planned completion date. Six months late, the damages come to about 4.5 million against 3 million of debt service, and the project is whole. Twelve months late, the cap stops the damages at 5 million against 6 million due. A line added to a running business is better placed, since the existing business can pay part of the debt service itself, but rarely all of it.
+
+Cost is the second exposure. The figure that matters is an estimate of the cost to complete made by an independent engineer or cost consultant, not by the sponsor or the builder. An overrun that fits within the contingency still left is a warning; one that exceeds it means the committed money will not finish the project.
+
+Timing ties the two together. Where the first repayment falls due soon after the expected completion, an ordinary delay leaves a repayment due before the project earns. A grace period of some months beyond the date the engineer expects gives that room.
+
+## What can be done about it
+
+Where the contract, the damages, the budget or the timing falls short, the usual answer is an undertaking from a sponsor to pay for overruns or to see the project completed, sometimes backed by a letter of credit or a cash reserve. It moves the risk to the sponsor, so it is worth what its triggers, its cap and the sponsor's means are worth. A longer grace period, a contingency funded at the outset and drawdowns released only against the engineer's certificates of progress are other common terms.
+
 ## How the framework examines it
+
+The assumption rests on five tests. Every such project is asked for a signed contract covering the whole scope, for room between expected completion and the first repayment, and for its budget against an independent estimate of the cost to complete; a budget nobody independent has compared counts against it. Performance tests at handover and delay damages are asked once a contract is signed, and the damages are set against the debt service of a six-month delay that the existing business could not pay, a modelled figure. An overrun opens a question on the margin left. The mitigation check, an undertaking to complete or to pay overruns, follows four of the tests. The estimate and the completion date are the engineer's judgments.
 
 <!-- build:begin glance -->
 - **Assumption:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
@@ -37,33 +59,32 @@ New capacity earns nothing until it is built and working, so delay and overrun f
 | OBS_ECON_008 | mitigation check | yes/no | OBS_ECON_001 or OBS_ECON_004 or OBS_ECON_005 or OBS_ECON_007 goes against its assumption | Has a sponsor or another party signed an undertaking to pay for cost overruns or to see the project completed? |
 <!-- build:end -->
 
+The undertaking itself, its triggers, its cap and the means of its giver, is examined under [Completion support](CAS_COMPLETION_SUPPORT_001.md). The builder and the terms of the contract are examined on the relationship with the builder under [Builder and operator](CAS_BUILDER_OPERATOR_001.md). Whether the design works and how much of the cost is fixed are asked earlier, under [Feasibility](CAS_FEASIBILITY_001.md).
+
+## Limits and open questions
+
+- **Completion is not observed.** "Performing as designed" rests on the right to performance tests and damages. Whether the tested figures match the design that the projections assume is the engineer's view, recorded and not tested.
+- **Six months is a guide.** It stands for a plausible delay in both the damages and the room before the first repayment. The engineer's own figure is used where there is one, and an institution sets its own.
+- **Committed funding is not tested.** The assumption says "for no more money than is committed", but no check asks whether signed and committed funding covers the whole budget.
+- **Drawdowns against certificates.** Disbursement only against the engineer's certificates of progress is common practice and not examined here.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** The topic is asked of the financed project when OBS_LIFECYCLE_001 is greenfield or OBS_CAPEX_PLAN_001 is yes. OBS_ECON_001 asks for a signed contract, or set of contracts, for the whole scope of the works; the reason names the contracts examined and any works left outside. The builder is examined in [CAS_BUILDER_OPERATOR_001](CAS_BUILDER_OPERATOR_001.md). A yes opens OBS_ECON_003, on performance tests at handover, and OBS_ECON_004, on whether delay damages cover the debt service of a plausible delay. OBS_ECON_005 sets the budget against an independent estimate of the cost to complete; an overrun opens OBS_ECON_009, the margin between the budget left and that estimate. OBS_ECON_007 asks for room between expected completion and the first repayment, and records the months between them. No contract, short damages, an overrun beyond the contingency or a budget nobody independent has compared, or too little room before the first repayment opens OBS_ECON_008, a sponsor's undertaking, which leads to [CAS_COMPLETION_SUPPORT_001](CAS_COMPLETION_SUPPORT_001.md). A new construction contract or a new report of the independent engineer reopens the topic.
+**Logic.** The topic is asked of the financed project when OBS_LIFECYCLE_001 is greenfield or OBS_CAPEX_PLAN_001 is yes. A yes to OBS_ECON_001 opens OBS_ECON_003 and OBS_ECON_004 and calls for a `builds` relationship; an overrun in OBS_ECON_005 opens OBS_ECON_009. An adverse answer to OBS_ECON_001, OBS_ECON_004, OBS_ECON_005 or OBS_ECON_007 opens OBS_ECON_008, a transfer to a sponsor ([mitigation check](../reference/mitigation-measure.md)); the tests keep their answers. OBS_ECON_004 is the modelled test. OBS_ECON_001 is a statement about a set: a yes needs the whole scope set against the signed contracts. An earlier reading took OBS_ECON_001 and OBS_ECON_007 for [risk signals](../reference/risk-signal.md). They stay [tests](../reference/test.md): no test shows that works outside a signed contract will still be done on time and within budget, since OBS_ECON_005 and OBS_ECON_007 do not look at those works, and OBS_ECON_007 already is the test of a plausible delay. Reading OBS_ECON_003 and OBS_ECON_004 as mitigation checks does not hold either: they are asked of every signed contract, not after an adverse answer, and the assumption rests on them.
 
-**In the paper's terms.** The framework holds a [resilience assumption](../reference/testable-statement.md), observed, with the lender's repayment at stake: that the project will be complete and performing by a future date is a statement about the future, and a failed test shows how the project might fail without ruling it out. Its tests rest on documents: the contracts, the facility agreement and the independent engineer's reports. OBS_ECON_004 is the modelled one: it sets the damages against the debt service of an assumed delay. OBS_ECON_005 and OBS_ECON_007 rest on the engineer's estimates of cost and date. OBS_ECON_001, OBS_ECON_003, OBS_ECON_004, OBS_ECON_005 and OBS_ECON_007 are [tests](../reference/test.md). OBS_ECON_009 is a question that records the margin of OBS_ECON_005. OBS_ECON_008 is a [mitigation check](../reference/mitigation-measure.md), a transfer to a sponsor, examined in CAS_COMPLETION_SUPPORT_001.
-
-An earlier reading took OBS_ECON_001 and OBS_ECON_007 for [risk signals](../reference/risk-signal.md). They stay tests. No test in the framework shows that works outside a signed contract will still be done on time and within the budget: OBS_ECON_005 and OBS_ECON_007 are asked anyway and do not look at those works, so for the lender the missing contract is a finding against the statement. OBS_ECON_007 already is the test of a plausible delay: its guide stands for the delay, and a no shows that the statement fails under it. The earlier reading of OBS_ECON_003 and OBS_ECON_004 as mitigation checks does not hold: they are asked of every signed contract, not after a risk signal or a test has gone wrong, and the statement that the works will perform and finish on time rests on them.
-
-**What its tests can and cannot establish.** No check observes completion or performance: "as designed" rests on the right to performance tests and damages in OBS_ECON_003. A yes there does not need the tested figures to match the design; the engineer's view on that is recorded, not tested. Delay enters through OBS_ECON_007 and OBS_ECON_004, both set against a guide of six months or the engineer's plausible delay. Cost enters through OBS_ECON_005, with its margin in OBS_ECON_009. No check tests that the budget itself is covered by funding that is signed and committed, though the statement says "for no more money than is committed". OBS_ECON_001 is a statement about a set: a yes needs the whole scope set against the signed contracts.
-
-**History.** Since version 4.1.0 a project is checked only once the facility `finances` it. Disbursement against an engineer's certificates is a known gap (CHANGES.md, versions 4.0.1 and 4.1.0). The rebuild gave the topic a statement type and a basis, defined the scope behind OBS_ECON_001, said what not knowing means for three tests, added the cost margin OBS_ECON_009, asked OBS_ECON_004 and OBS_ECON_007 to record their figures, and opened OBS_ECON_008 also on too little room before the first repayment (CHANGES.md, version 5.0.0).
+**History.** Since version 4.1.0 a project is checked only once the facility `finances` it. Disbursement against an engineer's certificates is a known gap (`bankability/CHANGES.md`, versions 4.0.1 and 4.1.0). Version 5.0.0 gave the topic a statement type and a basis, defined the scope behind OBS_ECON_001, said what not knowing means for three tests, added the cost margin OBS_ECON_009, asked OBS_ECON_004 and OBS_ECON_007 to record their figures, and opened OBS_ECON_008 also on too little room before the first repayment (`bankability/CHANGES.md`, version 5.0.0).
 
 **Open points.**
 
 - Proposal not built: a [reassessment](../reference/reassessment.md) check at each report of the independent engineer. A report of the engineer already reopens the topic (`review_when`), and what reopens a topic is not a check.
-- Proposal not built: count OBS_ECON_003 and OBS_ECON_004 as mitigation checks. They answer no risk signal or failed test; they are part of what the statement rests on.
+- Proposal not built: count OBS_ECON_003 and OBS_ECON_004 as mitigation checks. They answer no risk signal or failed test; they are part of what the assumption rests on.
 - Proposal not built: let `no_comparison_available` leave OBS_ECON_005 open. Its reason says a budget nobody independent has checked is reported only by the sponsor, which is a finding for the lender; changing the threshold is for the owner.
 - No check tests that signed and committed funding covers the whole budget. A new test would be asked of every deal; for the owner.
-- Its ID names energy, and CHANGES.md (version 3.0.1) says the power topics apply only to power, yet it opens for any greenfield project or capital spending plan.
+- Its ID names energy, and `bankability/CHANGES.md` (version 3.0.1) says the power topics apply only to power, yet it opens for any greenfield project or capital spending plan.
 - To confirm: whether six months is the right guide in OBS_ECON_004 and OBS_ECON_007.
 - To confirm: that OBS_ECON_001 and OBS_ECON_007 stay tests rather than risk signals.
 - To confirm: the new margin OBS_ECON_009, and that a sponsor's undertaking (OBS_ECON_008) should also answer too little room before the first repayment.
 
-**Sources.**
-
-- Paper, sections 4, 5 and 6.
-- CHANGES.md, versions 3.0.1, 4.0.1 and 4.1.0.
-
+**Sources.** Methodology paper, sections 4, 5 and 6. `bankability/CHANGES.md`, versions 3.0.1, 4.0.1, 4.1.0 and 5.0.0.

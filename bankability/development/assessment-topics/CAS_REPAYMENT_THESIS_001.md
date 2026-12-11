@@ -29,7 +29,7 @@ In the Cedar Foods example, the primary source is the cash Cedar earns on its sa
 
 ## How the framework examines it
 
-The assumption is that the primary source can be checked and that the secondary source would survive its failure. All four tests are asked from the start. Three can be answered from documents: whether the borrower earns the cash itself, whether the primary source rests on more than projections, and whether the loan is secured. Each counts against the assumption in many sound deals, so that a mitigation check is asked. The fourth is a downside case: whether the secondary source would still repay if the primary one failed for its most likely reason. That reason, and what an asset would fetch then, are judgments, so the basis is modelled. Four questions name the sources, the usual causes of failure and the key assumptions.
+The assumption is that the primary source can be checked and the secondary would survive its failure. Three of the four tests are answered from documents: who earns the cash, whether the primary source rests on more than projections, and whether the loan is secured. The fourth is a downside case: would the secondary source still repay if the primary failed for its most likely reason? That reason and an asset's value then are judgments, so the basis is modelled. Any adverse answer opens a mitigation check: one for the earner of the cash, the other for the basis, the security or the downside case. Four questions name the sources, the usual causes of failure and the key assumptions.
 
 <!-- build:begin glance -->
 - **Assumption:** The loan has a primary source of repayment in cash flow that can be named and checked, a secondary source of repayment if that fails, and the two would not fail for the same reason.
@@ -71,7 +71,7 @@ Cash earned elsewhere in a group is examined under [Owner and group](CAS_GROUP_L
 
 - **One cause of failure.** The downside case takes the most likely cause, as the analyst names it. The assumption speaks of every cause, so a secondary source that survives this one leaves the others untested. An institution can set its own case.
 - **The margin is in the reasoning.** What the secondary source would bring in, and what would then be owed, are recorded with the answer, not as figures of their own.
-- **Adverse answers that do not show failure.** Cash earned by another company, a projected primary source and an unsecured loan count against the assumption on every project and every holding company. They say where the primary source cannot yet be checked, not that it fails. Whether they should give the topic an adverse finding is to be confirmed.
+- **Adverse answers that do not show failure.** Cash earned by another company and a projected primary source count against the assumption on every project and every holding company, and an unsecured loan counts against it wherever there is no security. They say where the primary source cannot yet be checked, not that it fails. Whether they should give the topic an adverse finding is to be confirmed.
 - **Two things in one.** The assumption joins a necessary condition, a primary source that can be checked, with a resilience assumption about the secondary source. Its basis is modelled, although three of the four tests are observed.
 
 ## Development notes

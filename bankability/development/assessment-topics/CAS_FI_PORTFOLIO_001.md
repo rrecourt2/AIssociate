@@ -9,7 +9,25 @@ about: CAS_FI_PORTFOLIO_001
 Reported bad loans are only as reliable as the way a bank counts them. The topic asks how non-performing and restructured loans are defined, whether provisions and collateral cover them, whether write-offs follow a policy and whether recent lending is going bad faster than older loans. It then looks at concentration by sector, region, connected borrowers and foreign-currency lending, and at whether capital would survive a loss in the largest.
 <!-- build:end -->
 
+This topic applies only when the borrower, or the source of repayment, is a bank or another financial institution, such as a microfinance institution or a leasing company that takes a credit line to lend on. For such a borrower the loan book is the business: its quality decides earnings, capital and, in the end, whether the line is repaid.
+
+## What the reported figure leaves out
+
+The non-performing loan ratio is the headline of loan quality, and it is a count made by the institution itself. The international convention, the Basel Committee's definition of default, treats a loan as non-performing once a payment is more than ninety days overdue, and counts the whole balance, not only the instalments in arrears. An institution that waits longer, or counts only what is overdue, reports fewer bad loans than it has. The arrears report shows it plainly: the loans more than ninety days overdue should not add up to more than the reported non-performing loans.
+
+Restructuring is the next place where bad loans hide. A loan rescheduled because the borrower could not pay, refinanced with a new loan from the same institution, or given a grace period after it fell into arrears, is often counted as performing again and carries little provision. Write-offs work in both directions. Loans written off early lower the ratio; loans kept beyond the policy overstate the assets. A low ratio after heavy write-offs is not a clean book, and written-off loans sold to a related party deserve a question about the price.
+
+Provisions are the other half. Coverage, provisions as a share of non-performing loans, shows how much of the expected loss is already charged against profit, and collateral counts only where the institution holds a registered charge and a recent independent valuation, taken at what a forced sale would raise. Suppose a bank with a loan book of 1,000 million reports non-performing loans of 40 million and provisions of 24 million, a coverage of 60%. It also carries 60 million of restructured loans as performing. Counted with them, bad loans come to 100 million and coverage to 24%: the same book, well covered on one count and thinly on the other.
+
+Growth hides quality for a while. Loans go bad a year or two after they are made, so a book that has grown fast is young, and its ratio stays low whatever the lending is like. Setting each year's loans against earlier years' at the same age, what analysts call a vintage comparison, shows whether the new lending is worse.
+
+## Where one shock would fall
+
+Concentration is how a sound-looking book loses its capital in one bad year. An agricultural bank in a drought, a regional lender after a local collapse, a few large connected borrowers that fail together: each falls on much of the book at once. Lending in foreign currency to borrowers who earn local currency is a quieter form. The institution's own currency position can be matched, while its borrowers carry the mismatch and return it as bad loans after a devaluation. A concentration is not a fault in itself, since many institutions are built to serve one sector or region. The question is whether capital above the regulatory minimum would absorb a plausible loss in it.
+
 ## How the framework examines it
+
+The assumption is that losses in the loan book are no larger than the accounts show, and that no one concentration could take capital below the regulatory minimum. Two tests are asked of every institution: whether provisions, and provisions with collateral, cover the reported non-performing loans, and whether write-offs follow a written policy. Three risk signals ask where bad loans may hide: a looser rule than ninety days, restructured loans above about 5% of the book, and growth above about twice the market. They open a test of coverage on the wider count and a vintage comparison, which rests partly on the analyst's judgment of which years compare. Three risk signals on concentration open one modelled test of a stated loss against capital, and the margin left is recorded. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Assumption:** The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of borrowers could bring a loss that its capital cannot take.
@@ -44,17 +62,23 @@ Reported bad loans are only as reliable as the way a bank counts them. The topic
 | OBS_FIP_013 | question | number | OBS_FIP_012 is answered | After the loss of OBS_FIP_012 in the concentration that costs most, by how many percentage points does the ... |
 <!-- build:end -->
 
+What provisions do not cover comes out of capital, which is examined under [Bank: capital](CAS_FI_CAPITAL_001.md); the same calculation and the same regulatory minimum serve the test of concentration here. What the loan book earns after its losses is read under [Bank: earnings](CAS_FI_EARNINGS_001.md), and how the institution funds the book under [Bank: funding and liquidity](CAS_FI_LIQUIDITY_001.md).
+
+## Limits and open questions
+
+- **Aggregates, not loans.** The checks read ratios, policies and the institution's own arrears report. Full coverage of the first half of the assumption would need a list of loans that reconciles to gross loans, and even the wider count of bad loans rests on how the institution records arrears.
+- **One shock at a time.** Each concentration is taken alone, so a shock that falls on a sector and on foreign-currency borrowers at once is not tested together. The test shows the effect of a stated loss, not that the loss will happen.
+- **The new lending.** The vintage comparison shows whether recent loans go bad faster than older ones, not what they will lose, and an ordinary bank may not be able to give arrears by year of lending.
+- **Indicative thresholds.** Half of non-performing loans covered by provisions alone, restructured loans at 5% of the book, a quarter in one sector or region, a fifth of a concentration lost and half of what the three largest groups owe are guides. An institution sets its own.
+- **One source behind many answers.** The favourable answers rest largely on the same accounts and prudential returns, so they do not confirm one another independently.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** The topic applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIP_001 records the non-performing ratio. Two tests are asked of every bank: provisions against the loans the institution counts as non-performing (OBS_FIP_002) and write-offs under a fixed rule (OBS_FIP_005). Three risk signals ask where bad loans may hide: the ninety-day rule (OBS_FIP_008), restructured loans (OBS_FIP_004) and fast growth (OBS_FIP_006). A no to OBS_FIP_008 or a flag on OBS_FIP_004 opens OBS_FIP_010, the same coverage worked out with those loans counted as non-performing. Fast growth opens OBS_FIP_011, which sets each year's loans against earlier loans at the same age. Three risk signals ask where one shock could fall on much of the book: a sector or region (OBS_FIP_003), the ten largest exposures (OBS_FIP_007) and foreign-currency loans to borrowers who do not earn it (OBS_FIP_009). Any of them opens OBS_FIP_012, which takes each concentration alone at a guide loss rate off capital, as in OBS_FIC_006, and OBS_FIP_013 records the capital ratio left above the minimum. No mitigation check follows. A no to OBS_FIP_002 or OBS_FIP_010 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md).
+**Logic.** The topic applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIP_001 records the ratio, with write-offs beside it. A no to OBS_FIP_008 or a flag on OBS_FIP_004 opens OBS_FIP_010; OBS_FIP_006 opens OBS_FIP_011; OBS_FIP_003, OBS_FIP_007 and OBS_FIP_009 share one test, OBS_FIP_012 (paper, section 4), which takes each concentration alone off capital and risk-weighted assets as in OBS_FIC_006, and OBS_FIP_013 records the margin. A no to OBS_FIP_002 or OBS_FIP_010 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md). The two halves are of one type: hidden bad loans and a concentration capital cannot take are both losses against capital. The basis is that of the first half, accounts, returns and the institution's records; OBS_FIP_012 and OBS_FIP_013 are a calculation under a stated loss. Each [risk signal](../reference/risk-signal.md) leaves the assumption possibly true and opens a [test](../reference/test.md) that settles the same exposure from figures a lender can get by diligence (paper, section 6). OBS_FIP_005, read before as a risk signal, stays a test: no further test would show losses fully shown once write-offs depart from a fixed rule, or written-off loans went to a related party. Full [test coverage](../reference/test-coverage.md) of the first half needs a loan list that reconciles to gross loans (paper, Annex A.1).
 
-**In the paper's terms.** A [resilience assumption](../reference/testable-statement.md), observed: a wrong answer shows how the lender's repayment might fail, not that it will (paper, section 5). The two halves are of one type: bad loans the accounts do not show, and a concentration that capital cannot take, are both losses against capital. The basis is that of the tests of the first half, which rest on accounts, returns and the institution's own records; OBS_FIP_012 and its margin OBS_FIP_013 are modelled, a calculation under a stated loss. OBS_FIP_001 and OBS_FIP_013 are questions. OBS_FIP_008, OBS_FIP_004, OBS_FIP_006, OBS_FIP_003, OBS_FIP_007 and OBS_FIP_009 are [risk signals](../reference/risk-signal.md): each leaves the statement possibly true, and each opens a test that settles the same exposure from figures a lender can get by diligence (paper, section 6). The three concentration risk signals share one test (paper, section 4). OBS_FIP_002, OBS_FIP_010, OBS_FIP_005, OBS_FIP_011 and OBS_FIP_012 are [tests](../reference/test.md). OBS_FIP_005, read before as a risk signal, stays a test: no further test a lender can answer would show that losses are fully shown once write-offs depart from a fixed rule, or written-off loans went to a related party.
-
-**What its tests can and cannot establish.** Full [test coverage](../reference/test-coverage.md) of the first half needs a list of loans that reconciles to gross loans (paper, Annex A.1). The checks read aggregates and policies. A yes to OBS_FIP_002 rests on loans as the institution classifies them; OBS_FIP_010 widens the count only where OBS_FIP_008 or OBS_FIP_004 goes against its assumption, and it still rests on the institution's arrears report. OBS_FIP_011 shows whether the new lending is worse than the old, not what it will lose. OBS_FIP_012 takes each concentration alone, so a shock that falls on a sector and on foreign-currency borrowers at once is not tested together (paper, section 4), and it shows the effect of a stated loss, not that the loss will happen. All favourable answers rest largely on the same accounts and returns, so they are not independent confirmations (paper, section 6).
-
-**History.** OBS_FIP_009 was added after the two reviews of version 4.0.0, and the five-percent guide of OBS_FIP_004 was listed for a credit reviewer to confirm (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made six tests risk signals, added the tests OBS_FIP_010, OBS_FIP_011 and OBS_FIP_012 with the margin OBS_FIP_013, and gave every test and risk signal an answer for not knowing (CHANGES.md, version 5.0.0).
+**History.** OBS_FIP_009 was added after the two reviews of version 4.0.0, and the five-percent guide of OBS_FIP_004 was listed for a credit reviewer to confirm (`bankability/CHANGES.md`, version 4.0.1). Version 5.0.0 gave the topic its statement type and basis, made six tests risk signals, added the tests OBS_FIP_010, OBS_FIP_011 and OBS_FIP_012 with the margin OBS_FIP_013, and gave every test and risk signal an answer for not knowing.
 
 **Open points.**
 
@@ -67,8 +91,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: that OBS_FIP_008, OBS_FIP_004, OBS_FIP_006, OBS_FIP_003, OBS_FIP_007 and OBS_FIP_009 no longer give the topic an adverse finding by themselves.
 - To confirm: the five-percent guide of OBS_FIP_004, which borrows a level set for all non-performing loans.
 
-**Sources.**
-
-- Paper, sections 4, 5 and 6, and Annex A.1.
-- CHANGES.md, versions 4.0.1 and 5.0.0.
-
+**Sources.** Methodology paper, sections 4, 5 and 6, and Annex A.1. `bankability/CHANGES.md`, versions 4.0.1 and 5.0.0.

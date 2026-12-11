@@ -27,7 +27,7 @@ A supervisory concern can be resolved, and the supervisor's written confirmation
 
 ## How the framework examines it
 
-Asked only of a bank or other lending institution, the condition has to hold in full, and any of its five tests can contradict it on its own: the institution's standing with its supervisor, whether past findings are closed, insider lending against the limit, the reporting line of the head of risk, and whether one person can push a loan through. Two risk signals lead to tests: a fine, restriction or order leads to the test of whether each is closed, and a weak risk committee to the test of the head of risk's line, a judgment made from the chart, the policy and the minutes. Two mitigation checks follow an adverse answer: the supervisor's confirmation, and insider lending back within the limit.
+The topic is asked only of a bank or other lending institution. Its condition has to hold in full, and any of five tests can contradict it alone: the institution's standing with its supervisor, whether past findings are closed, insider lending against the limit, the reporting line of the head of risk, and whether one person can push a loan through. Two risk signals lead to tests: a fine, restriction or order leads to the test of whether each is closed, and a weak risk committee to the test of the head of risk's line, a judgment made from the chart, the policy and the minutes. Two mitigation checks follow an adverse answer: the supervisor's confirmation, and insider lending back within the limit.
 
 <!-- build:begin glance -->
 - **Condition:** The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.

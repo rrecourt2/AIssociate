@@ -25,7 +25,7 @@ Stock is worth what it can be sold for, and only if it is there. A count by the 
 
 ## Financing the season
 
-In agriculture and food the need for working capital rises and falls with the harvest, and the year-end balance sheet may fall at its lowest point. Take a maize trader that buys 30,000 tonnes at harvest, between July and September, for 9 million, and finances it with a seasonal line of 8 million. It sells to millers over the following nine months, and they pay in sixty days. If the line comes up for the bank's review in February, the trader has by then sold less than half its stock and collected less. A bank that declines to renew at that moment leaves the season unfinanced, whatever the quality of the maize. A line that runs to the month in which the last receivable is due, or a borrowing base that rises and falls with stock and receivables, matches the financing to the trade.
+In agriculture and food the need for working capital rises and falls with the harvest, and the year-end balance sheet may be drawn up after the peak need has passed, so that it hides it. Take a maize trader that buys 30,000 tonnes at harvest, between July and September, for 9 million, and finances it with a seasonal line of 8 million. It sells to millers over the following nine months, and they pay in sixty days. If the line comes up for the bank's review in February, the trader has by then sold about half its stock and has collected for rather less. A bank that declines to renew at that moment leaves the season unfinanced, whatever the quality of the maize. A line that runs to the month in which the last receivable is due, or a borrowing base that rises and falls with stock and receivables, matches the financing to the trade.
 
 ## How the framework examines it
 
@@ -79,10 +79,10 @@ For those who maintain the framework: how the checks open one another, what awai
 - Advances to suppliers and farmers left with OBS_WC_009 for [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md), not for [CAS_SUPPLIER_LINK_001](CAS_SUPPLIER_LINK_001.md) as this page proposed: they are a loan book, which the supplier link cannot test as a whole. They are now asked of every agribusiness and of a business that grows, buys, processes or trades farm produce at a scale that matters, and of another business only where OBS_ACTIVITY_001 records that it finances its customers or suppliers, no longer of every company and project.
 - Proposal, not built: split OBS_WC_008 into a test and a risk signal. Its meaning cannot change, and the test a risk signal would open is OBS_LIQ_007 in [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md).
 - Not built: a mitigation check for insurance of receivables, security over stock or a borrowing base. Cover of receivables is OBS_REC_SECURITY_001 in [CAS_REVENUE_001](CAS_REVENUE_001.md), security over stock is in [CAS_SECURITY_PACKAGE_001](CAS_SECURITY_PACKAGE_001.md), and a borrowing base is a term of the loan. Opening OBS_REC_SECURITY_001 on OBS_WC_005 as well would change another topic.
-- Reading: the statement joins two statements, the quality of stock and receivables and the financing of the season. Whether to split it is decided for the whole framework.
+- Reading: the condition joins two parts, the quality of stock and receivables and the financing of the season. Whether to split it is decided for the whole framework.
 - To confirm: the guides of a tenth overdue (OBS_WC_005) and a tenth of old stock (OBS_WC_007).
 - To confirm: OBS_WC_010 as a test, and OBS_WC_006 as the risk signal that opens it. Where OBS_WC_006 is a no only because of the basis of valuation, OBS_WC_010 does not settle it, and OBS_WC_007 is the test of value.
 - To confirm: that a line which only comes up for the bank's review mid-season should be a yes to OBS_WC_008, which many seasonal lines would give.
-- To confirm: the statement type, necessary condition and observed, for a statement whose parts look forward.
+- To confirm: the statement type, necessary condition and observed, for a condition whose parts look forward.
 
 **Sources.** Methodology paper, section 5 (statement types) and section 6 ("What a test can establish"). `bankability/CHANGES.md`, versions 4.0.1 and 5.0.0.

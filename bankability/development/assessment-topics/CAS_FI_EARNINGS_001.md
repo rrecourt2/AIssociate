@@ -9,7 +9,25 @@ about: CAS_FI_EARNINGS_001
 Earnings are a bank's first defence against loan losses and its main source of new capital. The test is whether profit before loan-loss charges would absorb a year as bad as the worst of recent years, once gains that need not recur and interest booked but not received in cash are set aside. Return on assets, the trend in the interest margin and the cost-to-income ratio are followed as well.
 <!-- build:end -->
 
+This topic applies only when the borrower, or the source of repayment, is a bank or another financial institution. For a lender to such an institution, its earnings matter twice: they absorb loan losses before capital has to, and the profit kept each year is the cheapest way to raise the capital that new lending needs.
+
+## Where a bank's profit comes from
+
+Most of a bank's profit starts with the net interest margin, net interest income as a share of the assets that earn it. A margin that narrows over a few years usually means one of three things: funding has become dearer, lending has become cheaper under competition, or more loans have stopped paying interest. Each points to a different part of the institution, and dearer funding in particular says which depositors or lenders it has had to pay up for. A margin that widens quickly deserves a question too, since it can mean that the bank has moved into riskier lending.
+
+Costs decide how much of that income is left. The cost-to-income ratio, operating costs as a share of operating income before loan-loss charges, varies by kind of institution: a branch network serving small borrowers costs more to run than a bank that lends to large companies, so the ratio is read against similar institutions in the same market. Return on average assets sums the result up. Where inflation is high, a return below it shrinks capital in real terms, and profit that does not keep pace with the growth of the balance sheet does not build capital at the rate the growth requires.
+
+## Profit that lasts, and a bad year
+
+Not all reported profit will come again. Trading and revaluation gains, currency gains, the sale of a building or a subsidiary, and the release of earlier provisions can make up a large part of a year's profit and pay for none of next year's losses. A gain that appears every year under a different name is still not income from lending.
+
+Interest is the subtler case. A bank books interest as it accrues, whether or not the borrower pays it, and on loans in arrears, under a grace period or with unpaid interest added to the balance, the income is on paper only. It grows fastest when borrowers are in trouble. Setting the interest in the income statement against the interest received in the cash flow statement shows the gap. Some lending, to farmers or to projects under construction, accrues interest by design, and what happened when earlier grace periods ended is the best evidence of whether it will be paid.
+
+The practical test is a bad year that has already happened. Suppose a bank with a loan book of 800 million earned 30 million last year before loan-loss charges and tax. Its worst year in the last five cost 3.5% of loans, which on today's book is 28 million: covered, narrowly. But 8 million of the 30 came from selling its head office, and 4 million was interest accrued on loans in arrears and not received. The profit that lasts is 18 million, and the same bad year would now leave a loss of 10 million, taken from capital. The headline return on assets would have shown none of this.
+
 ## How the framework examines it
+
+The assumption is tested against a modelled bad year: the heaviest loan-loss charge of the last five years, as a share of loans, applied to today's book. The first test asks whether last year's profit before loan-loss charges and tax, as reported, would have covered it. Two risk signals look at the quality of that profit, gains that need not recur above about a third of profit before tax and interest not received in cash above about a tenth of interest income; either opens a second test on the profit that lasts. Keeping in interest under a grace period there is a judgment that has to be shown. Three questions record return on assets, the trend in the margin and the cost-to-income ratio. Short provisions under loan quality send both tests back for another look. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Assumption:** The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its capital.
@@ -40,17 +58,22 @@ Earnings are a bank's first defence against loan losses and its main source of n
 | OBS_FIE_007 | test | yes/no | OBS_FIE_005 or OBS_FIE_006 goes against its assumption | Leaving out the gains that need not come again and the interest booked but not received in cash, would the ... |
 <!-- build:end -->
 
+A bad year that earnings cannot absorb comes out of capital, which is examined under [Bank: capital](CAS_FI_CAPITAL_001.md), together with whether retained profit keeps pace with the growth of the book. A narrowing margin that comes from dearer funding is followed under [Bank: funding and liquidity](CAS_FI_LIQUIDITY_001.md). Whether past loan-loss charges can be trusted as a guide depends on the provisions, read under [Bank: loan quality](CAS_FI_PORTFOLIO_001.md).
+
+## Limits and open questions
+
+- **No loss is not the same as building capital.** Both tests ask only that a bad year leaves no loss. Whether profit adds to capital as fast as the book grows, which the assumption also speaks of, is tested under the capital topic.
+- **The institution's own past as the case.** The worst of the last five years may not be the worst the institution will meet, and where provisions have been short the past charges understate it. The case is a default; an institution can set a heavier one.
+- **Indicative thresholds.** A third of profit from gains that need not recur and a tenth of interest income not received in cash are guides, and whether they suit a lender to a bank is still to be confirmed.
+- **Interest by design.** Taking out all interest not received in cash may be harsh where loans under a grace period accrue interest by design. It may be kept in where earlier grace periods show it paid, and the answer then says how much was kept and whether it changed the result.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** The topic applies when OBS_SECTOR_001 is `financial_institution`. OBS_FIE_001 opens it at screening. OBS_FIE_002, the test asked in any case, applies the heaviest loan-loss charge of the last five years to today's book and asks whether last year's profit before that charge, as reported, would have covered it. Two risk signals look at the quality of that profit: OBS_FIE_005 for gains that need not recur, OBS_FIE_006 for interest booked and not received in cash. Either opens OBS_FIE_007, which asks the same question of the profit that is left once those are taken out. OBS_FIE_003, on the interest margin, and OBS_FIE_004, on costs, test nothing. A narrowing margin points to [CAS_FI_LIQUIDITY_001](CAS_FI_LIQUIDITY_001.md). A no to OBS_FIE_002 or OBS_FIE_007 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md). A no to OBS_FIP_002, on provisions, marks the topic for review. No mitigation check follows an adverse finding.
+**Logic.** The topic applies when OBS_SECTOR_001 is `financial_institution`; OBS_FIE_001 opens it at screening. The case of OBS_FIE_002 and OBS_FIE_007 is the institution's own worst year of the last five, a default an institution can make heavier (paper, section 5 and Annex A.1, rule 3); the two [risk signals](../reference/risk-signal.md) are observed. OBS_FIE_005 and OBS_FIE_006 leave the assumption possibly true, and OBS_FIE_007 settles whether the profit that lasts still covers a bad year. It takes off both amounts even where only one went above its guide, and a loss without one-off gains answers it no. Where neither signal goes against its assumption, OBS_FIE_002 rests on profit as reported. OBS_FIE_003 reads as a trend in the paper's sense but stays a question: last year's margin is already in the profit both tests use, and a narrowing margin is followed up in [CAS_FI_LIQUIDITY_001](CAS_FI_LIQUIDITY_001.md). A no to OBS_FIE_002 or OBS_FIE_007 points to [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md), and a no to OBS_FIP_002 marks the topic for [review](../reference/reassessment.md). The margin by which the charge was covered is recorded in the reason of each [test](../reference/test.md), not as a number of its own.
 
-**In the paper's terms.** A [resilience assumption](../reference/testable-statement.md), modelled, about the lender's repayment: both tests apply the institution's own worst year of the last five as the shock to today's book, a default case that an institution can make heavier (paper, section 5 and Annex A.1, rule 3). The two risk signals are observed. OBS_FIE_001, OBS_FIE_003 and OBS_FIE_004 are [discovery](../reference/discovery.md). OBS_FIE_002 and OBS_FIE_007 are [tests](../reference/test.md). OBS_FIE_005 and OBS_FIE_006 are [risk signals](../reference/risk-signal.md): profit of lower quality leaves the statement possibly true, and OBS_FIE_007 settles whether the profit that lasts still covers a bad year. OBS_FIE_003 reads as a trend in the paper's sense but stays a question: last year's margin is already in the profit both tests use, and a narrowing margin is followed up in [CAS_FI_LIQUIDITY_001](CAS_FI_LIQUIDITY_001.md).
-
-**What its tests can and cannot establish.** Both tests ask for cover without a loss. They show that a bad year leaves the institution without a loss, not that the profit keeps pace with the growth of the book, which [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md) tests. The scenario is the institution's own past, which may not yet hold its worst year, and short provisions (OBS_FIP_002) understate it. Where neither risk signal goes against its assumption, OBS_FIE_002 rests on profit as reported, with one-off gains and unpaid interest below the guides. Once OBS_FIE_007 opens, it takes out both amounts, and a loss without one-off gains (OBS_FIE_005) answers it no. The margin by which the charge was covered is recorded in the reason of each test, not as a number of its own.
-
-**History.** The rebuild gave the topic its statement type and basis, made OBS_FIE_005 and OBS_FIE_006 risk signals that open the new test OBS_FIE_007 on the profit that lasts, asked both tests to record their margin, and added OBS_FIP_002 as a reason for review (CHANGES.md, version 5.0.0).
+**History.** Version 5.0.0 gave the topic its statement type and basis, made OBS_FIE_005 and OBS_FIE_006 risk signals that open the new test OBS_FIE_007 on the profit that lasts, asked both tests to record their margin, and added OBS_FIP_002 as a reason for review (`bankability/CHANGES.md`, version 5.0.0).
 
 **Open points.**
 
@@ -60,8 +83,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: OBS_FIE_005 and OBS_FIE_006 as risk signals rather than findings against the statement.
 - To confirm: whether a third of profit and a tenth of interest income are sound guides for a lender to a bank.
 
-**Sources.**
-
-- Paper, sections 5 and 6, and Annex A.4.
-- CHANGES.md, version 5.0.0.
-
+**Sources.** Methodology paper, sections 5 and 6, and Annex A.4. `bankability/CHANGES.md`, version 5.0.0.

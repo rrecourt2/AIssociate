@@ -21,11 +21,13 @@ On the other side, loans cannot be called in when funding leaves. Where loans ex
 
 Regulatory ratios are the starting point, and a breach is serious in its own right because the regulator can act on it. But a ratio is easily dressed for a reporting date, and it is the returns for every month that show the year. Most regulators define liquid assets in their own way, so the regulator's ratio and a ratio worked out on a common definition are best read side by side.
 
-The decisive view is the maturity gap: what comes in and what must be paid out, cumulatively at one, three and twelve months, currency by currency. The currency split matters because local cash cannot be relied on to buy foreign currency when it is scarce, and a central bank lends only its own currency.
+The decisive view is the maturity gap: what comes in and what must be paid out, cumulatively at one, three and twelve months, currency by currency. The currency split matters because local cash cannot be relied on to buy foreign currency when it is scarce, and a central bank usually lends only its own currency.
 
 Take an institution with liquid assets of 180 million against 150 million of wholesale funding due within the year. In total it looks covered. But 100 million of that funding is owed in dollars to development lenders, while only 30 million of its liquid assets and 40 million of the repayments due on its performing loans in the year are in dollars. If those lenders did not renew, it would be 30 million short in dollars, whatever its position in local currency. A longer tenor on the dollar funding, a committed standby line in dollars, or lending fewer dollars to borrowers who do not earn them would each narrow the gap.
 
 A related risk sits in the open currency position. Loans in foreign currency to borrowers who earn local currency close the position in the accounts and reopen it in fact: those borrowers stop paying when the local currency falls.
+
+The institution's own record with its lenders matters too. One that has missed a payment, breached a covenant or asked for more time has shown strain that its ratios may not. A lender's written waiver removes its right to call the loan early for that breach, but it does not undo the breach.
 
 ## How the framework examines it
 
@@ -83,7 +85,7 @@ For those who maintain the framework: how the checks open one another, what awai
 
 - Not built: marking OBS_FIL_006, OBS_FIL_008 and OBS_FIL_009 as risk signals. They stay tests for the reasons above.
 - OBS_FIL_008 measures a loss of capital ([CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md)), and its note overlaps OBS_FIP_009 in [CAS_FI_PORTFOLIO_001](CAS_FI_PORTFOLIO_001.md). Whether it moves is decided for the whole framework.
-- To confirm: the statement type resilience assumption and the basis modelled, where an earlier reading took the statement for a necessary condition tested by a model.
+- To confirm: the statement type resilience assumption and the basis modelled, where an earlier reading took it for a necessary condition tested by a model.
 - To confirm: OBS_FIL_011, the new test, and its guide run-off: no wholesale funding renewed, the twenty largest depositors withdrawing all they can, about a tenth of other deposits leaving in the first month, repayments only on performing loans and no new lending.
 - To confirm: OBS_FIL_002, OBS_FIL_003 and OBS_FIL_007 made risk signals, so an adverse answer no longer gives the topic an adverse finding until OBS_FIL_011 is answered.
 - To confirm: OBS_FIL_012 as the margin, given as a percentage of total funding.

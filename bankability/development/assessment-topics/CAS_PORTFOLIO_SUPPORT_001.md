@@ -9,7 +9,23 @@ about: CAS_PORTFOLIO_SUPPORT_001
 A sponsor with several projects may commit the cash of one to cover a shortfall in another. Its value depends on whether a signed agreement obliges the supporting project to pay whenever the other falls short, without a further board decision and ahead of payments to the owners, whether its own lenders could block it, how long the obligation lasts, and whether one event could weaken both at once.
 <!-- build:end -->
 
+## How support between projects works
+
+Sponsors that own several projects, each financed on its own, sometimes offer a lender of one the cash of another. The forms vary. Surplus cash from an operating project can be swept to a newer one, a debt service reserve can be shared, one project can promise to cover the other's debt service, or each can give security over its assets for the other's loan. The arrangement is attractive to both sides: the sponsor raises more debt or better terms without putting in equity, and the lender gains a second source of cash. Its worth depends on whether the cash would in fact move when it is needed.
+
+A cross-default is sometimes presented as support of this kind. It is not one. It lets a default on one loan count as a default on the other, which gives the lender a right to act but moves no cash, and it can bring down the healthy project along with the weak one.
+
+## What stops the cash from moving
+
+The first obstacle is the document. A group policy, a term sheet or a habit of moving cash between projects is an intention. The support needs a signed agreement that binds the supporting project, with triggers that are defined and that cover every shortfall in debt service, whatever its cause. Support owed only on a construction delay or a cost overrun leaves the operating years uncovered, and support owed only once the supported loan has been accelerated comes too late to cure a missed payment. Once triggered, it must be owed without a further decision of the supporting project's board or owners.
+
+The second is the supporting project's own order of payments. Support paid before distributions has a prior claim on that project's cash. Support paid after distributions is paid from whatever the owners chose to leave. The third is the supporting project's own lenders. Its loan documents usually restrict payments to affiliates and stop distributions when its own cover ratio falls, and those terms can keep the cash where it is, whatever the support agreement says. The fourth is time: support that ends at completion, at commercial operation or once a reserve is filled leaves the rest of the loan, often its longer part, without it.
+
+The last obstacle is the one most easily missed. Two projects of the same sponsor are often alike: the same technology, the same region, the same buyer or the same tariff scheme. Suppose a sponsor owns two wind farms in one region, and the operating farm sweeps its surplus to the newer one. In an ordinary year the older farm has EUR 5 million left after its own costs, debt service and reserves, and in the newer farm's downside case, a poor wind year, that farm falls EUR 3 million short of its debt service. But a poor wind year in that region is a poor wind year for both. If the older farm's surplus then falls to EUR 1.5 million, the support covers half the shortfall in the very year it is called. The answer is not to reject the arrangement but to test it under the shock the two projects share, and to size reserves or the support's terms from that case.
+
 ## How the framework examines it
+
+What is tested is a condition. Nine of the eleven checks are tests, and any one can contradict it on its own. Six read every agreement: that it is signed and binding, its triggers, payment without a further decision, its place in the order of payments, the consent of the supporting project's lenders, and what ends it. Two further tests are asked only when a trigger other than a shortfall in debt service is recorded, or an end other than repayment. A shared customer, resource or tariff is a risk signal that opens a modelled test of the supporting project's cash under that shock. One question records the form. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Condition:** When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the owners.
@@ -41,28 +57,30 @@ A sponsor with several projects may commit the cash of one to cover a shortfall 
 | OBS_PORTSUPPORT_009 | test | yes/no | OBS_PORTSUPPORT_008 goes against its assumption | If the event that would leave the supported project short of cash for its debt service struck the supporting ... |
 <!-- build:end -->
 
+Whether the supporting project has cash left after its own debt service is examined under [Cash flow against debt service](CAS_DEBT_SERVICE_001.md). Whether its own lenders allow the cash to leave is taken up under [Other lenders](CAS_OTHER_LENDERS_001.md). Support given by a sponsor rather than by another project is examined under [Completion support](CAS_COMPLETION_SUPPORT_001.md) or [Support undertaking](CAS_SUPPORT_UNDERTAKING_001.md).
+
+## Limits and open questions
+
+- **Documents, not cash.** All the tests but one read agreements, and whether a trigger or an end is clear is often counsel's reading. Whether the supporting project has cash to pass on is tested here only under a shock the two projects share.
+- **The amount.** No check sets the amount of the support against the likely shortfall. Whether a cap below it meets the condition is undecided.
+- **A cross-default** is recorded as a form of support, but no answer about it counts against the condition. Whether it should is undecided.
+- **The shared shock** is taken from the supported project's own downside case, deepened until that project falls short. It is indicative, and an institution can set its own. Where no such case has been run, the answer stays open.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** It is asked of each `portfolio_support` relationship, which a yes to OBS_SUPPORT_TOPOLOGY_001 calls for. Eight of its eleven checks have no condition. OBS_PORTSUPPORT_001 asks whether a signed agreement binds the supporting project, and OBS_PORTSUPPORT_002 records the form. OBS_PORTSUPPORT_005 and OBS_PORTSUPPORT_003 ask what triggers payment and whether payment then needs no further decision. Any trigger but a shortfall in debt service alone opens OBS_PORTSUPPORT_010: whether the support is payable whenever the supported project's cash falls short of its debt service, whatever the cause. OBS_PORTSUPPORT_004 places the support in the supporting project's order of payments and leads to CAS_DEBT_SERVICE_001. A no to OBS_PORTSUPPORT_007, on whether that project's own lenders can stop payment, leads to CAS_OTHER_LENDERS_001. OBS_PORTSUPPORT_006 records what ends the support, and any end but repayment of the loan alone opens OBS_PORTSUPPORT_011: whether the support lasts until the supported loan is repaid. A yes to OBS_PORTSUPPORT_008, a shared customer, resource or tariff, opens OBS_PORTSUPPORT_009: whether the supporting project would still have the cash under the shock they share. No [mitigation check](../reference/mitigation-measure.md) follows.
+**Logic.** The topic is asked of each `portfolio_support` relationship, which a yes to OBS_SUPPORT_TOPOLOGY_001 calls for. OBS_PORTSUPPORT_002 is [discovery](../reference/discovery.md). Any trigger in OBS_PORTSUPPORT_005 but a shortfall in debt service opens OBS_PORTSUPPORT_010, and any end in OBS_PORTSUPPORT_006 but repayment of the loan opens OBS_PORTSUPPORT_011. OBS_PORTSUPPORT_004 leads to CAS_DEBT_SERVICE_001, and a no to OBS_PORTSUPPORT_007 to CAS_OTHER_LENDERS_001. OBS_PORTSUPPORT_008 is a [risk signal](../reference/risk-signal.md): a shared [risk driver](../reference/risk-driver.md) leaves the condition able to hold, and opens OBS_PORTSUPPORT_009, a test on the modelled basis (paper, Annex A.5). An earlier reading took OBS_PORTSUPPORT_005 and OBS_PORTSUPPORT_006 as risk signals. They stay [tests](../reference/test.md): a trigger or an end that the agreement leaves unclear lets the supporting project decide whether it owes the support, and no further test changes what the agreement says. In OBS_PORTSUPPORT_004, an unclear place in the order of payments, like after_distributions, does not put the support ahead of the owners. A cross-default moves no cash (OBS_PORTSUPPORT_002, its why). OBS_PORTSUPPORT_009 counts any cap within its case.
 
-**In the paper's terms.** A necessary condition, observed: the support is owed, on a shortfall, ahead of the supporting project's owners, and nobody can stop it. Repayment to the supported project's lender is at stake. OBS_PORTSUPPORT_002 is [discovery](../reference/discovery.md). OBS_PORTSUPPORT_001, OBS_PORTSUPPORT_005, OBS_PORTSUPPORT_010, OBS_PORTSUPPORT_003, OBS_PORTSUPPORT_004, OBS_PORTSUPPORT_007, OBS_PORTSUPPORT_006 and OBS_PORTSUPPORT_011 are [tests](../reference/test.md) that read the agreements. OBS_PORTSUPPORT_009 is a test of the other basis, modelled (paper, Annex A.5). OBS_PORTSUPPORT_008 is a [risk signal](../reference/risk-signal.md): a shared [risk driver](../reference/risk-driver.md) leaves the statement able to hold, and OBS_PORTSUPPORT_009 tests it. The page read OBS_PORTSUPPORT_005 and OBS_PORTSUPPORT_006 as risk signals; they stay tests, because a trigger or an end that the agreement leaves unclear lets the supporting project decide whether it owes the support, and no further test changes what the agreement says. OBS_PORTSUPPORT_004 has one job: an unclear place in the order of payments, like after_distributions, does not put the support ahead of the owners.
-
-**What its tests can and cannot establish.** All but OBS_PORTSUPPORT_009 read documents, and whether a trigger or an end is clear is often counsel's reading. Whether the supporting project has cash to pass on is tested only under a shock the two projects share (OBS_PORTSUPPORT_009); in other cases it is left to CAS_DEBT_SERVICE_001, through OBS_PORTSUPPORT_004. No check asks the amount of the support against the likely shortfall; OBS_PORTSUPPORT_009 counts any cap within its case. A cross-default moves no cash (OBS_PORTSUPPORT_002, its why), and no answer there goes against the statement.
-
-**History.** The statement became a necessary condition, observed; OBS_PORTSUPPORT_008 became a risk signal that opens the new joint cash test OBS_PORTSUPPORT_009, and the new OBS_PORTSUPPORT_010 and OBS_PORTSUPPORT_011 test that the support covers a shortfall in operation and lasts until the loan is repaid (CHANGES.md, version 5.0.0).
+**History.** Version 5.0.0 made the condition a necessary condition, observed, made OBS_PORTSUPPORT_008 a risk signal that opens the new joint cash test OBS_PORTSUPPORT_009, and added OBS_PORTSUPPORT_010 and OBS_PORTSUPPORT_011, which test that the support covers a shortfall in operation and lasts until the loan is repaid (`bankability/CHANGES.md`, version 5.0.0).
 
 **Open points.**
 
-- Not built: OBS_PORTSUPPORT_006 going against the statement on a release before repayment. Its threshold stays; OBS_PORTSUPPORT_011 asks it instead, so earlier answers keep their meaning.
+- Not built: OBS_PORTSUPPORT_006 going against the condition on a release before repayment. Its threshold stays; OBS_PORTSUPPORT_011 asks it instead, so earlier answers keep their meaning.
 - To confirm: OBS_PORTSUPPORT_010, and its reading that support owed only on a construction delay or a cost overrun is a no, and that support owed on a missed payment is a yes only where it falls due within the supported loan's grace period.
 - To confirm: OBS_PORTSUPPORT_011, and its reading that a release needing the supported lender's consent counts as yes.
 - To confirm: OBS_PORTSUPPORT_008 as a risk signal, and that a lender can answer OBS_PORTSUPPORT_009 from the supporting project's model, with the supported project's own downside case, deepened until that project falls short, as the shock, a guide that an institution can replace.
-- To confirm whether support capped below the likely shortfall meets the statement. No check asks the amount.
-- To confirm whether support that is only a cross-default should go against the statement.
+- To confirm whether support capped below the likely shortfall meets the condition. No check asks the amount.
+- To confirm whether support that is only a cross-default should go against the condition.
 
-**Sources.**
-
-- Paper, sections 4, 5 and 6, and Annex A.5.
-- CHANGES.md, version 5.0.0.
+**Sources.** Methodology paper, sections 4, 5 and 6, and Annex A.5. `bankability/CHANGES.md`, version 5.0.0.

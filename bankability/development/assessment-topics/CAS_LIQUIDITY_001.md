@@ -23,7 +23,7 @@ Three things can meet what falls due: cash, credit lines and the cash the busine
 
 Cash in the balance sheet is not always cash the business can use. Part of it may be pledged to a lender in a reserve account, held by a subsidiary in a country that restricts payments abroad, or held for customers as deposits. The notes to the accounts and the loan agreements usually show this; the face of the balance sheet often does not.
 
-A credit line counts only if the bank is bound to pay out when asked. An overdraft repayable on demand, or a line the bank reviews each year at its discretion, tends to be withdrawn just when it is needed, because the bank sees the same weakening as everyone else. Even a committed line cannot be drawn while a covenant is breached.
+A credit line counts only if the bank is bound to pay out when asked. An overdraft repayable on demand, or a line the bank reviews each year at its discretion, tends to be withdrawn just when it is needed, because the bank sees the same weakening as everyone else. Even a committed line often cannot be drawn while a covenant is breached.
 
 Debt that falls due within the year is a payment unless its renewal is signed. Short-term debt that finances stock and receivables repays itself as goods are sold and customers pay. Short-term debt that paid for a building or covered a loss has nothing turning into cash behind it.
 
@@ -33,7 +33,7 @@ Take a fruit packer that ends its year with 40 million in cash and an overdraft 
 
 ## How the framework examines it
 
-The assumption is tested mainly by a month-by-month forecast on the lender's base case, built without cash out of reach or uncommitted lines, and a question records its lowest balance. Four observed tests can each contradict the assumption on their own: cash out of reach, a line that is not committed, short-term debt above stock and receivables (asked where there is debt), and late payments in the last two years. A risk signal on benefits repayable on a missed condition leads to a test that reruns the forecast with them paid. A mitigation check, asked after an adverse forecast, counts money promised in writing. A guarantor is asked only three of the observed tests.
+The assumption is tested mainly by a month-by-month forecast on the lender's base case, built without cash out of reach or uncommitted lines, and a question records its lowest balance. Four observed tests can each contradict the assumption on their own: cash out of reach, a line that is not committed, short-term debt above stock and receivables (asked where there is debt), and late payments in the last two years. A risk signal on benefits repayable on a missed condition leads to a test that reruns the forecast with them paid. A mitigation check, asked after an adverse forecast or after the worst customer case of the revenue topic, counts money promised in writing. A guarantor is asked only three of the observed tests.
 
 <!-- build:begin glance -->
 - **Assumption:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.

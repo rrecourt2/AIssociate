@@ -9,7 +9,25 @@ about: CAS_TAX_STRUCTURE_001
 Tax reaches cash flow through a bill that has been neither paid nor provided for, or through a relief that ends before the loan is repaid. The questions are whether returns have been filed and tax paid on time, what assessments or disputes are open and whether the accounts provide for them, and whether any tax holiday or reduced rate will last. Cross-border withholding and transfer pricing are examined too.
 <!-- build:end -->
 
+## How tax reaches the cash flow
+
+Tax rarely decides a loan on its own, but it can take cash at the worst moment and from a direction that the projections do not show. The first signs are administrative. A business that has not filed its returns has years that stay open to assessment for amounts nobody can yet measure, and a company that is not registered with the tax authority in its own name has, in effect, filed nothing. Overdue tax is more telling still. A business short of cash often stops paying the tax authority before it stops paying anyone else. It is then, in effect, borrowing from the state without its consent, and the state can often collect faster than a lender, through its own powers of seizure and, in many jurisdictions, with a preferred claim in insolvency. Tax payable that grows from year to year in the balance sheet, and penalties and interest on tax in the income statement, show it before the company says so.
+
+Assessments and disputes are common, and a large one is not in itself bad news. Tax authorities audit, ask for more than was declared, and settle. What matters is whether the amount claimed, with penalties and interest, is already in the figures the loan is sized on: paid, or provided for in the accounts. A claim the company contests and only discloses as a contingent liability is not provided for, however confident its advisers are, and a provision is the company's own estimate, best read against the amount in the authority's notice.
+
+## Reliefs that end
+
+Many investments are made under a tax holiday, an exemption or a reduced rate, granted for a period or on conditions such as a level of investment, of employment or of exports. Such a relief is a real part of the return, and also a cliff in the cash flow. Suppose a packaging manufacturer in an export zone earns a profit before tax of 20 million a year and pays no income tax under a holiday granted while it exports most of its output. At a standard rate of 30% the holiday is worth 6 million a year. With cash flow of 22 million against debt service of 12 million, cover is about 1.8. When the holiday ends, or the export condition is missed in a weak year, cover falls to about 1.3 with nothing else changed. A projection that charges no tax for the life of the loan overstates every year after the relief ends.
+
+A relief is not always mentioned. Comparing the tax actually paid with the standard rate on the profit is a quick way to find one: a wide gap means a special regime is at work.
+
+## Tax across a border
+
+Tax withheld on interest, dividends or fees takes cash on its way to the lender or on its way up from a subsidiary. Where interest on the new loan will cross a border, the rate of withholding tax and the clause that says who bears it, usually a gross-up that makes the borrower pay it on top, are terms of the loan. Prices and loans between related companies in different countries are what tax authorities challenge most often, and an adjustment years later can bring a large assessment with it.
+
 ## How the framework examines it
+
+The condition has two halves: no tax owed that is not paid or provided for, and no reliance on a tax position that can be taken away before the loan is repaid. Three tests can contradict it on their own: returns not filed, tax overdue, and a relief worth more than about a tenth of a year's profit that ends during the loan or whose conditions are not met now. An assessment or dispute above about a tenth of profit is a risk signal, not a finding: it opens the test of whether everything claimed is paid or provided for in full. Counsel's view of a dispute's outcome is recorded but does not change that answer. A question on tax across a border opens the terms and related parties. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Condition:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
@@ -42,17 +60,23 @@ Tax reaches cash flow through a bill that has been neither paid nor provided for
 | OBS_TAX_007 | test | yes/no | OBS_TAX_005 goes against its assumption | Is the full amount that the tax authority claims, with penalties and interest, either paid or provided for in ... |
 <!-- build:end -->
 
+Tax arrears send the question of cash to [Liquidity](CAS_LIQUIDITY_001.md), and an open dispute is a claim against the party like any other under [Litigation and disputes](CAS_LITIGATION_001.md). [Projections and downside](CAS_PROJECTIONS_001.md) has to charge tax in full from the day a relief ends. Who bears tax withheld on interest is settled under [Terms](CAS_TERM_SHEET_001.md), and prices and loans between related parties abroad are tested under [Related parties](CAS_RELATED_PARTY_001.md).
+
+## Limits and open questions
+
+- **Three years, three taxes.** The condition speaks of every year still open to assessment, while the filing test covers three years and income tax, value added or sales tax and payroll taxes. A clean answer on assessments says nothing of tax still to be assessed for a year with no return.
+- **Provided for means in full.** A contested claim that is only disclosed counts as not provided for, whatever counsel expects, and the provision is set against the authority's notice rather than against what a court might decide. Some will find this strict.
+- **A relief lost later.** The test catches a relief that ends during the loan or whose conditions are not met now. A condition missed in a later year shows only when the next tax return arrives, and a return shows that a relief was claimed, not that its conditions were met.
+- **The effect on debt service.** Whether the party still meets its debt service once a relief ends is not tested here; it belongs with the projections.
+- **Indicative thresholds.** About a tenth of a year's profit, for assessments and for reliefs, is a guide. Whether several smaller assessments should be added together is undecided.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** Overdue tax (OBS_TAX_006) is due at screening, unfiled returns (OBS_TAX_004) at concept. OBS_TAX_005 asks about an assessment or open dispute above about a tenth of profit. A yes there does not go against the statement: it opens OBS_TAX_007, which asks whether everything the tax authority claims is paid or provided for in full. OBS_TAX_008 asks about a tax break that ends before repayment or whose conditions are not met now, and points to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). OBS_TAX_003 finds tax across a border and points to [CAS_TERM_SHEET_001](CAS_TERM_SHEET_001.md) and [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md). A new tax return [reopens](../reference/reassessment.md) the topic, since it shows whether a tax break was still claimed.
+**Logic.** OBS_TAX_006 is due at screening and OBS_TAX_004 at concept. OBS_TAX_005 is a [risk signal](../reference/risk-signal.md): an assessment that is paid or provided for leaves the condition true, and OBS_TAX_007, the [test](../reference/test.md) it opens, settles that from the accounts and the authority's notice, claim by claim above the guide. OBS_TAX_004 stays a test because a missing return is a breach of tax law and the tax for that year cannot be measured until the return is filed and assessed, so no test could show it provided for. OBS_TAX_006 stays a test because overdue tax is a breach the authority can collect ahead of the lender, and OBS_TAX_007 reads the latest audited accounts, which may predate the arrears. OBS_TAX_008 is the test of the second half; it points to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). OBS_TAX_003 is [discovery](../reference/discovery.md) and points to [CAS_TERM_SHEET_001](CAS_TERM_SHEET_001.md) and [CAS_RELATED_PARTY_001](CAS_RELATED_PARTY_001.md). A new tax return [reopens](../reference/reassessment.md) the topic, since it shows whether a relief was still claimed. A favourable answer to OBS_TAX_005 says nothing of an assessment still to come for a year with no return (paper, section 6).
 
-**In the paper's terms.** A [necessary condition](../reference/testable-statement.md), observed, about the lender's repayment. OBS_TAX_003 is [discovery](../reference/discovery.md). OBS_TAX_005 is a [risk signal](../reference/risk-signal.md): an assessment that is paid or provided for leaves the statement true, and OBS_TAX_007, now the [test](../reference/test.md) it opens, settles that from the accounts and the authority's notice. OBS_TAX_004, OBS_TAX_006 and OBS_TAX_008 are tests. OBS_TAX_004 stays one because a missing return is a breach of tax law and the tax for that year cannot be measured until the return is filed and assessed, so no test could show it provided for. OBS_TAX_006 stays one because overdue tax is a breach of tax law that the authority can collect ahead of the lender, and OBS_TAX_007 looks at the latest audited accounts, which may predate the arrears. OBS_TAX_008 is the test of the second half.
-
-**What its tests can and cannot establish.** The first half speaks of every year still open to assessment; OBS_TAX_004 covers three years and three kinds of tax. A favourable answer to OBS_TAX_005 says nothing of an assessment still to come for a year with no return (paper, section 6). OBS_TAX_007 turns on each claim above the guide and counts only what is paid or provided for in full: a contested claim that is only disclosed is a no, whatever counsel thinks of the outcome, and the provision is set against the authority's notice, not against what a court would decide. OBS_TAX_008 tests conditions not met now, not one missed later in the loan; the new trigger on tax returns brings the check back at each return, though a return shows only whether the break was claimed, not that its conditions were met. Whether the party still pays its debt once a tax break ends is not tested here.
-
-**History.** OBS_TAX_004 replaced an earlier check, tax disputes moved here as OBS_TAX_005 and were reworded because the test gave an adverse finding on almost every sound deal, and a question whose answer nothing used was dropped (CHANGES.md, version 4.0.1). OBS_TAX_008 then asked about an amount that matters, and a yes on a small amount became a no (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, made OBS_TAX_005 a risk signal and OBS_TAX_007 the test it opens, and added a trigger on new tax returns (CHANGES.md, version 5.0.0).
+**History.** OBS_TAX_004 replaced an earlier check; tax disputes moved here as OBS_TAX_005 and were reworded because the test gave an adverse finding on almost every sound deal; and a question whose answer nothing used was dropped (`bankability/CHANGES.md`, version 4.0.1). OBS_TAX_008 then asked about an amount that matters, and a yes on a small amount became a no (version 4.1.0). Version 5.0.0 gave the topic its statement type and basis, made OBS_TAX_005 a risk signal and OBS_TAX_007 the test it opens, and added a trigger on new tax returns.
 
 **Open points.**
 
@@ -64,8 +88,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: OBS_TAX_004 and OBS_TAX_006 kept as tests, although the statement as worded speaks of provision, not of filing or paying on time.
 - To confirm: whether OBS_TAX_005 adds together assessments that are each below a tenth of profit.
 
-**Sources.**
-
-- Paper, section 6.
-- CHANGES.md, versions 4.0.1, 4.1.0 and 5.0.0.
-
+**Sources.** Methodology paper, section 6. `bankability/CHANGES.md`, versions 4.0.1, 4.1.0 and 5.0.0.

@@ -25,7 +25,7 @@ In the Cedar Foods example the business operates and plans a large expansion. It
 
 ## How the framework examines it
 
-The condition holds if repayment rests on today's business, or if the step to the planned business is a defined project. Two questions record the stage and whether a large capital programme is planned or under way. Projections that repay the loan only from the planned business are a risk signal, and lead to the test of the second arm: whether the step is set out in documents with a budget, a timetable and a party answerable for completion. The other test, asked of an established or expanding business, can contradict the condition on its own: a loss in the latest year or the current year, or late payment today. Which case the projections show is the analyst's reading of the model against the accounts.
+The condition holds if repayment rests on today's business, or if the step to the planned business is a defined project. Two questions record the stage and whether a large capital programme is planned or under way. Projections that repay the loan only from the planned business are a risk signal, and lead to the test of the second arm: whether the step is set out in documents with a budget, a timetable and a party answerable for completion. The other test, asked of an established or expanding business, can contradict the condition on its own: a loss in the latest year or the current year, or late payment today. Which case the projections show is the analyst's judgment.
 
 <!-- build:begin glance -->
 - **Condition:** Repayment is shown on what the business earns today, or the step from today to the projected business is in the structure as a project.
