@@ -9,7 +9,27 @@ about: CAS_WORKING_CAP_001
 Stock and receivables are where a trading or processing business keeps much of its money, and where a loss can go unnoticed for longest. The topic asks whether they exist, are worth what the accounts say and turn into cash on time, and whether the credit lines that finance them last through the peak of the season.
 <!-- build:end -->
 
+## The cash cycle
+
+A business pays for its inputs, holds them as stock while it processes or stores them, sells on credit, and waits to be paid. Its suppliers' credit covers part of that time. The rest has to be financed. The cash cycle measures it in days: days of stock plus days of receivables, less days of payables. A business with 90 days of stock, 45 days of receivables and 30 days of payables has a cycle of 105 days, and every extra unit of sales ties up cash for that long.
+
+The figure is useful mainly by comparison: against the same business in earlier years and against others of its kind. A cycle that lengthens while sales grow often means that stock is building up or customers are paying more slowly, and that profits are not turning into cash. Days of payables that run well beyond the suppliers' terms usually mean the business is paying late, which finances it for a while and strains the relationships it depends on.
+
+## What the accounts do not show
+
+Stock and receivables are the two figures in the balance sheet that the business itself does most to estimate, and the two in which losses can stay hidden longest.
+
+A receivable is worth what will be collected. An average collection period within the agreed terms is reassuring, but an average can hide one large customer who pays months late. The ageing list, which shows each customer's balance by how long it is overdue, is the document that says more. Once an invoice is ninety days past due, IFRS presumes the debtor in default unless the contrary can be shown, and lenders that lend against receivables usually stop counting it. A few such invoices are disputes. A large share is a pattern, and a write-down to come.
+
+Stock is worth what it can be sold for, and only if it is there. A count by the company's own staff, with nobody independent present, leaves both its quantity and its condition resting on the company's records. That is a reason to go and see it, not a sign that it is missing. Stock held at a public warehouse or a processor needs the holder's written confirmation. Stock that has outlived a selling season, or that is carried at a value no current price supports, is likely to be sold at a loss or written off.
+
+## Financing the season
+
+In agriculture and food the need for working capital rises and falls with the harvest, and the year-end balance sheet may fall at its lowest point. Take a maize trader that buys 30,000 tonnes at harvest, between July and September, for 9 million, and finances it with a seasonal line of 8 million. It sells to millers over the following nine months, and they pay in sixty days. If the line comes up for the bank's review in February, the trader has by then sold less than half its stock and collected less. A bank that declines to renew at that moment leaves the season unfinanced, whatever the quality of the maize. A line that runs to the month in which the last receivable is due, or a borrowing base that rises and falls with stock and receivables, matches the financing to the trade.
+
 ## How the framework examines it
+
+The condition has to hold in full, so any of its five tests can contradict it on its own: customers that pay later than their terms, more than about a tenth of receivables over ninety days overdue, more than about a tenth of stock old or unsupported by prices, stock that an independent check does not find, and seasonal lines that end or come up for review before the season turns to cash. A question records the cash cycle. The checks on stock are asked only where the business holds stock of trade. Where no independent party counted it, a risk signal leads to a check of the stock by the lender or an inspector during due diligence.
 
 <!-- build:begin glance -->
 - **Condition:** The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.
@@ -36,17 +56,23 @@ Stock and receivables are where a trading or processing business keeps much of i
 | OBS_WC_008 | test | yes/no |  | Do the credit lines that finance the party's seasonal stock and receivables fall due, or come up for the ... |
 <!-- build:end -->
 
+Whether the business can pay everything that falls due through its weakest month, and whether its lines are committed, is tested under [Liquidity](CAS_LIQUIDITY_001.md). Advances to farmers, suppliers or customers are a loan book rather than receivables of trade, and are examined under [Financing given to customers and suppliers](CAS_CLIENT_FINANCE_001.md). Insurance of receivables is asked under [Revenue and customers](CAS_REVENUE_001.md), and security over stock under [Security package](CAS_SECURITY_PACKAGE_001.md).
+
+## Limits and open questions
+
+- **Averages and allowances.** Collection within terms is tested on the average, which can hide one large customer who pays late. Up to about a tenth of receivables overdue, or of stock old, is allowed, so a favourable answer does not show that the whole is sound. Both tenths are indicative.
+- **A check of the stock covers what was examined.** It shows the stock exists only at the places and lines seen, and only where the stock list agrees with the accounts. A sample gives partial coverage, and one shortfall counts against the condition. The value of the stock is tested against prices, not by the check.
+- **The forward-looking parts are tested on present evidence.** Whether cash comes in on time and the season is financed is read from the payment record and the terms of the lines in place. The modelled view of the coming year belongs to Liquidity.
+- **A review date counts as an end.** A line that only comes up for the bank's review mid-season counts against the condition, which many seasonal lines would do. Whether that is right is not yet settled.
+- **No mitigation check.** Insurance of receivables, security over stock and a borrowing base are not asked here as responses to an adverse answer.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** OBS_WC_001 measures the cash cycle. Three tests wait for nothing: payment within terms (OBS_WC_002), receivables more than ninety days overdue (OBS_WC_005) and lines that end or come up for review before the season turns to cash (OBS_WC_008). Advances not returned within a season (OBS_WC_009) are asked in [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md). Once OBS_VALUE_CHAIN_001 names one of six places in the value chain, such as manufacturer or trader, two checks on stock are asked: whether someone independent counted it and it is valued at no more than it can be sold for (OBS_WC_006), and its age and support by prices (OBS_WC_007). A no to OBS_WC_006 opens OBS_WC_010: the lender or an independent inspector checks the stock against the stock list during due diligence.
+**Logic.** OBS_WC_001 is [discovery](../reference/discovery.md). OBS_WC_002, OBS_WC_005 and OBS_WC_008 wait for nothing. The checks on stock open once OBS_VALUE_CHAIN_001 names one of six places in the value chain. OBS_WC_006 is a [risk signal](../reference/risk-signal.md) tested by OBS_WC_010: a count by the party's own staff alone is a gap in [evidence quality](../reference/evidence-quality.md), not a finding that stock is missing (paper, section 6). Where OBS_WC_006 is a no only because of the basis of valuation, OBS_WC_010 does not settle it and OBS_WC_007 is the test of value. OBS_WC_008 stays a test: a line that can end mid-season leaves the season unfinanced as the condition words it, and the test that would settle it, OBS_LIQ_007 in [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md), is asked on every deal this topic is, so it cannot be opened as a follow-up. Full coverage needs the ageing list and the stock list reconciled to the accounts at the seasonal peak. Advances not returned within a season (OBS_WC_009) are asked in [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md).
 
-**In the paper's terms.** A [necessary condition](../reference/testable-statement.md), observed, on the lender's repayment (paper, section 5). The parts of the statement that look forward (cash on time, financing through the peak) are tested on present evidence: the payment record and the terms of the lines in place. The modelled test of the coming twelve months is OBS_LIQ_007 in [CAS_LIQUIDITY_001](CAS_LIQUIDITY_001.md). OBS_WC_001 is [discovery](../reference/discovery.md). OBS_WC_002, OBS_WC_005, OBS_WC_007, OBS_WC_008 and OBS_WC_010 are [tests](../reference/test.md). OBS_WC_006 is a [risk signal](../reference/risk-signal.md) tested by OBS_WC_010: a count by the party's own staff alone is a gap in [evidence quality](../reference/evidence-quality.md), not a finding that the stock is missing (paper, section 6). OBS_WC_008 stays a test: a line that can end mid-season leaves the season unfinanced as the statement words it, and the test that would settle it, whether the party pays through its weakest month without that line, is OBS_LIQ_007, which is asked on every deal this topic is.
-
-**What its tests can and cannot establish.** The statement speaks of all stock and receivables: full coverage needs the ageing list and the stock list reconciled to the accounts at the seasonal peak. OBS_WC_002 takes an average, which can hide a large customer who pays late. OBS_WC_005 and OBS_WC_007 allow up to a tenth, so a favourable answer does not verify the whole set (paper, section 6). OBS_WC_010 verifies existence only for the places and lines examined, and only where the stock list reconciles to the stock in the accounts; a sample gives partial coverage, and one shortfall contradicts the statement. Value against prices rests on OBS_WC_007, not on OBS_WC_010.
-
-**History.** OBS_WC_006 replaced a check on whether stock management is documented, which could not fail in a way that matters, and another check moved to OBS_CHG_003 in [CAS_CHANGES_001](CAS_CHANGES_001.md) (CHANGES.md, version 4.0.1). The rebuild gave the topic its statement type and basis, made OBS_WC_006 a risk signal that opens a new check of the stock (OBS_WC_010), and gave each test what not knowing means (CHANGES.md, version 5.0.0). For the whole framework, OBS_WC_009 moved with its ID to [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md), where it is a risk signal of the test of the whole book: advances are a loan book, not stock or receivables of trade (CHANGES.md, version 5.0.0).
+**History.** OBS_WC_006 replaced a check on whether stock management is documented, which could not fail in a way that matters, and another check moved to OBS_CHG_003 in [CAS_CHANGES_001](CAS_CHANGES_001.md) (`bankability/CHANGES.md`, version 4.0.1). Version 5.0.0 gave the topic its statement type and basis, made OBS_WC_006 a risk signal that opens a new check of the stock (OBS_WC_010), and gave each test what not knowing means. In the same version OBS_WC_009 moved with its ID to [CAS_CLIENT_FINANCE_001](CAS_CLIENT_FINANCE_001.md), where it is a risk signal of the test of the whole book: advances are a loan book, not stock or receivables of trade.
 
 **Open points.**
 
@@ -59,8 +85,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: that a line which only comes up for the bank's review mid-season should be a yes to OBS_WC_008, which many seasonal lines would give.
 - To confirm: the statement type, necessary condition and observed, for a statement whose parts look forward.
 
-**Sources.**
-
-- Paper, section 5 (statement types), section 6 ("What a test can establish").
-- CHANGES.md, versions 4.0.1 and 5.0.0.
-
+**Sources.** Methodology paper, section 5 (statement types) and section 6 ("What a test can establish"). `bankability/CHANGES.md`, versions 4.0.1 and 5.0.0.

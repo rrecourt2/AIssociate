@@ -9,7 +9,25 @@ about: CAS_COST_001
 A margin earned from the ordinary business, and kept through weaker years, is what the rest of the cash flow analysis rests on. The topic looks at gross and operating margins over several years, their lowest point and their recent direction, and at whether costs are mostly fixed or variable. It also separates profit from the core trade from one-off gains such as asset sales, grants or insurance payouts.
 <!-- build:end -->
 
+## Two margins and what each shows
+
+The gross margin is gross profit, revenue less the cost of the goods or services sold, as a share of revenue. It shows what the business keeps on each sale before its overheads, and it moves with prices, input costs and the mix of products. The operating margin is operating profit, after overheads and depreciation but before interest and tax, as a share of revenue. It shows whether the whole business, not only the product, earns a profit. Where the accounts show no cost of sales, as in many service businesses, the operating margin before depreciation, close to the EBITDA margin, takes the place of the gross margin.
+
+Neither figure means much on its own. A gross margin of twelve per cent is comfortable for a grain trader and alarming for a software company. The useful comparisons are with the company's own record and with others in the same business. The latest year shows where the business stands; the worst of the last five shows what a bad year looks like for this business, and the distance between the two is the room it has had. A margin that has fallen over the last two years needs its cause found, which often lies with input costs that could not be passed on, or with prices that competitors have pushed down.
+
+Profit also has to come from the trade. A gain on the sale of land, an insurance payout, a grant, a debt forgiven or income from investments raises profit in the year it arrives and will not meet the next instalment. Where such items make up a large share of profit before tax, the ordinary business earns less than the headline figure suggests.
+
+## Why the cost structure matters
+
+How costs behave when sales fall decides how hard a weak year hits. Raw materials, freight and commissions fall with volume. Rent, salaried staff, depreciation and interest stay for at least a year. A business whose costs are mostly fixed carries what is called operating leverage: profit moves much faster than revenue, in both directions.
+
+Take a bakery with revenue of 100, variable costs of 60 and fixed costs of 30, so an operating profit of 10. If its sales fall by fifteen per cent, revenue is 85, variable costs fall to 51, fixed costs stay at 30, and operating profit is 4. A fall of fifteen per cent in sales has removed sixty per cent of the profit. A trader with the opposite structure, almost all of its costs variable, keeps its margin when volume falls but lives on so thin a margin that a small change in prices takes most of it.
+
+Knowing which kind of business it is shapes the downside case, and often the structure. A manufacturer with high fixed costs and a volatile market may need a longer tenor, a sculpted repayment profile or a reserve that covers a bad year. A business whose margin has held through a drought or a price war has shown something that a forecast cannot.
+
 ## How the framework examines it
+
+The assumption is that the margin comes from the ordinary business and has held through good years and bad. It is tested on the record of years that have already happened, not on a modelled shock. Three tests can go against it: a gross margin lower than two years earlier, an operating loss in any of the last five years, and items outside the ordinary business above about a quarter of profit before tax. Four questions record the latest gross margin, the lowest of five years, whether costs are mostly fixed, and, only where every year made an operating profit, the lowest operating margin. There is no risk signal and no mitigation check.
 
 <!-- build:begin glance -->
 - **Assumption:** The party earns its margin from its ordinary business, and that margin has held through good years and bad.
@@ -42,29 +60,31 @@ A margin earned from the ordinary business, and kept through weaker years, is wh
 | OBS_COST_008 | test | yes/no |  | In any of the last three years, did items outside the ordinary business make up more than about a quarter of ... |
 <!-- build:end -->
 
+Costs that are mostly fixed lead to [Projections and downside](CAS_PROJECTIONS_001.md), whose downside case should show what a fall in volume does to profit. A falling margin leads to [Inputs and suppliers](CAS_INPUT_CONC_001.md), for input costs that could not be passed on, and to [Sector and market](CAS_SECTOR_MARKET_001.md), for prices that competition has pushed down. A large move in margin in one year is first examined for its cause under [Changes that need a cause](CAS_CHANGES_001.md), and gains that brought in no cash, such as revaluations, under [The accounts](CAS_ACCOUNTS_001.md).
+
+## Limits and open questions
+
+- **No level for the fall.** How far the margin fell in the worst year is read from the latest margin against the lowest. No check sets a limit, and none records the margins of others in the same business, against which the figures are best read.
+- **Five years may not span a cycle.** A party with fewer years of accounts gives a shorter record still, and its answers say so.
+- **A margin that held is not a forecast.** The forward case, and what a stress does to it, is examined under Projections and downside.
+- **Two years, and a quarter, are guides.** The test of a falling margin compares two years only, so a fall that came and went between them passes it, although the worst-year figures still show it. The quarter of profit before tax for one-off items is indicative.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** The topic applies once OBS_SECTOR_001 says the credit is corporate or a project. Three questions set the figures: the latest gross margin (OBS_COST_001), the lowest of five years (OBS_COST_006) and whether costs are mostly fixed (OBS_COST_002, which leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md) when they are). Three tests can go against the statement: a gross margin lower than two years earlier (OBS_COST_004, which leads to [CAS_INPUT_CONC_001](CAS_INPUT_CONC_001.md) and [CAS_SECTOR_MARKET_001](CAS_SECTOR_MARKET_001.md)), an operating loss in any of five years (OBS_COST_007), and items outside the ordinary business above about a quarter of profit before tax in any of three years (OBS_COST_008). Each test says what not knowing means, and OBS_COST_007 and OBS_COST_008 say that a favourable answer needs every year read and named. Where OBS_COST_007 finds a profit in every year, OBS_COST_009 records the lowest operating margin of the five, so that the room left in the worst year shows. There is no mitigation check. OBS_CHG_002 in [CAS_CHANGES_001](CAS_CHANGES_001.md) leads here.
+**Logic.** The topic applies once OBS_SECTOR_001 says the credit is corporate or a project; OBS_CHG_002 in [CAS_CHANGES_001](CAS_CHANGES_001.md) leads here. It is a [resilience assumption](../reference/testable-statement.md), observed: it concerns how the margin fared in bad years, and those years have already happened, so its tests rest on the accounts (paper, section 5). A loss in one year shows how the loan might fail and does not by itself rule out repayment. OBS_COST_001, OBS_COST_006, OBS_COST_002 and OBS_COST_009 are [discovery](../reference/discovery.md); OBS_COST_009 is the margin beside OBS_COST_007 (paper, Annex A.1, rule 6). This page once read OBS_COST_004 as a [risk signal](../reference/risk-signal.md). It stays a test: a fall may leave a margin that has broadly held, but no test a lender could answer from the accounts would show that a given fall leaves the assumption standing, so a risk signal would have nothing to open (paper, section 6 and Annex A.1, rule 5). The example deal also relies on its yes giving the topic an adverse finding. OBS_COST_004 can rest on the client's word, and a yes is believed as an admission. "Margin" in the assumption covers both the gross margin of OBS_COST_004 and the operating profit of OBS_COST_007 and OBS_COST_008.
 
-**In the paper's terms.** The framework holds a [resilience assumption](../reference/testable-statement.md), observed: it is about how the margin fared in bad years, and the bad years have already happened, so its tests rest on the accounts (paper, section 5). A loss in one year shows how the loan might fail and does not by itself rule out repayment, which is the lender's objective at stake. OBS_COST_001, OBS_COST_006, OBS_COST_002 and OBS_COST_009 are [discovery](../reference/discovery.md) questions; OBS_COST_009 is the margin beside OBS_COST_007 (paper, Annex A.1, rule 6). OBS_COST_004, OBS_COST_007 and OBS_COST_008 are [tests](../reference/test.md). This page once read OBS_COST_004 as a [risk signal](../reference/risk-signal.md). It stays a test: a fall that its note counts may still leave a margin that has broadly held, but no test in the framework, and none a lender could answer from the accounts, would show that a given fall leaves the statement standing, so a risk signal would have nothing to open (paper, section 6 and Annex A.1, rule 5). The example deal also relies on its yes giving the topic an adverse finding. "Margin" in the statement covers both the gross margin of OBS_COST_004 and the operating profit of OBS_COST_007 and OBS_COST_008.
-
-**What its tests can and cannot establish.** How far the gross margin fell in the worst year is read from OBS_COST_001 against OBS_COST_006; no check states a limit. OBS_COST_001's reason says to read it against others in the same business, and no check here records their margin. Five years may not span a full cycle, and a party with fewer years of accounts gives a shorter record, which its answers say. A margin that held in the past does not show that it will hold: the forward case is in [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). OBS_COST_004 compares two years only, so a fall that came and went between them passes it, though OBS_COST_006, OBS_COST_007 and OBS_COST_009 still show the worst year. OBS_COST_004 can rest on the client's word, and a yes is believed as an admission.
-
-**History.** The topic was given its statement type and basis; OBS_COST_007 and OBS_COST_008 said what not knowing means and that a favourable answer needs every year read; and OBS_COST_009 was added to record the lowest operating margin where every year made a profit (CHANGES.md, version 5.0.0).
+**History.** Version 5.0.0 gave the topic its statement type and basis; OBS_COST_007 and OBS_COST_008 said what not knowing means and that a favourable answer needs every year read; and OBS_COST_009 was added to record the lowest operating margin where every year made a profit (`bankability/CHANGES.md`, version 5.0.0).
 
 **Open points.**
 
 - Proposal: record the gap between OBS_COST_001 and OBS_COST_006 as the measure of whether the margin "held". Not built: both figures are already recorded, so a third check would ask the same thing again; the room in the worst year is now OBS_COST_009.
-- Proposal: treat OBS_COST_004 as a risk signal. Not built: no test a lender can answer would show a given fall harmless to the statement, and the example deal relies on its answer giving the topic an adverse finding.
-- The statement speaks of margin, while OBS_COST_007 and OBS_COST_008 test profit after overheads. Left as it is: "margin" covers operating as well as gross margin; a rewording to "margin and profit" is for the owner.
+- Proposal: treat OBS_COST_004 as a risk signal. Not built: no test a lender can answer would show a given fall harmless to the assumption, and the example deal relies on its answer giving the topic an adverse finding.
+- The assumption speaks of margin, while OBS_COST_007 and OBS_COST_008 test profit after overheads. Left as it is: "margin" covers operating as well as gross margin; a rewording to "margin and profit" is for the owner.
 - To confirm: OBS_COST_004 as a test rather than a risk signal.
 - To confirm: the statement type resilience assumption for a record of bad years already past, observed rather than a stated shock.
 - To confirm: OBS_COST_009, the lowest operating margin of five years, asked where every year made a profit.
 - To confirm: a quarter in OBS_COST_008, and two years in OBS_COST_004.
 
-**Sources.**
-
-- Paper, section 5 (statement types), section 6 ("What a test can establish"), Annex A.1 (rule 6, margins).
-
+**Sources.** Methodology paper, section 5 (statement types), section 6 ("What a test can establish") and Annex A.1 (rules 5 and 6). `bankability/CHANGES.md`, version 5.0.0.

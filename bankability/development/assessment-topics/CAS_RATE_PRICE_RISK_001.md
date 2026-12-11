@@ -9,7 +9,29 @@ about: CAS_RATE_PRICE_RISK_001
 Floating-rate debt and open commodity positions tie a business to markets it does not control. The topic tests whether debt service would survive a rise in interest rates, and an adverse move in the price of a commodity that the business holds in stock or has sold forward. It also asks whether its positions in futures and forwards are larger than its physical trade requires.
 <!-- build:end -->
 
+## Debt whose cost follows the market
+
+A loan at a floating rate costs whatever the reference rate plus the margin comes to at each reset. Short-term debt at a fixed rate behaves in much the same way, because it is renewed at the rate of the day. The share of debt that follows the market is therefore the starting point, and it is often larger than the borrower's own description suggests, since overdrafts and seasonal lines are easily left out.
+
+A rise in rates works on interest only, so its effect depends on how heavily the business is borrowed and how thin its cover already is. Take a company with operating cash flow of 30 million and debt service of 20 million, of which 6 million is interest on 100 million of floating-rate debt. A rise of three percentage points adds 3 million. Cover falls from 1.5 to about 1.3: uncomfortable, and perhaps close to a covenant, but paid. The same rise on a company whose cover was 1.1 leaves it short.
+
+An interest rate swap, a cap or a switch to a fixed rate removes the uncertainty for as long as it runs. A hedge that ends before the loan covers only its own years, and a swap passes the risk to the bank that wrote it, which then has to pay when rates are high.
+
+## Holding a commodity between two prices
+
+A business that buys a crop at harvest and sells it over the year, or that sells forward at a fixed price before it has bought the goods, holds an open position: goods or commitments whose value moves with a market price until they are sold or hedged. Traders, processors and primary producers live with this as a matter of course. What matters is the size of the position at its seasonal peak, against the profit and the cash that would have to absorb a move. A year-end balance sheet rarely shows that peak.
+
+Two things make the exposure larger than the stock report suggests. A forward contract fixes the price only as long as the other side performs, and when prices move sharply buyers and suppliers do walk away. And a business may hold futures, options or forwards larger than its physical trade, or in goods it does not deal in. That is no longer cover for its trade but a bet on the market, and the positions of one date say little about those its traders may take next month.
+
+A price move and a rate rise often arrive together for the same business, because its stock is usually financed with short-term debt, and a borrowing base shrinks as the price of the stock it finances falls.
+
+## What limits the damage
+
+Hedging on an exchange or with a bank fixes the value of the stock that is hedged. A written policy that sets position limits, with someone outside trading checking them each month, bounds the open position over time rather than on one date. A limit is only as good as its record: one that was raised each time it was reached does not bound anything.
+
 ## How the framework examines it
+
+The assumption is tested on two risk drivers, each with a modelled test on a year of cash flow. On rates the test applies a rise of three percentage points before any hedge, and a question records the cover. On prices, a commodity business is asked two risk signals: an open position whose loss on a move of a fifth would exceed a year's operating profit, and forward contracts not honoured. Either leads to a test of whether debt service is still met after that loss. A further test, asked of every business, looks for derivatives beyond the physical trade. Mitigation checks on a hedge and on position limits follow an adverse answer.
 
 <!-- build:begin glance -->
 - **Assumption:** A rise in interest rates, or a move in commodity prices against the party's stock and forward contracts, would not stop the party from servicing its debt.
@@ -45,17 +67,23 @@ Floating-rate debt and open commodity positions tie a business to markets it doe
 | OBS_PRICE_005 | mitigation check | yes/no | OBS_PRICE_002 or OBS_PRICE_003 or OBS_PRICE_006 goes against its assumption | Does the party have a written price-risk policy with position limits, and does someone who does not trade ... |
 <!-- build:end -->
 
+Where cover is too thin after a rate rise or a price move, the cash flow is examined further under [Cash flow against debt service](CAS_DEBT_SERVICE_001.md). Unsold stock and the short-term lines that finance it are examined under [Working capital](CAS_WORKING_CAP_001.md), and trading without checked limits under [Internal controls](CAS_INTERNAL_CONTROLS_001.md). A fall in the currency, which often moves with rates and commodity prices, is tested under [Currency risk](CAS_FX_001.md).
+
+## Limits and open questions
+
+- **One shock, one year.** Each test applies one move to one year's cash flow, at a severity the institution can change: three percentage points on rates, a fifth on prices. Where the reference rate has stood higher within ten years, or the price has moved by more within a season, the larger figure is used.
+- **Rates and prices are tested apart.** No check moves them together, although a trader's stock is often financed with short-term debt. How far to combine them is a choice of scenario left to the institution, and the two cases recorded give it the inputs.
+- **The search for speculative positions.** Finding no derivatives beyond the physical trade counts only as far as the search could have found them.
+- **The hedge counterparty is not examined.** A swap or a cap moves the risk to the bank that wrote it, and no check here asks whether that bank could pay.
+- **No figure for the headroom on prices.** The cover after a rate rise is recorded as a number. After a price move the headroom is recorded only in the reasoning.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** On rates, OBS_RATE_001 records the share of debt whose cost follows the market, and OBS_RATE_002 asks, before any hedge, whether last year's operating cash flow covers debt service after a rise of three points; OBS_RATE_004 records the cover in the same case. A no to OBS_RATE_002 opens OBS_RATE_003, the hedge or fixed rate, which reruns that case with the hedge in place. On prices, a yes to OBS_PRICE_001 opens the open position at the seasonal peak (OBS_PRICE_002) and forward contracts that were not honoured (OBS_PRICE_004). An adverse answer to either opens OBS_PRICE_006: after a move of a fifth against that position, with the forward contracts that might not be honoured counted as open, can the party still pay the next twelve months of debt service from a year's cash flow less the loss, unrestricted cash and the lines it could still draw? OBS_PRICE_003, on derivatives larger than the physical business, is asked whatever OBS_PRICE_001 says. An adverse answer to OBS_PRICE_002, OBS_PRICE_003 or OBS_PRICE_006 opens the policy on limits (OBS_PRICE_005), after which OBS_PRICE_006 is answered again with the position at its limit, or OBS_PRICE_003 again against the limit reports.
+**Logic.** OBS_RATE_001 and OBS_PRICE_001 are [discovery](../reference/discovery.md); OBS_RATE_004 records the margin of OBS_RATE_002. OBS_RATE_003 reruns the rate case with the hedge, leaving OBS_RATE_002 and OBS_RATE_004 as they were, before any hedge (paper, section 6). OBS_PRICE_002 and OBS_PRICE_004 are [risk signals](../reference/risk-signal.md): a loss above a year's operating profit, or a buyer who walked away, leaves the party possibly able to pay, and both name OBS_PRICE_006, which takes them together and counts as open each forward contract whose other side would gain by walking away. OBS_PRICE_006 counts unrestricted cash and committed lines still drawable after the move, and leaves out the principal of short-term lines that the sale of the stock repays. OBS_PRICE_003 is asked whatever OBS_PRICE_001 says, so the topic cannot close on one answer, and it stays a [test](../reference/test.md), the only observed one: speculation is a practice, not a position, and a case run on the positions of one date cannot show that later positions would not contradict the assumption. OBS_PRICE_005 caps the position, after which OBS_PRICE_006 is answered again with the position at its limit, or OBS_PRICE_003 again against the limit reports. The tests do not wait for the terms of the loan. The two [risk drivers](../reference/risk-driver.md) are kept apart under paper Annex A.1, rule 3, on joint effects.
 
-**In the paper's terms.** A [resilience assumption](../reference/testable-statement.md), modelled, on the lender's repayment, with two [risk drivers](../reference/risk-driver.md): rates and the price of the commodity. OBS_RATE_001 and OBS_PRICE_001 are [discovery](../reference/discovery.md), and OBS_RATE_004 records the margin of OBS_RATE_002. OBS_RATE_002 and OBS_PRICE_006 are the modelled [tests](../reference/test.md) on each risk driver. OBS_PRICE_002 and OBS_PRICE_004 are [risk signals](../reference/risk-signal.md): a loss above a year's operating profit, or a buyer who walked away, leaves the party possibly able to pay, and both name OBS_PRICE_006, which takes them together. OBS_PRICE_003 stays a test, and the only observed one: speculation is a practice, not a position, and a case run on the positions of one date cannot show that positions the traders choose later would not contradict the statement. OBS_RATE_003 and OBS_PRICE_005 are [mitigation checks](../reference/mitigation-measure.md): the first reruns the rate case with the hedge (paper, section 6), the second caps the position and calls for the price test, or OBS_PRICE_003, again on a new date.
-
-**What its tests can and cannot establish.** Each modelled test takes one shock on one year's cash flow, at a guide severity the institution can change. OBS_RATE_004 shows the headroom on rates; on prices the headroom is in the reason of OBS_PRICE_006, not in a figure of its own. No check moves rates and prices together, though the topic notes that a trader finances its stock with short-term debt (paper, Annex A.1, rule 3, on joint effects). OBS_PRICE_003 is a search: a no counts only as far as the search could have found the contracts (paper, section 6). A hedge or a swap moves the risk to the bank that wrote it, which no check here examines.
-
-**History.** OBS_RATE_002 is answered on today's debt as soon as it goes against the assumption, without waiting for the terms of the loan (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, added the price test OBS_PRICE_006 with OBS_PRICE_002 and OBS_PRICE_004 as its risk signals, recorded the margin of the rate test in OBS_RATE_004, said what follows each mitigation check, and added the term sheet as a reason for review (CHANGES.md, version 5.0.0).
+**History.** OBS_RATE_002 is answered on today's debt as soon as it goes against the assumption, without waiting for the terms of the loan (`bankability/CHANGES.md`, version 4.1.0). Version 5.0.0 gave the topic its statement type and basis, added the price test OBS_PRICE_006 with OBS_PRICE_002 and OBS_PRICE_004 as its risk signals, recorded the margin of the rate test in OBS_RATE_004, said what follows each mitigation check, and added the term sheet as a reason for review.
 
 **Open points.**
 
@@ -66,8 +94,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: OBS_PRICE_002 and OBS_PRICE_004 as risk signals that OBS_PRICE_006 settles, and the new margin OBS_RATE_004.
 - To confirm: that OBS_PRICE_003, read before as a risk signal, should stay a test with OBS_PRICE_005 as its mitigation check.
 
-**Sources.**
-
-- Paper, section 4 (several exposures to one risk driver, mitigation measures), section 5 (statement types), section 6 (the five kinds, "What a test can establish"), Worked example A, Annex A.1 (rules 3, 6 and 7).
-- CHANGES.md, versions 4.1.0, 4.5.0 and 5.0.0.
-
+**Sources.** Methodology paper, section 4 (several exposures to one risk driver, mitigation measures), section 5 (statement types), section 6 (the five kinds, "What a test can establish"), Worked example A, and Annex A.1 (rules 3, 6 and 7). `bankability/CHANGES.md`, versions 4.1.0, 4.5.0 and 5.0.0.

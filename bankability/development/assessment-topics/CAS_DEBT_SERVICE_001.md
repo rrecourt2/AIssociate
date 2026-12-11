@@ -9,7 +9,25 @@ about: CAS_DEBT_SERVICE_001
 The cash a business generates after tax, working capital and maintenance capital spending is what pays its lenders. The topic sets that cash against interest and principal on all its debt, this loan included, using last year's figures, the worst recent year and the base case. It also looks at leverage, cash conversion and any reserve account or sponsor support. The forecast itself is tested under Projections and downside.
 <!-- build:end -->
 
+## From EBITDA to the cash that pays lenders
+
+EBITDA, profit before interest, tax, depreciation and amortisation, is the figure most often quoted for what a business earns, and it is a sensible measure of operating performance. It is not the cash available to a lender. Tax has to be paid. Working capital absorbs cash when sales grow or customers pay more slowly. Machines wear out and have to be replaced to keep the business as it is. What remains after these, before interest and repayments, is cash flow available for debt service. Revaluations and other gains without cash are left out, and so is money raised from new debt or new shares, since neither comes from the trade.
+
+Debt service cover is that cash flow divided by the interest and principal due in the same period on all the company's debt: bank loans, leases, shareholder loans that must be repaid, and the proposed loan. The year that matters is the first full year of repayment, because a year in which only interest is paid flatters the figure. A cover of 1.0 means that every unit of cash goes to lenders. Lenders to operating businesses commonly look for about 1.2 or more, which lets cash flow fall by a sixth before a payment is missed. A business with contracted revenue can carry less headroom, and one that sells at market prices needs more.
+
+Take a packaging manufacturer with EBITDA of 50. It pays tax of 6, puts 4 into working capital as sales grow, and spends 10 on keeping its machines running. Cash flow available for debt service is 30. With interest of 8 and repayments of 17, debt service is 25, and the cover is 1.2. Worked out from EBITDA, the same cover would read 2.0, and the business would appear to have far more room than it has.
+
+## A bad year, and the years ahead
+
+Last year's cover shows the present. The question is whether the cash flow would still pay in a bad year. The company's own worst year of the last five is a bad year that has already happened, and setting its cash flow against the coming debt service shows how much room there would be if it came again.
+
+Two features of a business can leave last year's cover sound and a later year short. One is high leverage: bank supervisors in several large markets treat total debt above about four times EBITDA as leveraged lending. The other is profit that does not turn into cash, where cash from operations has stayed well below EBITDA for years because receivables and stock absorb it. In both cases, and for a project or a new business with no record, the test moves to the base case: the lowest yearly cover over the life of the loan, in a case the lender has built or an independent adviser has checked.
+
+Where the cover is thin, a debt service reserve account funded in cash holds the next payment or two and buys time; it does not mend a cash flow that stays short. An owner's written undertaking to pay in cash moves the shortfall to the owner, whose standing then has to be examined. A longer tenor, a grace period or a repayment profile sculpted to the cash flow can change the cover itself.
+
 ## How the framework examines it
+
+The assumption is that the company's own cash flow covers all its debt service with room to spare in a bad year. Two questions record last year's cash flow available for debt service and the first full year's debt service. Two tests use them: last year's cover, against a threshold of 1.2, and the worst of five years. Two risk signals, leverage above four times EBITDA (for a corporate) and cash from operations below two thirds of EBITDA, lead to a third test, the lowest cover in the lender's base case, which is asked directly of projects and new businesses. After an adverse answer, two mitigation checks ask about a funded reserve and an owner's undertaking. The thresholds are indicative.
 
 <!-- build:begin glance -->
 - **Assumption:** The party's own cash flow covers the service of all its debt, this loan included, with room to spare in a bad year.
@@ -43,17 +61,22 @@ The cash a business generates after tax, working capital and maintenance capital
 | OBS_DS_MIT_003 | mitigation check | yes/no | OBS_DS_003 or OBS_DS_008 or OBS_DS_004 goes against its assumption | Has an owner or sponsor undertaken in writing to pay in cash when the party's cash flow falls short of its ... |
 <!-- build:end -->
 
+The forward case, and what a stress does to it, is tested under [Projections and downside](CAS_PROJECTIONS_001.md), to which a worst year that would not have paid leads. A gap between profit and cash usually sits in receivables and stock, examined under [Working capital](CAS_WORKING_CAP_001.md). An owner's undertaking counts only as far as it can be enforced and its giver can pay, which [Support undertaking](CAS_SUPPORT_UNDERTAKING_001.md) checks. "All its debt" is only as complete as [Existing debt](CAS_DEBT_001.md) finds it, and gains without cash are identified under [The accounts](CAS_ACCOUNTS_001.md).
+
+## Limits and open questions
+
+- **The thresholds are conventions.** A cover of 1.2, four times EBITDA, two thirds of EBITDA and five years are guides, and an institution sets its own.
+- **The bad year is the company's own.** The worst of five years is not a stated shock, and five years may not include a severe one. An institution can set a longer period or a deeper shock.
+- **A modelled shortfall shows fragility, not a default**, and the base-case test is only as good as the base case. The company's own model as received does not count.
+- **A later rise in repayments** is not tested here for a business that trades on its record with neither risk signal adverse, since the base case is then not asked for.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** The topic applies once OBS_SECTOR_001 says the credit is corporate or a project. OBS_DS_001 and OBS_DS_002 give last year's cash flow available for debt service and the first full year's debt service. OBS_DS_003 divides one by the other and goes against the statement below 1.2. OBS_DS_004 asks whether the worst of five years would have paid, and records that year's cover so the margin shows; a no leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). OBS_DS_005 (leverage above four times EBITDA, for a corporate) and OBS_DS_006 (cash from operations below two thirds of EBITDA) are risk signals that open OBS_DS_008. OBS_DS_008 asks the lowest yearly cover in the lender's base case over the life of the loan, for a project, a greenfield business, a projected basis, or when either risk signal goes the wrong way; it counts a single-sum repayment within the life of the loan as debt service, recording the lowest cover in the other years where such a sum decides it, and, when OBS_DS_006 opened it, holds cash conversion at its past rate unless the reason says why it will do better. An adverse answer to OBS_DS_003, OBS_DS_008 or OBS_DS_004 asks for a funded reserve (OBS_DS_MIT_001) or an owner's written undertaking (OBS_DS_MIT_003).
+**Logic.** The topic applies once OBS_SECTOR_001 says the credit is corporate or a project. OBS_DS_003 divides OBS_DS_001 by OBS_DS_002. OBS_DS_004 records the worst year's cover in its reason, so the margin is not hidden behind the yes or no (paper, section 5); a no leads to [CAS_PROJECTIONS_001](CAS_PROJECTIONS_001.md). OBS_DS_005 and OBS_DS_006 are [risk signals](../reference/risk-signal.md) with OBS_DS_008 as their test: high leverage, or profit that does not turn into cash, leaves last year's cover possibly sound. OBS_DS_008 counts a single-sum repayment within the life of the loan as debt service, recording the lowest cover in the other years where such a sum decides it, and, when OBS_DS_006 opened it, holds cash conversion at its past rate unless the reason says why. The basis is observed: OBS_DS_004 and OBS_DS_003 decide the topic most directly, and OBS_DS_008 is the one modelled test. OBS_DS_MIT_001 tests a buffer, set against the shortfall without changing the cover; OBS_DS_MIT_003 a transfer that brings a new dependency, checked in [CAS_SUPPORT_UNDERTAKING_001](CAS_SUPPORT_UNDERTAKING_001.md) (paper, section 4 and Annex A.1, rule 7).
 
-**In the paper's terms.** The framework holds a [resilience assumption](../reference/testable-statement.md) (`statement_type: resilience_assumption`), because it says what a bad year would do. Its basis is observed (`basis: observed`): OBS_DS_004, the party's own worst year, decides the topic most directly, with OBS_DS_003; OBS_DS_008 is the one modelled test. The lender's repayment from the primary source of repayment is at stake. OBS_DS_001 and OBS_DS_002 are questions ([discovery](../reference/discovery.md)). OBS_DS_003, OBS_DS_004 and OBS_DS_008 are [tests](../reference/test.md). OBS_DS_005 and OBS_DS_006 are [risk signals](../reference/risk-signal.md) with OBS_DS_008 as their test: high leverage, or profit that does not turn into cash, leaves last year's cash cover possibly sound, and a lender's base case shows whether a later year falls short. OBS_DS_MIT_001 tests a buffer, set against the shortfall the test found without changing the cover; OBS_DS_MIT_003 a transfer that brings a new dependency, checked in [CAS_SUPPORT_UNDERTAKING_001](CAS_SUPPORT_UNDERTAKING_001.md) (paper, section 4 and Annex A.1, rule 7).
-
-**What its tests can and cannot establish.** OBS_DS_003 sets last year's cash against one later year's debt service. The bad year of OBS_DS_004 is the party's own worst year in five, not a stated shock; five years is a guide and an institution can set a longer period or a deeper shock (paper, Annex A.1, rule 3). OBS_DS_004 now records the worst year's cover, so the margin is no longer hidden behind the yes or no (paper, section 5). A modelled shortfall in OBS_DS_008 shows fragility, not a default (paper, section 6), and its answer is only as good as the base case: the party's model as received does not count. For a corporate with a historical basis and neither risk signal adverse, a rise in repayments later in the tenor is still not tested here. "All its debt" holds only as far as [CAS_DEBT_001](CAS_DEBT_001.md) finds it complete.
-
-**History.** OBS_DS_005 and OBS_DS_008 were added when the financial core was found thin (CHANGES.md, version 4.0.1). OBS_DS_003, OBS_DS_004 and OBS_DS_005 no longer wait for the terms when today's debt already decides them, after a trial in which the test on leverage waited (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, made OBS_DS_005 and OBS_DS_006 risk signals that open OBS_DS_008, recorded the worst year's cover with OBS_DS_004, and said in the mitigation checks what follows once they hold (CHANGES.md, version 5.0.0).
+**History.** OBS_DS_005 and OBS_DS_008 were added when the financial core was found thin (`bankability/CHANGES.md`, version 4.0.1). OBS_DS_003, OBS_DS_004 and OBS_DS_005 no longer wait for the terms when today's debt already decides them, after a trial in which the test on leverage waited (version 4.1.0). Version 5.0.0 gave the topic its statement type and basis, made OBS_DS_005 and OBS_DS_006 risk signals that open OBS_DS_008, recorded the worst year's cover with OBS_DS_004, and said in the mitigation checks what follows once they hold.
 
 **Open points.**
 
@@ -63,8 +86,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: OBS_DS_005 and OBS_DS_006 as risk signals, settled by the lowest base-case cover in OBS_DS_008 rather than giving the topic an adverse finding; and that a lender usually has its own base case for a corporate loan by due diligence.
 - To confirm: in OBS_DS_008, cash conversion held at the last three years' rate when OBS_DS_006 opens it, and a single-sum repayment counted as debt service rather than refinanced.
 
-**Sources.**
-
-- Paper, section 4, section 5, section 6, Annex A.1, rules 1, 3, 5, 6 and 7.
-- CHANGES.md, versions 4.0.1, 4.1.0 and 5.0.0.
-
+**Sources.** Methodology paper, sections 4, 5 and 6, and Annex A.1, rules 1, 3, 5, 6 and 7. `bankability/CHANGES.md`, versions 4.0.1, 4.1.0 and 5.0.0.
