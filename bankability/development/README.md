@@ -43,7 +43,7 @@ Each kind of page has its own shape. Only what the build writes is fixed. The ow
 
 **A decision** says what was decided, why, when, and what was rejected. It keeps the parts it was written with.
 
-**A technical reference entry** is short and formal: a definition, then "Rules", "Where it is implemented", "Open points" and "Sources". The vocabulary page holds its words in tables, under "The words". An entry not yet brought to this shape keeps the earlier parts: "What it is", "What we know", "Assumptions and open points" and "Sources".
+**A technical reference entry** is short and formal: a definition, then "Rules", "Where it is implemented", "Open points" and "Sources". The vocabulary page holds its words in tables, under "The words".
 
 **A research page** is a piece of research in our own words, with links to its sources, or a record of what was done on a date. A record keeps the words of its date and says so.
 
