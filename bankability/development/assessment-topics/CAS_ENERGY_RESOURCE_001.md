@@ -29,7 +29,7 @@ A thermal plant controls its output but has to buy what it burns. Its resource i
 
 ## How the framework examines it
 
-The assumption is decided on a modelled case. A first question splits the route. For a plant on a natural resource, two tests ask whether the yield estimate rests on a year or more of site data and was made or reviewed by an independent specialist. A question records the P90 as a share of the P50, and the decisive test asks whether debt service is paid in full in every year at the single-year P90, on a model the lender or an adviser has run. A question records the lowest cover in that case. For a plant that burns fuel, one test asks for a signed supply contract. A test on wear is asked of both, and no mitigation check is asked.
+The assumption is decided on a modelled case. A first question splits the route. For a plant on a natural resource, two tests ask whether the yield estimate rests on a year or more of site data and was made or reviewed by an independent specialist. Questions record the P90 as a share of the P50 and the lowest cover at the P90, and the decisive test asks whether debt service is paid in full every year at the single-year P90, on a model the lender or an adviser has run. For a plant that burns fuel, one test asks for a signed supply contract. A test on wear applies to both; there is no mitigation check.
 
 <!-- build:begin glance -->
 - **Assumption:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.

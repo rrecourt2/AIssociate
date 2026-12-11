@@ -31,7 +31,7 @@ In the Cedar Foods example, an invented dairy processor in Kenya, the milk comes
 
 ## How the framework examines it
 
-The assumption is decided on a modelled case. Two risk signals, farmers who sold elsewhere and a season cut by weather, pests or disease, lead to one test: would cash flow pay all debt service, the new loan included, through a season as bad as the worst of ten years, with unrecovered advances to farmers written off? Three tests stand on their own: projected volumes beyond what was delivered or contracted, a border rejection or lost certificate, and no control of collection, storage and the cold chain. Questions record the cover, the share bought from independent farmers, the worst season and the months of peak borrowing. The mitigation check on protections follows a bad season or a failed case, which is rerun with them.
+The assumption is decided on a modelled case. Two risk signals, farmers who sold elsewhere and a season cut by weather, pests or disease, lead to one test: would cash flow pay all debt service, new loan included, through the worst season in ten years, with unrecovered advances to farmers written off? Three tests stand alone: projected volumes beyond what was delivered or contracted, a border rejection or lost certificate, and no control of collection, storage and the cold chain. Questions record the cover, the share bought from independent farmers, the worst season and the months of peak borrowing. The mitigation check on protections follows a bad season or failed case, rerun with them.
 
 <!-- build:begin glance -->
 - **Assumption:** A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
