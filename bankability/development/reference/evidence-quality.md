@@ -36,7 +36,7 @@ How strong and how recent the evidence behind an answer is, measured against the
 
 ## Open points
 
-- The questions of method (independence, coverage, an analyst's own observation and the age of evidence) are set out once, in [the explanation](../explanations/what-does-the-evidence-establish.md) and under [Open questions](../explanations/open-questions.md). The paper asks for common sources to be tracked (Annex A.1, rule 6), and they are not: see [Source](source.md).
+- The questions of method (independence, coverage, an analyst's own observation and the age of evidence) are set out in three explanations, [What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md), [When can management information be relied upon?](../explanations/relying-on-management-information.md) and [How complete is the evidence?](../explanations/how-complete-is-the-evidence.md), and under [Open questions](../explanations/open-questions.md). The paper asks for common sources to be tracked (Annex A.1, rule 6), and they are not: see [Source](source.md).
 - Proposed, not built: an entry marked `disputed` marks nothing else of its source, and `status` would list the other current entries of the same source that answer a test.
 
 ## Sources

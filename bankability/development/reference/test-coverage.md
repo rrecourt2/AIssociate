@@ -7,7 +7,7 @@ about: reference
 
 Test coverage says how much of a set a test has examined. A testable statement about every member of a set is verified only when the whole set is examined on reliable evidence, and one member that fails contradicts it.
 
-[What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md) explains this with the paper's example of the guards.
+[How complete is the evidence?](../explanations/how-complete-is-the-evidence.md) explains this with the paper's example of the guards.
 
 ## Rules
 

@@ -24,6 +24,9 @@ How Bankability approaches an investigation: what a memorandum leaves out, what 
 
 The framework in investment practice: from capital raising to monitoring and reporting, how the framework is organised, when a check is relevant, and how an institution makes it its own.
 
+- [The investment lifecycle](explanations/the-investment-lifecycle.md): The questions asked about an investment change over its life, but they are asked about the same business.
+- [Preparing to raise capital](explanations/preparing-to-raise-capital.md): A company that approaches a lender for the first time usually learns what the lender wants to know one request at a time.
+- [Monitoring an investment](explanations/monitoring.md): A loan is approved on what was known on one day, and the business goes on changing for as long as the loan is outstanding.
 - [How the framework is organised](framework.md): The due diligence framework sets out what a lender or an investor examines before committing money, and how each point can be tested.
 - [When is a check relevant?](explanations/when-is-a-check-relevant.md): A check applies to an investment for one of two reasons: something discovered about the business calls for it, or an applicable requirement does (paper, section 3).
 - [Addressing risks](explanations/addressing-risks.md): Doing something about a risk changes what happens if things go wrong, and different measures change different things.
@@ -36,6 +39,8 @@ The framework in investment practice: from capital raising to monitoring and rep
 What evidence can and cannot establish, how far management information and a partial search reach, what is still unknown, and where people decide.
 
 - [What evidence can and cannot establish](explanations/what-does-the-evidence-establish.md): Due diligence produces statements of very different strength.
+- [When can management information be relied upon?](explanations/relying-on-management-information.md): Most of what a lender knows about a company comes from the company: its management accounts, its presentation, its answers on a call.
+- [How complete is the evidence?](explanations/how-complete-is-the-evidence.md): Management says that no customer accounts for more than a tenth of revenue, and the sales ledger that the team was given shows none.
 - [What is not yet known](explanations/what-is-not-yet-known.md): At any point in due diligence, much of what matters is still unknown.
 - [From findings to decisions](explanations/from-findings-to-decisions.md): The assessment says what the evidence shows; a decision says what people do about it.
 - [When is a risk too small to pursue?](research/when-is-a-risk-too-small-to-pursue.md): Every investigation sets some risks aside as too small to matter.

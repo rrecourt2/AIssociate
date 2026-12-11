@@ -49,7 +49,7 @@ The signs are seldom in the ownership documents. A director who cannot answer fo
 
 Control can also be waiting to pass. Shares pledged to a lender may give it the votes, or the shares themselves, on a default; an option or a convertible loan can give its holder a stake on exercise. The registry extract, the share pledges and the shareholder agreement show these, and a holder who could cross the threshold is worth recording.
 
-Such a search can find control off the register. It cannot show that there is none. A clean result counts for what was searched, where and when, and is recorded in those terms, so a later reader knows what a fresh search should add. [What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md) sets out the general point.
+Such a search can find control off the register. It cannot show that there is none. A clean result counts for what was searched, where and when, and is recorded in those terms, so a later reader knows what a fresh search should add. [How complete is the evidence?](../explanations/how-complete-is-the-evidence.md) sets out the general point.
 
 ## When the picture is incomplete
 

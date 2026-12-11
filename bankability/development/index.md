@@ -12,13 +12,17 @@ A loan rests on conditions that must hold and on assumptions about how the busin
 
 ## Applying the framework
 
+Capital raising, due diligence, monitoring and reporting ask their questions about the same business, and each can build on what the others established: [The investment lifecycle](explanations/the-investment-lifecycle.md). A company can read the framework before it asks for money ([Preparing to raise capital](explanations/preparing-to-raise-capital.md)), and after disbursement each year's accounts are read against what was found at approval ([Monitoring an investment](explanations/monitoring.md)).
+
 The due diligence framework covers an investment in nine assessment areas, from the financing request to the terms of the facility. [How the framework is organised](framework.md) introduces its areas, topics and checks, and [Currency risk](assessment-topics/CAS_FX_001.md) is a good first topic: it follows Cedar's euro loan from the first question to a stress test.
 
 Two lenders can agree on how to test a risk and still disagree on how severe a case to assume. [Adapting the framework to an institution](explanations/adapting-the-framework.md) shows where an institution's own requirements and thresholds enter. A borrower can also repay on time and still breach what it owes to its workers or its neighbours: [Objectives beyond repayment](explanations/beyond-repayment.md).
 
 ## Evidence, uncertainty and judgment
 
-An accurately recorded statement may still be unverified, and a search that finds nothing proves only as much as it could have detected: [What evidence can and cannot establish](explanations/what-does-the-evidence-establish.md). "No adverse findings so far" is a different statement from "sound", and [What is not yet known](explanations/what-is-not-yet-known.md) keeps the two apart. [From findings to decisions](explanations/from-findings-to-decisions.md) explains what an assessment leaves to judgment, and why accepting a risk does not change what the evidence shows.
+A statement can be recorded accurately and still be unverified, and a model shows resilience only to the shock that was put into it: [What evidence can and cannot establish](explanations/what-does-the-evidence-establish.md). Two questions come up on almost every transaction. [When can management information be relied upon?](explanations/relying-on-management-information.md) And when a search finds nothing, [how complete is the evidence?](explanations/how-complete-is-the-evidence.md)
+
+"No adverse findings so far" is a different statement from "sound", and [What is not yet known](explanations/what-is-not-yet-known.md) keeps the two apart. [From findings to decisions](explanations/from-findings-to-decisions.md) explains what an assessment leaves to judgment, and why accepting a risk does not change what the evidence shows.
 
 ## Research and development
 

@@ -5,7 +5,7 @@ about: reference
 
 # Reported only
 
-Reported only is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated. A testable statement is not supported on it alone. [What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md) explains why.
+Reported only is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated. A testable statement is not supported on it alone. [When can management information be relied upon?](../explanations/relying-on-management-information.md) explains why.
 
 ## Rules
 

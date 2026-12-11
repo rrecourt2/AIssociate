@@ -45,7 +45,7 @@ The tool keeps these apart. Where a test goes against its statement it reports a
 
 A statement is useful only if some answer could contradict it. Every test in the framework names that answer, and the build refuses a test that no answer could go against (`bankability/README.md`, "Build it"). The working habit is to look first for what would show the statement wrong ([paper](../methodology.md), section 6). For Cedar's currency risk, that means asking what fall of the shilling Cedar could not survive, not collecting reasons to think it would be fine.
 
-The habit has an asymmetry: one missing guard contradicts a statement about every guard, while ten guards found in place do not confirm it as long as one is uninspected. [What evidence can and cannot establish](what-does-the-evidence-establish.md) takes this further.
+The habit has an asymmetry: one missing guard contradicts a statement about every guard, while ten guards found in place do not confirm it as long as one is uninspected. [How complete is the evidence?](how-complete-is-the-evidence.md) takes this further.
 
 ## What exists and what is open
 
