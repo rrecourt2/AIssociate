@@ -7,13 +7,11 @@ order: 3
 
 # What four trials show side by side
 
-## What it is
-
 On 2 December 2026 the folder of the latest trial was held against the folders of three earlier trials, each on a real company with an invented loan, and against the methodology paper. This page says in general form what that showed. The trials themselves are not in the repository: [trials stay private](../decisions/trials-stay-private.md).
 
 > **In the words of its date.** This page is a record of 2 December 2026. It keeps the words then in use, such as claim, indicator, the list and challenged. [Vocabulary](../reference/vocabulary.md) gives today's word for each.
 
-## What we know
+## What the comparison showed
 
 **How it was done.** In three ways. The files of the four folders were counted by script. A copy of each earlier folder was brought to list 5.1.0 with `upgrade`, with no work by an AI assistant, to see what the list and the tool now say of knowledge that was already there. And for each folder one AI assistant rated 45 things that a concept note needs to know, on the wiki and the record only and never on a draft. A second tried to overturn every rating of "partly" or "lacks", and a sample of those of "held". The 45 items split the parts of the memo index (paper, Annex A.4) and the work that the paper gives to origination and concept: a first picture, what is unusual, potential fatal flaws, key dependencies and targeted questions (paper, section 7). Of the 115 of 180 ratings that it took up, 3 changed. One of those was set back, so that the same thing is rated alike in every folder.
 
@@ -44,7 +42,7 @@ On 2 December 2026 the folder of the latest trial was held against the folders o
 
 **What the owner made of it.** The result is good and not very different from what came before, and too much emphasis went to the concept note. The product is the knowledge that a concept note needs, as the paper outlines it. The note is the instrument that shows whether that knowledge is there, and each institution has its own format: [decision](../decisions/a-draft-tests-the-knowledge.md).
 
-## Assumptions and open points
+## Open points
 
 - One reader and one challenger for each folder, all AI assistants. Nobody who does credit work has read the four folders side by side.
 - The 45 items follow the memo index, which was written after the latest trial. That may favour it.

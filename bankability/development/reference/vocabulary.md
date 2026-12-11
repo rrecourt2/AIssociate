@@ -5,15 +5,9 @@ about: reference
 
 # Vocabulary
 
-## What it is
-
 The words that the framework, the tool, the guide and this wiki use, each with its meaning, its name in the files and the earlier word it replaced. [How Bankability works](../explanations/how-bankability-works.md) shows them in use.
 
-## What we know
-
-**In the paper.** The methodology paper, version 76, was written before these words were fixed. It says claim, robustness claim and mitigant, among others. A page of this wiki gives the paper's content in today's words, and names the paper's word once where that helps to find the passage.
-
-**In the framework and the tool today.** Since framework 6.0.0, tool 0.14.0 and record format 2, the files, keys, states, commands and messages use the words below (`bankability/CHANGES.md`, 6.0.0). Framework 6.1.0 added the description of a topic and the word "threshold". An identifier keeps the letters it had: `CAS_` for an assessment topic, `OBS_` for a check, `F-` for an entry.
+## The words
 
 ### What is assessed
 
@@ -70,11 +64,15 @@ The words that the framework, the tool, the guide and this wiki use, each with i
 
 Discovery, requirement, objective, materiality, applicability and stage keep their names.
 
-**Words that keep their ordinary meaning.** A legal, insurance or tax claim is still a claim. A standard of others, such as the IFC Performance Standards, is still a standard. An impact indicator or a financial indicator is still an indicator.
+## Rules
 
-**Pages in the words of their date.** The decisions, the paper, the entries of `bankability/CHANGES.md` before 6.0.0 and three research pages keep the words they were written in. The column "Earlier word" reads them.
+- **In the methodology paper.** The paper, version 76, was written before these words were fixed. It says claim, robustness claim and mitigant, among others. A page of this wiki gives the paper's content in today's words, and names the paper's word once where that helps to find the passage.
+- **Since when.** Since framework 6.0.0, tool 0.14.0 and record format 2, the files, keys, states, commands and messages use the words above (`bankability/CHANGES.md`, 6.0.0). Framework 6.1.0 added the description of a topic and the word "threshold".
+- **Identifiers.** An identifier keeps the letters it had: `CAS_` for an assessment topic, `OBS_` for a check, `F-` for an entry.
+- **Words that keep their ordinary meaning.** A legal, insurance or tax claim is still a claim. A standard of others, such as the IFC Performance Standards, is still a standard. An impact indicator or a financial indicator is still an indicator.
+- **Pages in the words of their date.** The decisions, the paper, the entries of `bankability/CHANGES.md` before 6.0.0 and three research pages keep the words they were written in. The column "Earlier word" reads them.
 
-## Assumptions and open points
+## Open points
 
 - The specific word is used where it is meant: "the condition", "the assumption" or "the target", by the statement type of the topic, and "testable statement" where all three are meant ([The wiki in three areas, a description for every topic, and the specific word](../decisions/the-wiki-in-three-areas.md), decided by the owner on 10 December 2026). Inside a check the two words are avoided: a check is "asked when", and its answer is "adverse" or not.
 - The field of a check that holds the answer it expects keeps the name `assumption`. Left as it is: renaming it would send every deal folder through `upgrade` again.

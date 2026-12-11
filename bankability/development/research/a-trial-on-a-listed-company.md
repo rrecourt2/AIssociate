@@ -7,13 +7,11 @@ order: 2
 
 # What a trial on a listed company taught
 
-## What it is
-
 On 1 December 2026 the guide, the tool and the list were tried on a real listed company, from three public documents and with an invented loan. This page says in general form what the trial showed and what was changed because of it. The trial itself is not in the repository: [trials stay private](../decisions/trials-stay-private.md).
 
 > **In the words of its date.** This page is a record of 1 December 2026. It keeps the words then in use, such as claim, indicator, the list and challenged. [Vocabulary](../reference/vocabulary.md) gives today's word for each.
 
-## What we know
+## What the trial showed
 
 **How it was run.** An AI assistant that had only the packed guide and the tool worked a deal folder in five conversations, each new, on the requests an analyst would make: a first screening, the money, the business, people and conduct, and a concept note. The documents were a prospectus of about 540 pages, a rating letter and the latest half-year results. The loan was invented, and every text said so. A second AI assistant audited the folder against the documents, and the first corrected what it found. Two more read the concept note, one as a member of a credit committee and one as a reviewer at a development finance institution. Each scored it on twenty points that a committee needs and traced every weakness to its cause: the record, the documents, the guide or the tool. After the changes below, a fresh assistant with the new guide and tool drafted the note again on a copy of the folder. Three readers who did not know which note was which compared the two, and a fourth traced the new note to the record and the documents.
 
@@ -52,7 +50,7 @@ Both readers named the same strengths, which the changes had to keep: the honest
 
 **What it cost.** The tool grew from 2,587 to 2,746 lines, and its working limit from 2,600 to 2,750. The guide grew from 13,352 to 14,373 words, and its budget from 13,500 to 14,400: 517 of the new words are in the page on drafting. The list grew by three checks, to 643. The trial took about 4 million tokens of AI assistants' work, the readers and the second draft included.
 
-## Assumptions and open points
+## Open points
 
 - One company, one sector and one kind of document. A concept note on a company that shares its accounts and answers questions is another task.
 - The readers were AI assistants given a seat and a rubric. Nobody who does credit work has read either note. The rubric is not in the repository: it is the makers' own reading of what a committee needs.

@@ -7,13 +7,11 @@ order: 1
 
 # What the rebuild of version 5.0.0 changed
 
-## What it is
-
 Every change that the rebuild of version 5.0.0 made to the claims and checks of the Bankability DDQ, claim by claim, each with the reason its AI assistant gave.
 
 > **In the words of its date.** This page is a record of 1 December 2026. It keeps the words then in use, such as claim, indicator, the list and challenged. [Vocabulary](../reference/vocabulary.md) gives today's word for each.
 
-## What we know
+## The changes, by assessment area
 
 **In numbers.** The list went from 551 checks in 70 claims to 640 in 72: 147 questions, 88 signals, 346 tests and 59 mitigants. 89 checks are new, 84 tests became risk signals, 11 mitigants became tests of their claim, and 3 checks moved to another claim with their ID. 280 more checks kept their question and their job and gained a clearer note, a reason, or what not knowing means. No check was removed. 40 claims are necessary conditions, 31 are robustness claims and 1 is an outcome target. How it was done: [the list is rebuilt from the wiki](../decisions/the-list-is-rebuilt-from-the-wiki.md).
 
@@ -467,7 +465,7 @@ Every change that the rebuild of version 5.0.0 made to the claims and checks of 
 
 - OBS_TS_012: new question. It closes a hidden margin that the page names: a yes to OBS_TS_007 hides how short the cash is.
 
-## Assumptions and open points
+## Open points
 
 - Every change is the work of one AI assistant, read again by a second. Nobody who does credit work has read it. The page of each claim lists under "To confirm" what such a reader should look at first.
 - The reasons are those the AI assistants gave. Where a reason is missing, the check changed in a way its AI assistant did not report, and the file and the page of the claim have it.

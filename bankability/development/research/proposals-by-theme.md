@@ -7,11 +7,9 @@ order: 3
 
 # What the pages propose
 
-## What it is
-
 This page counts by theme the proposals that stood on the pages of the assessment topics and on the reference pages on 1 December 2026. It decides nothing.
 
-## What we know
+## The proposals, by theme
 
 There were 68 proposals on 50 pages: 37 on 22 of the 72 pages of the topics, and 31 on 28 reference pages. Before version 5.0.0 there were 228 on 104 pages. The rebuild built or set aside the rest ([What the rebuild of version 5.0.0 changed](rebuild-5-0-0.md)), and each proposal it left on the page of a topic says why it was not built, or was built only in part.
 
@@ -32,7 +30,7 @@ There were 68 proposals on 50 pages: 37 on 22 of the 72 pages of the topics, and
 
 The first theme comes from 12 of the 72 pages of the topics. Most of its proposals were left because no test that a lender can answer opens on the check and settles what it shows. One proposal asks a check to wait for another, which [No check waits merely for another check](../decisions/no-check-waits-for-another.md) rules out.
 
-## Assumptions and open points
+## Open points
 
 - Each proposal is the reading of one AI assistant, and none was tried on a case.
 - The theme of each proposal is our reading, and each is counted once.

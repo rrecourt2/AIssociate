@@ -19,7 +19,7 @@ The paper asks that a reviewed answer keep its reviewer, date and scope, and tha
 
 ## Materiality
 
-Nothing records that a risk was judged immaterial, or that the question is uncertain. A deal can mark the checks that matter, with a reason, and an unmarked check may be unjudged or ordinary. Two related questions are open. The paper says size guides priority, not exclusion, yet a guide figure on a risk signal, such as a tenth of debt in a foreign currency, keeps its test from being asked below it. And it is not settled whether every unmet necessary condition stops a deal, or whether materiality still applies to it ([materiality](../reference/materiality.md); [feedback on the paper](../paper-feedback.md)).
+Nothing records that a risk was judged immaterial, and a threshold on a risk signal, such as a tenth of debt in a foreign currency, keeps its test from being asked below it, although the paper lets size guide priority and not exclusion. Whether materiality applies to a necessary condition at all is also undecided. The question has a page of its own, with the alternatives and what each would cost: [When is a risk too small to pursue?](../research/when-is-a-risk-too-small-to-pursue.md) The rules as they stand are under [Materiality](../reference/materiality.md).
 
 ## Where the period of a statement is kept
 

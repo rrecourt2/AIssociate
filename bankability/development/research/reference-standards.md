@@ -7,11 +7,9 @@ order: 3
 
 # Reference standards
 
-## What it is
-
 The reference standards are the outside standards that the paper names as possible sources of definitions for the common model. The paper would take a definition from one of them only where it settles a concrete ambiguity or makes a useful test possible (paper, Annex B). See [The ontology stays small, in one flat folder](../decisions/ontology-one-flat-folder.md).
 
-## What we know
+## The standards, and how they are used
 
 **In the paper.** Possible references, not dependencies or claims of compliance. Third-party material is reused only where its rights permit (paper, Annex B). Links are those of the reference lists of Annex A.3 and Annex B.
 
@@ -45,7 +43,7 @@ The IFC Performance Standards can serve as a reference index: an assessment topi
 
 **In the framework and the tool today.** No standard above is adopted, and no assessment topic is mapped to one. The notes of some checks under CAS_ES_SCREENING_001, CAS_SOCIAL_001 and CAS_LAND_SUPPLY_CHAIN_001 name the IFC Performance Standards as a reference, and a note under CAS_REVENUE_001 names IFRS 8.
 
-## Assumptions and open points
+## Open points
 
 ## Sources
 

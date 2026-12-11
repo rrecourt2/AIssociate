@@ -5,11 +5,9 @@ about: research
 
 # Feedback on the methodology paper
 
-## What it is
-
 What the work on the framework and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently. The owner writes the paper, and this page is for him.
 
-## What we know
+## The feedback, in the order it arose
 
 The feedback is against version 76 of the paper, of 28 November 2026, and comes from writing a page for each of the 70 claims and 41 concepts, from the five changes of standard 4.5.0 and tool 0.11.0, and from the rebuild of the list in standard 5.0.0.
 
@@ -198,7 +196,7 @@ What the paper could say differently:
 23. Section 5: say from whose side a claim is worded, where the same topic serves a lender, a specialist and the company itself.
 24. Sections 5 and 6: where the type is known, say "condition", "assumption" or "target" in place of "claim".
 
-## Assumptions and open points
+## Open points
 
 - This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.
 - The three earlier private trials were brought to the current list and read side by side. No AI assistant worked on them again, so nobody answered the new checks on them.
