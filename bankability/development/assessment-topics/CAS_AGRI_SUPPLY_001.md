@@ -27,7 +27,7 @@ Two other events stop sales rather than supply: a shipment stopped at a border f
 
 Irrigation reduces what a drought takes, though not what a flood or a disease takes. Buying from regions with different weather spreads the risk, and crop or weather insurance transfers part of it, for the perils and the area the policy names. The loan itself can be fitted to the season through its repayment dates and profile.
 
-In the Cedar Foods example, an invented dairy processor in Kenya, the milk comes from about 6,000 smallholders through three cooperatives, under contracts that fix volumes but not prices. The plant receives about a third less milk from January to March, and the chief financial officer attributed the fall in the 2025 gross margin to an 18 per cent rise in milk prices during the drought, an explanation given on one call and not yet checked against any account. The second line would double processing capacity, and nothing read so far shows where the additional milk would come from.
+In the Cedar Foods example, an invented dairy processor in Kenya, the milk comes from about 6,000 smallholders through three cooperatives, under contracts that fix volumes but not prices. The plant receives about a third less milk from January to March, and the chief financial officer attributed the fall in the 2025 gross margin to an 18% rise in milk prices during the drought, an explanation given on one call and not yet checked against any account. The second line would double processing capacity, and nothing read so far shows where the additional milk would come from.
 
 ## How the framework examines it
 

@@ -19,7 +19,7 @@ Two clauses decide what the contract is worth when things go wrong. Handover sho
 
 ## Delay, overrun and the first repayment
 
-Take, as an illustration, a single-purpose company building a feed mill under a contract of 50 million, with delay damages of 25,000 a day capped at 10 per cent of the price, and debt service of 1.5 million a quarter from the planned completion date. Six months late, the damages come to about 4.5 million against 3 million of debt service, and the project is whole. Twelve months late, the cap stops the damages at 5 million against 6 million due. A line added to a running business is better placed, since the existing business can pay part of the debt service itself, but rarely all of it.
+Take, as an illustration, a single-purpose company building a feed mill under a contract of 50 million, with delay damages of 25,000 a day capped at 10% of the price, and debt service of 1.5 million a quarter from the planned completion date. Six months late, the damages come to about 4.5 million against 3 million of debt service, and the project is whole. Twelve months late, the cap stops the damages at 5 million against 6 million due. A line added to a running business is better placed, since the existing business can pay part of the debt service itself, but rarely all of it.
 
 Cost is the second exposure. The figure that matters is an estimate of the cost to complete made by an independent engineer or cost consultant, not by the sponsor or the builder. An overrun that fits within the contingency still left is a warning; one that exceeds it means the committed money will not finish the project.
 

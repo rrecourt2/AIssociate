@@ -71,7 +71,7 @@ How large the hole left by bad loans is depends on how loans are classified and 
 - **Which count decides.** Where restructured loans are counted as performing, the write-off is worked out twice, with and without them, and the lower margin is recorded. Which count decides the answer is not yet stated.
 - **The quality of capital.** Tier 1 is tested only where there is subordinated debt, so a gap between total and tier 1 or common equity tier 1 capital that comes from other items is not tested.
 - **A modelled breach.** A breach in the write-off or in the plan shows fragility, not an actual breach, and a binding promise of capital shows a commitment, not that the shareholders can pay.
-- **Indicative thresholds.** Two points of headroom, about what a bank loses when three or four per cent of its loans go bad and half is never recovered, is a guide, as are the payout bands and the rate of past payouts. An institution sets its own.
+- **Indicative thresholds.** Two points of headroom, about what a bank loses when three or four percent of its loans go bad and half is never recovered, is a guide, as are the payout bands and the rate of past payouts. An institution sets its own.
 
 ## Development notes
 
