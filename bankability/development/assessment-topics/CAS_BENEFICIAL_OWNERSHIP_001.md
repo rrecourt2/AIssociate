@@ -56,7 +56,7 @@ The condition has to hold in full. Five of the seven checks are tests, and any o
 | OBS_BO_008 | test | yes/no | OBS_BO_005 goes against its assumption | Is the person behind each nominee, trust or foundation named, and is the arrangement shown by its own ... |
 <!-- build:end -->
 
-Each owner and controller found is examined as a party of its own under [Sanctions](CAS_SANCTIONS_001.md), [Integrity record](CAS_KYC_AML_001.md) and [Political exposure](CAS_PEP_001.md). A step whose only stated purpose is tax goes to [Tax](CAS_TAX_STRUCTURE_001.md), to see what it saves and whether that holds. Whether the shareholders agree, have pledged their shares or plan a sale is asked under [Shareholders](CAS_OWNERSHIP_001.md).
+Each owner and controller found is examined as a party of its own under [Sanctions](CAS_SANCTIONS_001.md), [Integrity record](CAS_KYC_AML_001.md) and [Political exposure](CAS_PEP_001.md). A step for which the party can state no reason goes to [Tax](CAS_TAX_STRUCTURE_001.md), since such a step is often there for tax: the question is what it saves and whether that holds. Whether the shareholders agree, have pledged their shares or plan a sale is asked under [Shareholders](CAS_OWNERSHIP_001.md).
 
 ## Limits and open questions
 

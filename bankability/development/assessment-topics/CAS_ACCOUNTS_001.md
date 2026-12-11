@@ -66,7 +66,7 @@ Where the auditor doubts that the party can continue, [Liquidity](CAS_LIQUIDITY_
 
 ## Limits and open questions
 
-- **Audited figures confirm one another.** Most checks take the audited statements as their best evidence, so a favourable answer is not independent confirmation. Only the comparison with tax returns and bank statements, for one year, and the documents on an auditor's departure come from outside the accounts.
+- **Audited figures confirm one another.** Most checks take the audited statements as their best evidence, so a favourable answer is not independent confirmation. Beyond the audited statements, the evidence comes mainly from the comparison with tax returns and bank statements, for one year, the documents on an auditor's departure and the regulator's register of auditors.
 - **Thresholds are indicative.** Eighteen months for the age of the figures, a quarter of profit before tax for items that brought in no cash, and a few percent for agreement with the tax returns and management accounts are guides. An institution sets its own.
 - **Two readings are undecided.** Whether an emphasis of matter alone is a reservation, and whether an auditor's lack of experience with companies of the party's size should alone count against the condition.
 - **Management accounts and the age of the audit** are tested, although the condition does not name them in its own words.

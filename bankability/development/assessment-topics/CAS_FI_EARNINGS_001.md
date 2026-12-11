@@ -27,7 +27,7 @@ The practical test is a bad year that has already happened. Suppose a bank with 
 
 ## How the framework examines it
 
-The assumption is tested against a modelled bad year: the heaviest loan-loss charge of the last five years, as a share of loans, applied to today's book. The first test asks whether last year's profit before loan-loss charges and tax, as reported, would have covered it. Two risk signals look at the quality of that profit, gains that need not recur above about a third of profit before tax and interest not received in cash above about a tenth of interest income; either opens a second test on the profit that lasts. Keeping in interest under a grace period there is a judgment that has to be shown. Three questions record return on assets, the trend in the margin and the cost-to-income ratio. Short provisions under loan quality send both tests back for another look. There is no mitigation check.
+The assumption is tested against a modelled bad year: the heaviest loan-loss charge of the last five years, as a share of loans, applied to today's book. The first test asks whether last year's profit before loan-loss charges and tax, as reported, would have covered it. Two risk signals look at the quality of that profit, gains that need not recur above about a third of profit before tax and interest not received in cash above about a tenth of interest income; either opens a second test on the profit that lasts. Three questions record the context. Short provisions under loan quality send both tests back for another look. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Assumption:** The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its capital.

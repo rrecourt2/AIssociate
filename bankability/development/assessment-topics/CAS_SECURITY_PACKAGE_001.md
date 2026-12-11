@@ -13,7 +13,7 @@ Security is the second way out when cash flow fails. The topic sets what a force
 
 Security is valued for the day it is needed, and that day is a poor one. The borrower has failed, the sale has to be made within a limited time, and the buyers know it. A forced-sale value, after the costs of the sale, is therefore well below the market value in a valuation report, and for specialised assets the gap can be wide: a processing line fetches far less once it is taken out of the plant it was built for than its cost suggests.
 
-The value is set against the most the lender can be owed, not against what is drawn today. That peak is the full amount committed plus any interest that is capitalised during a grace period or can run unpaid. A package that covers the opening balance comfortably can fall short at the peak. Many lenders ask for cover well above 100 percent, to allow for the time a sale takes and for prices that fall in the same downturn that broke the borrower.
+The value is set against the most the lender can be owed, not against what is drawn today. That peak is the full amount committed plus any interest that is capitalised during a grace period or can run unpaid. A package that covers the opening balance comfortably can fall short at the peak. Many lenders ask for cover above 100 percent, to allow for the time a sale takes and for prices that fall in the same downturn that broke the borrower.
 
 ## Who else has a hand on it
 
@@ -31,7 +31,7 @@ In the Cedar Foods example, the request is for a senior loan with a guarantee fr
 
 ## How the framework examines it
 
-The topic holds an assumption: that a forced sale would repay what the lender is owed if the primary source of repayment fails. One question records what is offered; where nothing is, the other checks on the security are not asked. A second records the most the lender can be owed. Three tests follow: the forced-sale cover against that figure, at an indicative threshold of 100 percent; whether revenue can be assigned to an account the lender controls; and whether the security covers the core assets. Shared or junior security is a risk signal, tested by the lender's part of the cover with the other creditors at their peak. Cover below the threshold opens a mitigation check on a guarantee. The cover rests on valuations, with an assumed discount and time of sale.
+The topic holds an assumption: that a forced sale would repay the lender if the primary source of repayment fails. One question records what is offered, and without an offer the other checks are not asked; a second records the most the lender can be owed. Three tests follow: the forced-sale cover against that figure; whether revenue can be assigned to an account the lender controls; and whether the security covers the core assets. Shared or junior security, a risk signal, is tested by the lender's part of the cover with other creditors at their peak. Cover below 100 percent opens a mitigation check on a guarantee. The cover rests on valuations that assume a discount and time of sale.
 
 <!-- build:begin glance -->
 - **Assumption:** If the primary source of repayment fails, a forced sale of the security would repay what the lender is then owed under the facility.

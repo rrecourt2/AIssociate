@@ -9,7 +9,25 @@ about: CAS_SOURCE_OF_FUNDS_001
 When owners put equity or a shareholder loan into a business, the money should be their own and come from a lawful source. That calls for a named source, records showing that they could have earned or saved the amount, and bank statements that trace the money to the business by a direct route. The topic also asks whether the money was borrowed or can be claimed back.
 <!-- build:end -->
 
+## Why the origin of equity matters
+
+Equity is the money that takes the first loss, and the owners' willingness to put it in is one of the better signs that they believe in the business. Both depend on where it came from. Money that turns out to be the proceeds of crime, corruption or tax evasion can be frozen or seized, taking the equity cushion with it and drawing everyone who handled it into the matter. Money the owner borrowed is not a cushion in the same sense: it has to be serviced, usually from the dividends the business pays, and whoever lent it may end up as the owner. A put option or a promised return has much the same effect, because someone can call the money back.
+
+## Tracing the money
+
+The work moves from what the owner says to what others can show. It starts with a named source in writing, such as the profits of a named business, the sale of an asset, an inheritance or a loan, and the account the money will come from. The amount is then set against what that source could have produced: several years of profit after tax, or the price in a sale agreement. A source that accounts for a tenth of the amount leaves nine tenths unexplained, and only the part it explains can be counted as the owner's own money from a known source. Documents from third parties, a bank's statements, the sale agreement or a notary's deed, show whether the money really sits in the owner's own account and came from where the owner says.
+
+The route matters as well. Money that arrives from a third party's account, passes through several accounts or countries without a business reason, or comes in cash is often how another person's money is hidden. It does not prove that, and plenty of owners pay through their own holding company or a notary's escrow account. What settles it is a statement for each step, showing that every account the money passed through held it for the owner. Cash breaks the trail, and then the records of where the cash came from are needed.
+
+Documents can show that a source is named, large enough and real. They cannot show that it is lawful. That rests on the institution's own screening of each named source, the business whose profits are cited, the buyer in a sale, the lender of borrowed money, in its own databases, the press, court records and the registers of the countries where the money was earned. Whether a source is unlawful is a judgment for an integrity or compliance specialist, with counsel where another country's law decides it, and a conviction is not needed for the judgment to go against it.
+
+## What tracing can turn up
+
+Suppose an owner is to put 5 million of equity into a new plant and names as the source the sale of a logistics business two years ago. The sale agreement shows a price of 6 million, and the bank statement shows 3.5 million reaching the owner's account after the business's debts and taxes were paid. The source explains 3.5 million. Asked about the remaining 1.5 million, the owner explains that it is a loan from a business associate, repayable from dividends. The investigation has found something useful: part of the equity is debt, its servicing will compete with the loan for the plant's cash, and the associate has become a creditor of the owner. The response may be to subordinate that loan, to require more equity of the owner's own, or simply to count only 3.5 million as equity in the financing plan.
+
 ## How the framework examines it
+
+The condition has three parts: the money is from a known source, the source is lawful, and the money is the owner's own. A question first asks whether the owner puts money or assets in, and seven of the nine checks wait on it, directly or through another. Six of the nine checks are tests, and any one can contradict the condition on its own: a source not named, an amount it could not have produced, documents that show otherwise, a source shown unlawful, a route not traced, or a stake that was borrowed. The last is asked of every owner. A roundabout route is a risk signal that opens the tracing test. Lawfulness rests on a specialist's judgment. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Condition:** The money the party puts into the business comes from a source that is known and lawful, and it is the party's own.
@@ -38,21 +56,26 @@ When owners put equity or a shareholder loan into a business, the money should b
 | OBS_SOF_005 | test | yes/no |  | Has the party borrowed the money for its stake in the business, or does anyone have a right to get that money ... |
 <!-- build:end -->
 
+The owner's own record, as distinct from the money's, is examined under [Integrity record](CAS_KYC_AML_001.md). Where an owner holds public office, the wealth behind the stake is examined under [Political exposure](CAS_PEP_001.md), which leads here for money put into the financing. A stake that was borrowed leads to [Owner and group](CAS_GROUP_LINK_001.md), since an owner with debt of its own needs cash from the business, and a pledge over the shares found under [Shareholders](CAS_OWNERSHIP_001.md) is often the first sign of it.
+
+## Limits and open questions
+
+- **A search finds only what it reaches.** That a source is lawful is shown only within the scope of the screening, which is recorded. A search that finds nothing establishes no more than that.
+- **Documents not given.** Missing statements or agreements leave the answer unknown rather than adverse. A step that the owner says cannot be documented is adverse.
+- **Assets instead of money.** How an owner acquired or valued land, equipment or shares put into the business is not examined here.
+- **The period covered.** Money paid in during the last two years to prepare the financing counts. Earlier contributions are not traced.
+
 ## Development notes
 
-For those who maintain the framework: how the checks open one another, how the topic stands against the methodology paper, what its tests can and cannot establish, what awaits confirmation, and the history of the topic.
+For those who maintain the framework: how the checks open one another, what awaits confirmation, and the history of the topic.
 
-**How it is tested today.** OBS_SOF_006 asks whether the party puts money or assets in. A yes opens OBS_SOF_001, the source named in writing, and OBS_SOF_003, money that arrives by a roundabout way. A yes to OBS_SOF_001 opens OBS_SOF_002, the amount against the party's wealth, OBS_SOF_004, documents from others that trace it, and OBS_SOF_008, a search showing the named source to be unlawful. A no to OBS_SOF_002 opens OBS_SOF_007, the amount the source does not explain. A yes to OBS_SOF_003 opens OBS_SOF_009, the route traced at each step from the party's own account to the business. OBS_SOF_005, a borrowed stake or a right to have it repaid, is asked of every owner. A yes calls for a `lends_to` relationship to the owner and leads to [CAS_GROUP_LINK_001](CAS_GROUP_LINK_001.md). OBS_PEP_001, OBS_OWN_008 and OBS_USE_004 point here. A bank statement from the time of payment reopens the topic (`review_when`). There is no mitigation check.
+**Logic.** OBS_SOF_006 is [discovery](../reference/discovery.md). A yes opens OBS_SOF_001 and OBS_SOF_003. A yes to OBS_SOF_001 opens OBS_SOF_002, OBS_SOF_004 and OBS_SOF_008; a no to OBS_SOF_002 opens OBS_SOF_007, the amount not explained (paper, Annex A.1, rule 6). A yes to OBS_SOF_003 opens OBS_SOF_009. OBS_SOF_005 is asked of every owner; a yes calls for a `lends_to` relationship to the owner. OBS_PEP_001, OBS_OWN_008 and OBS_USE_004 point here, and a bank statement from the time of payment reopens the topic. OBS_SOF_003 is a [risk signal](../reference/risk-signal.md) because cash or a detour can still carry the party's own lawful money, so a yes no longer gives the topic an adverse finding. OBS_SOF_008 is a judgment of the lender's integrity or compliance specialist (paper, section 5). Full [test coverage](../reference/test-coverage.md) traces each payment to a third party's document (paper, section 6), and the notes of OBS_SOF_008 and OBS_SOF_009 ask for every named source and every step of the route.
 
-**In the paper's terms.** A [necessary condition](../reference/testable-statement.md), observed (paper, section 5): the lender relies on knowing where the money in the deal comes from, and on equity that is not someone else's debt (note of OBS_SOF_005). OBS_SOF_006 is [discovery](../reference/discovery.md). OBS_SOF_001, OBS_SOF_002, OBS_SOF_004, OBS_SOF_005 and OBS_SOF_008 are [tests](../reference/test.md): a source not named is not known, an amount the source could not produce came partly from elsewhere, documents that show another source or holder contradict it, borrowed money is not the party's own, and a source that is the proceeds of crime is not lawful. OBS_SOF_007 records how much of the money the source does not explain, beside OBS_SOF_002 (paper, Annex A.1, rule 6). OBS_SOF_003 is a [risk signal](../reference/risk-signal.md): cash or a detour can still carry the party's own lawful money, so a yes no longer gives the topic an adverse finding and opens OBS_SOF_009, the test that traces that route. OBS_SOF_008 is a judgment, made by the lender's integrity or compliance specialist (paper, section 5).
-
-**What its tests can and cannot establish.** The statement speaks of all the money put in, and the note of OBS_SOF_006 counts payments over the last two years to prepare the financing. Full [test coverage](../reference/test-coverage.md) traces each payment to its source in a third party's document (paper, section 6); the notes of OBS_SOF_008 and OBS_SOF_009 ask for every named source and every step of the route. OBS_SOF_008 finds an unlawful source only as far as the search reaches: a search that finds nothing establishes no contradiction within its scope, which it records. Documents not given leave OBS_SOF_004 and OBS_SOF_009 unknown, not contradicted; a step the party says it cannot document makes OBS_SOF_009 no. No check values assets put in instead of money.
-
-**History.** A natural person, an entity of its own since version 4.1.0, is asked this topic (CHANGES.md, version 4.1.0). The rebuild gave the topic its statement type and basis, made OBS_SOF_003 a risk signal with its test OBS_SOF_009, added OBS_SOF_008 on a lawful source and OBS_SOF_007 for the amount not explained, and said that documents not given leave OBS_SOF_004 unknown (CHANGES.md, version 5.0.0).
+**History.** A natural person, an entity of its own since version 4.1.0, is asked this topic (`bankability/CHANGES.md`, version 4.1.0). The rebuild gave the topic its statement type and basis, made OBS_SOF_003 a risk signal with its test OBS_SOF_009, added OBS_SOF_008 on a lawful source and OBS_SOF_007 for the amount not explained, and said that documents not given leave OBS_SOF_004 unknown (version 5.0.0).
 
 **Open points.**
 
-- OBS_SOF_005 counts a disclosed loan to the owner, served from its other income, against the statement. To confirm.
+- OBS_SOF_005 counts a disclosed loan to the owner, served from its other income, against the condition. To confirm.
 - Reassessment of OBS_SOF_003 and OBS_SOF_004 once the money is paid in: not built as checks, because the `review_when` trigger on a bank statement already reopens the topic then.
 - No check asks how the owner acquired or valued assets it puts in. Not built: valuing a contribution in kind is a question for another topic. To confirm whether one is needed.
 - To confirm: OBS_SOF_008, a new test, and whether the lender's screening and the public registers can reach the named source on an ordinary deal.
@@ -60,8 +83,4 @@ For those who maintain the framework: how the checks open one another, how the t
 - To confirm: OBS_SOF_007, a new figure, asked only when OBS_SOF_002 is no.
 - To confirm: OBS_SOF_004 read as unknown where the documents have not been given; earlier answers of no may have meant that.
 
-**Sources.**
-
-- Paper, sections 5 and 6, Annex A.1.
-- CHANGES.md, versions 4.1.0 and 5.0.0.
-
+**Sources.** Methodology paper, sections 5 and 6, and Annex A.1. `bankability/CHANGES.md`, versions 4.1.0 and 5.0.0.

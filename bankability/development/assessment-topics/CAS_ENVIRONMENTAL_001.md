@@ -73,7 +73,7 @@ A missing permit can also mean that the business may not operate at all, which [
 
 - **Every site, or no finding.** A favourable answer on assessments, permits or contamination counts only when every site, and everything each needs, has been examined. A clean answer for an industrial site nobody has tested, or on incidents without a recorded search, shows little.
 - **Findings without harm.** The tests of the management system and of the climate assessment give the topic an adverse finding though no harm has been found. Whether they should is awaiting confirmation.
-- **What reaches the lender.** Nothing here tests whether harm comes back on the lender; that is examined for a contaminated security under the topic on the asset given as security. The means of a previous owner who gave an indemnity, and whether an insurance policy covers pollution, are not checked by any topic yet.
+- **What reaches the lender.** Nothing here tests whether harm comes back on the lender; that is examined for a contaminated security under the topic on the asset given as security. The means of a previous owner who gave an indemnity, and of the insurer, are not checked by any topic yet. Whether a policy covers this pollution at this site is read under the clean-up check, since the topic on insurance looks only at cover of assets and lost profit.
 - **A high hazard marks nothing.** An assessment that finds a site exposed to flood or drought answers the question favourably. What follows from the hazard is left to the insurance review and to the institution.
 
 ## Development notes
@@ -90,7 +90,7 @@ For those who maintain the framework: how the checks open one another, what awai
 - Not built: a separate test of the clean-up estimate against what covers it. OBS_ENV_009 already compares them as the mitigation check of OBS_ENV_002; OBS_ENV_010 now gives the margin.
 - OBS_ENV_005 tests harm that climate hazards could do to the party's sites, not harm its operations do, and a high hazard found marks nothing here. It points to [CAS_COVERAGE_001](CAS_COVERAGE_001.md) for the insurance; whether it belongs in another topic is for the whole framework.
 - OBS_ENV_007 tests a lender requirement on how risks are managed rather than the condition itself; whether it belongs in another topic is for the whole framework.
-- An indemnity from a previous owner, under OBS_ENV_009, shifts the cost to that owner, whose ability to pay no topic checks yet. Insurance shifts it to an insurer, and no topic checks whether a policy covers pollution: [CAS_COVERAGE_001](CAS_COVERAGE_001.md) checks the cover of the party's assets and lost profit.
+- An indemnity from a previous owner, under OBS_ENV_009, shifts the cost to that owner, whose ability to pay no topic checks yet. Insurance shifts it to an insurer, whose ability to pay no topic checks either. Whether the policy covers this pollution at this site is read under OBS_ENV_009, since [CAS_COVERAGE_001](CAS_COVERAGE_001.md) checks only the cover of the party's assets and lost profit.
 - To confirm: whether an order to stop work, joined with incidents in OBS_ENV_006, needs a test of its own.
 - To confirm: the reworded condition, and that a site left contaminated, with its clean-up funded, should still contradict it.
 - To confirm: that OBS_ENV_001, OBS_ENV_006, OBS_ENV_002, OBS_ENV_007 and OBS_ENV_005, which an earlier reading took for risk signals, should give the topic an adverse finding, as tests do; most of all OBS_ENV_007 and OBS_ENV_005, which find no harm.

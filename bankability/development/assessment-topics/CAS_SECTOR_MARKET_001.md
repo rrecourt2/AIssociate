@@ -21,7 +21,7 @@ The size of the last downturn is the first measure of what the next one could do
 
 The market's direction matters as well as its depth. A market whose volume has fallen for five years needs a reason before anyone forecasts growth in it, and a business that has lost share for three years is being chosen less often, whatever the market does. Competitors are a source of evidence too. A similar business that failed in the same market is the first thing to rule out: either the business under review shares what brought it down, or it can show why not. New capacity that is already being built, cheap imports already landing and substitutes that buyers are already switching to can be named and counted; vaguer threats cannot.
 
-In the Cedar Foods example the company processes raw milk and sells to supermarkets and distributors, so the test is about its spread. The CFO says the gross margin fell in 2025 because the drought raised the price of raw milk by 18%; whether that was the narrowest spread of ten years is not yet known. The second line would double capacity, so repayment rests on the market taking far more of Cedar's output, and the files do not yet give the market's volume or Cedar's share of it.
+In the Cedar Foods example the company processes raw milk and sells to supermarkets and distributors, so the test is about its spread. The CFO says the gross margin fell in 2025 because the drought raised the price of raw milk by 18%; whether that was the narrowest spread of ten years is not yet known. The second line would double capacity, which only helps repayment if the market takes the extra output, and the files do not yet give the market's volume or Cedar's share of it.
 
 ## What a sales contract changes
 

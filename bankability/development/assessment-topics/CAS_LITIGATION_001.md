@@ -69,7 +69,7 @@ A claim that touches an asset to be given as security is followed under [Asset g
 - **The worst case, by design.** The tests take the amount claimed and the heaviest sanction counsel sees open, and assume both fall due at once unless counsel gives a later date. An institution can set a milder severity, such as the loss its lawyers expect, and says so.
 - **What has not yet been claimed.** A dispute with no written claim is outside every check, although the assumption speaks of what could happen. An inquiry is weighed on the facts known, not on what the authority may still find.
 - **Assets as well as cash.** The assumption names the assets the lender counts on, but the tests ask only whether the lenders can be paid. A claim against an asset offered as security is examined where the security is.
-- **The insurer's own standing.** Whether the insurer or the giver of an indemnity can pay is not tested here.
+- **The insurer's own standing.** The check asks for written confirmation of cover, and for an indemnity from someone able to pay it, but it does not test the insurer's financial strength or the giver's means.
 
 ## Development notes
 

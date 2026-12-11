@@ -23,7 +23,7 @@ A gap in cover is a reason to size it, not yet a finding. Suppose a packaging pl
 
 ## How the framework examines it
 
-The assumption is tested mostly on policies, valuations, ratings and claims records. Two tests are asked where the business holds insurance: whether the insurer, or its reinsurers, is rated investment grade, and, after a refused claim or cancelled cover, whether today's cover would pay that kind of loss. A third, whether policies are in force and paid, is asked of every party. Cover below replacement cost and a peril left uninsured are risk signals that open the one calculated test: could the business service its debt for twelve months after a total loss of its largest site, from its cash flow less the uninsured part, its free cash and its undrawn lines? A question records the largest loss it could carry. The test on past refusals is a judgment. There is no mitigation check.
+The assumption is tested mostly on policies, valuations, ratings and claims records. Whether policies are in force and paid is asked of every party; where the business holds insurance, whether the insurer or its reinsurers are rated investment grade. After a refused claim or a cancelled policy, a third test asks, as a judgment, whether today's cover would pay that kind of loss. Cover below replacement cost or a peril left uninsured opens the calculated test: could the business service its debt for twelve months after losing its largest site, from cash flow less the uninsured part, free cash and undrawn lines? A question records the largest loss it could carry. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Assumption:** A loss the party could not absorb is insured, and the insurer would pay.

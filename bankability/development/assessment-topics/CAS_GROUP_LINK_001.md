@@ -15,7 +15,7 @@ A lender looks at an owner for one of two opposite reasons. Either the owner sta
 
 ## Support from above
 
-Support is worth what the owner would actually do on a bad day. Only a written commitment, a guarantee or a signed undertaking to inject funds, can be claimed; a comfort letter is goodwill. Beyond that, an owner needs a reason to pay: the company is a large part of its assets or revenue, its default would trigger a cross-default in the owner's own loans, or its failure would damage the owner's name or licence. A company that is small, new, in a side business or up for sale gives its owner little reason to stay. So does what it did the last time the company was short, and so do its means, read in its own accounts: consolidated accounts add the company's cash and debt to the owner's and can make a thin owner look comfortable.
+Support is worth what the owner would actually do on a bad day. Only a written commitment, a guarantee or a signed undertaking to inject funds, can usually be enforced; a comfort letter often amounts to goodwill, depending on its wording and the governing law. Beyond that, an owner needs a reason to pay: the company is a large part of its assets or revenue, its default would trigger a cross-default in the owner's own loans, or its failure would damage the owner's name or licence. A company that is small, new, in a side business or up for sale gives its owner little reason to stay. So does what it did the last time the company was short, and so do its means, read in its own accounts: consolidated accounts add the company's cash and debt to the owner's and can make a thin owner look comfortable.
 
 The record also shows what has gone the other way. An owner that took dividends, fees or loans out of the company in a year of losses or late payments has shown whose interest comes first. A cash pool raises the same concern more quietly, because the company's balance becomes an amount due from the group, hardest to recover when the group is under strain.
 
@@ -29,7 +29,7 @@ The remedies differ by side. A lender to the company asks for limits on dividend
 
 ## How the framework examines it
 
-What is tested is an assumption about how the tie behaves under strain. A first question, which way the tie is counted on, opens the rest, so 14 of the 16 checks are conditional. Where support comes down, four tests ask whether the owner is bound, has a reason, a record and the means. Where cash comes up, three risk signals lead to one modelled test on the company's weakest of its last three years. Two further tests, on cash taken out in weak years and on pooling, are asked either way. Two mitigation checks follow an adverse answer. A payment that needs an approval counts only on the analyst's judgment.
+What is tested is an assumption about how the tie behaves under strain. A first question, which way the tie is counted on, opens most of the rest, so 14 of the 16 checks are conditional; the risk signal on the owner's own debt, serviced from the company, is asked of every tie, even one counted on neither way. Where support comes down, four tests ask whether the owner is bound, has a reason, a record and the means. Where cash comes up, two further risk signals, on limits to paying up and on the company's own debt, join it, and an adverse answer to any of the three leads to one modelled test on the company's weakest of its last three years. Two further tests, on cash taken out in weak years and on pooling, are asked either way. Limits on dividends, signed by the company, are asked after cash taken out, pooling, the owner's need or a failed modelled test; a direct claim on the company after a limit on paying up, the company's own debt or a failed modelled test. A payment that needs an approval counts only on the analyst's judgment.
 
 <!-- build:begin glance -->
 - **Assumption:** The tie works as the lender counts on: the owner puts money in when the company is short, cash that the owner's debt depends on can come up, and none is taken up at the lender's cost.
@@ -76,7 +76,7 @@ Where the company has lenders of its own, their rights are examined under [Other
 - **A company that has never been short** shows nothing about its owner's conduct. That answer is recorded and does not count against the assumption.
 - **The weak case is one past year.** The test takes the company's weakest of its last three years and counts only what the limits on distributions let it pay up and send abroad that year. A payment that needs an approval or another shareholder's consent rests on the analyst's judgment of why it would be given. The test settles the figures, not that judgment.
 - **Thresholds are indicative.** "About a fifth" of the owner's assets or revenue, and one year of the company's debt service as the size of support, are guides that an institution can replace.
-- **Three statements in one.** Support coming down, cash coming up and no drain on the company are tested as one assumption. Whether to split them is undecided.
+- **Three parts in one assumption.** Support coming down, cash coming up and no drain on the company are tested as one assumption. Whether to split them is undecided.
 
 ## Development notes
 
@@ -88,7 +88,7 @@ For those who maintain the framework: how the checks open one another, what awai
 
 **Open points.**
 
-- The statement joins three: support coming down, cash coming up, and no drain. A split into a topic of its own on cash coming up was built in the rebuild and taken back after its final review: a shortfall then read, for a lender to the company, as the failure of an assumption that lender does not rely on. Whether to split is for the owner and someone who does credit work.
+- The assumption joins three parts: support coming down, cash coming up, and no drain. A split into a topic of its own on cash coming up was built in the rebuild and taken back after its final review: a shortfall then read, for a lender to the company, as the failure of an assumption that lender does not rely on. Whether to split is for the owner and someone who does credit work.
 - Not built: marking OBS_GROUP_002, OBS_GROUP_003, OBS_GROUP_005 and OBS_GROUP_009 as risk signals, for the reasons given above
 - To confirm: OBS_GROUP_002, OBS_GROUP_003, OBS_GROUP_005 and OBS_GROUP_009 as tests, which the page had read as risk signals.
 - To confirm: OBS_GROUP_013, a new test, and its case: the weakest of the company's last three years, cash from operations less the capital spending needed to keep the business running, against twelve months of debt service, the weakest year of the lender's base case where there is no history, only what the limits of OBS_GROUP_006 allow counted, a limit that follows a default or a broken ratio counted where that year's figures would bring it about, an approval or a consent counted only where the reason shows why it would be given, and a dividend grossed up for the share of other shareholders and for tax withheld.

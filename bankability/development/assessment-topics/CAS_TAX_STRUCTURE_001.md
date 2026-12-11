@@ -19,15 +19,15 @@ Assessments and disputes are common, and a large one is not in itself bad news. 
 
 Many investments are made under a tax holiday, an exemption or a reduced rate, granted for a period or on conditions such as a level of investment, of employment or of exports. Such a relief is a real part of the return, and also a cliff in the cash flow. Suppose a packaging manufacturer in an export zone earns a profit before tax of 20 million a year and pays no income tax under a holiday granted while it exports most of its output. At a standard rate of 30% the holiday is worth 6 million a year. With cash flow of 22 million against debt service of 12 million, cover is about 1.8. When the holiday ends, or the export condition is missed in a weak year, cover falls to about 1.3 with nothing else changed. A projection that charges no tax for the life of the loan overstates every year after the relief ends.
 
-A relief is not always mentioned. Comparing the tax actually paid with the standard rate on the profit is a quick way to find one: a wide gap means a special regime is at work.
+A relief is not always mentioned. Comparing the tax actually paid with the standard rate on the profit is a quick way to find one: a wide gap suggests that a special regime is at work, or that losses carried forward or other reliefs are used, and is worth asking about.
 
 ## Tax across a border
 
-Tax withheld on interest, dividends or fees takes cash on its way to the lender or on its way up from a subsidiary. Where interest on the new loan will cross a border, the rate of withholding tax and the clause that says who bears it, usually a gross-up that makes the borrower pay it on top, are terms of the loan. Prices and loans between related companies in different countries are what tax authorities challenge most often, and an adjustment years later can bring a large assessment with it.
+Tax withheld on interest, dividends or fees takes cash on its way to the lender or on its way up from a subsidiary. Where interest on the new loan will cross a border, the rate of withholding tax and the clause that says who bears it, usually a gross-up that makes the borrower pay it on top, are terms of the loan. Prices and loans between related companies in different countries are among the matters tax authorities challenge most often, and an adjustment years later can bring a large assessment with it.
 
 ## How the framework examines it
 
-The condition has two halves: no tax owed that is not paid or provided for, and no reliance on a tax position that can be taken away before the loan is repaid. Three tests can contradict it on their own: returns not filed, tax overdue, and a relief worth more than about a tenth of a year's profit that ends during the loan or whose conditions are not met now. An assessment or dispute above about a tenth of profit is a risk signal, not a finding: it opens the test of whether everything claimed is paid or provided for in full. Counsel's view of a dispute's outcome is recorded but does not change that answer. A question on tax across a border opens the terms and related parties. There is no mitigation check.
+The condition has two halves: no tax owed that is not paid or provided for, and no reliance on a tax position that can be taken away before the loan is repaid. Three tests can contradict it on their own: returns not filed, tax overdue, and a relief worth more than about a tenth of a year's profit that ends during the loan or whose conditions are not met now. An assessment or dispute above about a tenth of profit is a risk signal, not a finding: it opens the test of whether everything claimed is paid or provided for in full. A question on tax across a border opens the terms and related parties. There is no mitigation check.
 
 <!-- build:begin glance -->
 - **Condition:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
@@ -64,7 +64,7 @@ Tax arrears send the question of cash to [Liquidity](CAS_LIQUIDITY_001.md), and 
 
 ## Limits and open questions
 
-- **Three years, three taxes.** The condition speaks of every year still open to assessment, while the filing test covers three years and income tax, value added or sales tax and payroll taxes. A clean answer on assessments says nothing of tax still to be assessed for a year with no return.
+- **Three years, three taxes.** The condition covers all tax owed, and so every year still open to assessment, while the filing test covers only three years and three kinds of tax: income tax, value added or sales tax and payroll taxes. A clean answer on assessments says nothing of tax still to be assessed for a year with no return.
 - **Provided for means in full.** A contested claim that is only disclosed counts as not provided for, whatever counsel expects, and the provision is set against the authority's notice rather than against what a court might decide. Some will find this strict.
 - **A relief lost later.** The test catches a relief that ends during the loan or whose conditions are not met now. A condition missed in a later year shows only when the next tax return arrives, and a return shows that a relief was claimed, not that its conditions were met.
 - **The effect on debt service.** Whether the party still meets its debt service once a relief ends is not tested here; it belongs with the projections.

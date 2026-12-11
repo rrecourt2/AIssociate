@@ -31,7 +31,7 @@ In the Cedar Foods example, the request gives the amount, EUR 12 million, and th
 
 ## How the framework examines it
 
-The topic holds an assumption: that the tenor and schedule fit the cash flow that repays the loan, which lies in the future and is read from a model. It has no risk signal. Once the terms are on paper, three tests are asked: whether every main term is fixed, whether any instalment falls due before its cash has come in, and whether repayment in full depends on a refinancing or a sale. An adverse answer on timing opens a question on the lowest cash balance. Reliance on a refinancing opens a mitigation check on a cash sweep. Two questions, on comparable loans and on price, rest on the lender's judgment and cannot count against the assumption. The timing test rests on the lender's base case.
+The topic holds a modelled assumption: that the tenor and schedule fit the cash flow that repays the loan. It has no risk signal. Once the terms are on paper, three tests are asked: whether every main term is fixed, whether any instalment falls due before its cash has come in, and whether repayment in full depends on a refinancing or a sale. An adverse answer on timing opens a question on the lowest cash balance. Reliance on a refinancing opens a mitigation check on a cash sweep. Two questions, on comparable loans and on price, rest on the lender's judgment and cannot count against the assumption. The timing test rests on the lender's base case.
 
 <!-- build:begin glance -->
 - **Assumption:** The loan's tenor and repayment schedule fit the cash flow that repays it.

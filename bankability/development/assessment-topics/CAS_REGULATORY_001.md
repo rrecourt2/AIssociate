@@ -27,7 +27,7 @@ A licence can also be lost through the very events a lender plans for. In many j
 
 ## Rules in preparation
 
-A law or a change to licence terms that is proposed, or passed and not yet in force, deserves to be read in its latest draft. Most such measures raise costs or cap prices, and those belong in the projections. The harder case is a measure that would stop the business from carrying on its main activity at the scale its plan assumes, for example by requiring a new licence or new works by a date it cannot meet. Where a breach or a missing licence has been found, the remedy is the authority's written confirmation that it is put right; the business's own account of it is not enough, and the breach stays on the record.
+A law or a change to licence terms that is proposed, or passed and not yet in force, deserves to be read in its latest draft. A measure that only raises costs or caps prices belongs in the projections. The harder case is a measure that would stop the business from carrying on its main activity at the scale its plan assumes, for example by requiring a new licence or new works by a date it cannot meet. Where a breach or a missing licence has been found, the remedy is the authority's written confirmation that it is put right; the business's own account of it is not enough, and the breach stays on the record.
 
 ## How the framework examines it
 

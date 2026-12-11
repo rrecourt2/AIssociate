@@ -27,7 +27,7 @@ Follow-up then turns to three things: whether the money went where it was meant 
 
 ## How the framework examines it
 
-The condition has to hold in full, from approval through the life of the loan, and the topic is asked once the terms are on paper, even as a proposal. Seven of its nine checks are tests, and any one of them can contradict the condition on its own. A waiver counts against it even when it was given in writing and properly approved. One question asks whether anything has changed since approval. A change does not count against the condition: it reopens the topic, so that what it leaves open is tied to a condition or an action. The mitigation check, asked after a change or a waiver, asks whether it was approved at the right level and has an owner and a date. Three tests fall due only once the loan is being monitored.
+The condition has to hold in full, from approval through the life of the loan, and the topic is asked once the terms are on paper. Seven of its nine checks are tests, and any one of them can contradict the condition on its own. A waiver counts against it even when it was given in writing and properly approved. One question asks whether anything has changed since approval. A change does not count against the condition but reopens the topic. The mitigation check, asked after a change or a waiver, asks whether it was approved at the right level and has an owner and a date. Three tests fall due only once the loan is being monitored.
 
 <!-- build:begin glance -->
 - **Condition:** Everything left open at approval is written down as a condition, a covenant or an agreed action, and each is met when it falls due, before the money moves or by its date after.
@@ -63,7 +63,7 @@ The topic opens once [Terms](CAS_TERM_SHEET_001.md) records how far the terms ha
 ## Limits and open questions
 
 - **Only as complete as the list of topics.** Whether every open point is tied to something is read against the assessment topics that have an adverse finding or are not yet tested. A risk that no topic covers is outside it.
-- **What has fallen due so far.** The tests on drawings, reports and agreed actions speak only of what has fallen due. Three of them belong to monitoring, so before disbursement the topic can show no adverse finding only so far.
+- **What has fallen due so far.** The tests on drawings, the use of the money, reports and agreed actions speak only of what has fallen due. Three of them, on the use of the money, reports and agreed actions, belong to monitoring, so before disbursement the topic can show no adverse finding only so far.
 - **A review counts as far as it looked.** That nothing has changed since approval holds for what was looked at and when. That no condition was waived holds only where the checklist has been reconciled to every condition of the signed agreement.
 - **A deferral met on time.** A condition deferred with approval and met by its new date still gives the topic an adverse finding, as the condition is worded. Whether that is right awaits confirmation. The level of approval for a waiver or a change is set by each institution's own rules.
 - **A finding accepted at approval.** Whether a finding that the decision accepted, with its reason, should count as tied to something is undecided.

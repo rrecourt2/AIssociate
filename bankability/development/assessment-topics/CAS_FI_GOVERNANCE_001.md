@@ -11,7 +11,7 @@ A bank or other lending institution answers to a supervisor, whose concerns ofte
 
 ## What the supervisor knows
 
-A bank's prudential supervisor sees what no outside lender can: loan files, inspection findings, the reports it receives each month on capital, liquidity and large exposures. When it is unhappy it usually acts in stages. It may ask for more frequent reporting or inspection, agree or impose a corrective plan with deadlines, fine the institution, restrict what it may do, and in the last resort put its own people in charge. Each step says that the supervisor has seen something it does not accept, and it usually comes before the accounts show the trouble.
+A bank's prudential supervisor sees what no outside lender can: loan files, inspection findings, the regular reports it receives on capital, liquidity and large exposures. When it is unhappy it usually acts in stages. It may ask for more frequent reporting or inspection, agree or impose a corrective plan with deadlines, fine the institution, restrict what it may do, and in the last resort put its own people in charge. Each step says that the supervisor has seen something it does not accept, and it usually comes before the accounts show the trouble.
 
 Much of this is not public. In many jurisdictions supervisory measures are confidential, and an institution may not be free to disclose them. The last inspection report and the institution's reply are the best evidence where they can be seen. The supervisor's published decisions, the auditor's remarks and the board minutes fill in part of the rest. A finding that the supervisor has since closed is history; one that is open, or being worked off under a plan, is a current concern, and only the supervisor's own letter or a later inspection report shows which it is. Some small institutions, such as certain microfinance and leasing companies, have no prudential supervisor at all. They may still need a licence to lend, but nobody inspects them on anyone else's behalf.
 
@@ -62,7 +62,7 @@ An institution outside prudential supervision is asked for its licence to lend u
 
 ## Limits and open questions
 
-- **Measures that are not published.** A search that found nothing counts only within its scope, and an institution under a measure may not be free to say so. Without a supervisor, the first half of the condition holds by default.
+- **Measures that are not published.** A search that found nothing counts only within its scope, and an institution under a measure may not be free to say so. Without a prudential supervisor, the standing check is not flagged; the check on fines, restrictions and orders is asked of the licensing authority instead, and the licence is examined under Licences and regulation.
 - **The closing of findings.** Only the findings named in answer to the question on fines, restrictions and orders are examined, each of them, and a finding under a plan with deadlines counts as open.
 - **Independence in practice.** A reporting line on paper that the minutes of the last year do not show in use counts against the condition. Whether one person can push a loan through is tested against practice, which in full would need every loan of the period checked against the risk function's opinion.
 - **Thresholds.** Where no regulatory limit applies, a tenth of capital is taken as an indicative limit on insider lending, and exceeding it is not a breach of law. Three years is an indicative window for supervisory findings.

@@ -31,7 +31,7 @@ Two practical steps complete the picture. The charge has to be registered, or ot
 
 ## How the framework examines it
 
-The topic holds a condition, asked of each asset given as security. Eight of its twelve checks are tests, and any one can contradict it on its own. Six read ownership, an independent valuation, recent sales to outside buyers, a rule or contract in the way, registration at first rank, and insurance, which is asked only for land and buildings, equipment and stock. Two risk signals, another claim on the asset and the need for a court, each open one of the other two tests: whether the claim leaves the sale and the value intact, and whether the value allows for a court sale. Two questions record the kind of asset and the forced-sale value. That value is an estimate under an assumed discount and time of sale, and several answers rest on counsel's judgment.
+The topic holds a condition. Eight of its twelve checks are tests. Six read ownership, independent valuation, sales to outside buyers, a rule or contract in the way, first-rank registration, and insurance, which is asked only for land and buildings, equipment and stock. Two risk signals, another claim on the asset and the need for a court, each open one of the other two tests: whether the claim leaves the sale and the value intact, and whether the value allows for a court sale. Two questions record the kind of asset and the forced-sale value. That value is an estimate under an assumed discount and time of sale, and several answers rest on counsel's judgment.
 
 <!-- build:begin glance -->
 - **Condition:** The asset belongs to the one who gives it as security, would fetch the value counted on in a forced sale, and can be taken and sold by the lender.
