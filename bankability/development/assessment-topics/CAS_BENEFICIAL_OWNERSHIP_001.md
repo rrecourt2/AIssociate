@@ -85,7 +85,7 @@ The condition has to hold in full: four of the seven checks are tests that can c
 
 <!-- build:begin glance -->
 - **Condition:** The people who ultimately own and control the party are known, up to natural persons, and no one stands behind them unseen.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_BORROWER_001 is `spv`. A special-purpose company has no record of its own: it is only as well known as those behind it.

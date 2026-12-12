@@ -17,7 +17,7 @@ matters_more_when:
     and new neighbours'}
 review_when:
 - {new_source: adverse_media_screen, reason: 'A press report of a strike, an accident or a protest bears directly on the
-    statement'}
+    condition'}
 - {new_source: regulatory_document, reason: A labour inspection report or an order from an authority can show a breach}
 - {new_source: grievance_mechanism, reason: A complaints log shows what workers and neighbours have raised and what was
     done about it}
@@ -37,7 +37,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Does every worker have a written contract? Do you pay at least the minimum wage, overtime, and social security contributions
     in full? When did the labour inspector last visit, and what did the report say?
-  if_unknown: Nobody knows whether the party employs its workers lawfully, so the statement is not verified.
+  if_unknown: Nobody knows whether the party employs its workers lawfully, so the condition is not verified.
   note: Count the workers of labour contractors who do the party's regular work, and the workers who build what the loan
     pays for, the builder's included. A labour inspection report or an independent labour audit is best evidence. The party's
     own personnel policy shows what it intends, not what it does. The set is every worker so counted, at every site and
@@ -64,7 +64,7 @@ checks:
     A party that says yes is believed. A party that says no is believed once its accident register, the authority or the
     insurer bears it out. A site that is not yet built has no record. Say so instead of answering no. The set is every site
     of the party. A no needs the record of each site, and the reason names the sites whose record was examined. A death
-    or a permanent injury is harm already done, and contradicts the statement whatever was changed afterwards. What was changed
+    or a permanent injury is harm already done, and contradicts the condition whatever was changed afterwards. What was changed
     is recorded under OBS_SOC_008.
 - id: OBS_SOC_010
   question: At the latest inspection of each of the party's sites by a safety specialist or by the authority that enforces
@@ -87,7 +87,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: When was each of your sites last inspected for safety, and by whom? Please send the latest inspection report for
     each site, with what was done about each finding.
-  if_unknown: Nobody has shown that the party's workplaces meet the safety rules today, so the statement that it employs its
+  if_unknown: Nobody has shown that the party's workplaces meet the safety rules today, so the condition that it employs its
     workers safely rests on its accident record alone.
   note: The set is every site where the party's workers, or contractors' workers who do its regular work or build what the
     loan pays for, are at work, and at each site every machine, process and place of work that the safety rules cover. A
@@ -133,7 +133,7 @@ checks:
     require
   contradicted_by: 'yes'
   why: A difference from permanent staff found under OBS_SOC_006 can be lawful. A fee for the job, papers held by someone
-    else, or terms below what the law requires are not, and contradict the statement that the party employs its workers lawfully
+    else, or terms below what the law requires are not, and contradict the condition that the party employs its workers lawfully
     and safely.
   applies_to: [borrower, repayment_source]
   when:

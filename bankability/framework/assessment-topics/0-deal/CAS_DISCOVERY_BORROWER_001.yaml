@@ -151,7 +151,7 @@ checks:
   ask: Does the borrower itself employ the people and hold the plant, premises and equipment of the business, or are they
     in another company of the group?
   if_unknown: Until it is known, the lender cannot say whether the business it lends to is run by the borrower or by another
-    company that the loan does not reach, and the statement stays open.
+    company that the loan does not reach, and the condition stays open.
   note: Read the borrower's own accounts, not the consolidated accounts of its group. Staff costs and fixed assets are in
     the notes. Where the staff or the assets sit in another company, that company is what the business runs on.
 - id: OBS_BORROWER_005
@@ -199,7 +199,7 @@ checks:
     best: [audited_annual_report, registry_extract, material_contract, offtake_agreement]
     supporting: [bank_statement, management_accounts, organizational_chart, annual_report, prospectus]
     stated: [call, analyst_note]
-  if_unknown: Until the cash has been followed, a party that could stop it may be missing from the structure, and the statement
+  if_unknown: Until the cash has been followed, a party that could stop it may be missing from the structure, and the condition
     stays open.
   note: Follow the money. Who invoices the customer, into whose account does the customer pay, and who owns the site, the
     licences and the brand? This check does not hang on what the client has said. If the search finds nothing, record what

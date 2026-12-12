@@ -73,7 +73,7 @@ The checks follow the argument above. Four questions establish the exposure, on 
 
 <!-- build:begin glance -->
 - **Assumption:** A fall in the currency the party earns, against the currencies it owes and buys in, would not stop it from servicing its debt.
-- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

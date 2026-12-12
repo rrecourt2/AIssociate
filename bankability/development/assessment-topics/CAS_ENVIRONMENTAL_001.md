@@ -35,7 +35,7 @@ The condition must hold for every site, and six of the ten checks are tests, any
 
 <!-- build:begin glance -->
 - **Condition:** No environmental harm done by the party's operations, now or in the past, is left unremedied, could close a site, could cost more than the party has set aside, or could come back on the lender.
-- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
+- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment source, financed project. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_LIFECYCLE_001 is `greenfield`. A new site needs its assessment and its permits before work starts, and has no record to be judged by.
@@ -44,7 +44,7 @@ The condition must hold for every site, and six of the ten checks are tests, any
   - OBS_COLLATERAL_001 is `single_asset`. A site that is the only security loses its value, and may bring a clean-up cost, if it is contaminated.
 - **Looked at again when a new source arrives:**
   - ESIA report. A new assessment can show harm, or a missing permit, that was not known.
-  - Regulatory document. A notice, a fine or an order from an environmental authority bears directly on the statement.
+  - Regulatory document. A notice, a fine or an order from an environmental authority bears directly on the condition.
 - **Looked at again when another check is answered:**
   - OBS_CAPEX_PLAN_001 is yes. An expansion can need a new assessment and new permits.
 - **Leads to:**

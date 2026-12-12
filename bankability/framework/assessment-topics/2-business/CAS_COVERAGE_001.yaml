@@ -119,7 +119,7 @@ checks:
   assumption: The party could carry the part of a large loss that its insurance would not pay, and still service its debt
   contradicted_by: 'no'
   why: Cover below replacement cost, or a peril left uninsured, says only that part of a loss would fall on the party. The
-    statement fails where that part is more than the party could carry, and this test sets it against the cash the party could
+    assumption fails where that part is more than the party could carry, and this test sets it against the cash the party could
     use.
   when:
   - {check: OBS_INS_003, against: true}

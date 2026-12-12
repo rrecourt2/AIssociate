@@ -27,7 +27,7 @@ The assumption is tested mostly on policies, valuations, ratings and claims reco
 
 <!-- build:begin glance -->
 - **Assumption:** A loss the party could not absorb is insured, and the insurer would pay.
-- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

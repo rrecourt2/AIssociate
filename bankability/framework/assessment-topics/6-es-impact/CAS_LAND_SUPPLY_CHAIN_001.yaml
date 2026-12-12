@@ -129,7 +129,7 @@ checks:
     supporting: [stakeholder_engagement_plan, esap, company_record]
     stated: [correspondence, call, analyst_note]
   if_unknown: People are known to have lost land, or to use it by custom, and nobody can say that they were treated fairly.
-    The statement is not verified.
+    The condition is not verified.
   note: IFC Performance Standards 5 and 7 are the usual reference. The people concerned are all those found under OBS_LAND_002
     and OBS_LAND_004. A yes needs each group of them covered by the plan, and the reason names the groups. Customary users
     whose use the operations neither end nor reduce need to be consulted, not compensated. Money paid to a chief or an official
@@ -177,7 +177,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has any forest or other natural land been cleared on your own land, and since when is each plot in use? What do you
     know about clearing on the land of your suppliers?
-  if_unknown: For land or supply whose history nobody has checked, the statement that no forest was cleared for it is not verified.
+  if_unknown: For land or supply whose history nobody has checked, the condition that no forest was cleared for it is not verified.
   note: Record the cut-off date used and where it comes from (the lender's policy, a certification scheme, or a rule of
     the market where the goods are sold). A no for supply that cannot be traced is not a no. It is not known. If a search
     of satellite records or the press finds nothing, record what was searched, where and when.

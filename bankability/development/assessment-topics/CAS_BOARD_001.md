@@ -31,7 +31,7 @@ The condition has to hold in full, and any of its five tests can contradict it o
 
 <!-- build:begin glance -->
 - **Condition:** The party's large decisions (borrowing, large investments, dealings with its owners) need the approval of a body that has at least one member independent of management and of the main shareholder, and that body sees the party's figures at least every quarter.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_BORROWER_001 is `operating_entity`. In an operating business the board is the main check on the people who run it.

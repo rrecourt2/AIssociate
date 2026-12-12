@@ -23,7 +23,7 @@ matters_more_when:
 review_when:
 - {new_source: esia_report, reason: 'A new assessment can show harm, or a missing permit, that was not known'}
 - {new_source: regulatory_document, reason: 'A notice, a fine or an order from an environmental authority bears directly
-    on the statement'}
+    on the condition'}
 - {check: OBS_CAPEX_PLAN_001, is: true, reason: An expansion can need a new assessment and new permits}
 checks:
 - id: OBS_ENV_001
@@ -105,7 +105,7 @@ checks:
   ask: Do you know of any contamination of soil or water at your sites, or at sites you used before? Do you have to clean
     up, dismantle or restore any site, now or when operations end? Is there a provision for it in your accounts?
   if_unknown: Old contamination tends to come to light at a sale, an expansion or an enforcement. Until it is looked for,
-    the statement is not verified for that site.
+    the condition is not verified for that site.
   note: A site with a long industrial past that nobody has tested is not known to be clean. Ask what the land was used for
     before the party came. The set is every site the party owns, leases or used to operate. A no needs each of them examined,
     by a site investigation or at least a study of its past use, and the reason names the sites and how each was examined.

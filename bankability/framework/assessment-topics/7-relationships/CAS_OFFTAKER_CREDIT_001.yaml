@@ -118,7 +118,7 @@ checks:
   answer: yes_no
   assumption: The seller could place this volume with other buyers within a season, without a large cut in price
   contradicted_by: 'no'
-  why: Once nothing holds the customer, or its ability or will to keep buying and paying is in doubt, the statement rests on
+  why: Once nothing holds the customer, or its ability or will to keep buying and paying is in doubt, the assumption rests on
     its second half.
   when:
   - {check: OBS_OFFTAKER_006, is: false}

@@ -35,7 +35,7 @@ The assumption is decided on a modelled case. Two risk signals, farmers who sold
 
 <!-- build:begin glance -->
 - **Assumption:** A bad season, a broken supply chain or a rejected shipment would not stop the party from servicing its debt.
-- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_002 is `agribusiness`; or OBS_ACTIVITY_001 is `farm_produce`.
 - **Matters more when:**

@@ -29,7 +29,7 @@ The assumption has two halves: the supplier keeps delivering until the loan is r
 
 <!-- build:begin glance -->
 - **Assumption:** The supplier will keep delivering until the loan is repaid, or the buyer can replace it before its own production stops.
-- **Assessment area:** Relationships. **Asked of:** supplies_to. **Ideally by:** Due diligence.
+- **Assessment area:** Relationships. **Asked of:** supplies to. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Matters more when:**
   - OBS_SECTOR_001 is `project`. A project usually has one supplier of its fuel, its feedstock or a key service.

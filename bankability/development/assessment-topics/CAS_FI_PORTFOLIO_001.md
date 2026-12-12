@@ -31,7 +31,7 @@ The assumption is that losses in the loan book are no larger than the accounts s
 
 <!-- build:begin glance -->
 - **Assumption:** The losses in the institution's loan book are no larger than its accounts show, and no single sector or group of borrowers could bring a loss that its capital cannot take.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
 - **Matters more when:**
@@ -84,7 +84,7 @@ For those who maintain the framework: how the checks open one another, what awai
 
 - Proposal not built here: split the topic in two, so that an adverse finding says which half failed. A split makes a new topic, which is decided for the whole framework.
 - The page proposed that a no to OBS_FIP_008 or a flag on OBS_FIP_004 mark a yes to OBS_FIP_002 for [reassessment](../reference/reassessment.md). It is built as the test OBS_FIP_010 instead, which leaves the earlier answer to OBS_FIP_002 as it is.
-- The statement's "a loss that its capital cannot take" is read in OBS_FIP_012 as a loss that takes the capital ratio below the regulatory minimum, as in [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md).
+- The assumption's "a loss that its capital cannot take" is read in OBS_FIP_012 as a loss that takes the capital ratio below the regulatory minimum, as in [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md).
 - To confirm: OBS_FIP_010, and that adding every restructured loan to the non-performing loans is the right wider count.
 - To confirm: OBS_FIP_011, and that a lender can get arrears by year of lending from an ordinary bank, not only from a microfinance institution.
 - To confirm: OBS_FIP_012 and its guide loss rates: a fifth of the loans of the largest sector, region or foreign-currency borrowers who do not earn the currency, and half of what the three largest connected groups owe; that the statement's "group of borrowers" may be read, as in the assumption of OBS_FIP_007, as a handful of large borrowers rather than one connected group; and that the loss falls at once, with no profit counted to absorb it.

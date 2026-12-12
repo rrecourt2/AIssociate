@@ -132,8 +132,8 @@ checks:
   if_unknown: If the ownership of the firm is not known, the lender cannot rule out that the sponsor controls both sides
     of the contract.
   note: A sponsor that controls both sides of the contract decides whether damages are claimed, a bond is called or the
-    contract is ended. A yes is a reason to look closer, not by itself a finding against the statement. OBS_BUILDOP_008 then
-    asks whether the lender can enforce the contract itself, and a no there goes against the statement.
+    contract is ended. A yes is a reason to look closer, not by itself a finding against the condition. OBS_BUILDOP_008 then
+    asks whether the lender can enforce the contract itself, and a no there goes against the condition.
   leads_to:
   - {assessment_topic_id: CAS_RELATED_PARTY_001, is: true, reason: A contract with a related party needs the price and the terms an
       outsider would get}

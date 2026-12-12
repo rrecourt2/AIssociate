@@ -31,7 +31,7 @@ The topic is asked only of a bank or other lending institution. Its condition ha
 
 <!-- build:begin glance -->
 - **Condition:** The supervisor has no open concern about the institution, and its own risk control is independent of the people who make the loans and of those who own it.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
 - **Matters more when:**

@@ -35,7 +35,7 @@ The condition has to hold in full. A first question asks whether a licence is ne
 
 <!-- build:begin glance -->
 - **Condition:** The party holds every licence, permit and concession it needs, and none will lapse, be withdrawn or be overtaken by a new rule before the loan is repaid.
-- **Assessment area:** Environment. **Asked of:** borrower, repayment_source. **Ideally by:** Concept note.
+- **Assessment area:** Environment. **Asked of:** borrower, repayment source. **Ideally by:** Concept note.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_SECTOR_003 is yes. A supervised financial institution cannot trade for a day without its licence.
@@ -43,7 +43,7 @@ The condition has to hold in full. A first question asks whether a licence is ne
   - OBS_SECTOR_002 is `infrastructure`. Infrastructure is usually run under a licence or a concession from the state.
 - **Looked at again when a new source arrives:**
   - Operational license. A new or renewed licence can carry a new expiry date and new conditions.
-  - Regulatory document. A letter, a notice or an order from an authority bears directly on the statement.
+  - Regulatory document. A letter, a notice or an order from an authority bears directly on the condition.
   - Legal opinion. Counsel's review can find a licence that is missing or a condition that is not met.
 - **Leads to:**
   - [Litigation and disputes](CAS_LITIGATION_001.md), when OBS_REG_003 is yes. A notice from a regulator can turn into proceedings.

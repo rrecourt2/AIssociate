@@ -10,7 +10,7 @@ order: 4
 The due diligence framework sets out what a lender or an investor examines before committing money and follows afterwards, and how each point can be tested. It is organised in assessment areas, in the order of a credit analysis: from the financing request to the terms of the facility.
 
 <!-- build:begin framework -->
-Version 6.1.0 holds 72 assessment topics in nine assessment areas, with 643 checks. 444 of the checks are conditional: each is asked only when the kind of investment or an earlier answer calls for it.
+Version 6.1.1 holds 72 assessment topics in nine assessment areas, with 643 checks. 444 of the checks are conditional: each is asked only when the kind of investment or an earlier answer calls for it.
 
 - **The opportunity**, five topics. What is asked for and what the money will pay for, who and what repayment depends on, what kind of business this is and at what stage, and how the loan is to be repaid. These topics frame the deal before the areas that follow examine its parts.
 - **Environment**, four topics. The country, market and rules a business works under. These topics ask whether money can leave the country and claims be enforced there, whether the market pays a price that covers costs and debt, and whether licences, concessions and tariffs last as long as the loan. Price falls are modelled under Projections and downside.

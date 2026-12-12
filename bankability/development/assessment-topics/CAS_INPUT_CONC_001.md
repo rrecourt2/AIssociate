@@ -33,7 +33,7 @@ The assumption is tested on two lines. On price, a risk signal asks whether the 
 
 <!-- build:begin glance -->
 - **Assumption:** The party can get the inputs it cannot work without, at a price it can bear, until the loan is repaid.
-- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

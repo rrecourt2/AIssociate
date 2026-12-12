@@ -19,7 +19,7 @@ An assessment area is one of the nine groups into which the framework sorts its 
 ## Where it is implemented
 
 - `bankability/framework/assessment-areas.yaml`: the areas, with their fields.
-- `aissociate/framework.json`, version 6.1.0: the counts below.
+- `aissociate/framework.json`, version 6.1.1: the counts below.
 - `aissociate/assess.py`: `view` (the count of each topic once, at its worst), `targets` (who is asked through `asked_of`).
 
 | Assessment area (`id`) | `analysis_level` | `asked_of` | Topics | Checks |

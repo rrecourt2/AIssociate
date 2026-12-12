@@ -79,7 +79,7 @@ Two questions come first: the trend in the market's volume over five years, and 
 
 <!-- build:begin glance -->
 - **Assumption:** For the life of the loan, the market the party sells into will take its output at a price that covers its costs and its debt service.
-- **Assessment area:** Environment. **Asked of:** borrower, repayment_source. **Ideally by:** Concept note.
+- **Assessment area:** Environment. **Asked of:** borrower, repayment source. **Ideally by:** Concept note.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**
@@ -142,6 +142,6 @@ For those who maintain the framework: how the checks open one another, what awai
 - To confirm: whether ten years covers a full price cycle for the product (FRAMEWORK.md, section 8).
 - To confirm: the new tests OBS_MARKET_011 (whether the party shares what made a competitor fail) and OBS_MARKET_012 (the party without the government measure, ending it being the default case), and the risk signals OBS_MARKET_005 and OBS_MARKET_006 that open them.
 - To confirm: that a price-taker (OBS_MARKET_003), named new capacity (OBS_MARKET_007) and lost share (OBS_MARKET_009) should each give the topic an adverse finding, as tests, although the earlier reading took them for risk signals.
-- To confirm: the `if_unknown` of OBS_MARKET_011 says that where the cause of a competitor's failure is not known, "the failure of a business like it stands against the statement". Elsewhere an open check leaves the assumption not established, and the check's own `why` calls such a failure "a reason to look closer, not a finding against the party". Whether an unknown cause should count against the assumption or leave the test open is to be settled.
+- To confirm: the `if_unknown` of OBS_MARKET_011 says that where the cause of a competitor's failure is not known, "the failure of a business like it stands against the assumption". Elsewhere an open check leaves the assumption not established, and the check's own `why` calls such a failure "a reason to look closer, not a finding against the party". Whether an unknown cause should count against the assumption or leave the test open is to be settled.
 
 **Sources.** Methodology paper, section 5 (statement types), section 6 ("What a test can establish") and Annex A.1 (rules 3, 5 and 6). FRAMEWORK.md, section 8 (figures at their worst). `bankability/CHANGES.md`, versions 4.0.1 and 4.1.0, and "For a credit reviewer".

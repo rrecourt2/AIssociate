@@ -123,7 +123,7 @@ checks:
   answer: yes_no
   assumption: The cash flow of a bad year still covers the service of all the party's debt
   contradicted_by: 'no'
-  why: The statement is about a bad year, not an average one. The party's own worst recent year is a bad year that has already
+  why: The assumption is about a bad year, not an average one. The party's own worst recent year is a bad year that has already
     happened. Five years is a guide. An institution can set a longer period or a deeper shock.
   look_in: [03.01.a, 03.02.b]
   evidence:

@@ -31,13 +31,13 @@ This is an assumption about how a power project withstands a change to its tarif
 
 <!-- build:begin glance -->
 - **Assumption:** The project keeps the tariff it was granted until the loan is repaid, or is made whole if the tariff or the rules change.
-- **Assessment area:** Environment. **Asked of:** financed_project. **Ideally by:** Concept note.
+- **Assessment area:** Environment. **Asked of:** financed project. **Ideally by:** Concept note.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
 - **Matters more when:**
   - OBS_CASHFLOW_BASIS_001 is `contracted`. Repayment rests on a tariff or a contract that the state granted and can change.
 - **Looked at again when a new source arrives:**
-  - Regulatory document. A tariff order, a licence or a notice from the regulator bears directly on the statement.
+  - Regulatory document. A tariff order, a licence or a notice from the regulator bears directly on the assumption.
   - Offtake agreement. A new draft or the signed purchase agreement can change the price and the protection against a change in law.
   - Legal opinion. Counsel's review can find a missing licence or a rule that is about to change.
 - **Leads to:**

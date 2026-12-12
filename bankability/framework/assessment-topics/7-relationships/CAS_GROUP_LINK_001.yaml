@@ -181,7 +181,7 @@ checks:
   note: 'Read the company''s own loan agreements for dividend tests and lock-ups. A block that applies only after a default
     still counts. It bites exactly when the owner needs the cash. Where no block is found, the reason names the loan agreements,
     the articles and the rules of the company''s country that were read. Whether a rule of law blocks the payment is a classification,
-    and counsel makes it where the law is not plain. A yes shows a limit, and does not by itself go against the statement: almost
+    and counsel makes it where the law is not plain. A yes shows a limit, and does not by itself go against the assumption: almost
     every company has a rule on the reserves it may distribute, and many countries tax the payment. OBS_GROUP_013 asks whether
     what the limits leave is enough in the company''s weakest year.'
 - id: OBS_GROUP_007
@@ -206,7 +206,7 @@ checks:
     owner.
   note: Any such debt ranks first. Give its amount in the reason and set it against the company's yearly cash flow, so that
     a small working-capital line can be told from debt that takes most of the cash. A yes does not by itself go against
-    the statement. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's
+    the assumption. OBS_GROUP_013 asks whether, once the company's own lenders are paid, enough is left for what the owner's
     debt needs.
   leads_to:
   - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: 'The company''s lenders are paid before the owner, and so before
@@ -279,7 +279,7 @@ checks:
   note: This check does not hang on OBS_GROUP_001. It is asked whichever way the lender relies on the tie, and where it
     relies on neither. Use the owner's own accounts, not the consolidated ones, and set its debt service against its income
     from everything other than the company. Debt taken on to buy the company's shares often sits in a holding company above
-    it. A yes does not by itself go against the statement. Where the loan is to the owner against cash from the company, it
+    it. A yes does not by itself go against the assumption. Where the loan is to the owner against cash from the company, it
     is the structure itself. OBS_GROUP_013 asks whether the company can pay what the owner needs after its own lenders.
 - id: OBS_GROUP_013
   question: If the company's cash flow fell to that of its weakest of the last three financial years, would it still cover

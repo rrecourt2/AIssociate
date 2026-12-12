@@ -31,7 +31,7 @@ The condition is that the other lender cannot take the borrower's cash or assets
 
 <!-- build:begin glance -->
 - **Condition:** The other lender cannot take the party's cash or assets ahead of the lender, or call its loan and bring the party down, without the lender having a say.
-- **Assessment area:** Relationships. **Asked of:** lends_to, ranks_behind. **Ideally by:** Due diligence.
+- **Assessment area:** Relationships. **Asked of:** lends to, ranks behind. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_INVESTOR_ROLE_001 is `subordinated`. The lender has agreed to rank behind, so what the senior lender may do decides what is left.

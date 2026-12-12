@@ -67,7 +67,7 @@ Discovery, requirement, objective, materiality, applicability and stage keep the
 ## Rules
 
 - **In the methodology paper.** The paper, version 76, was written before these words were fixed. It says claim, robustness claim and mitigant, among others. A page of this wiki gives the paper's content in today's words, and names the paper's word once where that helps to find the passage.
-- **Since when.** Since framework 6.0.0, tool 0.14.0 and record format 2, the files, keys, states, commands and messages use the words above (`bankability/CHANGES.md`, 6.0.0). Framework 6.1.0 added the description of a topic and the word "threshold".
+- **Since when.** Since framework 6.0.0, tool 0.14.0 and record format 2, the files, keys, states, commands and messages use the words above (`bankability/CHANGES.md`, 6.0.0). Framework 6.1.0 added the description of a topic and the word "threshold". Framework 6.1.1 took the specific word into the texts of the checks.
 - **Identifiers.** An identifier keeps the letters it had: `CAS_` for an assessment topic, `OBS_` for a check, `F-` for an entry.
 - **Words that keep their ordinary meaning.** A legal, insurance or tax claim is still a claim. A standard of others, such as the IFC Performance Standards, is still a standard. An impact indicator or a financial indicator is still an indicator.
 - **Pages in the words of their date.** The decisions, the paper, the entries of `bankability/CHANGES.md` before 6.0.0 and three research pages keep the words they were written in. The column "Earlier word" reads them.
@@ -76,14 +76,14 @@ Discovery, requirement, objective, materiality, applicability and stage keep the
 
 - The specific word is used where it is meant: "the condition", "the assumption" or "the target", by the statement type of the topic, and "testable statement" where all three are meant ([The wiki in three areas, a description for every topic, and the specific word](../decisions/the-wiki-in-three-areas.md), decided by the owner on 10 December 2026). Inside a check the two words are avoided: a check is "asked when", and its answer is "adverse" or not.
 - The field of a check that holds the answer it expects keeps the name `assumption`. Left as it is: renaming it would send every deal folder through `upgrade` again.
-- To confirm: the wording inside the framework's checks and on the pages of topics not yet rewritten still says "the statement" in places. It is changed as each page is rewritten.
+- The texts of the checks use the specific word since framework 6.1.1. One topic keeps "the statement": [Conditions and follow-up](../assessment-topics/CAS_CONDITIONS_001.md), whose subject is the conditions of the facility, so that "the condition" would be read as one of those.
 - The paper keeps its earlier words until its author writes a new version. The feedback on the paper lists the words that changed.
 - The actions of an adjustment keep their earlier names in the files: `switch_off` with the strength `not_now` or `not_for_this_deal`, and `switch_on`. The states they lead to are "deferred" and "excluded".
 
 ## Sources
 
 - `editorial/guidance/TERMINOLOGY.md`, in the owner's editorial guide of 9 December 2026, version 0.6
-- `bankability/CHANGES.md`, 6.0.0 and 6.1.0
+- `bankability/CHANGES.md`, 6.0.0, 6.1.0 and 6.1.1
 - `bankability/README.md`, "An assessment topic" and "A check"
 - `aissociate/store.py` and `aissociate/assess.py`, for the tables, the states and the statuses
 - [One vocabulary for the framework, the tool and the wiki](../decisions/one-vocabulary.md)

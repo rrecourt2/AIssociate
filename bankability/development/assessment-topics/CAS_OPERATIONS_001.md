@@ -31,7 +31,7 @@ Four tests on observed records can each contradict the assumption on their own: 
 
 <!-- build:begin glance -->
 - **Assumption:** The party can keep producing and delivering at the volume and quality its projections assume.
-- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

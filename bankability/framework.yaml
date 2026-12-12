@@ -1,5 +1,5 @@
 name: Bankability due diligence framework
-version: "6.1.0"
+version: "6.1.1"
 description: A framework for investment due diligence built on conditions, assumptions and targets that evidence can challenge. It says what a deal folder holds and what needs to be known.
 licence: Under discussion; MIT proposed
 renamed:  # names that an earlier version used in a record, and the names that took their place

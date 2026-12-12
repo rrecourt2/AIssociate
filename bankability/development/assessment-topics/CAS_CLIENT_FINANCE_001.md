@@ -31,7 +31,7 @@ The assumption is that the business would still pay its debts if its own borrowe
 
 <!-- build:begin glance -->
 - **Assumption:** The party could still pay its debts when due if the loans and advances it has given to customers and suppliers came back as late and short as in its worst recent year, and the one owing most paid nothing.
-- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_ACTIVITY_001 is `finances_customers_or_suppliers`; or OBS_ACTIVITY_001 is `farm_produce`; or OBS_SECTOR_002 is `agribusiness`.
 - **Matters more when:**

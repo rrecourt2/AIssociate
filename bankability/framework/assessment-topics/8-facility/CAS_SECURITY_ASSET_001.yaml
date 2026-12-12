@@ -49,7 +49,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In whose name is this asset held? Could you send the title deed, the register extract or the other document that
     shows it?
-  if_unknown: Whether the giver has the asset to give is not shown, so the statement is not shown.
+  if_unknown: Whether the giver has the asset to give is not shown, so the condition is not shown.
   note: 'For shares, the share register. For cash, an account in the giver''s own name. For receivables, invoices issued
     by the giver. Land held under a lease, a concession or a right of use is not owned: answer no and say what the giver
     holds. Whatever the answer, the owner belongs in the structure. Where the asset is a pool of receivables or stock, the
@@ -97,7 +97,7 @@ checks:
     supporting: [company_record, internal_memo]
     stated: [call, analyst_note]
   if_unknown: Nothing outside the valuation shows that the asset can be sold at the value counted on, so that part of the
-    statement is not shown.
+    condition is not shown.
   note: 'Three years is a guide. Record the sales relied on: what was sold, when, and at what price. Typical cases for a
     no: a plant built for one purpose or in a remote place, stock that only this business can use, receivables that customers
     stop paying once supply ends, shares in the borrower itself. Cash on deposit is not sold: leave the check unanswered
@@ -116,11 +116,11 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has anyone else a charge, a lien or a lease on this asset, or a claim to it in court? Is any part of its purchase
     price still owed to the seller?
-  if_unknown: A claim on the asset that nobody has searched for may take part of its value or stop the sale, so the statement
+  if_unknown: A claim on the asset that nobody has searched for may take part of its value or stop the sale, so the condition
     is not shown until the search is made.
   note: Search the register that belongs to the kind of asset (land, vehicles, movable assets, company charges) and the
     courts. If the search finds nothing, record what was searched, where and when. A yes does not by itself go against the
-    statement. OBS_SECASSET_011 then asks whether what was found ranks ahead of the lender, binds a buyer or can stop the sale.
+    condition. OBS_SECASSET_011 then asks whether what was found ranks ahead of the lender, binds a buyer or can stop the sale.
   leads_to:
   - {assessment_topic_id: CAS_OTHER_LENDERS_001, is: true, reason: 'Where the holder of the claim is another lender, its rights are
       examined there'}
@@ -140,7 +140,7 @@ checks:
     supporting: [security_agreement, intercreditor_agreement]
     stated: [correspondence, call, analyst_note]
   ask: Will any charge, lien or lease on this asset be paid off and released before the loan is drawn? How?
-  if_unknown: Whether the claims found take part of the value counted on, or can stop the sale, is not known, so the statement
+  if_unknown: Whether the claims found take part of the value counted on, or can stop the sale, is not known, so the condition
     is not shown.
   note: A judgment of counsel on rank and effect, read with the valuer's figure. The set is every claim found under OBS_SECASSET_006.
     For each, record what it is, who holds it, how it ranks against the lender and whether it passes to a buyer. A yes needs
@@ -161,7 +161,7 @@ checks:
     supporting: [lease_agreement, internal_memo]
     stated: [correspondence, call, analyst_note]
   if_unknown: A rule or a contract that nobody has looked at may stop the lender from holding or selling the asset, so the
-    statement is not shown.
+    condition is not shown.
   note: The question is about this asset and this lender. Obstacles that hold for every kind of security in the country
     are asked about in CAS_SECURITY_LEGAL_001. Whether a rule or a contract stands in the way is a judgment of counsel.
     A no rests on counsel's review of the rules for this kind of asset and of the contracts that bind it (leases, licences,
@@ -182,7 +182,7 @@ checks:
     value assumes is not shown.
   note: Record also how long a sale would take from the day of default, with or without a court. The forced-sale value in
     OBS_SECASSET_004 assumes that time. Whether a sale out of court is allowed is a judgment of counsel. A no does not
-    by itself go against the statement. OBS_SECASSET_012 then asks whether the value counted on allows for a sale through the
+    by itself go against the condition. OBS_SECASSET_012 then asks whether the value counted on allows for a sale through the
     courts.
 - id: OBS_SECASSET_012
   question: Does the forced-sale value in OBS_SECASSET_004 allow for the time and the costs that counsel expects a sale
@@ -199,7 +199,7 @@ checks:
     best: [valuation_report, legal_opinion]
     supporting: [internal_memo, consultant_report]
     stated: [correspondence, call, analyst_note]
-  if_unknown: The value counted on may assume a sale faster or cheaper than the courts allow, so the statement is not shown.
+  if_unknown: The value counted on may assume a sale faster or cheaper than the courts allow, so the condition is not shown.
   note: Compare the time of sale that the valuer assumed with counsel's estimate of a sale through the courts from the day
     of default (OBS_SECASSET_008), and check that court and sale costs are deducted. Where a court auction sells below the
     market, as when the reserve price falls at each round, the discount allows for that too. Where cases are recorded under

@@ -31,7 +31,7 @@ The assumption is that the margin comes from the ordinary business and has held 
 
 <!-- build:begin glance -->
 - **Assumption:** The party earns its margin from its ordinary business, and that margin has held through good years and bad.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

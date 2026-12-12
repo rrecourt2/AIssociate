@@ -33,7 +33,7 @@ The topic tests an assumption: that the business could lose what it is fighting 
 
 <!-- build:begin glance -->
 - **Assumption:** No lawsuit or investigation could take away the cash or the assets the lender counts on.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Matters more when:**
   - OBS_LIFECYCLE_001 is `distressed`. The creditors of a business in distress go to court before they come to the table.

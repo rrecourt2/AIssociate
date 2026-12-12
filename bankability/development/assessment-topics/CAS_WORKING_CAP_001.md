@@ -33,7 +33,7 @@ The condition has to hold in full, so any of its five tests can contradict it on
 
 <!-- build:begin glance -->
 - **Condition:** The party's stock and receivables exist, are worth what its accounts say and turn into cash on time, and its working capital is financed through the peak of the season.
-- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

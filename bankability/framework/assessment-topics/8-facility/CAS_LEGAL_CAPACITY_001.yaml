@@ -55,7 +55,7 @@ checks:
   ask: Has the company, or any creditor, filed for its insolvency, administration or winding-up, or for a restructuring
     under the court's protection?
   if_unknown: Proceedings or a petition that nobody has looked for can make the party's payments and security open to challenge,
-    so the statement stays open until the registers are searched.
+    so the condition stays open until the registers are searched.
   note: Search the company registry, the insolvency or court register and the press. If the search finds nothing, record
     what was searched, where and when. This check does not hang on OBS_LEGAL_001. A pending petition counts as a yes, because
     in many legal systems a winding-up dates back to the petition, so payments and security given while it is pending can

@@ -106,7 +106,7 @@ checks:
   unit: percent
   assumption: The buyer is bound to take or pay for all the energy the projections count on
   flag_when: below 100
-  why: The statement counts on a bound buyer for all the energy the projections sell, and a yes to OBS_EGEN_004 holds for an
+  why: The condition counts on a bound buyer for all the energy the projections sell, and a yes to OBS_EGEN_004 holds for an
     agreement that covers only part of it. The threshold is the whole, because the part not covered is sold at whatever
     price and volume the market gives.
   due_by: diligence
@@ -220,7 +220,7 @@ checks:
     count on.
   note: Take metered energy at the delivery point. Where the plant has run for less than three years, use the years there
     are and say so. Where capacity is being added, compare per megawatt installed. A shortfall with a one-off cause is still
-    a no, with the cause named. A no does not by itself go against the statement, since projections at a central estimate are
+    a no, with the cause named. A no does not by itself go against the condition, since projections at a central estimate are
     missed in a year of poor wind, sun or water. It calls for OBS_EGEN_011, which takes the years together.
 - id: OBS_EGEN_011
   question: Over the years asked about in OBS_EGEN_008 taken together, has the plant delivered on average at least the yearly

@@ -241,7 +241,7 @@ checks:
   assumption: The covenant breach came while the borrower's cash flow still covered its debt service
   contradicted_by: 'no'
   why: A breach that comes while the debt is still being serviced leaves the lender time to act. One that comes only once
-    cash flow falls short warned too late, which is what the statement denies. This is the observed counterpart of OBS_COV_004.
+    cash flow falls short warned too late, which is what the condition denies. This is the observed counterpart of OBS_COV_004.
   due_by: monitoring
   when:
   - {check: OBS_COV_008, against: true}

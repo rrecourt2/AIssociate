@@ -94,7 +94,7 @@ A customer of about a tenth, or either signal, calls for the main test: a monthl
 
 <!-- build:begin glance -->
 - **Assumption:** No single customer, contract or product, if lost or left unpaid, would stop the party from servicing its debt.
-- **Assessment area:** Business. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

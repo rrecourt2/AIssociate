@@ -95,7 +95,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has an independent engineer, surveyor or valuer inspected this asset in the last three years? May we see the report?
   if_unknown: What the asset needs is reported only by the party.
-  note: Three years is a guide. A valuation made without an inspection does not count. A no stands against the statement, because
+  note: Three years is a guide. A valuation made without an inspection does not count. A no stands against the assumption, because
     without an independent view the spending that the asset needs cannot be set against the projections. A new inspection
     answers the check again on its own date.
 - id: OBS_ASSET_003
@@ -156,7 +156,7 @@ checks:
   answer: yes_no
   assumption: The spending that the asset needs is in the projections and is funded
   contradicted_by: 'no'
-  why: Poor condition, a backlog or a life shorter than the loan each call for spending. The statement holds only where the
+  why: Poor condition, a backlog or a life shorter than the loan each call for spending. The assumption holds only where the
     projections carry that spending, so a no is spending the projections do not show.
   when:
   - {check: OBS_ASSET_001, against: true}

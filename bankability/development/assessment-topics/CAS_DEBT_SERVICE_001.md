@@ -93,7 +93,7 @@ What is tested is an assumption about how the cash flow bears a bad year. Two qu
 
 <!-- build:begin glance -->
 - **Assumption:** The party's own cash flow covers the service of all its debt, this loan included, with room to spare in a bad year.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

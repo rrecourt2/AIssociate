@@ -31,7 +31,7 @@ The topic applies to companies and projects. Its condition has two halves, a cle
 
 <!-- build:begin glance -->
 - **Condition:** The party has paid its lenders as agreed, and what it already owes is all known to the lender.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**
@@ -76,7 +76,7 @@ For those who maintain the framework: how the checks open one another, what awai
 
 - Not built: a separate test that sets the recorded `lends_to` relationships against OBS_DEBT_002 and the accounts. OBS_DEBT_007 already asks whether the accounts show debt not mentioned; its note now asks for the reconciliation.
 - Not built: OBS_DEBT_009 as a risk signal. The test that would settle it answers another topic (Cash flow against debt service), not this one, so here it stays a test. Moving it is left to the owner, since it is not asked of a guarantor and its new home would need a test of debt service with the guarantees called.
-- The statement joins two statements, a record of payment and a complete account of debt. A split is for the whole framework to decide.
+- The condition joins two conditions, a record of payment and a complete account of debt. A split is for the whole framework to decide.
 - OBS_DEBT_007 has no mitigation check. None is built: once debt is found it is known, and the finding of concealment should stand.
 - To confirm: three years as the window of OBS_DEBT_008, and about a tenth as the guide of OBS_DEBT_009.
 - To confirm: that OBS_DEBT_009 should give this topic an adverse finding, or move to the statement it tests.

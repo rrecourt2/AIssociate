@@ -33,7 +33,7 @@ The condition applies only where a politically exposed person owns, controls or 
 
 <!-- build:begin glance -->
 - **Condition:** Where a politically exposed person owns, controls or directs the party, the wealth behind that person's stake is explained and the business does not depend on that person's office.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_SECTOR_002 is `power`. The business lives on a licence and a tariff that the state grants.

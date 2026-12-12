@@ -31,7 +31,7 @@ The topic tests an assumption on observed evidence: documents, registers and sea
 
 <!-- build:begin glance -->
 - **Assumption:** The people who run the party have run a business like this before, and it would survive the loss of any one of them.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Matters more when:**
   - OBS_LIFECYCLE_001 is `greenfield`. A new business has no record of its own: the only record is that of its managers.

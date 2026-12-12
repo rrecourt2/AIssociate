@@ -93,7 +93,7 @@ Any one of seven tests can contradict the condition on its own. Four are asked o
 
 <!-- build:begin glance -->
 - **Condition:** Nothing in the record of the party or of the people who direct and manage it points to fraud, corruption or money laundering, and the party has its own rules against bribery.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source, guarantor, sponsor, shareholder, controller. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_SECTOR_001 is `financial_institution`. A financial institution handles other people's money: its controls against money laundering are part of its licence.

@@ -37,6 +37,6 @@ The type of a check is the part it plays in testing a testable statement. The pa
 
 - Paper, section 6, and Annex A.1 rules 5, 7 and 8.
 - `bankability/README.md`, "A check".
-- `aissociate/framework.json`, version 6.1.0.
+- `aissociate/framework.json`, version 6.1.1.
 - `bankability/CHANGES.md`, versions 4.5.0, 5.0.0 and 6.0.0.
 - `aissociate/assess.py`, `assess_topics`; `aissociate/pages.py`, `kind_of`.

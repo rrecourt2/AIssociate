@@ -136,7 +136,7 @@ checks:
   answer: yes_no
   assumption: An agreement between the lenders gives the lender a vote and holds the other lender back for a fixed period
   contradicted_by: 'no'
-  why: The statement holds where the lender has a say. Once the other lender is shown able to get ahead of the lender or to
+  why: The condition holds where the lender has a say. Once the other lender is shown able to get ahead of the lender or to
     call its loan, only an agreement between the lenders gives the lender that say.
   when:
   - {check: OBS_LENDER_001, against: true}
@@ -150,7 +150,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there, or will there be, an agreement between us and this lender on who may call the loans or enforce security,
     and when? What needs our consent?
-  if_unknown: Nobody knows whether the other lender can act against the party on its own, which is what the statement is about.
+  if_unknown: Nobody knows whether the other lender can act against the party on its own, which is what the condition is about.
   note: A vote that the other lender can always outvote is not a say. Record the lender's share of the vote and what needs
     its consent. Until the agreement is signed, a term sheet agreed by both lenders is supporting evidence only. The agreement
     must reach the right that the earlier check showed (the security or control over accounts, the right to cancel or demand
@@ -177,5 +177,5 @@ checks:
     that is only promised in a term sheet, or only mentioned in the notes to the accounts, is not yet an agreement signed
     by the other lender. Once it is signed it is a remedy, so answer OBS_LENDER_004 again on its date, counting the other
     loan as falling due after the lender's loan, and keep the earlier answer. It does not give the lender a say. Where OBS_LENDER_MIT_001
-    has gone against, the statement stays contradicted, and the reason records that the other lender has agreed to be paid after
+    has gone against, the condition stays contradicted, and the reason records that the other lender has agreed to be paid after
     the lender.

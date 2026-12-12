@@ -74,7 +74,7 @@ checks:
     supporting: [company_record, management_accounts, annual_report, prospectus]
     stated: [call, analyst_note]
   if_unknown: Without an ageing list at a recent month-end, how much of the receivables will be collected is not known,
-    and the statement is untested for them.
+    and the condition is untested for them.
   note: Take the figure from the ageing list at the latest month-end and, where possible, at the seasonal peak. Count the
     days from the due date, not from the invoice date. Record how much of the overdue amount is provided for.
 - id: OBS_WC_006
@@ -122,7 +122,7 @@ checks:
     stated: [analyst_note, call]
   ask: Could we, or an inspector we appoint, see your stock and check it against your latest stock list? Where is it held,
     and who holds it?
-  if_unknown: Until someone independent has seen the stock, its existence rests on the party's own records, and the statement
+  if_unknown: Until someone independent has seen the stock, its existence rests on the party's own records, and the condition
     is untested for it.
   note: The set is every line of the stock list at the date of the check, at every place the stock is held, including stock
     held by others. The stock list must reconcile to the stock in the party's latest accounts, brought forward to the date
@@ -152,7 +152,7 @@ checks:
     supporting: [company_record, management_accounts, annual_report, prospectus]
     stated: [call, analyst_note]
   if_unknown: Without a stock list by age and a price to set it against, nobody has shown that the stock is worth its value
-    in the accounts, and the statement is untested for its value.
+    in the accounts, and the condition is untested for its value.
   note: A tenth is a guide. Ask for the stock list by age. For a commodity, set the value per tonne in the accounts against
     the market price on the balance sheet date and today. Where the answer is no, record the share that is old or unsupported
     and the date of the stock list it was measured against.

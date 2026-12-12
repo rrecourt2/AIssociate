@@ -84,7 +84,7 @@ What is tested is an assumption: that the business pays through its weakest mont
 
 <!-- build:begin glance -->
 - **Assumption:** The party can pay everything that falls due in the next twelve months from its free cash, its committed credit lines and the cash its business brings in, without new borrowing, even in its weakest month.
-- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment source, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

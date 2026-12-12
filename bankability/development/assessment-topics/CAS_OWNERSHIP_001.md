@@ -33,7 +33,7 @@ The condition joins three things that must all hold: settled control, agreement 
 
 <!-- build:begin glance -->
 - **Condition:** The party's shareholders are settled and agree on how it is run, and they take out no more than it earns.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_INVESTOR_ROLE_001 is `common_equity`. As a shareholder the lender sits among the others and lives by what they have agreed.

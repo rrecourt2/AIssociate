@@ -35,7 +35,7 @@ The assumption is that the institution could pay what falls due, in each currenc
 
 <!-- build:begin glance -->
 - **Assumption:** The institution can meet withdrawals and repay the funding that falls due, in each currency it owes, without selling assets at a loss.
-- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Liquidity and financial risks. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
 - **Matters more when:**

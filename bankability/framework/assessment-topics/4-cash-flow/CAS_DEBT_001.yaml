@@ -74,7 +74,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: In the last three years, was there any moment when a payment to a lender was late, a covenant was not met, or you
     asked a lender for more time?
-  if_unknown: Nobody knows whether the party has kept to its loans, so the first half of the statement is untested.
+  if_unknown: Nobody knows whether the party has kept to its loans, so the first half of the condition is untested.
   note: A party that says yes is believed. A party that says no is believed once the accounts or a lender bear it out. One
     missed payment, breach, waiver, standstill or rescheduling with any lender in the three years is enough for a yes. To
     bear out a no, read the auditor's report and the notes on borrowings for the three years, where a breach often shows
@@ -91,7 +91,7 @@ checks:
     best: [audited_annual_report, registry_extract]
     supporting: [management_accounts, bank_statement, credit_rating_report, annual_report, prospectus]
     stated: [call, analyst_note]
-  if_unknown: The party may owe more than it has told the lender, so the second half of the statement is untested.
+  if_unknown: The party may owe more than it has told the lender, so the second half of the condition is untested.
   note: This check does not hang on OBS_DEBT_001, so that the topic cannot close on one answer. If the search finds nothing,
     record what was searched, where and when. The set is all the party's borrowings, leases, shareholder loans and charges
     at the date of the search. Set the loans recorded for the party, each as a lends_to relationship, against the total in OBS_DEBT_002

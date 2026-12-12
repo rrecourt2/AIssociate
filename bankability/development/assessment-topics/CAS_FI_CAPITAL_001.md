@@ -35,7 +35,7 @@ The assumption is that capital can absorb the losses the loan book is likely to 
 
 <!-- build:begin glance -->
 - **Assumption:** The institution's capital can absorb the losses its loan book is likely to bring and still stay above the regulatory minimum.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
 - **Matters more when:**

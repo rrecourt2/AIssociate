@@ -35,7 +35,7 @@ The condition has to hold in full, and any of its six tests can contradict it on
 
 <!-- build:begin glance -->
 - **Condition:** No one person can move the party's money or change its books unseen.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_VALUE_CHAIN_001 is `trader`. A trader moves large sums on thin margins: one unseen payment can cost a year's profit.

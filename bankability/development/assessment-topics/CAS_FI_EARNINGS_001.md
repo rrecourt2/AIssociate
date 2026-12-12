@@ -31,7 +31,7 @@ The assumption is tested against a modelled bad year: the heaviest loan-loss cha
 
 <!-- build:begin glance -->
 - **Assumption:** The institution's lasting earnings cover its loan losses, in a bad year too, and leave a profit that adds to its capital.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_001 is `financial_institution`.
 - **Matters more when:**
@@ -77,10 +77,10 @@ For those who maintain the framework: how the checks open one another, what awai
 
 **Open points.**
 
-- Proposal not built: a test that retained profit raises capital at least as fast as risk-weighted assets grow. It asks more than the statement says, and the growth of capital is the ground of [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md) (OBS_FIC_003, OBS_FIC_005).
+- Proposal not built: a test that retained profit raises capital at least as fast as risk-weighted assets grow. It asks more than the assumption says, and the growth of capital is the ground of [CAS_FI_CAPITAL_001](CAS_FI_CAPITAL_001.md) (OBS_FIC_003, OBS_FIC_005).
 - To confirm: OBS_FIE_007, the new test, and that taking out all interest income not received in cash is not too harsh where loans under a grace period accrue interest by design, or where the worst year's charge already wrote off such interest.
 - To confirm: the worst of the last five years as the default case of both tests.
-- To confirm: OBS_FIE_005 and OBS_FIE_006 as risk signals rather than findings against the statement.
+- To confirm: OBS_FIE_005 and OBS_FIE_006 as risk signals rather than findings against the assumption.
 - To confirm: whether a third of profit and a tenth of interest income are sound guides for a lender to a bank.
 
 **Sources.** Methodology paper, sections 5 and 6, and Annex A.4. `bankability/CHANGES.md`, version 5.0.0.

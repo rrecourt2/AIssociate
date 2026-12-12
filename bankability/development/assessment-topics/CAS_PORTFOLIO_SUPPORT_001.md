@@ -29,7 +29,7 @@ What is tested is a condition. Nine of the eleven checks are tests, and any one 
 
 <!-- build:begin glance -->
 - **Condition:** When the supported project falls short, cash from the supporting project must reach it, ahead of any payment to the owners.
-- **Assessment area:** Relationships. **Asked of:** portfolio_support. **Ideally by:** Due diligence.
+- **Assessment area:** Relationships. **Asked of:** portfolio support. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_CASHFLOW_BASIS_001 is `projected`. A project whose cash flow is only projected is the more likely to need the support.

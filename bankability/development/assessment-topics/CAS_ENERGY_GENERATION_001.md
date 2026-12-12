@@ -31,7 +31,7 @@ The condition must hold in full, and seven tests can each contradict it: the pro
 
 <!-- build:begin glance -->
 - **Condition:** The plant can deliver to the grid the energy the projections count on, and a buyer is bound to take it or pay for it.
-- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Concept note.
+- **Assessment area:** Business. **Asked of:** financed project. **Ideally by:** Concept note.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
 - **Matters more when:**

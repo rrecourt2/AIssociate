@@ -199,7 +199,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has this input been cut, reduced or suspended at any time in the last two years, even briefly? Please include partial
     cuts.
-  if_unknown: Without the record of the last 24 months, nobody knows whether the supply the statement relies on has already
+  if_unknown: Without the record of the last 24 months, nobody knows whether the supply the assumption relies on has already
     failed.
   note: The party has a reason to understate this. Compare its answer with production volumes against capacity, and with
     what the supplier or the press reported. If the search finds nothing, record what was searched, where and when.

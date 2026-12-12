@@ -106,7 +106,7 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, annual_report, prospectus]
     stated: [call, analyst_note, management_presentation]
-  if_unknown: Without the operating result of each year there is no worst year to read, and the statement that the margin held
+  if_unknown: Without the operating result of each year there is no worst year to read, and the assumption that the margin held
     through a bad year is untested.
   note: For a party with fewer than five years of accounts, answer for the years there are and say how many. One year with
     an operating loss is a no. A yes needs every one of the years read, and the reason names the years and the accounts

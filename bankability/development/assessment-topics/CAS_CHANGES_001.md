@@ -27,7 +27,7 @@ The condition is that every large change of the last three years has a known cau
 
 <!-- build:begin glance -->
 - **Condition:** Every large change in the party's figures over the last three years has a cause that is known and that a document supports.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

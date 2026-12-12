@@ -33,7 +33,7 @@ The assumption concerns the future, so an adverse answer shows how the project c
 
 <!-- build:begin glance -->
 - **Assumption:** The project can be built on its site for the estimated cost and run as planned, with technology that already works at this scale.
-- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** financed project. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Matters more when:**
   - OBS_LIFECYCLE_001 is `greenfield`. Nothing has been built yet, so the studies are all there is to rely on.

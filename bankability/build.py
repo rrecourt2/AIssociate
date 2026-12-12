@@ -102,7 +102,7 @@ def write_site(fw, out):
 
     for ind in fw["assessment_topics"]:
         lines = [ind.get("description", ""), "", f"**{kind(ind)}:** {ind['testable_statement']}", "", f"- **Assessment area:** {title[ind['assessment_area']]}",
-                 f"- **Ideally done by:** {title[ind['due_by']]}", "- **Asked about:** " + ", ".join(ind["applies_to"])]
+                 f"- **Ideally done by:** {title[ind['due_by']]}", "- **Asked about:** " + ", ".join(name.replace("_", " ") for name in ind["applies_to"])]
         if "applies_when" in ind:
             lines.append("- **Only when:** " + " or ".join(f"{c['check']} {said(c)}" for c in ind["applies_when"]))
         for key, label in (("matters_more_when", "Matters more"), ("matters_less_when", "Matters less")):
@@ -226,7 +226,7 @@ def glance(ind, fw):
     why = lambda items, name: [f"  - {name(item)}. {item['reason'].rstrip('.')}." for item in items]
     when = lambda item: f"{item['check']} {said(item)}"
     lines = [f"- **{kind(ind)}:** {ind['testable_statement']}", f"- **Assessment area:** {title[ind['assessment_area']]}. **Asked of:** "
-             f"{', '.join(ind['applies_to'])}. **Ideally by:** {title[ind['due_by']]}."]
+             f"{', '.join(name.replace('_', ' ') for name in ind['applies_to'])}. **Ideally by:** {title[ind['due_by']]}."]
     if "statement_type" in ind:
         lines.append(f"- **Statement type:** {STATEMENT_TYPES[ind['statement_type']]}, {ind['basis']}.")
     if "applies_when" in ind:

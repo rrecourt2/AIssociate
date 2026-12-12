@@ -33,7 +33,7 @@ The assumption is decided on a modelled case. A first question splits the route.
 
 <!-- build:begin glance -->
 - **Assumption:** In every year of the loan the wind, sun, water or fuel will be enough to pay the debt service in full, even in a year as poor as one in ten.
-- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** financed project. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Applies only when:** OBS_SECTOR_002 is `power`; or OBS_ACTIVITY_001 is `power_for_sale`.
 - **Matters more when:**

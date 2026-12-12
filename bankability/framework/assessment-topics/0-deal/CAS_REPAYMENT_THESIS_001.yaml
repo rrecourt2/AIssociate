@@ -162,7 +162,7 @@ checks:
     best: [valuation_report, audited_annual_report, consultant_report]
     supporting: [financial_model, internal_memo, annual_report, prospectus]
     stated: [call, analyst_note]
-  if_unknown: Until it is known what the secondary source of repayment would bring in when the first fails, the statement that the two would
+  if_unknown: Until it is known what the secondary source of repayment would bring in when the first fails, the assumption that the two would
     not fail together is not tested.
   note: First name the most likely reason. Then ask what the security would fetch, or what the guarantor could pay, in that
     case. A plant built for one customer is worth little once that customer is gone. A guarantor that lives on the borrower's

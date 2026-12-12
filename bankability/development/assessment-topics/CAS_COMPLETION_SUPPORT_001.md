@@ -29,7 +29,7 @@ What is tested is a condition, and all six checks are tests: any one can contrad
 
 <!-- build:begin glance -->
 - **Condition:** The giver of the support is bound to pay or to act until the project is proved complete, for an amount that covers a plausible overrun.
-- **Assessment area:** Relationships. **Asked of:** completion_support. **Ideally by:** Due diligence.
+- **Assessment area:** Relationships. **Asked of:** completion support. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_LIFECYCLE_001 is `greenfield`. Until the project is complete there is no cash flow, so the support is what stands behind the loan.

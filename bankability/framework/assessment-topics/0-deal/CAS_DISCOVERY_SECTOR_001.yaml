@@ -170,7 +170,7 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, interim_financial_statements, tax_returns, annual_report, prospectus]
     stated: [management_presentation, call, analyst_note]
-  if_unknown: Until the revenue lines are read against the description, the statement is untested for revenue, and the checks
+  if_unknown: Until the revenue lines are read against the description, the condition is untested for revenue, and the checks
     switched on by the sector rest on what the business says of itself.
   note: Read the revenue note or the segment note, not the description at the front of the report. The check is not asked
     of a business that does not operate yet, because it has no revenue to read.
@@ -192,7 +192,7 @@ checks:
     best: [audited_annual_report]
     supporting: [management_accounts, interim_financial_statements, tax_returns, annual_report, prospectus]
     stated: [management_presentation, call, analyst_note]
-  if_unknown: Until the sources of profit are read, the statement is untested for profit, and the lender may be counting on
+  if_unknown: Until the sources of profit are read, the condition is untested for profit, and the lender may be counting on
     income that the stated business does not earn.
   note: Take the profit before tax over the last three years where the accounts allow it, and count gains from revaluation
     as something else. Half is a guide. What counts is whether the business that was described is the one that earns the

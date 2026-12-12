@@ -29,7 +29,7 @@ Five of the ten checks are tests. Two are asked of every borrower: a secure righ
 
 <!-- build:begin glance -->
 - **Condition:** The land the party uses is held securely and was acquired fairly, and neither that land nor the supply of the party's main raw materials and goods involves the clearing of natural forest or forced or child labour.
-- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
+- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment source, financed project. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Applies only when:** OBS_SECTOR_001 is `corporate`; or OBS_SECTOR_001 is `project`.
 - **Matters more when:**

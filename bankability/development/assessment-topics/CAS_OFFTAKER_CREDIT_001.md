@@ -29,7 +29,7 @@ The assumption has two halves joined by "or": the customer keeps buying and payi
 
 <!-- build:begin glance -->
 - **Assumption:** The customer will keep buying and paying until the loan is repaid, or the seller can sell the same volume to others.
-- **Assessment area:** Relationships. **Asked of:** sells_to. **Ideally by:** Due diligence.
+- **Assessment area:** Relationships. **Asked of:** sells to. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Matters more when:**
   - OBS_CASHFLOW_BASIS_001 is `contracted`. The primary source of repayment rests on what this customer has signed.

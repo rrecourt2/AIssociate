@@ -154,6 +154,6 @@ checks:
     supporting: [term_sheet]
     stated: [correspondence, call, analyst_note]
   note: Record what backs the guarantee, its amount and currency, and how the lender would reach it. The test that went
-    against the statement keeps its answer. Say how much of the guaranteed amount the backing covers, and do not count it again
+    against the condition keeps its answer. Say how much of the guaranteed amount the backing covers, and do not count it again
     as security for the facility. A standby letter of credit moves the risk to the bank that issues it, whose capacity to
     pay then needs to be examined. A pledge over the guarantor's assets needs to be examined as security.

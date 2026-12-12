@@ -83,13 +83,13 @@ What is tested is a condition, and eight of the ten checks are tests, each able 
 
 <!-- build:begin glance -->
 - **Condition:** The party employs its workers lawfully and safely and has no unresolved conflict with the people around its sites, so that no strike, protest or sanction over either could stop its operations or discredit its lenders.
-- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment_source, financed_project. **Ideally by:** Due diligence.
+- **Assessment area:** Environmental, social and impact. **Asked of:** borrower, repayment source, financed project. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_SECTOR_002 is `agribusiness`. Field and packing work relies on seasonal and migrant workers, whose terms are the weakest.
   - OBS_LIFECYCLE_001 is `greenfield`. Construction brings contractors' workers, the highest accident rates and new neighbours.
 - **Looked at again when a new source arrives:**
-  - Adverse media screen. A press report of a strike, an accident or a protest bears directly on the statement.
+  - Adverse media screen. A press report of a strike, an accident or a protest bears directly on the condition.
   - Regulatory document. A labour inspection report or an order from an authority can show a breach.
   - Grievance mechanism. A complaints log shows what workers and neighbours have raised and what was done about it.
 - **Leads to:**

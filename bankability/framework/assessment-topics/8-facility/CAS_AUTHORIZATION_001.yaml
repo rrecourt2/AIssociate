@@ -36,7 +36,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Has the board passed a resolution for this financing? Please share a certified copy, or say when the board will meet
     to pass it.
-  if_unknown: Without the resolution the transaction is not shown to be approved, and the statement cannot be verified for this
+  if_unknown: Without the resolution the transaction is not shown to be approved, and the condition cannot be verified for this
     party.
   note: The resolution has to fit this transaction (the lender, the amount, the documents). A general approval "to raise
     finance", or one for another amount, is not this resolution. For a party without a board (such as a public body), ask
@@ -57,7 +57,7 @@ checks:
   ask: Do the articles or a shareholders' agreement cap what the directors may borrow, guarantee or pledge without going
     to the shareholders? If so, what is the cap and how much of it is used?
   if_unknown: Until the articles have been read against this transaction, a cap that it exceeds cannot be ruled out, and
-    the statement stays undetermined.
+    the condition stays undetermined.
   note: Where a cap is a multiple of capital and reserves, work it out on the latest accounts and count all the party's
     other borrowings. Where the shareholders have lifted a cap by resolution, answer yes and record the resolution under
     OBS_AUTH_008. Whether the party itself has the power to borrow or guarantee is asked under OBS_LEGAL_003.
@@ -76,7 +76,7 @@ checks:
     supporting: [memorandum_and_articles, shareholder_agreement, board_minutes]
     stated: [correspondence, call, analyst_note]
   if_unknown: Until someone has established whether the shareholders must approve, a missing approval cannot be ruled out,
-    and the statement stays undetermined.
+    and the condition stays undetermined.
   note: An answer of not_required should rest on counsel's reading of the articles, any shareholders' agreement and the
     law, not on the party's say-so. Typical cases that need approval are reserved matters, a transaction large against the
     party's assets, and a guarantee or security given for a shareholder or a related party. The set is every approval by
@@ -115,7 +115,7 @@ checks:
     supporting: [memorandum_and_articles, corporate_governance_policy, company_certificate]
     stated: [correspondence, call, analyst_note]
   if_unknown: Until each signer has been matched to a resolution or a power of attorney, the documents may not bind the
-    party, and the statement stays undetermined.
+    party, and the condition stays undetermined.
   note: Match the names and the signatures on the documents to the resolution or the power of attorney, and to the specimen
     signatures. Check that a power of attorney is still in force and covers this transaction. Ask for the party's signing
     rules (limits, joint signatures, list of signatories) and check against them. The set is every person who signs a finance

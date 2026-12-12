@@ -88,7 +88,7 @@ The assumption has two parts: that the forecast can be checked against the busin
 
 <!-- build:begin glance -->
 - **Assumption:** The projections rest on assumptions that can be checked against the party's own record, and debt service is still paid when revenue, margin and timing are as bad as the party has seen.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, modelled.
 - **Matters more when:**
   - OBS_CASHFLOW_BASIS_001 is `projected`. The primary source of repayment is a forecast, so the forecast is what the lender is lending against.

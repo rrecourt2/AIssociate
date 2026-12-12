@@ -173,7 +173,7 @@ checks:
   if_unknown: Without the audit reports of the last three years, nobody knows whether an auditor left before the accounts
     now relied on were signed.
   note: Compare the firm that signed each of the last three audit reports. A party that says yes is believed. A party that
-    says no is believed once the three reports bear it out. An early departure alone leaves the statement standing. Whether
+    says no is believed once the three reports bear it out. An early departure alone leaves the condition standing. Whether
     the auditor left over the figures is settled by OBS_ACC_013.
 - id: OBS_ACC_013
   question: Did the auditor who left early do so after a disagreement with management about the accounts, the scope of its

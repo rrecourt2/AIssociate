@@ -64,7 +64,7 @@ checks:
   assumption: The board meets at least once a quarter, so that it knows the business between year-ends
   contradicted_by: 'no'
   follow_up_test_ids: [OBS_BOARD_008]
-  why: Fewer meetings are a reason to look closer, not a breach of the statement. The statement is that the board sees the figures
+  why: Fewer meetings are a reason to look closer, not a breach of the condition. The condition is that the board sees the figures
     each quarter, which it can also do in writing between meetings. OBS_BOARD_008 asks whether it did.
   when:
   - {check: OBS_BOARD_001, is: true}
@@ -83,7 +83,7 @@ checks:
   answer: yes_no
   assumption: The board saw the party's figures in every quarter of the last financial year
   contradicted_by: 'no'
-  why: The statement relies on a body that knows the business between year-ends. A board that has not seen the figures for a
+  why: The condition relies on a body that knows the business between year-ends. A board that has not seen the figures for a
     quarter cannot have checked management in it.
   when:
   - {check: OBS_BOARD_004, against: true}
@@ -105,7 +105,7 @@ checks:
   answer: yes_no
   assumption: What the board decides, and who disagreed, is on record
   contradicted_by: 'no'
-  why: The statement relies on the body's approval. Without minutes of what the board decided and who disagreed, the lender
+  why: The condition relies on the body's approval. Without minutes of what the board decided and who disagreed, the lender
     cannot see that the large decisions were put to it, nor whether its independent member could stand against them.
   when:
   - {check: OBS_BOARD_001, is: true}
@@ -157,7 +157,7 @@ checks:
   answer: yes_no
   assumption: Management cannot borrow, make a large investment or deal with the owners without the approval of the body
   contradicted_by: 'no'
-  why: The statement is that the large decisions need the body's approval. A body that is independent and well informed checks
+  why: The condition is that the large decisions need the body's approval. A body that is independent and well informed checks
     nothing if management can take these decisions alone.
   when:
   - {check: OBS_BOARD_001, is: true}

@@ -35,7 +35,7 @@ The assumption rests on five tests. Every project is asked for a signed contract
 
 <!-- build:begin glance -->
 - **Assumption:** The project will be complete and performing as designed before the first repayment falls due, for no more money than is committed.
-- **Assessment area:** Business. **Asked of:** financed_project. **Ideally by:** Due diligence.
+- **Assessment area:** Business. **Asked of:** financed project. **Ideally by:** Due diligence.
 - **Statement type:** resilience assumption, observed.
 - **Applies only when:** OBS_LIFECYCLE_001 is `greenfield`; or OBS_CAPEX_PLAN_001 is yes.
 - **Matters more when:**

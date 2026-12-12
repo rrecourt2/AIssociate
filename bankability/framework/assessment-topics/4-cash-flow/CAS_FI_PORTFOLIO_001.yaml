@@ -273,7 +273,7 @@ checks:
   answer: yes_no
   assumption: Capital stays above the minimum if the largest sector, region or group of borrowers goes bad
   contradicted_by: 'no'
-  why: A concentration shows where one shock would fall on much of the book. Whether it breaks the statement depends on how
+  why: A concentration shows where one shock would fall on much of the book. Whether it breaks the assumption depends on how
     much would be lost against the capital above the minimum. At the minimum the supervisor can act, and a breach is an
     event of default under most loans to banks. A fifth is about what is lost when two loans in five go bad and half of
     each is never recovered. Supervisory stress tests of concentration often take the few largest borrowers as failing.

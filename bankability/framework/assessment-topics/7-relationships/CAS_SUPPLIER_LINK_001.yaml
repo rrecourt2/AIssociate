@@ -38,7 +38,7 @@ checks:
   contradicted_by: 'no'
   follow_up_test_ids: [OBS_SUPPLIER_MIT_001]
   why: A supplier that can be replaced quickly and at little more cost cannot stop the buyer's production for long. A no
-    is a reason to look closer, not a finding, because the statement still holds if the supplier keeps delivering or the buyer's
+    is a reason to look closer, not a finding, because the assumption still holds if the supplier keeps delivering or the buyer's
     stock carries it until a replacement delivers.
   due_by: concept
   look_in: [06.04.a, 01.03.a, 10.03.a]
@@ -47,7 +47,7 @@ checks:
     supporting: [company_record, management_accounts]
     stated: [correspondence, call, analyst_note, business_plan]
   ask: If this supplier stopped delivering tomorrow, who else could supply you, how soon, and at what price?
-  if_unknown: Not knowing whether the supplier could be replaced leaves the second half of the statement untested, so the statement
+  if_unknown: Not knowing whether the supplier could be replaced leaves the second half of the assumption untested, so the assumption
     rests on the supplier keeping on delivering.
   note: Three months and a tenth are guides. Count the time needed to approve a new supplier (tests, certification, a customer's
     sign-off) and to move the goods. A supplier that owns the only pipeline, grid connection, licence or technology cannot
@@ -61,14 +61,14 @@ checks:
   assumption: The supplier is able to keep delivering
   contradicted_by: 'yes'
   follow_up_test_ids: [OBS_SUPPLIER_MIT_001]
-  why: A sign of distress shows that the supplier may stop, not that it will. The statement then rests on whether the buyer
+  why: A sign of distress shows that the supplier may stop, not that it will. The assumption then rests on whether the buyer
     could carry on without it.
   look_in: [10.03.a, 02.06.d]
   evidence:
     best: [credit_rating_report, audited_annual_report, adverse_media_screen]
     supporting: [company_record, public_source, press_article, annual_report, prospectus]
     stated: [correspondence, call, analyst_note]
-  if_unknown: Not knowing the supplier's condition leaves the first half of the statement unsupported, so the statement rests on
+  if_unknown: Not knowing the supplier's condition leaves the first half of the assumption unsupported, so the assumption rests on
     the buyer being able to carry on without it.
   note: Check the buyer's delivery records, the supplier's accounts or a credit report on it, the insolvency register and
     the press. If the search finds nothing, record what was searched, where and when.
@@ -91,7 +91,7 @@ checks:
     best: [supply_agreement, material_contract]
     supporting: [term_sheet, company_record]
     stated: [correspondence, call, analyst_note]
-  if_unknown: Not knowing what binds the supplier leaves the first half of the statement resting on its goodwill alone.
+  if_unknown: Not knowing what binds the supplier leaves the first half of the assumption resting on its goodwill alone.
   leads_to:
   - {assessment_topic_id: CAS_CONTRACT_REVIEW_001, is: true, reason: The contract is reviewed as an entity of its own}
 - id: OBS_SUPPLIER_005
@@ -125,7 +125,7 @@ checks:
   flag_when: is neither
   why: Stock, and a second source that already delivers, buy the time it takes to replace a supplier. A second source that
     has only been named, and has never delivered, buys none. Once the supplier is hard to replace, in distress or not bound
-    to deliver, this tests the second half of the statement, that the buyer's production goes on until a replacement delivers.
+    to deliver, this tests the second half of the assumption, that the buyer's production goes on until a replacement delivers.
   when:
   - {check: OBS_SUPPLIER_002, against: true}
   - {check: OBS_SUPPLIER_003, against: true}
@@ -137,7 +137,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: If this supplier stopped, how many days could you keep producing from the stock you hold and from your other suppliers,
     and is any of them bound by contract to deliver more?
-  if_unknown: Not knowing what would carry the buyer leaves the second half of the statement untested, so the statement rests on
+  if_unknown: Not knowing what would carry the buyer leaves the second half of the assumption untested, so the assumption rests on
     the supplier alone.
   note: Give the stock in days of use, and the share of the need that the second supplier delivers today and is bound to
     deliver. Count only stock the buyer holds and deliveries already bound by contract. Set the days they would carry production

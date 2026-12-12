@@ -31,7 +31,7 @@ The condition has two halves: no tax owed that is not paid or provided for, and 
 
 <!-- build:begin glance -->
 - **Condition:** The party owes no tax it has not provided for, and its cash flow does not depend on a tax position that can be taken away before the loan is repaid.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_LIFECYCLE_001 is `distressed`. A business short of cash often stops paying the tax authority before it stops paying anyone else.
@@ -85,7 +85,7 @@ For those who maintain the framework: how the checks open one another, what awai
 - Not built: a test of whether the party still meets its debt service once a tax break ends, like the one [CAS_SECTOR_MARKET_001](CAS_SECTOR_MARKET_001.md) holds for a government measure. It belongs with the projections or a split of this topic, not here.
 - To confirm: OBS_TAX_007 as the test of the first half, its reading that a contested claim only disclosed as a contingent liability is a no, and that its answer turns on each claim above the guide while smaller ones are only recorded.
 - To confirm: OBS_TAX_005 as a risk signal, so that a large assessment that is fully provided for no longer gives the topic an adverse finding.
-- To confirm: OBS_TAX_004 and OBS_TAX_006 kept as tests, although the statement as worded speaks of provision, not of filing or paying on time.
+- To confirm: OBS_TAX_004 and OBS_TAX_006 kept as tests, although the condition as worded speaks of provision, not of filing or paying on time.
 - To confirm: whether OBS_TAX_005 adds together assessments that are each below a tenth of profit.
 
 **Sources.** Methodology paper, section 6. `bankability/CHANGES.md`, versions 4.0.1, 4.1.0 and 5.0.0.

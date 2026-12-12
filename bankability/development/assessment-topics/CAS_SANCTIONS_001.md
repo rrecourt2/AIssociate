@@ -29,7 +29,7 @@ The condition has to hold in full, ideally from the screening stage. All three t
 
 <!-- build:begin glance -->
 - **Condition:** Neither the party nor anyone who owns, controls or directs it is under sanctions, and its business does not deal with anyone who is.
-- **Assessment area:** People and governance. **Asked of:** borrower, repayment_source, guarantor, sponsor, shareholder, controller. **Ideally by:** Screening.
+- **Assessment area:** People and governance. **Asked of:** borrower, repayment source, guarantor, sponsor, shareholder, controller. **Ideally by:** Screening.
 - **Statement type:** necessary condition, observed.
 - **Looked at again when a new source arrives:**
   - AML and sanctions screening. A new screening is run against the lists as they stand now, and lists change.

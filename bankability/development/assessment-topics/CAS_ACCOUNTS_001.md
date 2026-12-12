@@ -79,7 +79,7 @@ Each of the ten tests can contradict the condition alone. The first, due at scre
 
 <!-- build:begin glance -->
 - **Condition:** The party's accounts can be relied on: an independent auditor has signed them without reservation, they cover the companies the lender relies on, and the profit they show was earned in cash.
-- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment_source, guarantor. **Ideally by:** Due diligence.
+- **Assessment area:** Cash flow and debt. **Asked of:** borrower, repayment source, guarantor. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_CASHFLOW_BASIS_001 is `historical`. The primary source of repayment rests on past results, and the accounts are the only record of them.

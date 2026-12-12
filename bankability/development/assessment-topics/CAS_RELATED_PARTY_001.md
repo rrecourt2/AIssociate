@@ -31,7 +31,7 @@ The condition is that dealings with related parties take no cash or value out of
 
 <!-- build:begin glance -->
 - **Condition:** Dealings with related parties take no cash or value out of the party that the lender counts on.
-- **Assessment area:** Relationships. **Asked of:** borrower, repayment_source. **Ideally by:** Due diligence.
+- **Assessment area:** Relationships. **Asked of:** borrower, repayment source. **Ideally by:** Due diligence.
 - **Statement type:** necessary condition, observed.
 - **Matters more when:**
   - OBS_BORROWER_003 is yes. A group gives more ways to move cash and value between companies.

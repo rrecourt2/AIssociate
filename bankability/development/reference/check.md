@@ -19,7 +19,7 @@ A check says what needs to be known to examine a testable statement, and what ev
 
 ## Where it is implemented
 
-- `aissociate/framework.json`, version 6.1.0: the 643 checks, each with its fields.
+- `aissociate/framework.json`, version 6.1.1: the 643 checks, each with its fields.
 - `aissociate/assess.py`: `answers` (the latest entry counts, and `conflicting_evidence`).
 - `show <deal> <check>` prints the three texts.
 
@@ -34,6 +34,6 @@ A check says what needs to be known to examine a testable statement, and what ev
 
 - Paper, section 5, and Annex A.1 rule 5.
 - `bankability/README.md`, "A check".
-- `aissociate/framework.json`, version 6.1.0.
+- `aissociate/framework.json`, version 6.1.1.
 - `aissociate/assess.py`, `answers`.
 - `skill/aissociate/references/recording.md`, the fields of an entry.

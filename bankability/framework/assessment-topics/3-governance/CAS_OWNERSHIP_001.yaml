@@ -66,7 +66,7 @@ checks:
     stated: [correspondence, call, analyst_note]
   ask: Is there a shareholders' agreement? If so, could we have a copy?
   if_unknown: Without the agreement or the articles, nothing shows how the shareholders decide or break a deadlock, so the
-    statement that they agree on how the party is run is not shown.
+    condition that they agree on how the party is run is not shown.
   note: A yes shows that the rules are written, not that they work. Whether a rule in the articles breaks a deadlock is
     read by counsel where it is not plain.
 - id: OBS_OWN_004
@@ -117,7 +117,7 @@ checks:
   answer: yes_no
   assumption: Every shareholder dispute of the last five years has ended, and none still blocks a decision
   contradicted_by: 'no'
-  why: A dispute that is over leaves the shareholders able to decide together, which is what the statement relies on. One that
+  why: A dispute that is over leaves the shareholders able to decide together, which is what the condition relies on. One that
     is still open, or a settlement not yet carried out, means that today they do not agree.
   when:
   - {check: OBS_OWN_007, against: true}

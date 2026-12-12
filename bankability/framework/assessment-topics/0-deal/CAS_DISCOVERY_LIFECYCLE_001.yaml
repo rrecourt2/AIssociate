@@ -89,7 +89,7 @@ checks:
     every year. Choose future_state where debt service in any year is covered only with the planned business. It is a classification
     that the lender's analyst makes from the model and the accounts. Where the answer is blended, record in the reason the
     lowest cover of debt service by today's business alone, the year it falls in, and the version of the model it was read
-    from. A future_state answer does not by itself go against the statement. It calls for OBS_LIFECYCLE_MIT_001, which asks
+    from. A future_state answer does not by itself go against the condition. It calls for OBS_LIFECYCLE_MIT_001, which asks
     whether the step to the planned business is a defined project.
   leads_to:
   - {assessment_topic_id: CAS_PROJECTIONS_001, is: future_state, reason: The projections describe a business that does not exist yet}
