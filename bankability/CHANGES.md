@@ -1,5 +1,42 @@
 # Changes
 
+## Framework 6.1.1: the wiki by subject, and the specific word in the texts of the checks
+
+The owner asked on 11 December 2026 for the website and the wiki to be made smaller and plainer. He found too much content, too many sections, repetition and a manner of writing that showed an AI assistant had produced it, and he traced much of this to treating the design kit, the editorial guide and the methodology paper as material to publish. The assignment went to the website and to the wiki together. This entry covers what changed in this repository. The decision is on `bankability/development/decisions/the-wiki-by-subject.md`.
+
+**What changed.**
+
+- **A short entry point by subject.** `index.md` covers four subjects: how Bankability approaches investigation and knowledge, applying the framework in investment practice, evidence, uncertainty and professional judgment, and research, design decisions and development. Under each it leads to a few chosen pages, with a reason to follow each link. `contents.md` stays the complete index, which the build writes.
+- **Four reading areas and three catalogues**, in place of three areas. The reading areas carry the names of the four subjects. The catalogues are the assessment topics, the technical reference and the design decisions. `wiki.json` gives each area its `kind`, which the website's menu can follow.
+- **No second catalogue of the framework.** The website's framework explorer is where assessment areas, topics and checks are browsed. The nine pages of the assessment areas and the overviews of two areas are removed, eleven pages in all, and `framework.md` explains how the framework is organised without listing the topics. Every assessment topic keeps its page. `wiki.json` records where each removed page now leads.
+- **Five new pages on subjects that a reader recognises**: The investment lifecycle, Preparing to raise capital, Monitoring an investment, When can management information be relied upon? and How complete is the evidence? Capital raising, due diligence, monitoring and reporting are presented as four applications of one methodology, and each page says what is built and what is intended. "What evidence can and cannot establish" is now the overview of its subject, and "Adapting the framework" is called "Adapting the framework to an institution".
+- **The shape of an explanation.** A link stands in the sentence where it helps, and no page ends with a list of related pages: the "Read on" sections of 6.1.0 are gone. What the framework and the tool do today, and what is open, come last in one section, and headings follow the subject of the page.
+- **How a public page is edited.** One writing skill, Better Writing, is the primary one. `editorial/VOICE.md` is new: a few passages that the owner wrote himself, each with its basis. `AGENTS.md` has a rule on editing a public page, and the wiki's README gives the new shapes and says how a figure stands in a page. No figure was made.
+- **The specific word in the texts of the checks.** In 105 checks of 47 topics, `if_unknown`, `note`, `why` and the reasons of `review_when` say "the condition" or "the assumption" where they said "the statement": 130 sentences. No question, answer, option, identifier or field changed. One topic, Conditions and follow-up, keeps "the statement", because its subject is the conditions of the facility and "the condition" would be read as one of those. Where "statement" means a bank statement, an auditor's statement or the statement of changes in equity, it stays.
+- **Roles in plain words.** The page of a topic prints the roles it is asked of with spaces: "repayment source".
+- **Two corrections found on the way.** The list of open questions said that the design for the coverage of a set had been set aside. It is proposed and not built, and the page now says so. The page on how the system is built said that the build writes a page for each assessment area, which it no longer does.
+- **The owner's example of an importer and a trader** stands on "Understanding the investment": what the map of a group shows can change who should borrow.
+
+**What it costs.** The tool has no new line. The build has 471 lines, from 496: it no longer writes a page for an assessment area. `status` on the Cedar Foods example stays at 1,456 words, and the guide is unchanged. The wiki has 187 pages, from 192. The pages that a reader is led through, which are the landing page, the page on the framework's organisation, the explanations and two research pages, come to 26 pages and about 25,200 words, with the five new pages among them. Before, with the overviews and the pages of the assessment areas, they were 32 pages and about 30,300 words.
+
+**A deal that runs on framework 6.1.0.** Run `upgrade` once. It puts framework 6.1.1 into the folder and reports 105 changed checks, and it lists those that the deal has answered, to be read again with `show`. Nothing that is asked changed, so no answer has to be given again. This was tried on the Cedar Foods example, made with 6.1.0: one answered check was listed, and `check` printed "No problems found." before and after.
+
+**Not done.**
+
+- No page of its own for reporting, for environmental and social work, for legal work or for technical assistance. The owner asked for none.
+- The roles that a topic is asked of have no title in the ontology. The build shows the identifier with spaces.
+- The texts of the checks speak of "the lender" and "the loan" throughout. Whether they should be worded for other users of the framework is a change to consider one idea at a time.
+- The framework still spells "percent". Changing it would alter the wording of three questions.
+- The methodology paper and the editorial guide keep their words. The feedback on the paper has five new points.
+
+**For the owner to confirm.**
+
+- Framework 6.1.1 itself. The entry for 6.1.0 left "the statement" in the texts of the checks for him to decide. His assignment of 11 December asks that remaining inconsistencies of terminology be resolved at their upstream source, and the change was made on that reading. It is one commit and can be reverted.
+- The names of the four reading areas, the five new pages and the new title.
+- `editorial/VOICE.md`. Each passage is his own, taken from the paper or from his assignment.
+- Better Writing as the one primary skill.
+- How far the editing went. An AI assistant with a fresh context edited eight pages, and another checked their statements against the repository: its findings were corrected. Seventeen other pages were brought to the same shape by the AI assistant that drafted the reorganisation, without an editor with a fresh context. No person who does credit, legal or environmental and social work has read the new pages.
+
 ## Framework 6.1.0 and tool 0.14.1: a description for every topic, and the wiki in three areas
 
 The owner asked on 10 December 2026 for the development wiki to be reconsidered. It read as a repository put on display: a contents page that listed every page, topics that all began "The lender relies on", and the same three headings on every page. He wanted a reference that an investment professional or a bank executive reads with profit, with the precise material kept for those who develop the framework. He approved the proposal, with its sample pages, on the same day. The decision is on `bankability/development/decisions/the-wiki-in-three-areas.md`.

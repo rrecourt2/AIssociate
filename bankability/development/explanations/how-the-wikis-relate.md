@@ -20,7 +20,7 @@ Bankability involves four bodies of knowledge. Two are public and two are privat
 
 This wiki holds the design and methodology of Bankability, in public so that both can be examined and improved. [The methodology paper](../methodology.md) says where the design is heading. The other pages say what is understood and what exists today, and where the two differ.
 
-The framework is data: one file for each assessment topic, under `bankability/framework/` in the repository. Each release has a version number. A change keeps the identifier of every check it touches, so that an answer recorded under one version can still be read under the next.
+The framework is data: one file for each assessment topic, under `bankability/framework/` in the repository. Each release has a version number. A change keeps the identifier of every check it touches, so that an answer recorded under one version can still be read under the next ([How the system is built](system-design.md)).
 
 ## What is private
 
@@ -32,7 +32,7 @@ An investment wiki belongs to one investment. An AI assistant and an analyst wri
 
 The framework passes one way. A deal folder takes a copy of the framework when it is created, and a newer version when someone upgrades the folder.
 
-Nothing passes the other way by itself. What a trial on a real investment teaches can become a proposal for the framework only in general form: a check that asked the wrong thing, a risk without a topic, an instruction that an AI assistant misread. The company, its figures and its documents stay where they are. The trials that shaped the present framework are described in this way under [research](../research/four-trials-side-by-side.md), and the rule is in the decision that [the trials stay private](../decisions/trials-stay-private.md).
+Nothing passes the other way by itself. What a trial on a real investment teaches can become a proposal for the framework only in general form: a check that asked the wrong thing, a risk without a topic, an instruction that an AI assistant misread. The company, its figures and its documents stay where they are. A view from practice on a question of method needs no confidential material, and [Open questions](open-questions.md) says where one would help. The trials that shaped the present framework are described in this way under [research](../research/four-trials-side-by-side.md), and the rule is in the decision that [the trials stay private](../decisions/trials-stay-private.md).
 
 Nothing is learned across clients either. The tool sees one deal folder at a time. The paper describes what connected client records might allow, and the access rules that would need to come first ([paper](../methodology.md), section 8). None of that is built.
 
@@ -40,9 +40,4 @@ Nothing is learned across clients either. The tool sees one deal folder at a tim
 
 This wiki and an investment wiki are kept in the same way: linked pages, brought up to date as more is learned, with each statement tied to what it rests on. That is a shared discipline. The two share no data, and an investment wiki need not follow the layout of the pages here.
 
-## Read on
-
-- [Adapting the framework to an institution](adapting-the-framework.md) explains what an institution can add, change, set aside or lock.
-- [Open questions](open-questions.md) sets out what is unresolved in the method, and where a view from practice would help. A view on method needs no confidential material.
-- [How the system is built](system-design.md) describes the files behind the framework, the tool and the deal folder.
-- Reference: [record and wiki](../reference/record-and-wiki.md), [customising the framework](../reference/customising-the-framework.md), [data room](../reference/data-room.md).
+The precise rules are in the technical reference: [record and wiki](../reference/record-and-wiki.md), [customising the framework](../reference/customising-the-framework.md) and [data room](../reference/data-room.md).

@@ -7,11 +7,11 @@ order: 2
 
 # Open questions
 
-Several questions of method are unresolved, and some of them have held back parts of the design that the paper describes. Each is set out below with what is undecided, what has been tried, and where the detail is.
+Several questions of method are unresolved, and some of them have held back parts of the design that the paper describes. Each is set out below with what is undecided, what has been tried, and where the detail is. The smaller proposals on the reference and topic pages are grouped on [What the pages propose](../research/proposals-by-theme.md), and [the feedback on the paper](../paper-feedback.md) records where the methodology was unclear or hard to apply.
 
 ## How much of a population a test has seen
 
-A statement about every member of a set, such as every required safety guard or every year of operating profit, can be contradicted by one case and confirmed only when the whole set has been examined on reliable evidence ([paper](../methodology.md), section 6). The record has no place for that: an answer does not say how much of the set it covers. A design that let an answer carry "tested 11 of 12" was set aside, because a favourable answer on part of a set would then count as an answer, and a topic could look settled on what nobody had seen. Today the test stays open and the figures go into the record. Undecided: whether coverage belongs to an answer, a check or a topic, who defines the set, and what complete means where no register exists, as with related parties ([coverage is not built yet](../decisions/coverage-is-not-built-yet.md)).
+A statement about every member of a set, such as every required safety guard or every year of operating profit, can be contradicted by one case and confirmed only when the whole set has been examined on reliable evidence ([paper](../methodology.md), section 6). The record has no place for that: an answer does not say how much of the set it covers. A design that let an answer carry "tested 11 of 12" has been drawn up and is not built, because a favourable answer on part of a set would then count as an answer, and a topic could look settled on what nobody had seen. Whether to wait is the owner's decision to take. Today the test stays open and the figures go into the record. Undecided: whether coverage belongs to an answer, a check or a topic, who defines the set, and what complete means where no register exists, as with related parties ([coverage is not built yet](../decisions/coverage-is-not-built-yet.md)).
 
 ## Human review of an answer
 
@@ -39,7 +39,7 @@ An explanation from management, the hypothesis it suggests and the evidence that
 
 ## Financing alternatives
 
-A deal has one loan under review. Comparing it with a loan in another currency, a different borrower or a different security package, each with its own checks, set-asides and legal opinions, is not possible today. A legal opinion on one borrower should not carry over to another, and the record would need to keep that apart.
+A deal has one loan under review. Comparing it with a loan in another currency, a different borrower or a different security package, each with its own checks, set-asides and legal opinions, is not possible today. A legal opinion on one borrower should not carry over to another, and the record would need to keep that apart. A model of financing structures under consideration, and of an inquiry that runs across parties, is proposed and not built ([Financing alternatives and investigations](../decisions/financing-alternatives-and-investigations.md)).
 
 ## The licence
 
@@ -47,10 +47,4 @@ The licence of the framework and the tool is under discussion. The MIT licence i
 
 ## Where experience would help
 
-The questions above are of method, and several turn on how practitioners already work. Three would gain most from it: how a credit or risk team decides that an unmet condition is not material, what an E&S or audit team treats as complete coverage where no register exists, and what a credit team would want a review of an answer to mean. A worked example from practice, with its names removed, would be more useful than a general view. It can be raised as an issue in [the repository](https://github.com/rrecourt2/AIssociate/issues). Confidential material should not be posted there.
-
-## Read on
-
-- [What the pages propose](../research/proposals-by-theme.md) groups the smaller proposals on the reference and topic pages.
-- [Feedback on the paper](../paper-feedback.md) records where the methodology was unclear or hard to apply.
-- [How the wikis relate](how-the-wikis-relate.md) explains what may and may not be shared.
+The questions above are of method, and several turn on how practitioners already work. Three would gain most from it: how a credit or risk team decides that an unmet condition is not material, what an E&S or audit team treats as complete coverage where no register exists, and what a credit team would want a review of an answer to mean. A worked example from practice, with its names removed, would be more useful than a general view. It can be raised as an issue in [the repository](https://github.com/rrecourt2/AIssociate/issues). Confidential material should not be posted there: [How the wikis relate](how-the-wikis-relate.md) says what is public and what stays private.

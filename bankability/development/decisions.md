@@ -47,9 +47,10 @@ Many of the earlier pages therefore say "claim", "indicator", "pillar" or "the l
 | 2026-12-09 | [One vocabulary for the framework, the tool and the wiki](decisions/one-vocabulary.md) | Decided |
 | 2026-12-10 | [Financing alternatives and investigations](decisions/financing-alternatives-and-investigations.md) | Proposed |
 | 2026-12-10 | [The wiki in three areas, a description for every topic, and the specific word](decisions/the-wiki-in-three-areas.md) | Decided |
+| 2026-12-11 | [The wiki by subject, with four reading areas and no second catalogue](decisions/the-wiki-by-subject.md) | Decided |
 <!-- build:end -->
 
-## Read on
+## Elsewhere
 
 - [Open questions](explanations/open-questions.md) holds what has not been decided.
 - [What the rebuild of version 5.0.0 changed](research/rebuild-5-0-0.md) records, topic by topic, the largest single change to the framework and the reason for each part of it.

@@ -15,7 +15,7 @@ This page follows one invented example, Cedar Foods. It is in the repository und
 
 Cedar Foods processes milk in Nakuru, Kenya, and asks for a loan of EUR 12m to add a second UHT line. Three short documents are available: the financing request, two notes from the audited accounts for 2025, and the analyst's notes of a call with the CFO.
 
-From these the assistant records nineteen pieces of information, each with its source. Some are figures from the accounts: revenue of KES 4,060m, all of it in Kenyan shillings, and borrowings of KES 1,300m, all from Kenyan banks. Others are statements by the CFO: that the gross margin fell in 2025 because raw milk prices rose 18% during the drought, and that the largest customer pays within 45 days. Both kinds are recorded accurately, and the record keeps them apart. A figure in audited accounts and a remark on a call are not the same kind of evidence.
+From these the assistant records nineteen pieces of information, each with its source. Some are figures from the accounts: revenue of KES 4,060m, all of it in Kenyan shillings, and borrowings of KES 1,300m, all from Kenyan banks. Others are statements by the CFO: that the gross margin fell in 2025 because raw milk prices rose 18% during the drought, and that the largest customer pays within 45 days. Both kinds are recorded accurately, and the record keeps them apart. A figure in audited accounts and a remark on a call are not the same kind of evidence ([What evidence can and cannot establish](what-does-the-evidence-establish.md)).
 
 Three things then stand out. No single document says any of them.
 
@@ -33,11 +33,11 @@ The **record** holds the sources, the information taken from them, the companies
 
 The **investment wiki** is a set of linked pages that explain what is understood: how Cedar earns its money, whom it depends on, what is particular about it, what is assumed and what is not known. Each statement cites the record. A page can hold a hypothesis that the record cannot yet support, as long as it says so.
 
-[How knowledge accumulates](how-knowledge-accumulates.md) explains why the two are separate.
+[How knowledge accumulates](how-knowledge-accumulates.md) explains why the two are separate, and [How the wikis relate](how-the-wikis-relate.md) says which knowledge is public and which stays with an institution.
 
 ## Where the framework comes in
 
-The assistant does not start from a blank page. The due diligence framework is a library of assessment topics, such as currency risk, profitability or the guarantee. Each topic states something that needs to be true for the investment to work, with the questions and tests that bear on it and the evidence that would settle each. The topic on currency risk states that a fall in the currency the company earns would not stop it from servicing its debt.
+The assistant does not start from a blank page. The due diligence framework is a library of assessment topics, such as currency risk, profitability or the guarantee. Each topic states something that needs to be true for the investment to work, with the questions and tests that bear on it and the evidence that would settle each ([What needs to be true?](what-needs-to-be-true.md)). The topic on currency risk states that a fall in the currency the company earns would not stop it from servicing its debt.
 
 Most checks are conditional. The checks on hedging were not put in front of anyone until the currency exposure had been recorded. After three documents on Cedar, about two dozen checks are answered and a few hundred are open. The rest wait for an earlier answer, wait for the guarantor to be identified, or do not apply.
 
@@ -56,10 +56,3 @@ It does not decide. The assessment says what the evidence shows about each condi
 It does not verify a source. The program can confirm that a quotation is in a document. It cannot confirm that the document is right.
 
 And it has been tried on few investments. What those trials showed, including where the framework raised concerns about sound businesses, is recorded under [research](../research/four-trials-side-by-side.md).
-
-## Read on
-
-- [What needs to be true?](what-needs-to-be-true.md) explains the conditions, assumptions and targets that the framework tests.
-- [What evidence can and cannot establish](what-does-the-evidence-establish.md) explains how a report differs from a finding.
-- [How the wikis relate](how-the-wikis-relate.md) explains which knowledge is public and which stays with an institution.
-- Reference: [vocabulary](../reference/vocabulary.md).

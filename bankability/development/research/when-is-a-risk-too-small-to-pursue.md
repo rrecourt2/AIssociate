@@ -11,7 +11,7 @@ Every investigation sets some risks aside as too small to matter. It has to: an 
 
 ## How the question arose
 
-An early version of the framework treated any debt in a currency the borrower does not earn as going against the assumption that the borrower can withstand a fall in its currency. Applied to a real company, it reported a currency problem on the strength of one very small foreign loan. The loan existed, and the finding overstated what it meant for the borrower's ability to repay.
+An early version of the framework's topic on [currency risk](../assessment-topics/CAS_FX_001.md) treated any debt in a currency the borrower does not earn as going against the assumption that the borrower can withstand a fall in its currency. Applied to a real company, it reported a currency problem on the strength of one very small foreign loan. The loan existed, and the finding overstated what it meant for the borrower's ability to repay.
 
 The check was changed. It now asks whether more than about a tenth of the debt is owed in another currency, and two other checks were given a threshold of the same kind. An earlier change had already turned several observations that are true of most sound businesses, such as a customer above a tenth of revenue or a share of revenue in a foreign currency, from tests into plain questions. The adverse findings on sound businesses stopped, and the change created a different problem.
 
@@ -49,13 +49,13 @@ Neither the current threshold nor the paper's principle is free of cost. Three w
 
 Some matters are not smaller for being a small part of the business. In the paper's example on worker safety, twelve machine guards are required, ten are confirmed in place, one is missing and one has not been inspected. The condition is contradicted by the one missing guard, whatever share of output that machine represents, and the paper adds that worker safety matters regardless of its effect on returns.
 
-Lenders treat some conditions as absolute, such as a party confirmed as sanctioned, and negotiate others through waivers, conditions subsequent or, for environmental and social matters, an action plan with dated actions. Even the absolute conditions carry thresholds: some exclusion lists apply to an activity only where it is more than ancillary to the business. Materiality, in other words, enters there too.
+Lenders treat some conditions as absolute, such as a party confirmed as sanctioned, and negotiate others through waivers, conditions subsequent or, for environmental and social matters, an action plan with dated actions ([Addressing risks](../explanations/addressing-risks.md)). Even the absolute conditions carry thresholds: some exclusion lists apply to an activity only where it is more than ancillary to the business. Materiality, in other words, enters there too.
 
 The framework does not yet say which of its 40 necessary conditions are of which kind, or whether materiality applies to a condition at all. That is probably a matter for each institution's policy. If so, the framework needs a place for the institution to say it.
 
 ## What would help
 
-Accounts of how this is done in practice, more than opinions on how it should be done.
+What would help most are accounts of how this is done in practice, more than opinions on how it should be done.
 
 - Does your institution have a de minimis rule for exposures such as foreign-currency debt, related-party balances or customer concentration? Is it applied to each item, to the total, or to both? Who may depart from it?
 - When a team concludes that an unmet condition is not material, where is that recorded, and does it survive into the memorandum?
@@ -68,14 +68,7 @@ An example with its names removed is the most useful contribution. It can be rai
 - The framework has no weights and no scores. Most assessment topics say when they matter more, each with a reason: currency risk, for example, for manufacturers and where there is a capital expenditure plan. The framework holds this, and the tool computes nothing from it.
 - On an investment, a check can be marked as one that matters, with a sentence saying why. The marked checks come first in the list of next steps.
 - Where the thing a test asks about is too small to matter, the answer is the favourable one and the entry says how small.
-- A decision can close a check for one company, with its reason. A decision can also set a party aside: in the invented Cedar Foods deal, one records that Lakeside Distributors, at 14% of revenue, gets no page and no checks of its own, because three other distributors serve the same region.
+- A decision can close a check for one company, with its reason ([From findings to decisions](../explanations/from-findings-to-decisions.md)). A decision can also set a party aside: in the invented Cedar Foods deal, one records that Lakeside Distributors, at 14% of revenue, gets no page and no checks of its own, because three other distributors serve the same region.
 - Nothing is recorded as immaterial or as uncertain.
 
-The precise rules are in the technical reference under [materiality](../reference/materiality.md).
-
-## Read on
-
-- [Currency risk](../assessment-topics/CAS_FX_001.md) is the topic on which the question first arose.
-- [Addressing risks](../explanations/addressing-risks.md) explains what changes when something is done about a risk, as distinct from judging it small.
-- [From findings to decisions](../explanations/from-findings-to-decisions.md) explains why a decision to accept a risk does not change what the evidence shows.
-- [Open questions](../explanations/open-questions.md) lists the other questions of method that are unresolved.
+The precise rules are in the technical reference under [materiality](../reference/materiality.md), and [Open questions](../explanations/open-questions.md) lists the other questions of method that are unresolved.

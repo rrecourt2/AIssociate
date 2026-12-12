@@ -49,6 +49,7 @@ The words follow from the same brief. It asks for "condition", "assumption", "hy
 
 - To confirm: the descriptions of the 72 topics and of the nine assessment areas. They were written and checked against the checks overnight, and the owner has not yet read them.
 - To confirm: whether "review functionality" in the brief meant the website's review mode, which the owner had taken out of the site the same day, or the readable pages and labelled open points, which are kept.
+- Superseded on 11 December 2026 in its points 1 and 3: the three areas are now four reading areas and three catalogues, and the pages of the assessment areas are removed. See [The wiki by subject, with four reading areas and no second catalogue](the-wiki-by-subject.md).
 
 ## Sources
 

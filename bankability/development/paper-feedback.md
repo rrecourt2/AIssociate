@@ -196,6 +196,31 @@ What the paper could say differently:
 23. Section 5: say from whose side a claim is worded, where the same topic serves a lender, a specialist and the company itself.
 24. Sections 5 and 6: where the type is known, say "condition", "assumption" or "target" in place of "claim".
 
+**From the wiki by subject and the revision of the website, 11 and 12 December 2026.** The owner asked for a smaller website and a wiki organised by subject, with capital raising, due diligence, monitoring and reporting shown as applications of one methodology: see [The wiki by subject, with four reading areas and no second catalogue](decisions/the-wiki-by-subject.md).
+
+What held up:
+
+- **Use for one question or throughout** (section 7). "It can be used for one question or throughout the investment", and "Decision points tell us what we need to know, not the order in which to find it out." The page on the investment lifecycle could present four applications in any order because the section already says both.
+- **The company's side** (section 7). "The company controls disclosure; the lender verifies independently." The page on preparing to raise capital rests on that sentence: a company can prepare with the same framework, and what it hands over still arrives as reported.
+- **A document draws on what is known** (section 7). "Each new document should draw on what we know and expose what we still need to learn." The paragraph on reporting was written from that sentence and from the guide's rules for a draft.
+- **The close of the executive summary.** The sentences on sharing whatever information there is, and on what is worth investigating next, are one of the passages given to the editors of the pages as the measure of the voice.
+
+What was unclear or hard to apply:
+
+- **What exists and what could be supported** (section 7). The table is headed "What the DDQ and wiki could support", and the paragraphs around it describe some things as possible and others as if in place. A public page has to say which is which. The page on the lifecycle needed a table of its own, with a column for what exists today.
+- **What new information does to an earlier finding.** Monitoring shares one row of the table with restructuring. The rest is spread over the reassessment row of section 6, rule 7 of Annex A.1, the reopening triggers of Annex A.4 and "Update and revisit" in Annex A.5. The page on monitoring had to assemble it: new information confirms a finding, changes it, makes it out of date, or raises a question that was not asked before.
+- **Reporting as a use of the record.** The paper treats a document as a draft made at each use. Annual reviews are named once, in the row on monitoring. Covenant assessments and E&S reports after disbursement are not named, and nothing says what such a report needs from the record.
+- **The company's use is one paragraph** (section 7). It says that a company could use the framework and that the two records stay apart. It does not say what a company gains that a lender's information request does not already give it.
+- **Users for whom repayment is not the objective.** Section 3 says that "Development, environmental and social objectives matter in their own right." Section 7 names analysts, counsel and companies. A page that also speaks to an E&S officer, a technical assistance provider or a grant provider has to carry the sentence of section 3 into section 7 by itself.
+
+What the paper could say differently:
+
+25. Section 7: separate what exists from what the methodology could support, and name the versions of the framework and the tool that the statement is about.
+26. Section 7: name capital raising, due diligence, monitoring and reporting as applications of one methodology, and say in one place what new information does to an earlier finding.
+27. Section 7: say what a company gains from preparing with the framework, beyond having its documents ready.
+28. Section 7: say that reports after disbursement draw on the same record, and what an annual review, a covenant assessment or an E&S report needs from it.
+29. Section 7: say who uses the framework where repayment is not the objective, and for what.
+
 ## Open points
 
 - This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.

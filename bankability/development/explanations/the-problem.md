@@ -23,17 +23,10 @@ A language model can draft a convincing memorandum from a set of documents. The 
 
 A model also begins each conversation with only what it is given. If earlier work exists only as finished documents, the model can build on the conclusions and not on the investigation behind them: which explanations were tested, what the evidence did and did not establish, which questions were left open. Asked to continue the work, it reconstructs the analysis from the sources, and details and caveats are lost along the way. Some of what an analyst knows was never in the documents at all. It came from a site visit, a negotiation or experience, and the model cannot recover it unless someone has written it down.
 
-Citations help less than they appear to. A figure can be copied correctly from an unreliable source, and a contract can be quoted accurately and misunderstood. A reviewer needs to see what the evidence establishes and what the analyst, or the model, inferred from it.
+Citations help less than they appear to. A figure can be copied correctly from an unreliable source, and a contract can be quoted accurately and misunderstood. A reviewer needs to see what the evidence establishes and what the analyst, or the model, inferred from it ([What evidence can and cannot establish](what-does-the-evidence-establish.md)).
 
 ## What follows
 
-Bankability starts from a modest proposition: keep more of what an investigation establishes, in a form that people and AI can both build on, alongside the ordinary investment process. The memorandum keeps its place. It can be drawn from a record of what was investigated, how and with what result, and that record remains when the memorandum is finished.
+Bankability starts from a modest proposition: keep more of what an investigation establishes, in a form that people and AI can both build on, alongside the ordinary investment process. The memorandum keeps its place. It can be drawn from a record of what was investigated, how and with what result, and that record remains when the memorandum is finished. [How Bankability works](how-bankability-works.md) follows one invented example from three short documents to a first view of what is known and what to ask next.
 
 Whether this improves analysis or saves work is something to test on actual investments. What the trials so far have shown, including where the approach fell short, is recorded under [research](../research/four-trials-side-by-side.md).
-
-## Read on
-
-- [How Bankability works](how-bankability-works.md) follows one invented example from three short documents to a first view of what is known and what to ask next.
-- [How knowledge accumulates](how-knowledge-accumulates.md) explains the record and the wiki in which an investigation keeps what it establishes.
-- [What evidence can and cannot establish](what-does-the-evidence-establish.md) takes up the point that a correct citation is not yet a finding.
-- Reference: [record and wiki](../reference/record-and-wiki.md), [information and inference](../reference/information-and-inference.md).

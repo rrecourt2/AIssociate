@@ -7,11 +7,11 @@ order: 6
 
 # What to investigate next
 
-After each piece of work the useful question is what to find out next, and the answer depends on what has just been learned more than on any fixed order. The tool lists everything that could come next, and the AI assistant turns the list into a few suggestions that the analyst can accept, change or ignore.
+After each piece of work the useful question is what to find out next, and the answer depends on what has just been learned more than on any fixed order ([How investigations develop](how-investigations-develop.md)). The tool lists everything that could come next, and the AI assistant turns the list into a few suggestions that the analyst can accept, change or ignore.
 
 ## A short answer from a long list
 
-After three documents on Cedar Foods, a few hundred checks are open. Read one by one, they look like hundreds of gaps. Most are the ordinary work of due diligence, and they come down to a handful of things to do: a request to the company, a search, a question for counsel, a model to run.
+After three documents on Cedar Foods, a few hundred checks are open, and others wait for an answer that calls for them ([When is a check relevant?](when-is-a-check-relevant.md)). Read one by one, they look like hundreds of gaps. Most are the ordinary work of due diligence, and they come down to a handful of things to do: a request to the company, a search, a question for counsel, a model to run.
 
 On Cedar, one reasonable reading gives four points. The currency test needs a cash flow for Cedar, and the management accounts would supply one while also testing the CFO's account of the margin. The supply contracts with the cooperatives would show whether the price of milk is capped, and they have been asked for. The guarantor has not been named, and the checks on the guarantor wait for that. And nobody yet knows where the milk for the second line would come from in the dry months.
 
@@ -25,9 +25,9 @@ Each group shows fifteen lines unless the reader asks for all. The checks come i
 
 What to suggest from it is the assistant's reading of the deal. The paper asks that good advice groups related work and says what each piece could establish or change ([paper](../methodology.md), section 5). If the analyst knows that the committee will ask about the owners first, or that a site visit is booked for next week, the priorities change in conversation, and nothing has to be reset.
 
-## Stages set targets, not the order of work
+## Stages set targets for the work
 
-A deal passes through nine stages: lead, screening, concept note, due diligence, approval, legal documentation, disbursement, monitoring and exit. Each stage says how strong and how recent the evidence for an answer should ideally be by then: what the company says on a call may be enough at screening, and by approval the strongest kind of source that the check names is expected. An answer below that is shown as limited evidence, and one older than the stage allows as evidence outdated. Both remain answers.
+A deal passes through nine stages: lead, screening, concept note, due diligence, approval, legal documentation, disbursement, monitoring and exit. Each stage says how strong and how recent the evidence for an answer should ideally be by then: what the company says on a call may be enough at screening, and by approval the strongest kind of source that the check names is expected. An answer below that is shown as limited evidence, and one older than the stage allows as evidence outdated ([What evidence can and cannot establish](what-does-the-evidence-establish.md)). Both remain answers.
 
 Nothing waits for a stage, and no command refuses an answer because the deal is at the wrong one ([paper](../methodology.md), Annex A.4). An institution can give the stages its own names: the invented institution in the repository calls the concept stage "CIP". A check set aside "not now" comes back when the stage changes, or when a check it follows gets a new answer.
 
@@ -37,12 +37,8 @@ An adverse finding heads the next steps, whatever the analyst chooses to do firs
 
 New information can send the work back to earlier answers. Each assessment topic names what should prompt a review: usually a new source of a given kind, sometimes a particular answer to a check. On Cedar, the audited annual report arrived after the currency exposure had been recorded, so currency risk is marked for review: the report's currency note shows the exposure at a new date.
 
-## What is not built
+## What the roadmap does not do yet
 
 The paper describes a roadmap grouped by specialist or by source, refreshed as knowledge changes, and able to advise against optional work with its reasons ([paper](../methodology.md), Annex A.4). None of this is built. The tool does not know who can settle a check, whether the company, the lender's own screening, counsel or a technical adviser: where that helps, the assistant writes it as a note on the open check. Agreed actions are listed in the order they were recorded, not by their dates. A roadmap that a company could use to prepare before it approaches a lender ([paper](../methodology.md), section 7) has no counterpart in the tool.
 
-## Read on
-
-- [How investigations develop](how-investigations-develop.md) follows how a finding opens checks that nobody planned.
-- [When is a check relevant?](when-is-a-check-relevant.md) explains why most checks wait for something to call for them.
-- Reference: [roadmap](../reference/roadmap.md), [stage](../reference/stage.md), [reassessment](../reference/reassessment.md).
+The precise rules are in the technical reference: [roadmap](../reference/roadmap.md), [stage](../reference/stage.md) and [reassessment](../reference/reassessment.md).
