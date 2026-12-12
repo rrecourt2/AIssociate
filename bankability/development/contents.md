@@ -27,7 +27,7 @@ The framework in investment practice: from capital raising to monitoring and rep
 - [The investment lifecycle](explanations/the-investment-lifecycle.md): The questions asked about an investment change over its life, but they are asked about the same business.
 - [Preparing to raise capital](explanations/preparing-to-raise-capital.md): A company that approaches a lender for the first time usually learns what the lender wants to know one request at a time.
 - [Monitoring an investment](explanations/monitoring.md): A loan is approved on what was known on one day, and the business goes on changing for as long as the loan is outstanding.
-- [How the framework is organised](framework.md): The due diligence framework sets out what a lender or an investor examines before committing money, and how each point can be tested.
+- [How the framework is organised](framework.md): The due diligence framework sets out what a lender or an investor examines before committing money and follows afterwards, and how each point can be tested.
 - [When is a check relevant?](explanations/when-is-a-check-relevant.md): A check applies to an investment for one of two reasons: something discovered about the business calls for it, or an applicable requirement does (paper, section 3).
 - [Addressing risks](explanations/addressing-risks.md): Doing something about a risk changes what happens if things go wrong, and different measures change different things.
 - [Adapting the framework to an institution](explanations/adapting-the-framework.md): Two lenders can agree on how to test whether a borrower survives a fall in its currency and still disagree on how deep a fall to assume, or on what they would do with the answer.

@@ -7,7 +7,7 @@ order: 4
 
 # How the framework is organised
 
-The due diligence framework sets out what a lender or an investor examines before committing money, and how each point can be tested. It is organised in assessment areas, in the order of a credit analysis: from the financing request to the terms of the facility.
+The due diligence framework sets out what a lender or an investor examines before committing money and follows afterwards, and how each point can be tested. It is organised in assessment areas, in the order of a credit analysis: from the financing request to the terms of the facility.
 
 <!-- build:begin framework -->
 Version 6.1.0 holds 72 assessment topics in nine assessment areas, with 643 checks. 444 of the checks are conditional: each is asked only when the kind of investment or an earlier answer calls for it.
@@ -23,24 +23,24 @@ Version 6.1.0 holds 72 assessment topics in nine assessment areas, with 643 chec
 - **The facility**, eight topics. The loan itself: its terms and price, the covenants that warn and protect, the security behind it, and the legal standing and approvals of those who sign. Each point left open at approval is followed up to its date. Whether cash flow carries the debt is examined under Cash flow and debt.
 <!-- build:end -->
 
+The first area and the last concern the transaction itself: what is asked for, and the terms on which it is given. The seven areas in between examine the parties, and one of the seven, Relationships, examines the ties among them. An area also settles of whom its questions are asked. The business and its money are examined once, for the party or group whose cash repays the loan, while ownership, integrity and governance are examined for each company on its own. [Understanding the investment](explanations/understanding-the-investment.md) explains why the two can differ.
+
 ## Topics and their checks
 
-Within an area, an assessment topic is one subject of inquiry, such as currency risk, the guarantee, or labour and community. Its page opens with a description of what is examined and why. Beneath it the topic states what is tested: a condition that must hold, an assumption about how the business withstands stress, or a target to be reached by a date. [What needs to be true?](explanations/what-needs-to-be-true.md) explains the three and why they fail differently.
+Within an area, an assessment topic is one subject of inquiry, such as currency risk, the guarantee, or labour and community. It has a description of what is examined and why, and it states what is tested: a condition that must hold, an assumption about how the business withstands stress, or a target to be reached by a date. [What needs to be true?](explanations/what-needs-to-be-true.md) explains the three and why they fail differently.
 
-Each topic has its checks. Questions establish the facts. A risk signal is an answer that points to an exposure and calls for a test. A test is a check whose answer can go against the condition or the assumption. Mitigation checks examine whatever is meant to reduce a risk, because a hedge, a guarantee or a reserve has terms of its own that decide what it is worth ([Addressing risks](explanations/addressing-risks.md)).
+Each topic has its checks. Questions establish the facts. A risk signal is a check whose answer points to an exposure and calls for a test. A test is a check whose answer can go against the condition, the assumption or the target, which a risk signal by itself does not. Mitigation checks examine whatever is meant to reduce a risk, because a hedge, a guarantee or a reserve has terms of its own that decide what it is worth ([Addressing risks](explanations/addressing-risks.md)).
 
-Most checks are conditional. They are asked only when the kind of investment or an earlier answer calls for them, so a trading company is not asked about a power purchase agreement, and a borrower with no debt in a foreign currency is not put through a currency stress. [When is a check relevant?](explanations/when-is-a-check-relevant.md) gives the rule.
+Because most checks are conditional, a trading company is not asked about a power purchase agreement, and a business whose debt, inputs and purchase commitments are all in the currency it earns is not put through a currency stress test. [When is a check relevant?](explanations/when-is-a-check-relevant.md) gives the rule.
 
-## Stages
-
-Each topic names the stage by which it is ideally answered, from the first lead to monitoring and exit. Each stage sets how strong and how recent the evidence behind an answer should ideally be. These are targets for the work and not a sequence: an answer can be recorded at any time, and one that falls short of its stage is shown as resting on limited or outdated evidence.
+Each topic names the stage by which it is ideally answered, from screening to monitoring, among nine stages that run from the first lead to exit. The stages are targets for the work and not a sequence: an answer can be recorded at any time. Each stage also sets how strong and how recent the evidence should ideally be, and [What evidence can and cannot establish](explanations/what-does-the-evidence-establish.md) explains how an answer that falls short is shown.
 
 ## A starting point for an institution
 
-The framework is a common starting point and not a house policy. An institution adds its own required assessments, sets its own thresholds and names its own stages, and the thresholds given here are indicative ([Adapting the framework to an institution](explanations/adapting-the-framework.md)). An investigation is also free to go beyond the framework: a question that it did not anticipate can be added for one deal and followed ([How investigations develop](explanations/how-investigations-develop.md)).
+The framework is a common starting point and not a house policy. An institution adds its own required assessments, names its own stages and sets its own thresholds, and the thresholds in the framework are indicative ([Adapting the framework to an institution](explanations/adapting-the-framework.md)). An investigation is also free to go beyond the framework: a question that it did not anticipate can be added for one deal and followed ([How investigations develop](explanations/how-investigations-develop.md)).
 
 ## Where to find it
 
-Every assessment topic has a page in this wiki, and the [complete index](contents.md#assessment-topics) lists them by assessment area. A topic's page explains the subject and then shows how the framework examines it: what is tested, when the topic matters more, which answers lead to another topic, and every check with the answer it takes and when it is asked.
+On the Bankability website, the framework explorer shows every assessment area, topic and check, with filters and search. Every assessment topic also has a page in this wiki, and the [complete index](contents.md#assessment-topics) lists them by assessment area. A topic's page opens with its description, explains the subject and then shows how the framework examines it: what is tested, when the topic matters more, which answers lead to another topic, and every check with the answer it takes and when it is asked.
 
 The framework itself is kept as YAML files under `bankability/framework/` in the repository, and `bankability/README.md` says how a topic and its checks are written. The technical reference defines the terms used here: [types of check](reference/types-of-check.md), [testable statement](reference/testable-statement.md), [stage](reference/stage.md) and [customising the framework](reference/customising-the-framework.md).

@@ -17,8 +17,6 @@ That the margin fell is an admission against the company's own case. A borrower 
 
 That the drought caused the fall is not an admission. It is management's explanation, and it places the cause outside the company. It is plausible and relevant, and it is open to testing. The supply contracts, which the CFO says fix volumes and leave prices open, are the place to start, together with gross profit in shillings and the price per litre, which would show how much of the rise was passed on to customers.
 
-So the first thing to ask of a statement by management is whose interest it serves. An unfavourable statement can be taken as it stands. A favourable one, or one that moves the cause elsewhere, is information about what to check.
-
 ## Several documents, one source
 
 Management accounts, a management presentation and an answer on a call may all trace back to the same finance team. Three answers that rest on them have not been confirmed three times.
@@ -27,21 +25,19 @@ Independent confirmation needs a source with its own access to the facts, reache
 
 ## What makes management information usable
 
-Management information earns reliance in a few recognisable ways.
+Management information deserves more weight when one of three things is true.
 
-It agrees with something that management does not control. The revenue in the accounts can be set against the turnover declared in the tax returns and the receipts on the bank statements. The CFO of Cedar said that its largest customer pays within 45 days; the ageing schedule of receivables and the bank statements in which those payments arrive would show it.
+It agrees with something that management does not control. The revenue in the accounts can be set against the turnover declared in the tax returns and the receipts on the bank statements. The CFO of Cedar said that its largest customer, Bluegate Supermarkets, pays within 45 days; the ageing schedule of receivables and the bank statements in which those payments arrive would show it.
 
 It has been right before. Where the management accounts for the last audited year agree with the audited accounts for that year, the management accounts for the months since deserve more weight. Where they differed, the size and the direction of the difference say how to read the current ones.
 
 It is specific enough to be wrong. "Customers generally pay on time" cannot be tested. "Bluegate pays within 45 days" can.
 
-How much support is needed depends on the moment. Early in a transaction, a teaser and a conversation are a reasonable basis for deciding whether to look further. At approval they are not, and [What evidence can and cannot establish](what-does-the-evidence-establish.md) describes how the target tightens from one stage to the next.
+How much support is needed depends on the stage of the transaction, and [What evidence can and cannot establish](what-does-the-evidence-establish.md) describes how the target tightens from one stage to the next.
 
 ## In the framework and the tool
 
-Every entry in the record names its source, and can state its origin: a document, a party to the transaction speaking about itself, the analyst, a third party, or an inference drawn from other entries.
-
-A favourable answer to a test that rests only on what a party says about itself, or only on the weakest kind of evidence that the check lists, is marked *reported only*. An assessment topic is not shown as supported by the available evidence while one of its answers is reported only, and where all of them are, it shows that supporting evidence is needed. In the Cedar example the statement about Bluegate's 45 days is such an answer.
+An entry in the record can state its origin, and one origin is a party to the transaction speaking about itself. A favourable answer to a test that rests only on what a party says about itself, or only on the weakest kind of evidence that the check lists, is marked *reported only*. An assessment topic is not shown as supported by the available evidence while one of its answers is reported only, and where all of them are, it shows that supporting evidence is needed. In the Cedar example the statement about Bluegate's 45 days is such an answer.
 
 An answer that goes against a condition or an assumption is accepted whatever it rests on, so that an adverse indication is followed up and not set aside for want of proof. The CFO's admission about the margin counts in this way.
 

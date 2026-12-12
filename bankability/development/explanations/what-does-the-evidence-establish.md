@@ -7,15 +7,15 @@ order: 1
 
 # What evidence can and cannot establish
 
-Due diligence produces statements of very different strength. Some come from audited accounts, some from a call with the chief financial officer, some from a model, and some from a search that found nothing. Once they are written into a memorandum they tend to look alike. This page sets out the distinctions worth keeping, with Cedar Foods, the invented dairy processor that serves as this wiki's example.
+Due diligence produces statements of very different strength. Some come from audited accounts, some from a call with the chief financial officer, some from a model, and some from a search that found nothing. Once they are written into a memorandum they tend to look alike.
 
 ## Two things known about one customer
 
-Cedar's audited accounts for 2025 say, in the note on revenue, that two customers each account for more than a tenth of sales: Bluegate Supermarkets with 31% and Lakeside Distributors with 14%. On a call, the CFO said that Bluegate pays within 45 days.
+Cedar Foods is the invented dairy processor that serves as this wiki's example. Its audited accounts for 2025 say, in the note on revenue, that two customers each account for more than a tenth of sales: Bluegate Supermarkets with 31% and Lakeside Distributors with 14%. On a call, the CFO said that Bluegate pays within 45 days.
 
 In a memorandum these could easily become one sentence: Bluegate, 31% of revenue, pays within 45 days. The two halves of that sentence rest on different ground. The first is a disclosure in accounts that an auditor has signed. The second is the company describing its own largest receivable, favourably, in conversation. It may well be true, but nothing yet shows it.
 
-What would show it is easy to name: the ageing schedule of receivables, and the bank statements in which Bluegate's payments arrive. Until one of them has been read, the accurate position is that Bluegate's payment record has been reported and not yet tested. Recording the statement carefully, with its date and its speaker, does not change that. It establishes that the CFO said it.
+Two documents would show it: the ageing schedule of receivables, and the bank statements in which Bluegate's payments arrive. Until one of them has been read, the accurate position is that Bluegate's payment record has been reported and not yet tested. Recording the statement carefully, with its date and its speaker, does not change that. It establishes that the CFO said it.
 
 ## A report, a search and a model
 
@@ -45,11 +45,9 @@ These distinctions are applied as follows today.
 
 - Every entry in the record names its source, and can state its origin: a document, a party to the transaction speaking about itself, the analyst, a third party, or an inference drawn from other entries. A quotation is checked against the text of its source when the entry is recorded.
 - For each check, the framework ranks the kinds of source, from the strongest evidence to those that only report what someone has said. An answer takes the strongest rank found among its sources. An answer that rests only on inference never counts as the strongest.
-- An answer whose evidence is weaker than the stage calls for is marked *limited evidence*, unless it is adverse, and one older than the stage allows is marked *evidence outdated*.
+- An answer whose evidence is weaker than the stage that the investment has reached calls for is marked *limited evidence*, unless it is adverse, and one older than that stage allows is marked *evidence outdated*.
 - Two entries of the same date that answer a check differently show as *conflicting evidence* until someone resolves them. When an entry is replaced by one from another source that answers a check differently, each topic that still rests on other entries from the first source is marked for review, with those entries listed.
 
 The precise rules are in the technical reference: [evidence quality](../reference/evidence-quality.md), [information and inference](../reference/information-and-inference.md) and [source](../reference/source.md).
 
-## What is undecided
-
-The framework sets one age for all the evidence at a stage, and practice does not: whether the targets should differ by kind of evidence is open. So are three questions that the two pages named above take up: what should count as independent confirmation, how an answer should say how much of a set it has seen, and whether an analyst's own observation should count for more than a statement on a call. [Open questions](open-questions.md) sets out what has been tried.
+Whether the age that a stage allows should differ by kind of evidence is undecided. So are three questions that the pages on management information and on completeness take up: what should count as independent confirmation, how an answer should say how much of a set it has seen, and whether an analyst's own observation should count for more than a statement on a call. [Open questions](open-questions.md) sets out the last two.
