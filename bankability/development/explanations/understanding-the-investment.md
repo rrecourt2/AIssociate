@@ -17,6 +17,8 @@ The paper's guarantee example shows why ([paper](../methodology.md), Annex A.5).
 
 The framework asks this of every guarantor. One check asks whether the guarantor's income and net worth would still suffice once everything that comes from the borrower is left out. It is a risk signal, and the test it calls for asks whether the guarantor could still pay when the borrower's cash flow, and what the guarantor receives from it, fall together. On Cedar Foods the guarantor is a group company that has not yet been chosen, so these checks wait for it to be named.
 
+What the map shows can change the financing itself. An importer that earns its revenue in local currency asks for a loan in euros. During due diligence the investment team finds that a trader in the same group earns euros from customers abroad. Lending to the trader may reduce the currency mismatch, and it opens further work: on the trader's capacity to repay, on its contracts and on its legal obligations.
+
 ## How the structure is recorded
 
 The record holds the companies, people and things a deal is made of, each with an identifier that does not change. The general term is entity, and there are seven kinds: a company or public body, a person, a facility (such as the loan under review), a contract, an asset, a project and a group. Relationships between them are recorded with a reason and, where there is one, a source, and they give the roles. Whoever borrows is the borrower, whoever guarantees the facility is the guarantor, and whoever the borrower sells to is a customer.
