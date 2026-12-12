@@ -78,13 +78,10 @@ For those who maintain the framework: how the checks open one another, what awai
 - A business that trades more than it makes is placed in manufacturing by OBS_SECTOR_002, while OBS_SECTOR_CONFIRM_003 goes by revenue. Proposal: ask OBS_SECTOR_CONFIRM_003 about the largest source of gross profit. Not built: it would change what an existing test means, and OBS_SECTOR_CONFIRM_004 already tests where the profit comes from. Reading "described as" against the description in OBS_BUSINESS_MODEL_001 was tried and taken back: that description is written from the same accounts and names every activity, so it cannot contradict them. For the owner: whether the condition should go by profit alone.
 - A fund has no checks on its own repayment (OBS_SECTOR_001, note). Not built here: it needs topics of its own.
 - A sector suggests where to look (paper, section 3). OBS_ACTIVITY_001 now finds three activities whatever the sector. The other topics that wait for a sector or a kind of credit stay as they are. The power topics are asked of whatever project the loan finances, so where the loan finances a project other than a plant that sells power, the note of OBS_ACTIVITY_001 asks that `power_for_sale` not be chosen and that the power sold be named in the reason; such a plant is asked nothing yet.
-
-To confirm:
-
-- OBS_ACTIVITY_001: its three options, the tenth of revenue, profit or the cost of inputs as the guide for power and farm produce, any regular practice as the guide for financing, and the cost of one more check asked of every deal.
-- "More than half" in OBS_SECTOR_CONFIRM_004.
-- The statement type, a necessary condition: a business that trades more than it makes then shows a failed necessary condition on revenue alone.
-- That the share in OBS_SECTOR_CONFIRM_005 is taken over the years together, with each year in the reason, as what is left of profit before tax once the other sources are taken out.
-- Whether the texts of OBS_SECTOR_001 should speak of "the bank module" (`why`) and "the tool" (`if_unknown`). The framework is written to stand apart from any one implementation, and "module" is not one of its words.
+- To confirm: in OBS_ACTIVITY_001, the three options, the tenth of revenue, profit or the cost of inputs as the guide for power and farm produce, any regular practice as the guide for financing, and the cost of one more check asked of every deal.
+- To confirm: "more than half" in OBS_SECTOR_CONFIRM_004.
+- To confirm: the statement type, a necessary condition. A business that trades more than it makes then shows a failed necessary condition on revenue alone.
+- To confirm: that the share in OBS_SECTOR_CONFIRM_005 is taken over the years together, with each year in the reason, as what is left of profit before tax once the other sources are taken out.
+- To confirm: whether the texts of OBS_SECTOR_001 should speak of "the bank module" (`why`) and "the tool" (`if_unknown`). The framework is written to stand apart from any one implementation, and "module" is not one of its words.
 
 **Sources.** Methodology paper, section 3, section 6 ("What a test can establish") and Annex A.1, rule 6. FRAMEWORK.md, section 7. `bankability/CHANGES.md`, versions 4.0.1, 4.1.0 and 5.0.0.

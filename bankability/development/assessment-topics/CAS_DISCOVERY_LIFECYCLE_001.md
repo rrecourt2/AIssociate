@@ -79,11 +79,8 @@ For those who maintain the framework: how the checks open one another, what awai
 
 - A `distressed` answer to OBS_LIFECYCLE_001 gives no adverse finding in this topic, and OBS_LIFECYCLE_003 is not asked then. Not built: OBS_LIFECYCLE_001 is protected, and asking OBS_LIFECYCLE_003 would only repeat the answer; for the owner to decide.
 - The lowest cover behind a `blended` answer is recorded in the reason of OBS_LIFECYCLE_CONFIRM_002, not as a number question of its own, since nothing else reuses it.
-
-To confirm:
-
-- That a `future_state` answer should only be a risk signal, and that OBS_LIFECYCLE_MIT_001 (a budget, a timetable and a party that answers for completion, in documents) is the right test of the second arm.
-- That OBS_LIFECYCLE_003 stays a test rather than a risk signal, and that one loss year should give the topic an adverse finding, even for an `expanding` business whose step is a defined project.
-- The size in OBS_CAPEX_PLAN_001 (more than one year of operating cash flow).
+- To confirm: that a `future_state` answer should only be a risk signal, and that OBS_LIFECYCLE_MIT_001 (a budget, a timetable and a party that answers for completion, in documents) is the right test of the second arm.
+- To confirm: that OBS_LIFECYCLE_003 stays a test rather than a risk signal, and that one loss year should give the topic an adverse finding, even for an `expanding` business whose step is a defined project.
+- To confirm: the size in OBS_CAPEX_PLAN_001 (more than one year of operating cash flow).
 
 **Sources.** Methodology paper, section 5, section 6 ("What a test can establish") and Annex A.1 (rules 1 and 5). FRAMEWORK.md, section 7. `bankability/CHANGES.md`, versions 4.0.1 and 5.0.0.

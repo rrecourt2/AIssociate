@@ -88,12 +88,9 @@ For those who maintain the framework: how the checks open one another, what awai
 - The condition joins two statements: no excluded activity, and an E&S risk the lender can assess and take on. Whether to split it is decided for the whole framework.
 - Of the E&S topics in OBS_ES_002, cultural heritage has no check, and biodiversity only OBS_SUPPLYCHAIN_002, which waits for an agribusiness or a flag in OBS_ES_003.
 - A practitioner should confirm whether the lender's own category, in OBS_ES_004, belongs in a test of the deal.
-
-**To confirm.**
-
-- OBS_ES_005 as the test that OBS_ES_003 and OBS_ES_004 open: that an independent assessment covering each flagged site and supply region, with a visit to each flagged site of the business, shows that such a setting, or category A, does not put the risk beyond what the lender can assess.
-- OBS_ES_003 and OBS_ES_004 as risk signals. For a lender whose own policy does not allow category A at all, an A fails the condition whatever OBS_ES_005 finds; the note of OBS_ES_004 asks to say so in the reason.
-- OBS_ES_006 kept as a test, though this page read it as a risk signal.
-- That a visit to each flagged site is what an independent assessment of OBS_ES_005 needs where OBS_ES_003 flags the setting. Before the rebuild, a review from documents covering every E&S topic could have been answered yes.
+- To confirm: OBS_ES_005 as the test that OBS_ES_003 and OBS_ES_004 open: that an independent assessment covering each flagged site and supply region, with a visit to each flagged site of the business, shows that such a setting, or category A, does not put the risk beyond what the lender can assess.
+- To confirm: OBS_ES_003 and OBS_ES_004 as risk signals. For a lender whose own policy does not allow category A at all, an A fails the condition whatever OBS_ES_005 finds; the note of OBS_ES_004 asks to say so in the reason.
+- To confirm: OBS_ES_006 kept as a test, though this page read it as a risk signal.
+- To confirm: that a visit to each flagged site is what an independent assessment of OBS_ES_005 needs where OBS_ES_003 flags the setting. Before the rebuild, a review from documents covering every E&S topic could have been answered yes.
 
 **Sources.** Methodology paper, sections 3, 5 and 6 ("What a test can establish"). `bankability/CHANGES.md`, versions 4.0.1 and 5.0.0.
