@@ -317,9 +317,13 @@ The example in sections 5 and 6 follows a price adjustment through to the cash c
 
 Section 4 distinguishes the DDQ from the wider framework. The notes retain [Annexes A.1 to A.5 of version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) as the basis for development except where the paper or later decisions revise them.
 
+## Version 79
+
+The new annex asks what depends on an explanation and whether the investigation would have revealed an error. Section 6 proposes removing arbitrary cut-offs. The currency test in the current DDQ still uses one.
+
 ## Open points
 
-- Most pages still cite version 76. Review them against version 78 as work on each topic resumes.
+- Most pages still cite version 76. Review them against version 79 as work on each topic resumes.
 - Would the existing checks prompt an analyst to investigate how the additional borrowing is repaid? Try the example with and without the DDQ.
 - The feedback on version 76 comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.
 - The three earlier private trials were brought to the current list and read side by side. No AI assistant worked on them again, so nobody answered the new checks on them.

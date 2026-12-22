@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v79 · 22 December 2026
+
+The [paper](development/methodology.md) sets out six questions for testing explanations and proposes removing arbitrary materiality thresholds from the base DDQ. The framework and tool are unchanged.
+
 ## Methodology v78 · 22 December 2026
 
 The [paper](development/methodology.md) follows a contractual price adjustment through to repayment. The [feedback](development/paper-feedback.md) retains the review of v77. The wiki distinguishes the questionnaire from the wider framework and records which earlier design rules still apply. The framework and the tool are unchanged.
