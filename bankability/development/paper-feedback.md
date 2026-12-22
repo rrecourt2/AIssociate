@@ -5,9 +5,9 @@ about: research
 
 # Feedback on the methodology paper
 
-What the work on the framework and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently. The owner writes the paper, and this page is for him.
+What the work on the framework and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently. The owner writes the paper, and this page is for him. Points 1 to 29 are about version 76, and points 30 to 47 about version 77.
 
-## The feedback, in the order it arose
+## Version 76, in the order the feedback arose
 
 The feedback is against version 76 of the paper, of 28 November 2026, and comes from writing a page for each of the 70 claims and 41 concepts, from the five changes of standard 4.5.0 and tool 0.11.0, and from the rebuild of the list in standard 5.0.0.
 
@@ -221,14 +221,108 @@ What the paper could say differently:
 28. Section 7: say that reports after disbursement draw on the same record, and what an annual review, a covenant assessment or an E&S report needs from it.
 29. Section 7: say who uses the framework where repayment is not the objective, and for what.
 
+## Version 77
+
+The feedback is against version 77 of the paper, of 22 December 2026. It comes from a check of the paper's logic on the same day, above all of what it now says about explanations. Each argument was followed through, each figure was worked out again, and each statement about the framework or the tool was held against the repository. No deal has been run against this version.
+
+**What held up.**
+
+- **The argument about explanations** (sections 2 and 5). That a company kept its margins tells us little. How it kept them can be tested, and the tests can tell one explanation from another. This is clearer than in version 76.
+- **The words.** Testable statement, assessment topic, resilience assumption and mitigation check are the words of the [vocabulary](reference/vocabulary.md), and "claim" is left to creditors. The paper keeps "DDQ".
+- **The worked cases.** The counts, dates and sums are right for the machine guards, for the amendment that reached the lender late and for the blocked cash (sections 6, 7 and 10). The hedge does call for collateral just when the debt becomes cheaper in local currency (section 6). A company that passes on a cost increase euro for euro does see its percentage margin fall (section 5): in the example below, from 20% to 18.2%. Moving the date of an adjustment can leave the annual margin "largely intact" (section 7): in the same example, a month's delay takes 10 off a year's gross profit of 220 and adds 10 to a peak drawing of 40.
+- **What the paper says about the framework and the tool** ("The working draft"). The versions and the counts are right: framework 6.1.1, with 72 topics and 643 checks, and tool 0.14.1. Of the paper's 18 links, 16 open. The two ISO pages refuse an automated request and were not checked.
+- **The earlier points.** As this check reads them, version 77 answers points 1, 12, 16 to 18, 20 to 22 and 24 to 28, and answers points 2, 3, 5, 6, 8 to 10, 19, 23 and 29 in part. Points 4, 7, 11 and 13 to 15 stay open. Four of those, 7 and 13 to 15, are about Annex A, which this version leaves out.
+
+**What was unclear or hard to apply.**
+
+Explanations:
+
+- **Two kinds of test under one word** (sections 4, 5, 7 and 8). That a company "is able to pass on increases in costs" is a resilience assumption. That it has done so because its contracts adjust the price every quarter is an explanation. Either can be true without the other. Section 4 covers only the first: its statements name an objective and have one of three types, and a failed test counts against the investment. When a test in section 5 fails, the result counts against our explanation, which for the lender can be bad news or good news. The paper calls both falsification. The table "What we rely on" leaves explanations out, although sections 7 and 8 rely on them. Section 7 says what the wiki keeps before the test, which is the hypothesis and the evidence that would settle it, and what it keeps once our understanding has changed. It does not say how the result of the test is recorded.
+- **The same gap in the tool.** Explanations are kept in the prose of the wiki and not in the record ([Open questions](explanations/open-questions.md#hypotheses-and-investigations-in-the-record)). On the Cedar Foods example, a check was added that asks whether customers paid the price that the formula gives, and it was answered "no". Entered as a test, it gave the topic on revenue and customers an adverse finding. Entered as a question, it changed no result.
+- **The step from the past to the years until repayment** (section 5). The section rightly rejects the step from ten good years to the next one. The tests that follow all concern past margins, and the lender needs to know about the years in which the loan is repaid. The executive summary and section 2 promise to go further and say under what circumstances the company might struggle. Section 5 does so only for the timing of cash, and section 8 returns to the question in monitoring, once the loan has been made. The missing idea is in the chapter that note [6] cites, *The Reach of Explanations*. *Reach* is Deutsch's word for how far an explanation carries to cases that nobody has observed, and he puts it down to the explanation being hard to vary ([a published summary](https://arxiv.org/abs/2012.09318)). Section 5 takes up "hard to vary" and leaves out *reach*. In its example, the explanation carries as far as the contracts do. The framework already asks whether a contract ends before the final repayment date (`OBS_CONT_005`).
+- **When an explanation has failed** (sections 5 and 7). A customer paid less than the formula implies. The paper offers three readings: we "misunderstood the contract, missed a subsequent agreement or overlooked a concession". Each keeps the explanation and repairs something around it. That the contracts do not explain the prices is not mentioned. Section 5 rightly asks for independent evidence of a concession, and does not say what to conclude when there is none, or when the repairs multiply. Section 7 lists what makes a result need another look and leaves explanations out, although its own example is a change in our view of the competitive position.
+- **Where knowledge comes from** (the subtitle, sections 1 and 5). The website's About page says that "knowledge develops through our attempts to identify and correct errors". The paper says this only in note [5]. What the reader meets first is "bottom-up", used once and not explained, and "the accumulation of knowledge". Together they suggest the view that section 5 rejects: collect enough observations and understanding will follow. The method starts from a question, proposes explanations and looks for what would show them to be wrong.
+
+The company that adjusts its prices every quarter:
+
+- **Drawings when the higher price arrives** (sections 2, 5, 8 and 9). Section 8 expects drawings "to fall as customers pay the first invoices at the higher price". At that moment they would stop rising. Take a company that delivers one unit a month at a price of 100 and a cost of 80, and spends the other 20. It pays its suppliers on delivery, and its customers pay after two months. The cost rises to 90 in month 2. The price follows in month 4, at the quarterly reset.
+
+  | Month | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  |---|---|---|---|---|---|---|---|---|
+  | Cost paid | 80 | 90 | 90 | 90 | 90 | 90 | 90 | 90 |
+  | Price invoiced | 100 | 100 | 100 | 110 | 110 | 110 | 110 | 110 |
+  | Collected from customers | 100 | 100 | 100 | 100 | 100 | 110 | 110 | 110 |
+  | Gross margin | 20% | 10% | 10% | 18.2% | 18.2% | 18.2% | 18.2% | 18.2% |
+  | **Additional drawing** | **0** | **10** | **20** | **30** | **40** | **40** | **40** | **40** |
+
+  Of the 40, half is margin lost in months 2 and 3, and half is the higher amount that customers now owe. Neither comes back by itself. The drawing falls only if the company earns more than it spends: with 3 a month to spare, it peaks at 25 in month 5 and then falls by 3 a month. The correction helps section 8. If drawings do fall at that moment, the fall itself needs explaining, and late payments to suppliers are the first place to look. It also helps section 9: the additional drawings of different clients stay in place, so they overlap more than the text suggests.
+- **A sharper test from the same delay** (section 5). If quarterly adjustments held the margins, monthly margins should dip after each rise in costs and recover at the next reset, as in the table. If they never dip, something else held them, such as inputs bought in advance. Recalculating invoices shows that the contracts were applied, as the section itself says. This test bears on whether they explain the margins. None of the other explanations leads us to expect a dip that ends on the contract's own dates, and the test takes only monthly figures.
+
+The framework as a whole:
+
+- **What a set of passes establishes** (sections 3, 4 and 6). Section 3 says that resilience emerges from the way the parts of a business interact. Section 4 records "the result of testing each statement separately". Nothing says what separate passes establish together. Version 76 did, in its section 6: "Passing individual tests does not establish safety." Version 77 makes the point only for a portfolio (section 9). A single company may survive a rise in input costs or a customer that pays late, but not both in the same quarter.
+- **What "bankability" means** (sections 2, 4 and 6). The investigation starts from what a company's bankability depends on, and the word is never explained. If it means what a lender is prepared to finance, as the repository's README has it, it depends on that lender's appetite for risk, which section 6 keeps apart from the findings. If it means the ability to repay, the obligations to workers and neighbouring communities, which section 4 says "matter in their own right", do not follow from the question.
+- **What would count against Bankability** (section 10 and "The working draft"). The paper opens with the claim that Bankability helps lenders and companies to investigate. Both exercises under "Learning by doing" compare AI assistants with each other, and neither compares an investigation that uses the framework with one that does not. "The working draft" leaves the effect to be tested on actual investments and does not say how. By its own standard, the paper should say what would count against its claim. Limiting the documents to those available at the time is not enough where a company's history is public: the assistant may have learnt the outcome in training.
+
+Where the paper and the repository differ, beside points 39 to 41 below:
+
+- **Several statements for one topic** (section 4). The paper now allows this, and says itself that the framework has one statement for each topic. Some topics join several statements in that one sentence, so this is work to consider for the framework.
+- **The size of a mismatch** (section 6). In the paper it may help determine how soon we look. In the framework it also decides whether we look: up to about a tenth of the debt, the test is not asked (`OBS_FX_008`, `OBS_FX_009`). See [When is a risk too small to pursue?](research/when-is-a-risk-too-small-to-pursue.md)
+- **"Without relying on predefined categories"** (section 5). In the framework, 19 of the 72 topics open on the kind of credit and 5 on the sector. "Predefined risk categories" would be accurate.
+- **The JSON file** (section 10). "The intention is to publish" the questions, tests and rules in a versioned JSON file. It exists: `aissociate/framework.json`, built from the YAML.
+- **"An open framework"** (executive summary and section 10). `LICENSE` says that the licence is under discussion, with MIT proposed. Version 76 said "Licence and ownership to be confirmed", and version 77 leaves that out. Section 10 does call open source a plan.
+
+**What the paper could say differently.** The wording is there to be used or rewritten. Points 30 to 38 follow the order above, and points 30, 31 and 34 matter most.
+
+30. Section 4, the table "What we rely on": add a row, "An explanation": "An account of how a result came about. We test it through what else it leads us to expect. If we look and do not find it, the explanation is wrong, or something else we assumed is." The sentence above the table would then read: "A testable statement specifies what it depends on and under which conditions it is expected to hold. Where an objective is at stake, it also specifies whose." Section 7, after the sentence on what the wiki can retain: "The page on an explanation says what it led us to expect, what we found and which alternatives remain."
+31. Section 5, at the end of "How much of the result can we explain?": "An explanation also tells us how far it carries. The contracts explain the margins for as long as they are in force. If they expire before the loan is repaid, we need to know why customers agreed to them and whether they would do so again. Margins would also come under pressure if the index departed from the prices the company pays, or if costs rose faster than prices were adjusted. We can test each of these as a resilience assumption." This also joins section 5 to section 4, because the explanation shows which resilience assumptions matter.
+32. Section 5, after the three readings of a customer that paid less: "It may also mean that our explanation is wrong. Each exception that needs a reason of its own makes the explanation easier to vary." Section 7, "Revisiting earlier findings": "A result needs revisiting when an input, assumption, explanation, definition or applicable requirement it relies on changes."
+33. Section 5, at its opening: "Knowledge develops through our attempts to identify and correct errors. What accumulates includes the explanations we have given up, and why." In the subtitle, drop "bottom-up", or say what it means: starting from the business and not from a category of risk.
+34. The passages on drawings:
+    - Section 2: "The interval between paying suppliers and collecting the higher selling price may explain much of the rise in the company's working capital requirement when input costs go up."
+    - Section 5: "How much this contributed to the stability of margins depends on the share of sales covered, how closely the index followed actual input costs and how soon prices were adjusted."
+    - Section 8: "If selling prices adjust quarterly, we may expect drawings on the working capital line to stop rising as customers pay the first invoices at the higher price." The next paragraph would open: "Drawings may indeed level off at the time we expected. If the company managed this only by delaying payments to suppliers, …"
+    - Section 9: "If it pays its suppliers in dollars, a depreciation of the local currency may add to its need for financing every month until it collects the first invoices at the higher price. What it has drawn by then does not repay itself."
+35. Section 5, after the paragraph on recalculating the price of each delivery: "The explanation also implies something less obvious. If prices are adjusted once a quarter, margins should be lower in the months after a rise in costs and recover at the next adjustment. If monthly margins never dipped, something else must have protected them."
+36. Section 6, after the paragraph on tests that rely on the same source: "A business can pass every test on its own and still fail when the same circumstances affect several of them at once. Where findings share a cause, we test them together." The borrower and its parent in section 3 are already an example.
+37. Section 2, under its question, one possibility: "By bankability we mean a company's ability to meet its obligations, to lenders and to others, on the terms proposed and in the circumstances we have considered. Whether that is enough is for each lender to decide."
+38. Section 10, after the two exercises: "The comparison that matters most gives the same assistant the same documents, with and without the DDQ. If the DDQ uncovers no more of the risks that later proved to matter, or only adds work, it has not helped. This requires cases whose outcome the assistant cannot already know."
+39. Section 4, "Discovery indicators": a guarantor that depends on the borrower is given as something that "may only occur to us in the course of the investigation". The framework now asks this of every guarantor (`OBS_GTOR_005`) and, where the answer is unfavourable, tests both cash flows together (`OBS_GTOR_010`). Say that it is now in the DDQ, or choose a dependency that is not.
+40. Section 4, "What makes a check relevant?": give a third reason, beside a discovery and a requirement. Some checks are asked of every investment, because otherwise nothing would be discovered. In the framework, 123 of the 643 are asked of every borrower or deal without any condition.
+41. Section 4, the table: word a necessary condition as a state and not as a step: "Something that must be the case at a given date, in fact or in law." It is now something that must hold "for a particular step to be taken", which no longer fits the machine guards of section 6, version 76's own example of a necessary condition. The framework says "a state of fact or law that must hold", and most of its 40 conditions describe how things stand, such as who owns the company. The example of the permit can stay. Below the table, "the proposed step cannot be taken" would become "we cannot proceed".
+42. Section 5, on what is hard to vary: say that the test works only over a period in which the index moved, because any index fits a flat one. The clearest example of an explanation that is easy to vary is already in section 2. "Pricing power" accounts for stable margins, for rising ones and, once it is said to have weakened, for falling ones. The formula names an index, a date and the customers it binds.
+43. Section 6, "Keeping the assessment separate from the decision": whether there is a shortfall depends on the depreciation that each lender chooses, so the result is not free of appetite. What two lenders can share is the point at which a shortfall arises, which the table of checks already asks for: "With the same cash flows, the depreciation at which a shortfall arises is the same for both. Whether that is far enough is for each to decide."
+44. Section 7, on a finding that an AI assistant disputes: both versions are kept. Say which one counts until a person has decided. This is one of the three questions that hold up human review in the tool ([decision](decisions/human-review-waits-for-three-answers.md)).
+45. Section 8, "Preparing to raise capital": a company that selects the pages it shares leaves the lender not knowing whether anyone looked at the rest, and section 1 says why that matters. "As both work from the same DDQ, a lender can see which questions the pages leave open."
+46. Section 9, "Portfolio simulations": how often demand exceeds an amount depends on how likely each path of the exchange rate is, and section 6 says that we may know little about likelihoods of that kind. Ask instead at what depreciation the combined demand exceeds what the bank can fund. [Taleb and Douady](https://arxiv.org/abs/1208.1189) propose a test of fragility that needs no probabilities.
+47. Section 10, on a fast model that flags which checks a document might affect: section 4 asks for particular scrutiny of answers that rule out many checks, and such a model rules out checks for every document. Add that what it does not flag has not been reviewed. The model named is also an outside service, so confidential documents would need the bank's approval.
+
+Smaller points, by section:
+
+- Section 3: that language models are "remarkably good" at moving between levels of abstraction is a claim about AI without a source, and the section relies on it.
+- Section 4, "Discovery indicators": a test of delays should compare delayed receipts with payments due. "Expected receipts" tests the base case.
+- Section 5, "What an explanation leads us to expect": "allowing for rebates and credit notes" can be read as leaving them out, which would hide the concession of section 7. "What the customer actually paid after rebates and credit notes" cannot.
+- Section 5, "Distinguishing between explanations": the rival explanation is that competitors faced similar cost increases. In a quarter in which the cost index fell, it does not lead us to expect a price rise. "Was able to raise prices along with the market price of the finished product" does.
+- Section 5, "How much of the result can we explain?": an unexplained difference may also come from causes acting together. Two products sell at 100 and cost 90 and 70. The contract adds 10 to the price of the first, and sales move from 50 of each to 30 and 70. The gross margin rises from 20% to 26.2%. Taken out one at a time, the adjustment accounts for 2.2 points and the mix for 2.4. The other 1.6 are unexplained, although nothing is unknown.
+- Section 5, "The Bankability roadmap", note [7]: the sentence is about relying less on a dependency, and [Aghion and Bolton](https://ideas.repec.org/a/oup/restud/v59y1992i3p473-494..html) write about who gets to decide. Add "or agree in advance who decides if it fails".
+- Section 7, "A hierarchy of explanations": the executive summary and section 2 say "network". A borrower and a parent that depend on each other do not fit in a hierarchy. "Explanations at different levels" would serve.
+- Section 9: one wiki for each client, where section 1 has one for each investment. The simulation also needs amounts and dates from the record, and not only the wiki.
+- Section 10: the "few simple rules" are not named. The website's About page lists five principles, beginning with "Keep the rules simple", but not the rules either.
+- Section 10, "A deterministic core": a difference of opinion may also concern the facts, or the explanation.
+- Words: "discovery indicators" is used in one subsection and nowhere else in the repository. "Development wiki" and "Python plugin", in the annex, are not explained, and "in reviewing the development wiki" may mean in reviewing the DDQ.
+
 ## Open points
 
-- This feedback comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.
+- Version 77 leaves out Annexes A.1 to A.5 of version 76. The framework was rebuilt by their rules, and 122 pages of this wiki cite them. Whether those rules still hold is for the owner to say.
+- Most pages of this wiki have not been read again against version 77. Until they are, they cite version 76.
+- The feedback on version 76 comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.
 - The three earlier private trials were brought to the current list and read side by side. No AI assistant worked on them again, so nobody answered the new checks on them.
-- Nobody who does credit work has read it.
+- The feedback on version 77 comes from reading, and from one run of the tool on Cedar Foods. The company that adjusts its prices every quarter is invented. Deutsch's use of *reach* was checked against published summaries and not against the book.
+- Nobody who does credit work has read any of it.
 
 ## Sources
 
-- The methodology paper, version 76.
+- The methodology paper, versions 76 and 77.
 - The pages of the claims and the concepts.
 - The decisions of 1 and 2 December 2026.
+- For version 77: framework 6.1.1, tool 0.14.1 and the About page of the website, as they stood on 22 December 2026.
