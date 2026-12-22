@@ -26,7 +26,7 @@ Several pages of this wiki follow Cedar Foods. [How Bankability works](../explan
 
 ## The examples of the methodology paper
 
-The [methodology paper](../methodology.md) develops its argument on four short examples of how a check is written: customer dependence, worker safety, integrity and resource efficiency. A fifth, later in the paper, concerns a guarantee that may fail when it is needed. They are the reference cases for the design. [Addressing risks](../explanations/addressing-risks.md) works through the arithmetic of the first, and [Objectives beyond repayment](../explanations/beyond-repayment.md) starts from the second.
+Version 76 of the [methodology paper](../methodology.md) develops its argument on four short examples of how a check is written: customer dependence, worker safety, integrity and resource efficiency. A fifth, later in the paper, concerns a guarantee that may fail when it is needed. They are the reference cases for the design. [Addressing risks](../explanations/addressing-risks.md) works through the arithmetic of the first, and [Objectives beyond repayment](../explanations/beyond-repayment.md) starts from the second. Version 77 of the paper keeps worker safety, in its section 6, and the guarantee, in its section 3, and no longer works through the others.
 
 ## Trials on real companies
 

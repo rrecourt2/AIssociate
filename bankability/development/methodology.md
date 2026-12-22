@@ -1,431 +1,568 @@
 ---
-title: The Methodology Behind the Bankability DDQ
+title: The Bankability Methodology
 about: paper
-version: 76
-date: 2026-11-28
+version: 77
+date: 2026-12-22
 ---
 
-> **About this page.** This is the methodology paper, working draft v76 of 28 November 2026, put into Markdown word for word. Its author writes the paper, and it is not edited here unless he asks. What the work on the list teaches about it goes to [paper-feedback.md](paper-feedback.md).
+> **About this page.** This is the methodology paper, working draft v77 of 22 December 2026, in Markdown and word for word. Its author writes the paper, and it is not edited here unless he asks. What the work on the framework teaches about it goes to [paper-feedback.md](paper-feedback.md). Most pages of this wiki were written against [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md), which numbers its sections differently and has annexes that this version leaves out. A page that cites the paper without naming a version means that one.
 
-METHODOLOGY PAPER / WORKING DRAFT v76 / 28 NOVEMBER 2026 / RIK RECOURT
+# The Bankability Methodology
 
-# The Methodology Behind the Bankability DDQ
+*A bottom-up approach to knowledge development in investment analysis*
 
-*A bottom-up framework for knowledge discovery in investment due diligence*
+Rik Recourt · Working draft v77 · 22 December 2026
 
 ## Executive summary
 
-AI can draft a convincing investment memorandum without having investigated the risks that matter. Bankability proposes a different approach: build knowledge throughout due diligence, rather than reconstruct it for each new document. The Bankability Due Diligence Questionnaire (DDQ) is an adaptable standard of questions, tests and evidence. AIssociate is a small plugin (agent guidance and a record tool) that reads the DDQ and helps a large language model (LLM) maintain a record and wiki. The standard can be used without the plugin. This paper describes the intended design.
+AI can draft a convincing investment memorandum without having investigated the risks that matter. Bankability is an open framework for due diligence with AI. It helps lenders and companies investigate a business, test assumptions and build on what they learn.
 
-The DDQ guides the investigation as we learn how the business works and what it relies on, and as requirements become clear. It tests claims against evidence. A Bankability roadmap suggests what analysts, specialists and companies could investigate or improve next. The knowledge can support financial proposals, legal structuring and monitoring, complementing existing investment and risk systems. The DDQ is not a rating model or decision rule; people interpret findings and make decisions.
+A good explanation of why a business has performed well should also tell us something about the circumstances under which it might struggle.
+
+The investigation starts with a simple question. *What does the bankability of this company depend on?*
+
+The Bankability Due Diligence Questionnaire (DDQ) is an adaptable standard of questions, tests and evidence requirements. An AI assistant can work through the tests we’ve thought of in advance and suggest others as it learns about the business. What starts as a single question gradually develops into a network of increasingly specific and testable explanations.
+
+For each investment, the assistant keeps a record of the investigation and a wiki explaining the findings. The Bankability roadmap suggests what to investigate or improve next. A company can share selected pages with several lenders, each making its own assessment.
+
+By connecting investment wikis, a bank could investigate risks across its portfolio, run simulations and identify new investment opportunities.
 
 *I hope the detail in this paper does not obscure the simplicity of the underlying idea. You share whatever information you have. The AI organises it, tests hypotheses and helps you figure out what is worth investigating next.*
 
-## 1. The knowledge problem in AI-assisted investment analysis
+## 1. The knowledge problem in investment analysis
 
 **Investment processes are largely organised around the production of conclusions, rather than the accumulation of knowledge.**
 
-An investment memorandum records the conclusions of due diligence, not the full investigation behind them. It often leaves out risks found to be immaterial, rejected hypotheses, resolved inconsistencies and alternative structures. Knowing that someone looked for a problem and did not find it is different from not knowing whether anyone looked. The DDQ guides the investigation; the record preserves what was investigated, how and with what result.
+In preparing an investment proposal, we generally learn much more about a business than we end up writing down. Once we’ve satisfied ourselves that a risk is small, there’s usually little point in giving it much space in the proposal. A year later, our reasons for dismissing it may be precisely what a colleague reviewing the investment needs to know.
 
-**Credit memos alone cannot show AI how sound investment analysis is carried out.** Nor can AI reliably reconstruct an investigation from source documents. Analysts, including investment officers and specialists, gain knowledge through site visits, negotiations and experience. Much of this knowledge is specific to the deal [1]; some is tacit, difficult to put into words. [2] AI can therefore write a convincing analysis without recognising what is unusual about a business.
+An investment memorandum often leaves out rejected hypotheses, resolved inconsistencies and alternative structures. Knowing that someone looked for a problem and did not find it is different from not knowing whether anyone looked.
 
-**A wiki gives the investigation a memory beyond any single AI conversation.** As drafts evolve, details and caveats can disappear, including what makes the business unusual. This is a form of context debt. Instead of reconstructing the analysis each time, AI maintains linked pages about the investment [3], updates them as evidence arrives and flags gaps or inconsistencies. Earlier work remains available to people and AI sessions. Reusing these pages may reduce token costs by avoiding repeated reading.
+We lose further detail when we look at a portfolio. A bank can readily establish how much it has lent in US dollars. How much will its clients have to pay their suppliers in dollars over the next three months? Each investment team may know the answer for its own clients.
 
-This makes it practical to retain more of what is learned during due diligence. Meeting transcripts, where permitted, can sit alongside emails, accounts and site-visit notes. A management explanation can be linked to the figures it concerns and checked against other sources. AIssociate helps retain this knowledge; the DDQ gives the investigation a common structure. Organising information is only the first step towards the understanding needed for sound human judgement.
+**Credit memos alone cannot show AI how sound investment analysis is carried out.** Nor can AI reliably reconstruct an investigation from source documents.
 
-**The aim is to build on what we learn, rather than repeatedly reconstruct it.**
+Investment officers and specialists gain knowledge through site visits, negotiations and experience. Much of this knowledge is specific to the deal.[1] Some of it is tacit, difficult to put into words.[2] AI can therefore write a convincing analysis without recognising what is unusual about a business.
 
-## 2. Making AI-assisted analysis verifiable
+### Letting knowledge accumulate
 
-**Citations alone do not make AI-assisted analysis verifiable.** A figure may be copied correctly from an unreliable source, or a contract may be quoted accurately but misunderstood. A shared record should let reviewers distinguish what the evidence establishes from what the analyst infers.
+Until recently, keeping a more complete account of an investigation would have been a lot of additional work. With AI, it may actually save us time.
 
-**The record and the wiki serve different purposes.** In the proposed design, facts, test results, contradictions and open checks belong in the record. AIssociate provides the program that checks and writes it; the wiki explains findings and links back to them. The wiki can retain hypotheses without treating them as established findings. The DDQ defines questions and tests, not how the plugin works. Be strict about what evidence establishes, while leaving people and AI free to investigate. A separate policy wiki could distinguish institutional requirements from findings.
+**A wiki gives the investigation a memory beyond any single AI conversation.** For each investment, an AI assistant maintains a set of linked pages that we can read, correct and expand.[3] The investment wiki sits between the source documents and the proposals, assessments and reports prepared over the life of an investment.
 
-![Figure 1. Proposed architecture.](methodology-figure-1.png)
+As we share documents and notes, the assistant updates the relevant pages and links each finding to its source. A management explanation can be linked to the figures it concerns and checked against other sources. If a new report contradicts something we learnt on a site visit, we can see both accounts.
 
-*Figure 1. Proposed architecture. AIssociate is the plugin: agent guidance and the record program. It reads the separate Bankability DDQ. Agents investigate, maintain the wiki and prepare documents. Analysts can review the record directly (shown), as well as the wiki and sources.*
+The analyst can work in a conversation. They might share a document, explain a concern or correct a finding. The wiki gives us a way of checking what the assistant has understood. We can also review the record directly and return to the original evidence.
 
-### How the architecture addresses concerns about AI
+> **Illustration placeholder 1 · The work behind the memorandum**  
+> Place the structured investigation and investment wiki between the sources and the memorandum. Show the AI assistant working with the DDQ and the analyst following a finding back to its source. Retain the reasons for dismissing a second concern in the wiki.
 
-| Concern | How the DDQ and plugin help |
+## 2. Developing an understanding of an investment
+
+**Much of investment analysis consists of developing an understanding of how a business works and finding ways to test that understanding.**
+
+Historical financial statements tell us how a business has performed. Whether we can expect that performance to continue depends in part on our understanding of what brought it about.
+
+A business may have maintained stable margins over a long period. We may attribute this to pricing power. If the evidence for pricing power is that the company has been able to maintain its margins, we have learnt very little.
+
+The observation becomes considerably more useful once we understand how the company has been able to maintain its margins, what this ability depends on and under what circumstances it might be lost.
+
+### What does the bankability of this company depend on?
+
+For a lender, the investigation generally starts with the sources of repayment. Where a loan is to be repaid from operating cash flow, we need to understand how the business generates cash and how much of it will be available to the borrower when payments fall due.
+
+This may depend on the company’s ability to pass on increases in input costs. If management attributes this ability to quarterly price adjustments in its sales contracts, we can investigate how the adjustments work.
+
+The contracts specify which costs are reflected in the selling price and when the price changes. We can compare the index used in the contracts with the prices the company actually pays, and the adjustment due under the contracts with the amounts invoiced and collected.
+
+The interval between paying suppliers and collecting the higher selling price may explain much of the company’s working capital requirement. A provision we came across while investigating margins can have a bearing on the amount and tenor of the loan.
+
+Each of these explanations may warrant further investigation. As we learn more about the business, we often find that several of them depend on the same circumstances.
+
+**What starts as a single question gradually develops into a network of increasingly specific and testable explanations.**
+
+> **Illustration placeholder 2 · From repayment to a particular contract**  
+> Trace one line from repayment through cash generation to the price adjustment and its timing. Let the payment dates reappear in the assessment of working capital. The two lines of enquiry meet at the same detail.
+
+## 3. Understanding businesses as complex systems
+
+**One of the difficulties of investment analysis is deciding where to draw the boundaries of an investigation.**
+
+A business can rarely be understood in isolation. Its performance depends on relationships with customers, suppliers, competitors, governments and the natural environment. Even within a business, much of its value lies in the way its people, knowledge and assets come together.
+
+Where we draw the boundary depends on what we are trying to explain. A parent guarantee may appear to provide a second source of repayment. If the parent depends on dividends from the borrower for much of its liquidity, the very circumstances in which we would call on the guarantee may leave the parent short of cash.
+
+We can investigate this by examining the cash flows of the borrower and the parent under the same circumstances, allowing for the timing of their respective obligations and any restrictions on the transfer of funds. The parent may well have other sources of liquidity.
+
+The idea that a whole can have qualities that none of its individual parts possess is known as *emergence*. It is central to complexity science. Many of the qualities we look for in a business, such as resilience, adaptability and competitive advantage, emerge from the way its various parts interact.[4]
+
+Systems thinking encourages us to investigate these interactions. In doing so, we often discover that financial, environmental and social considerations are closely intertwined in ways we could hardly have anticipated.
+
+Much of the knowledge we acquire about a business is traditionally aggregated into reports, indicators and risk ratings. In the process, we lose much of the detail that helps us understand these relationships. AI changes the economics of keeping that detail.
+
+Modern language models are remarkably good at moving between different levels of abstraction, connecting individual observations to a wider understanding of the business. The investment wiki allows us to put much of what would otherwise be lost to use.
+
+This opens up an interesting possibility for investment analysis. We can investigate a business in considerable detail while retaining sight of how it works as a whole.
+
+**What emerges from these relationships is often what makes a business worth investing in.**
+
+## 4. A common framework for investigation
+
+**A common risk framework should follow the investment.** Two companies in the same line of business may earn cash, finance their activities and take on obligations differently. A sector classification can suggest where to look.
+
+Much of what we know about managing these risks comes from practical experience. It is reflected in supply agreements, pricing mechanisms, repayment schedules and other arrangements developed over time.
+
+A common framework allows us to draw on this experience across different types of investment. To understand how risks arise and how they might interact, we start by mapping the investment.
+
+| What to examine | What we need to establish |
 | --- | --- |
-| **Hallucinations** | The tool rejects fact entries without a source, checks quotations against available source text and flags certain unsupported figures. |
-| **Shallow analysis** | The DDQ identifies missing evidence and unresolved risks. The wiki explains findings linked to the record, including contradictions. |
-| **Confidentiality and compliance** | The record tool itself makes no network calls. AI services and integrations may transfer data; use them only under approved institutional controls. |
-| **Accountability** | The tool logs changes. Findings can be traced to evidence. People retain responsibility for judgments and decisions. |
+| Investment and instrument | Objectives, use of funds, terms and sources of repayment, return or recovery. |
+| Business activity, project or site | Where value and cash are generated, resources used and risks borne. |
+| Legal entities, people and assets | Who owns or controls what, where obligations and assets sit, and who can make decisions. |
+| Relationships and contracts | How parties, activities and assets depend on each other and how cash, obligations and risk move between them. |
+| External drivers | Which prices, rates, policies, hazards or other conditions affect the investment and which exposures share a common cause. |
 
-**The analyst can work in a conversation.** They might share a document, explain a concern or correct a finding. The roles are complementary: **(I) the LLM** investigates, proposes findings and suggests next steps; **(II) the record tool** checks and maintains the record, links and applicable checks; and **(III) the analyst** contributes expertise, reviews findings and intervenes wherever useful. People need not file information or maintain the structure by hand. Authorised people remain responsible for decisions.
+**It matters where cash is earned, where assets are held and who is legally responsible.** The accounts of a group may show ample cash but conceal restrictions on moving it between companies or claims by creditors of subsidiaries. Consolidation eliminates internal claims without eliminating their economic consequences.
 
-**The program checks consistency with explicit rules, not whether a finding is sound or obligations are met.** A quotation can be genuine without the source being correct or complete. Model inputs, results and model versions should be traceable, along with who reviewed them. Whether the approach improves analysis and saves work is something to test on actual investments, in an approved environment.
+Risks are rarely confined to the activity being financed. A working capital loan may be exposed to an unrelated construction project if both draw on the same cash flow.
 
-## 3. A common risk framework for different investments
+Environmental or social risks may arise at a single site. A borrower may repay on time while breaching its obligations to workers or neighbouring communities. These obligations matter in their own right. An environmental specialist and a lender may draw on the same information about a plant and have quite different questions to answer.
 
-**A common risk framework should follow the investment, not the category it appears to fit.** Two companies in the same line of business may earn cash, finance their activities and take on obligations differently. The DDQ starts by mapping the actual investment rather than choosing a checklist for its apparent type.
+A development finance institution may also need to assess additionality. A project may achieve its development objectives with or without the institution’s involvement. Assessing what the investment adds requires a comparison with plausible alternatives.
 
-| What to examine | What the DDQ needs to establish |
-| --- | --- |
-| **Investment and instrument** | Objectives, use of funds, terms, and sources of repayment, return or recovery. Development, environmental and social objectives matter in their own right. |
-| **Business activity, project or site** | Where value and cash are generated, resources used and risks borne. Examine the relevant business, segment, project or site. |
-| **Legal entities, people and assets** | Who owns or controls what, where obligations and assets sit, and who can make decisions. |
-| **Relationships and contracts** | How parties, activities and assets depend on each other; how cash, obligations and risk move between them. |
-| **External drivers** | Prices, rates, policies, hazards or other shared conditions. Link affected exposures to the same driver. |
+### Discovery indicators
 
-**It matters where cash is earned, where assets are held and who is legally responsible.** The accounts of a group may show ample cash but conceal restrictions on moving it between companies or claims by creditors of subsidiaries. Environmental or social risks may arise at a single site. The DDQ should examine each risk where it arises and trace its consequences.
+**Some of the most useful questions in a due diligence questionnaire help us establish which other questions are relevant.** In Bankability, these are referred to as discovery indicators.
+
+A manufacturer that lends to its customers needs some of the same checks as a bank. Establishing that it does so may lead us to investigate the quality of its loan portfolio, how the loans are funded and the extent to which its sales depend on its ability to continue providing credit.
+
+We may only come across this activity in a note to the accounts on trade and other receivables. A single observation can have implications for several quite different parts of an investigation. It may also bring additional parties, activities and relationships within its scope.
+
+Rising arrears on these loans would give us reason to look more closely. To test whether delays in collection could leave the company short of cash, we compare expected receipts with payments due, allowing for the liquidity available at each date.
+
+Much of what we have learnt about these relationships can be incorporated into the DDQ in advance. Recording a guarantee, for instance, can automatically bring up the checks on the obligations it covers and the circumstances under which it expires. The possibility that the guarantor depends on the borrower for its liquidity may only occur to us in the course of the investigation.
 
 ### What makes a check relevant?
 
-**Checks apply for two reasons: (I) what we discover or (II) what applicable requirements call for.** A manufacturer that lends to customers needs some of the same checks as a bank. A lender may also require sanctions screening or an E&S assessment before an exposure is known. A sector suggests where to look, not what will be found.
+Checks apply for two reasons. We discover something about the investment that warrants investigation, or an applicable requirement calls for it. A lender may, for instance, require an environmental and social assessment before an exposure is known.
 
-| What is discovered | What to investigate |
+An index of familiar risks can help us decide where to look. The same exposure can appear under several headings without being recorded several times. Neither the index nor the Bankability roadmap determines which checks apply.
+
+Information can be recorded in any order. We may already have the manufacturer’s loan portfolio at our disposal by the time we come to examine the extent of its lending activities.
+
+**Discovery continues throughout the investment.** If we do not yet know whether a check applies, the question stays open. Excluding a check or considering a risk immaterial requires evidence of its own. It should be possible to establish what we examined, which criteria we applied and what would lead us to reconsider.
+
+An incorrect answer to a discovery question may leave an entire part of a business unexamined. Answers that rule out a large number of checks deserve particular scrutiny.
+
+**The DDQ guides discovery but should never define its limits.**
+
+### What a check helps us establish
+
+**A check tells us what we need to know and what evidence would establish it.** If the answer has already been found elsewhere, there is no need to ask the same question again.
+
+A record of each loan’s amount, currency, maturity and lender can support both liquidity and currency tests. It should reconcile to reported debt. We can reuse this information wherever the definition, period and reporting boundary are appropriate.
+
+An assessment topic describes what is examined and why. It brings together questions and tests relevant to the subject. Some topics lend themselves to a single testable statement. Others may give rise to several, depending on what we learn about the business.
+
+A testable statement specifies whose objective is at stake, what it depends on and under which conditions it is expected to hold. We record the result of testing each statement separately.
+
+| What we rely on | What the distinction means in practice |
 | --- | --- |
-| **A key customer or supplier** | Dependence, alternatives, contract terms and effects of disruption. |
-| **A project under construction** | Cost, timing, technology, completion funding and effects of delays. |
-| **Cash earned elsewhere in the group** | Ability to transfer cash, competing creditors and limits on distributions. |
-| **Financing provided to customers or suppliers** | Loan quality, funding, liquidity and concentration, even within a non-financial company. |
+| A necessary condition | Something that must hold for a particular step to be taken. If approval requires a permit to be in force, an expectation that it will be issued is insufficient. |
+| A resilience assumption | An expectation about how the business would cope under specified circumstances. A shortfall in a stress test tells us how the investment might fail under those assumptions. |
+| An outcome target | An intended result, with a baseline, a measure and a date. A reduction in electricity use per tonne can be assessed even if total use has risen. |
 
-Risks are not limited to what the investment finances. A working capital loan may be exposed to an unrelated construction project if both draw on the same cash flow. The DDQ follows economic and contractual dependencies beyond the immediate parties to an investment, recognising that risks can arise elsewhere in a network of interconnected balance sheets.
+A failed necessary condition means that the proposed step cannot be taken on the terms envisaged. A modelled shortfall tells us under which assumptions the investment would run into difficulty.
 
-**Discovery continues throughout the investment.** A result needs revisiting when an input, assumption, definition or applicable requirement it relies on changes (Annex A.4). If we do not yet know whether a check applies, it stays open. Excluding a check or finding a risk immaterial requires evidence of its own, with the criteria and scope recorded.
+How we test a proposed solution also depends on what it changes. We can inspect a repair, repeat a cash flow test with an additional liquidity buffer or investigate the ability of a party taking over a risk to meet its obligations under the same circumstances.
 
-**Use a common language for risks, without forcing investments into fixed categories.**
+### How the investigation develops its own structure
 
-## 4. A risk index for discovery
+We can formulate a number of questions about a company’s competitive position in advance. Whether the company has a competitive advantage and what this depends on will generally only become clear in the course of the investigation.
 
-**A risk index should guide discovery without defining its limits.** An exposure matters because it can affect an objective or obligation. A borrower may repay on time while breaching safety obligations. A profitable company may still deliver a poor equity return if exit proceeds are low or late. The DDQ records these links. The eight families below guide the search; they do not activate checks.
+An assessment topic may contribute to several explanations. A single explanation may draw on findings from many assessment topics. Some of the most useful questions will only occur to us once we know a fair amount about the business.
 
-| Risk family | Questions that guide discovery |
-| --- | --- |
-| **Economic viability (business risk)** | Can the activity continue to create value? Demand, margins, competition and changes in the business model. |
-| **Delivery and continuity (operational risk)** | What could prevent delivery? Resources, capacity, technology, construction and continuity. |
-| **Reliance on others (counterparty risk)** | Whose performance matters? Ability, willingness and alternatives; customers, suppliers and guarantors. |
-| **Funding and liquidity** | Can obligations be met when due? Cash access, leverage, funding, collateral calls and refinancing. |
-| **Prices and valuation (market risk)** | Which prices, rates, currencies or asset values matter, and how sensitive is the investment to them? |
-| **Rights and obligations (legal risk)** | Which rights, obligations or permissions may fail? Ownership, contracts, permits and law. |
-| **Conduct and control (integrity risk)** | Who decides, and whose interests guide them? Governance, conflicts, misconduct and sanctions. |
-| **People and environment (E&S risk)** | Who or what could be harmed? Workers, communities, climate, pollution and biodiversity. |
+**The DDQ embodies what we have learnt about investigating investments. The investment wiki embodies what we have learnt about a particular investment.**
 
-### Trace risks across categories and parties
+## 5. Developing and testing explanations
 
-**Risks may share a cause even when they fall under different labels.** Two suppliers may rely on the same scarce input. Testing them separately can miss what happens if both fail. The DDQ records common drivers, such as a commodity price or currency, so exposures to the same shock can be tested together.
+**Falsification brings rigour to due diligence without relying on predefined categories.** We test specific statements about the business itself.[5] The same checks can apply wherever we find the relevant activity or dependency.
 
-**A mitigant changes what happens if things go wrong.** A remedy removes or reduces a weakness; a buffer absorbs a loss; a transfer shifts risk to someone else. An offtake contract can reduce demand risk but make the business reliant on the buyer. A contractual right to payment does not establish that the buyer will pay. Would the buyer still be able to pay under the same shock? Legal counsel confirms the effect of contractual rights and competing claims.
+If a company has been able to pass on every increase in input costs for the past ten years, it is tempting to assume that it will be able to do so again. This is an example of induction. Both people and AI can arrive at a perfectly plausible forecast in this way without having understood what enabled the company to raise its prices.
 
-**The index must not become the boundary of the investigation.** One exposure can appear under several headings without being recorded several times. Familiar failure modes suggest where to look, not what to assume. Test development outcomes against dated targets. Additionality concerns what the investment adds compared with plausible alternatives.
+**One of the most useful functions of the DDQ is to prompt us to look for what could show us to be wrong.** A check devised in advance may be particularly valuable when neither the analyst nor the AI assistant sees much reason to question an assumption.
 
-**Index risks to find them; trace dependencies to understand them.**
+### What an explanation leads us to expect
 
-Selected industry references (not a mapping): Basel Committee, Principles for the Management of Credit Risk; Principles for Sound Liquidity Risk Management and Supervision; Principles for the Sound Management of Operational Risk. IFC, Performance Standards on Environmental and Social Sustainability.
+As we develop an explanation of how a business works, we can consider what else we would expect to observe if the explanation were correct. If quarterly price adjustments explain the stability of a company’s margins, we should be able to trace their effect through individual sales.
 
-## 5. From the risk framework to the DDQ and wiki
+For deliveries covered by an agreement, we can apply the contractual formula to the index readings for the period specified and calculate the new selling price. We can then compare this with what the customer actually paid, allowing for rebates and credit notes.
 
-**The DDQ turns broad risks and objectives into claims that can be tested.** An indicator groups a claim with its checks. The claim specifies an objective and the exposure or outcome in question, under defined conditions and at a given time. It may be a necessary condition, a robustness claim or an outcome target. Tests can use observations or models.
+A good explanation is *hard to vary*.[6] If we could substitute any index or move the adjustment date by several months and still account equally well for the prices paid by each customer, we would have reason to doubt that the formula explained very much.
 
-**A check tells us what we need to know, not what task to perform.** It says what needs to be established and what evidence would establish it. If the answer has already been found elsewhere, there is no need to ask the same question again. Annex A gives the design rules.
+### Distinguishing between explanations
 
-**Much of the information collected during due diligence is useful in more than one investigation.** A record of each loan’s amount, currency, maturity and lender can support both liquidity and currency tests. It should reconcile to reported debt. The DDQ also distinguishes facts from interpretations, such as whether cash is legally blocked, and records who made the interpretation and why.
+Margins may also have remained stable because the company sold more of its higher-margin products, bought inputs in advance at favourable prices or was able to raise prices as competitors faced similar cost increases. Several of these explanations may hold simultaneously.
 
-### One indicator, several kinds of check
+Where two explanations fit the available information, we can look for circumstances in which they lead us to expect different results.
 
-**Discovery, risk signals and tests serve different purposes.** Finding that a company lends to customers tells us which checks apply. Rising arrears give us a reason to look more closely. To establish a liquidity shortfall, we must compare scheduled loan receipts with funding payments under stated assumptions.
+For instance, the contractual formula may have called for a price reduction in a quarter in which the market price of the finished product continued to rise. A comparison of prices on sales within and outside the agreement during that quarter could tell us more about how prices are set than several years of data in which the two moved together.
 
-**The DDQ guides discovery but should never define its limits.** The standard sits outside the plugin’s code and can be read by other tools. An analyst can add a check on a contract; institutions can maintain their own versions. An open-source standard is intended, subject to ownership and licensing. It should evolve through use and discoveries that challenge its design.
+> **Illustration placeholder 3 · Where explanations lead to different expectations**  
+> Show two explanations consistent with the same price history. At the quarterly reset, one implies a fall in the invoice price and the other a rise. Leave the actual invoice to be checked.
 
-**Several indexes make the same knowledge useful to different readers.** A data-room index locates evidence; risk and memo indexes link relevant claims. The Bankability roadmap suggests what to do next. The program identifies unresolved or outdated findings and applicable requirements. AI or people can suggest a few useful investigations or improvements, drawing on the record and wiki. Good advice groups related work and explains what it could establish or change. Failed necessary conditions and approaching deadlines remain visible even if other work comes first. The reader can change priorities in conversation. Neither the indexes nor the roadmap decides which checks apply (Annex A.4).
+### How much of the result can we explain?
 
-### Keep the assessment separate from the decision
+Establishing that customers paid the price specified in their contracts tells us how the agreements were applied. How much this contributed to the stability of margins depends on the share of sales covered and how closely the index followed actual input costs.
 
-**The DDQ should establish what the evidence shows, rather than whether the investment is acceptable.** A company with €10m cash, of which €7m is legally blocked, has €3m accessible. If €5m is due tomorrow and there are no other funds, the shortfall is €2m. Record the basis for treating cash as blocked.
+A company that recovers an increase in input costs euro for euro may earn the same gross profit per unit and see its gross margin as a percentage of sales decline.
 
-**Institutions can share definitions and tests without sharing risk appetites, assumptions or policies.** If a dependency is too uncertain, an investor may change the financing structure to rely less on it. [4] The DDQ separates legal and policy requirements, and the choice of stress scenario, from the exposure and test result. A simple test can establish a finding early; quantify the margin and point of failure where useful and feasible.
+Using the quantities actually sold, we can recalculate the gross margin without the contractual price adjustments. We can do the same for changes in procurement costs and product mix. A difference that remains unexplained may be concentrated in a particular period, product or customer.
 
-A failed necessary condition means the objective cannot be met as specified unless the condition changes. A failed robustness test shows how the investment might fail under particular assumptions; it does not by itself rule out the investment.
+The company may recover the entire increase in costs and still run out of cash before the customer pays.
 
-**Standardise how knowledge is represented and shared, not how it is discovered or used.**
+“The company is able to pass on increases in costs” may be a reasonable assumption in a profitability forecast. It tells us little about the size of the working capital facility the company needs.
 
-## 6. Falsification: rigour without fixed categories
+### When observations are difficult to reconcile
 
-**Falsification brings rigour to due diligence without relying on predefined categories.** Rather than infer what is true of a business from its category, we test claims about the business itself. The same checks can apply wherever we find the relevant activity or dependency.
+A customer paying less than the formula implies may indicate that we have misunderstood the contract, missed a subsequent agreement or overlooked a concession made to retain the customer.
 
-**We look for what could show us to be wrong.** [5] Debt in a currency the company does not earn calls for a test of repayment after a devaluation; it does not establish a shortfall. AI makes detailed tests cheaper, allowing more precise claims and evidence requirements.
+An AI assistant can usually suggest a plausible explanation for an exception. We can also ask it to investigate what else we would expect to find. A concession made to secure a renewal might be reflected in the correspondence with the customer, the terms of the new agreement or the treatment of other customers renewing around the same time.
 
-| Type of check | Illustration: currency mismatch |
-| --- | --- |
-| **Discovery** | In which currencies does the company earn, incur costs and borrow? |
-| **Risk signal** | Debt in currencies other than those generating cash for debt service. Size guides priority, not exclusion. |
-| **Claim test** | Can payments be met at the chosen depreciation and horizon? Record the result; quantify headroom and the point of failure where useful. |
-| **Mitigant test** | Verify new hedge cash flows and timing; test counterparty exposure; recalculate. |
-| **Reassessment** | Have payment dates, exchange rates, hedges or assumptions changed? |
+Unexpectedly good performance deserves similar attention. The way a business has coped with a disruption may reveal an advantage we had little reason to look for.
+
+### The Bankability roadmap
+
+How far we pursue a question depends on what we might learn and the effort involved. An assumption on which several conclusions depend may warrant particular attention.
+
+The Bankability roadmap draws on the record and the wiki to suggest what to investigate or improve next. A single conversation with a customer may settle several questions. Each suggestion should explain what it could establish or change.
+
+We can revise priorities as we go. Unmet conditions and deadlines remain visible.
+
+There is also considerable value in giving experienced people the freedom to follow their intuition. AI reduces the cost of exploring where it leads.
+
+If a dependency is too uncertain, an investor may change the financing structure to rely less on it.[7] Adjusting the repayment schedule may be more useful than refining the forecast.
+
+## 6. Evidence, uncertainty and judgement
+
+**Citations alone do not make AI-assisted analysis verifiable.** A figure may be copied correctly from an unreliable source, or a contract may be quoted accurately but misunderstood. A shared record should let reviewers distinguish what the evidence establishes from what the analyst infers.
+
+A CFO’s statement that all sales contracts contain a price adjustment can be recorded accurately while remaining unverified. Even if every contract reviewed contains the clause, we need to establish how complete the review was.
 
 ### What a test can establish
 
-**Patterns can suggest hypotheses, but cannot prove them.** People and AI may confuse what is typical with what is true here. Even valid reasoning needs true premises. One counterexample disproves a universal claim; repeated confirmations cannot prove an unbounded one. A claim about all members of a finite set can be verified with full coverage and reliable evidence. Not finding a problem counts only insofar as the test could have detected it.
+Patterns can suggest explanations. Repeated observations, however numerous, cannot establish that the same relationship will hold in every future instance. A valid deduction can still rest on a mistaken assumption.
 
-| Dimension | States the DDQ keeps separate |
+A statement about all members of a finite set can be verified with full coverage and reliable evidence. To establish whether all contracts in force on a given date contained a particular clause, we might reconcile the contracts to the sales ledger and investigate any sales for which we have yet to find an agreement.
+
+Of twelve machine guards required at a site, ten may be in place, one missing and one yet to be inspected. We already know that the requirement for all guards to be in place has been breached. Our inspection remains incomplete. If the guard is subsequently fitted, we retain the earlier finding and record when the repair was verified. We may still need to investigate why the safety system failed.
+
+| Question | What to keep with the finding |
 | --- | --- |
-| **Applicability** | Relevant, excluded or open; evidence and coverage for exclusions. |
-| **Test coverage** | Untested, partial or complete within scope; future tests not yet due. |
-| **Basis and outcome** | Observed: verified, contradicted, no contradiction within scope or undetermined. Modelled: holds or fails under assumptions; margin where available. |
-| **Evidence quality** | Source independence, scope, limitations, age and conflicts. |
-| **Human review** | Author, review status, reviewer, date and scope; preserve reviewed answers when AI proposes changes. |
-| **Materiality** | Material, immaterial or uncertain; evidence, scope and criteria. |
-| **Mitigant status** | None, proposed, agreed or implemented; evidence of implementation. |
-| **Mitigant effect** | Untested, effective, partly effective, ineffective or inconclusive under stated conditions. |
-| **Decision status** | Open, deferred with action, accepted or not accepted; reasons. |
+| What did we check? | The subject, scope, date, sources and method. Where possible, reconcile the population to an independent register or total and identify what remains outside the review. |
+| What did we find? | The result and the limits of the test. Not finding a problem counts only insofar as the test could have detected it. |
+| What did we assume? | For a calculation, retain the inputs, assumptions, method, model version and result. A modelled shortfall is conditional on the assumptions used. |
+| How was it assessed? | Whose judgement it was and on what basis. Who reviewed which finding, when and to what extent. An experienced colleague’s judgement can be retained even where there is no documentary evidence. |
 
-**Observations differ from model results.** One missing guard contradicts a claim about all guards even if others remain uninspected. A modelled shortfall shows fragility, not an actual default. Retain inputs, method, model version, results, sources, scope and date. Reconcile inventories and record searches so they can be repeated.
+Several tests relying on the same source are not independent confirmations. A concern about the reliability of one figure calls for a review of the findings that rely on it. It may also give us reason to question other information from the same source.
 
-**Passing individual tests does not establish safety.** Several tests relying on the same source are not independent confirmations. Revisit findings that rely on a contradicted source. Joint tests can reveal risks missed in isolation but cannot cover undiscovered risks. Show a headline state for each check, with the supporting dimensions available (Annex A.1).
+### Dealing with uncertainty in practice
 
-**We can simplify the questions we ask without oversimplifying the business we investigate.**
+We may know little about future commodity prices or the likelihood of a prolonged drought. We can often say considerably more about how either would affect a business.
 
-## Worked examples: how to write a DDQ check
+The way a business operates and is financed can amplify the effects of unexpected developments, cushion them or even allow it to benefit from them.[8]
 
-**The examples distinguish what a test establishes from what we do about the result.** They illustrate the intended standard, not results from an actual investment.
+**Discovery, risk signals and tests serve different purposes.** A currency mismatch gives us a reason to investigate. Its size may help determine how soon. Whether the company can meet its obligations depends on the amounts and timing of cash flows in each currency.
 
-### Example A — Customer dependence
-
-**Robustness claim · modelled.** The borrower can meet its payments if any one customer fails. Assume sales cannot be replaced for 12 months and outstanding invoices are lost. Test each customer against the same baseline, largest exposures first. Include only unrestricted cash and funding drawable when needed.
-
-| Check (kind and answer type) | Evidence and interpretation |
+| Type of check | Currency mismatch |
 | --- | --- |
-| **Discovery · amounts (currency) By customer: sales, avoidable costs and outstanding invoices?** | Reconcile sales and receivables to accounts. Record amounts and dates. Record how avoidable costs were estimated and calculate contribution margin. |
-| **Claim test · amount (currency) What is the lowest cash balance?** | Model dated cash flows with lost contribution and uncollected invoices when due. Report the lowest cash balance, positive or negative. Retain model version, inputs and result; incomplete data limit coverage. |
-| **Mitigant test · amount What new funding is available?** | Verify draw conditions and capacity. Rerun the same scenario without double counting; reopen when sales, obligations or funding change. |
+| Discovery | In which currencies does the company earn, incur costs and borrow? |
+| Risk signal | Is any debt payable in a currency other than the one in which the company generates the cash to service it? |
+| Test | Can payments be met at the chosen depreciation and over the period under review? What is the lowest cash balance and at what point would a shortfall arise? |
+| Mitigation check | Verify the amounts, timing and conditions of the hedge. Include any collateral calls and repeat the test. |
+| Reassessment | Have the payment dates, exchange rates, hedges or assumptions changed in a way that warrants revisiting the result? |
 
-In the worst case, the customer accounts for 18% of revenue and 25% of contribution margin. Including €0.4m of unpaid invoices, the model shows a peak cash shortfall of €1.5m. A new €1m funding commitment, verified as drawable when needed, reduces the shortfall to €0.5m.
+A hedge may cover the instalment at maturity but require the company to post collateral several weeks earlier if the local currency initially appreciates. We may find that the company needs financing precisely when the local currency equivalent of its debt is falling.
 
-### Example B — Worker safety
+If a new line of credit is intended to cover the collateral call, we can repeat the test with the funding actually drawable under those circumstances. An agreement to put a measure in place leaves open whether it has been implemented and how effective it is.
 
-**Necessary condition · observed.** All guards required by applicable safety rules are in place at the site on the inspection date. Verification requires a complete inventory and inspection. Worker safety matters regardless of its effect on returns.
+### Keeping the assessment separate from the decision
 
-| Check (kind and answer type) | Evidence and interpretation |
-| --- | --- |
-| **Discovery · list Which guards are required?** | Reconcile equipment inventory to site inspection. Identify each machine and guard, the applicable rule and who determined the requirement. |
-| **Claim test · yes / no / unknown Was each required guard in place?** | Record dated evidence per guard. One absence contradicts the claim; full verification needs a complete inventory and inspection. |
-| **Mitigant test · yes/no/unknown Is the guard in place now?** | Retest on a new date. Retain the earlier finding; investigate why the safety system failed, even after repair. |
+Two lenders may agree on how to test the exposure and disagree on the severity of the depreciation to assume. They may also agree on the size of a cash shortfall and take quite different views on whether to provide the additional funding.
 
-Of 12 required guards, 10 are confirmed present, one is missing and one has not been inspected. The claim is contradicted, but coverage remains partial. Repair of the missing guard has not yet been verified.
+**Institutions can share definitions and tests without sharing risk appetites, assumptions or policies.** The finding describes what we have established so far. The decision records what we have chosen to do about it and why. Accepting a risk leaves the underlying finding intact.
 
-### Example C — Integrity
+> **Illustration placeholder 4 · When cash is needed**  
+> Plot two exchange rate paths with the same end point. Show an interim collateral call on one path and the cash available on that date. Keep the final hedged payment the same.
 
-**Necessary condition · observed.** For approval on the proposed terms, all related-party purchases must be disclosed. An analyst suspects a supplier is linked to management. Record the concern and its basis as judgement, not fact. Result: ownership and payment records reveal one undisclosed purchase. The claim is contradicted; review other representations. Coverage remains partial. A search cannot verify the absence of hidden parties beyond its scope.
+## 7. The investment wiki
 
-### Example D — Resource efficiency
+**The investment wiki brings together our understanding of how a business works and what the investment depends on.**
 
-**Outcome target · observed.** A DFI aims to reduce electricity consumption per tonne of output by 20% within two years. At the end of year two, compare metered electricity use per tonne with the pre-investment baseline, measured on the same basis. A fall from 100 kWh/t to 85 kWh/t represents a 15% reduction, missing the target by five percentage points.
+The amount of knowledge we can accumulate about an investment may increase considerably with AI. The amount of time we have to familiarise ourselves with it is unlikely to increase accordingly.
 
-## 7. Using the DDQ throughout an investment
+A short account of how the business works should give a colleague taking over the investment a fairly good idea of what makes the business unusual, what the investment depends on and where our understanding is weakest.
 
-**The DDQ should guide work throughout an investment, not become another document to complete.** It can be used for one question or throughout the investment. Its use is optional; institutional requirements still apply. New facts may resolve several questions and raise others. Decision points tell us what we need to know, not the order in which to find it out. An open check is not necessarily a material risk.
+For someone already familiar with the investment, it may be sufficient to see what we have learnt since the last review, how this affects our earlier assessment and which questions warrant further investigation.
 
-| Use case | What the DDQ and wiki could support |
-| --- | --- |
-| **Origination and concept** | Build a first picture from available material. Identify what is unusual, potential fatal flaws and key dependencies; draft a concept note and targeted client questions. |
-| **Financial proposal** | Review accounts and forecasts, test funding and downside scenarios; compare structures and draft a financial proposal and indicative term sheet. |
-| **Due diligence and approval** | Guide site visits and specialist reviews; reconcile findings. Draft investment and credit memos, E&S and integrity assessments; answer reviewers from evidence. |
-| **Legal structuring and closing** | Link findings to proposed terms, covenants and action plans. Compare drafts with approvals and signed agreements; track conditions, obligations and fulfilment. |
-| **Monitoring and restructuring** | Update findings from accounts, certificates and events. Reopen affected tests; draft annual reviews, waivers and restructuring proposals, showing changes. |
+### A hierarchy of explanations
 
-**Document writing can be tailored to each institution.** With the right skills (reusable instructions, templates and examples), an LLM can draft a financial proposal from the deal record in the institution’s prescribed format and adapt the writing to the analyst’s preferences. The institution is responsible for developing, testing and approving these skills and reviewing their outputs. This is separate from the common DDQ standard.
+An explanation of why a company has been able to maintain its competitive position may depend on a number of more specific explanations, each of which can be investigated in its own right. The investment wiki allows us to retain these explanations at different levels of detail and investigate the relationships between them.
 
-### An evolving investigation, across tools and agents
+Where we rely on an explanation, a reviewer should be able to follow the reasoning, see which assumptions have been tested and establish what remains uncertain.
 
-**Agents can divide the work without dividing the record.** A financial analyst might discuss a forecast with one agent while counsel reviews a contract with another. The record retains human judgement, with its author, date and basis, even without documentary evidence. It is not a verified fact. Plugins and approved integrations can let agents read sources and work with the record.
+We can start with our understanding of the business as a whole and work our way down to the individual observations on which it rests. A paragraph on margins may lead us to a comparison of realised selling prices, the terms agreed with individual customers and eventually the relevant clauses and invoices.
 
-**Companies could use the DDQ before approaching a lender.** Their roadmap can help prepare evidence, improve controls or explore alternative structures. Companies and lenders can use the same standard but keep separate records, policies and judgements. Each roadmap draws only on the information its reader is authorised to see. The company controls disclosure; the lender verifies independently.
+The same contract may be relevant to our assessment of working capital. A link between the two pages can explain how a delay in repricing affects the borrower’s funding needs. There is no need to reproduce the analysis.
 
-**Legal safeguards apply to the investigation and the documents it produces.** Keep confidential and privileged material in appropriately restricted files. Record proposed terms, signed obligations and evidence of compliance separately. Counsel confirms legal effect and authorised people approve commitments and disclosures. Preserve findings and source versions used at approval; later changes must not rewrite that record.
+We can equally start with an observation that is difficult to explain and investigate what it might tell us about the business.
+
+A credit note may be the first indication that the company has had to make a concession to retain a customer. If similar concessions have been made on most contracts coming up for renewal, we may have reason to reconsider our assessment of the company’s competitive position.
+
+**Occasionally, a finding that appears relatively insignificant in isolation calls into question much of what we thought we understood about an investment.**
+
+> **Illustration placeholder 5 · A hierarchy of explanations**  
+> Follow the assessment of the company’s competitive position down to prices realised on individual sales. Trace the discovery of credit notes on renewal back to the assessment it calls into question.
+
+### The record and the wiki
+
+The record preserves what was investigated, how and with what result. It retains sources, conflicting accounts, test results and outstanding checks. A figure has a definition, a period and a scope. An observation made on a site visit has an author and a date.
+
+The wiki explains the findings and links back to the record. It can retain a hypothesis, the reasons for considering it and the evidence that would help us distinguish it from alternative explanations.
+
+**The investment wiki is semi-structured.** The DDQ helps the assistant organise the first few pages. How the wiki develops depends on what we learn. A few sentences on an existing page may be sufficient. A single contract or an entire sourcing area may warrant a page of its own.
+
+### Revisiting earlier findings
+
+**Evidence arrives in unpredictable order.** A result needs revisiting when an input, assumption, definition or applicable requirement it relies on changes.
+
+An amendment to a pricing agreement may have been signed in September, taken effect in October and reached the lender in February. It changes what we know about the terms that applied in November. The record of what we knew when we approved the loan in December should remain intact.
+
+Changing the date of the adjustment may affect the liquidity forecast while leaving our estimate of the annual margin largely intact.
+
+An AI assistant can help identify less obvious dependencies, even where an assessment of working capital makes no mention of the pricing agreement.
+
+Where our understanding changes materially, the wiki should retain the earlier explanation and what led us to revise it. If an AI assistant disputes a reviewed finding, both versions should be retained and the difference flagged for review.
+
+### Working together
+
+A financial analyst might discuss a forecast with one AI assistant while counsel reviews a contract with another. Both can contribute to the same investigation within their respective access rights.
+
+Each institution can develop and test its own instructions for drafting a proposal from the wiki. A few lines on the interval between paying suppliers and collecting the higher selling price may explain much of the rationale for the proposed facility.
+
+Preparing a proposal often brings inconsistencies to light. Comparing a draft term sheet with the cash flow forecast may lead us to reconsider the repayment schedule. What we establish in the process should find its way back into the wiki.
 
 **Each new document should draw on what we know and expose what we still need to learn.**
 
-Implementation note: AIssociate is an early plugin designed for Microsoft Copilot Cowork, not a requirement for using the DDQ. Claude (including Cowork) and Model Context Protocol (MCP) connections are possible integrations; each host requires testing and approval.
+## 8. Using the framework throughout an investment
 
-## 8. From client knowledge to institutional opportunities
+**Decision points tell us what we need to know at a given time.** The order in which we find it out depends on the investment. We can use the DDQ for a single question or throughout the investment. In either case, people interpret the findings and make decisions in accordance with the institution’s requirements.
 
-**Knowledge collected for one investment could help a bank manage risks and discover opportunities across its business.** When the same client returns for financing, the bank can build on earlier findings rather than start again. Across clients, comparable facts and linked dependencies could reveal patterns that individual investment teams cannot see.
+### Preparing to raise capital
 
-### Build a living record of each client
+A company can use the DDQ before approaching a lender. Its roadmap might suggest testing how much of a delay in commissioning it could accommodate if repayments started six months later.
 
-**A bank could maintain a wiki for every client, not just every investment.** New accounts, meeting transcripts, contracts and monitoring reports could update the same record over time. An incoming analyst could build on earlier work, and teams considering new financing could see how the business and its risks have changed, including lessons from earlier investments and restructurings. Once validated, facts such as amounts, currencies and maturities could feed existing bank systems with their sources.
+Companies often spend weeks answering much the same questions for different lenders. The DDQ is public. A company and its advisers can prepare the answers once and decide which pages to share with each lender.
 
-### Connect client knowledge across the bank
+Lenders can start their reviews in parallel, add their own questions and verify the answers independently. Each party’s roadmap draws only on information it is authorised to see.
 
-**Connected client wikis could change how a bank monitors its portfolio.** Where permitted, finding a weakness in an offtaker, supplier or guarantor could prompt a review of other clients relying on the same party. Common currency stress tests could compare remaining margins, shortfalls, mitigants and gaps in coverage. Linking records need not mean centralising them or replacing local understanding.
+### From the first conversation to disbursement
 
-**The detailed data could also support more informed scenario analysis.** Currency-specific cash flows, debt maturities and hedges recorded through the DDQ could feed stress tests or Monte Carlo simulations. Loss estimates still depend on assumptions about default, recovery and shared risks. Results from selectively investigated clients should not be treated as representative of the whole portfolio.
+A concept note should help us decide whether to proceed with due diligence and on what terms. A single unresolved question may have more bearing on that decision than the answers to most of the DDQ.
 
-### Discover opportunities from the bottom up
+The financial proposal explains how the amount, currency, tenor and repayment schedule relate to the needs of the business and its ability to service the loan. Findings can be linked to proposed terms, covenants and action plans.
 
-**The same knowledge could inform commercial and strategic initiatives.** Linking client wikis with sector, country and institutional policy wikis could help a bank identify recurring financing needs, underserved markets and potential new products. If processors in several countries struggle to finance their suppliers, for example, the bank could investigate a supply-chain financing or risk-sharing product. An origination team could identify clients with expansion plans or look across supply chains for investments that would address bottlenecks faced by existing clients. Recurring problems with energy or logistics could point to opportunities in other sectors. These patterns would be starting points for investigation, not conclusions.
+Counsel can compare drafts with approvals and signed agreements. Proposed terms, signed obligations and evidence of compliance are recorded separately. We retain the versions of the sources and findings used at approval.
 
-**Law firms and other advisers could reuse the approach.** They could organise evidence, track open questions and retain the reasoning behind advice, subject to client permissions and duties of confidentiality.
+### Monitoring and reporting
 
-**These are opportunities to explore, not established capabilities.** The current prototype works within a deal folder and relies on its access permissions. Use across investments and clients requires separate access rules, respecting confidentiality, NDAs and information barriers. A shared standard does not imply shared access. Value should emerge without extra reporting work for analysts.
+**Monitoring gives us an opportunity to test the explanations on which we based the investment.** At approval we can record what we expect to observe, when and under which circumstances.
 
-**Knowledge acquired for one investment can become useful across the institution.**
+If selling prices adjust quarterly, we may expect drawings on the working capital line to fall as customers pay the first invoices at the higher price.
 
-References: [1] F. A. Hayek, The Use of Knowledge in Society (1945). [2] M. Polanyi, The Tacit Dimension (1966). [3] A. Karpathy, LLM Wiki (2026), https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f. [4] P. Aghion & P. Bolton, An Incomplete Contracts Approach to Financial Contracting (1992). [5] K. Popper, Conjectures and Refutations (1963). Design basis: Bankability DDQ v4.4.0; AIssociate prototype v0.10.0. Licence and ownership to be confirmed.
+Drawings may indeed fall at the time we expected. If the company was able to reduce its borrowings only by delaying payments to suppliers, we have correctly anticipated the outcome and misunderstood how it came about.
 
-## Annex A.1 — Designing and improving indicators
+An annual review can examine what has changed in our understanding of the business. A covenant assessment applies the definitions in the signed agreement. An environmental and social report follows up on site conditions, incidents and agreed measures. All three can draw on the same investigation.
 
-**The methodology guides the standard, not the other way round.** The DDQ defines reusable checks; the common model gives them consistent meaning. Agent guidance explains how to work with them; software enforces only rules worth enforcing. AIssociate is one implementation. These layers can evolve at different speeds.
+## 9. Connecting investment wikis
 
-| Design element | Rule for developing the DDQ |
+**Much of what a risk manager might want to know about a portfolio has already been investigated, one investment at a time.**
+
+A bank could maintain a wiki for every client, drawing on the work done on successive investments. New accounts, meeting transcripts, contracts and monitoring reports could update the same record over time. An incoming analyst could see how the business and its risks have changed, including lessons from earlier investments and restructurings.
+
+An offtaker we have investigated in some detail on one investment may be a borrower on another and a guarantor on a third. If we have reason to doubt its ability to pay, we would like to know which other clients depend on it, for what and under which conditions.
+
+Connected investment wikis form a kind of knowledge graph. An AI assistant can follow these relationships across investments and help us investigate risks nobody thought to classify in advance.
+
+Teams can connect their wikis without centralising records or preparing additional reports. Access restrictions on confidential and privileged material also apply to findings drawn from it. A shared standard does not imply shared access.
+
+### Which clients would be affected?
+
+Suppose a port closes. A bank may well have information on the countries to which its clients export. It is rather less likely to have compiled a list of clients waiting for a spare part to arrive through that port.
+
+The information may be in the notes of a recent site visit. A rice mill has been out of operation for several weeks. The date on which we expect production to resume depends on the arrival of that part.
+
+A coffee exporter that normally ships most of its coffee through the same port may be able to use another route. The number of shipments tells us little about which of the two businesses is more exposed.
+
+We may also discover that several exporters intend to divert their shipments to the same neighbouring port. Can it handle the additional volume?
+
+**A perfectly reasonable assumption for each investment considered in isolation may be quite unreasonable for the portfolio as a whole.**
+
+We need not have anticipated either question when we collected the information. Where a wiki makes no mention of a port, we may need to establish which one the company uses. What we learn in the process finds its way back into the individual wikis.
+
+> **Illustration placeholder 6 · Connecting investment wikis**  
+> Use the same portfolio twice. First identify who pays or receives US dollars. Then show the mill waiting for a spare part and several exporters diverting shipments to the same alternative port. Leave the capacity of that port open for investigation.
+
+### Portfolio simulations
+
+All the loans in a portfolio may be in local currency. A stronger dollar can still raise the cost of imports for one borrower and the local currency value of export receipts for another.
+
+Consider again the company that adjusts its selling prices quarterly. If it pays its suppliers in dollars, a depreciation of the local currency may leave it in need of additional financing until it collects the first invoices at the higher price.
+
+In assessing the loan, we may have satisfied ourselves that the company can meet its obligations by drawing on a credit line provided by the bank.
+
+**How many other clients would draw on their credit lines at much the same time?**
+
+We can apply the same exchange rate scenario to each business, allowing for differences in payment dates, pricing agreements, hedges and available facilities. For each date we can compare the total amount drawn with and without the depreciation.
+
+Once verified, these inputs can feed the bank’s existing stress tests and Monte Carlo simulations. By simulating different paths for the exchange rate, the bank can examine how often the combined demand for liquidity exceeds a given amount under the assumptions used. Estimates of credit losses require further assumptions about default and recovery.
+
+We should be able to trace the result back to individual investments and their supporting evidence. The clients for whom we have sufficient information may be quite unrepresentative of the portfolio as a whole.
+
+### Learning from earlier investments
+
+After a depreciation we can rerun the model using the actual exchange rates. Where did clients draw considerably more or less than we would have expected? What did we overlook?
+
+For loans supported by a parent guarantee, the bank could examine when support was needed, how the parent provided it and whether the source of liquidity had been identified at approval.
+
+A register of guarantees called would give a partial account. A parent may have intervened well before a payment was missed. In other cases the bank may have restructured a loan precisely because it doubted the value of the guarantee.
+
+### Discovering opportunities
+
+Linking client wikis with sector and country wikis could help an origination team identify investments that would address bottlenecks faced by existing clients. Comparing the roadmaps of companies that have yet to obtain financing may reveal a common obstacle that a development bank could help remove.
+
+**Development depends in part on which ideas we choose to finance.** AI may help us consider more of them, understand them better and give more of our attention to the people pursuing them.
+
+## 10. An open framework
+
+**A few simple rules can give rise to remarkably sophisticated investigations.** Bankability is designed to let knowledge accumulate, make assumptions easy to challenge and leave room for the unexpected. Beyond this, the intention is to prescribe as little as possible.
+
+A bank can adapt the DDQ to its credit policy and make some checks compulsory. An analyst can add a question specific to a particular investment.
+
+### A deterministic core
+
+**Much of the work involved in investigating an investment lends itself to explicit rules.** Once we have established the relevant facts, there is often little ambiguity about which additional checks apply, whether information is missing or how a particular calculation should be performed.
+
+Wherever practicable, these parts of the framework should be deterministic. Given the same recorded information, assessment date, assumptions and versions of the applicable rules, different users and systems should be able to reproduce the same results.
+
+Consider a company with €10m in cash, of which €7m is legally blocked. Establishing which restrictions apply, to whom and until when may require considerable investigation. Having established that €3m is available and that €5m is due tomorrow, with no other funds available, we can agree on a shortfall of €2m.
+
+It should be possible to establish whether a difference of opinion concerns the terms of an agreement, the assumptions used in a calculation, the calculation itself or the willingness of a lender to accept the risk.
+
+### Working with existing banking systems
+
+Bankability deliberately preserves enough detail to accommodate different approaches to risk. A bank can build on methods it has developed over decades and experiment with entirely new ones.
+
+Once validated, amounts, currencies and maturities can feed an existing rating model. Signed terms can inform monitoring. The bank determines which records are authoritative and what may be updated. Ratings, approvals and booked exposures remain in its systems. The investment wiki retains the reasoning behind the assessment.
+
+A common understanding of what the information means is essential. Two companies can have the same name. The reporting group may differ from the legal obligor. A loan and the guarantee covering it may be amended at different times. Stable identifiers, definitions and dates allow us to establish which information was used and to follow it back to its source.
+
+The deterministic core should draw on established definitions and calculation rules where they fit, retaining the versions used. A policy wiki can link requirements to checks and preserve the rules in force at approval.
+
+**The extent to which we can automate an investigation may change considerably over time. The knowledge we accumulate should remain useful throughout.**
+
+### Using the framework with different AI assistants
+
+The DDQ can be used independently of any particular software. The intention is to publish the questions, tests, evidence requirements and rules for their application in a versioned JSON file. A bank could generate an Excel workbook from the same definitions.
+
+A bank may use several AI models over the life of an investment. A skill tells the assistant how to use the framework and maintain the wiki. The wiki can consist of ordinary text files linked to one another and to the sources. An investment team could use the framework without installing additional software or running code.
+
+To save time and reduce costs, an assistant could use a System 1 model such as [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) to flag which DDQ checks and wiki pages a new document might affect.
+
+Describing a rule in JSON makes it available to different systems. An AI assistant following written instructions may still overlook it. Where consistent application matters, a bank can use its own software to apply the rule and check the result.
+
+A program can reject a factual entry without a source, check a quotation against the available text and keep a record of changes. A quotation can be genuine without the source being correct or complete.
+
+### Learning by doing
+
+**A question that only occurred to us in the course of one investigation may be worth asking on other investments.** If it proves useful elsewhere, we can incorporate it into the DDQ. A check developed with the help of a particularly capable model can then be used by a much simpler one.
+
+The framework should develop through small experiments. A missed risk may suggest a new check. We may also find that we had the information and missed its significance.
+
+We can give different assistants the same record and see whether they identify the same applicable checks and reproduce the same calculations. In a separate exercise we can give them only the documents available at the time of the assessment and compare what each discovers, which explanations it develops and how it responds to a subsequent disclosure.
+
+Missed risks, unjustified challenges, unnecessary questions and the time it takes to review the work tell us more than the proportion of the DDQ completed.
+
+The plan is to make Bankability open source so that anyone can adapt it to their own methods and requirements. Having worked on GRESB and CRREM, I would eventually like to establish a similar governance structure around Bankability, giving the institutions that use it a say in how it develops.
+
+Very little about Bankability should be fixed. The questions, the structure of the wiki and even the principles behind the framework should be open to improvement.
+
+**Ideally, Bankability should become more useful as people find better ways of using it, and as AI becomes more capable.**
+
+## Annex · Optional references for development
+
+### Risk taxonomies
+
+The DDQ is organised in nine assessment areas. In reviewing the development wiki, we can use the eight risk families below to look for omissions. We may have examined a customer’s ability to pay in some detail. Can the supplier meet its own obligations if the customer pays late?
+
+| Risk family | Questions that guide discovery |
 | --- | --- |
-| **1. Claim and objective** | Name whose objective, the subject or exposure, the condition and date or period. State a testable proposition. Claim type: necessary condition, robustness claim or outcome target. Basis: observed or modelled. |
-| **2. Subject and coverage** | Use the common model in Annex A.2. For claims about all members of a set, define its boundary and membership; test material exposures first. Reconcile to an independent total or register where possible; record gaps. |
-| **3. Condition and drivers** | Start with a simple yes/no/unknown test where appropriate; record what it establishes. For scenarios, link driver, shock, horizon and assumptions; the institution sets severity. Quantify margins and joint effects when useful and feasible. |
-| **4. Applicability and materiality** | Define activating features or applicable requirements, including baseline screening; allow multiple party roles and activities. Record evidence, criteria and coverage for exclusions and immateriality; leave uncertainty open. |
-| **5. Questions and inputs** | Specify answer type, unit and period; retain client-facing wording, interpretative guidance and the meaning of unknown. Distinguish facts, classifications and judgements. A risk signal guides the search; it does not decide the claim. |
-| **6. Evidence and result** | Keep sources, scope, method, inputs, model version, limits and date. Reconcile lists where possible; track review and common sources. Record the outcome and, where useful, headroom and failure threshold. Verify finite claims only with full coverage and reliable evidence. |
-| **7. Next steps** | Remedy: retest with a new date. Buffer: rerun the scenario. Transfer: investigate new dependencies. Declare reopening triggers (A.4); review findings relying on contradicted sources. These are mitigant types, not separate check kinds. |
-| **8. Keep the standard current** | Keep stable IDs and version definitions. Reuse facts; avoid duplicate tests. Allow new risks and deal-specific questions. Use the five check kinds in §6; review omissions rather than treat completion as assurance. |
+| Economic viability | Can the activity continue to create value? |
+| Delivery and continuity | What could prevent completion or interrupt operations? |
+| Reliance on others | Whose performance matters? What alternatives are available? |
+| Funding and liquidity | Can obligations be met when due? Who has access to the cash? |
+| Prices and valuation | Which prices, rates, currencies or asset values matter, and to whom? |
+| Rights and obligations | Which rights or permissions might lapse or prove difficult to enforce? |
+| Conduct and control | Who decides, and whose interests guide them? |
+| People and environment | Who or what could be harmed, where and under what circumstances? |
 
-One headline state per check is enough (e.g. contradicted, partial coverage). It should reflect the evidence and show adverse results and coverage limits, with details accessible. If AI disagrees with a reviewed answer, both versions are retained and the difference flagged for review.
+The Python plugin could offer a separate index linking these headings, or a bank’s own risk taxonomy, to existing topics and checks. No one would need to classify individual findings. The same checks would apply with or without the index.
 
-### Learn by doing
+### Technical reference standards
 
-**The standard should grow through small experiments.** Start with a real investment question and see what an improvement changes. Preserve useful checks and their history. Learn from varied deals, including live deals where permitted, and from analysts, specialists and companies.
-
-Retesting earlier cases helps us see what improves. We want to keep sound findings, sources, review history and relevant checks without repeating known errors. Missed risks, unjustified challenges, unnecessary questions, analyst effort and cost tell us more than the completion rate.
-
-As the standard matures, a governance body or working committee could steward the common definitions, review stakeholder feedback and approve versioned changes. Institutions remain free to adapt their own versions. Lessons and proposed improvements can be shared, not confidential deal records.
-
-**Design the checks to support investigation, not to prescribe its sequence.**
-
-## Annex A.2 — A common model for investment knowledge
-
-**An ontology defines what things mean and how they relate.** The table is a conceptual model, not a list of mandatory fields. It grows from the needs of existing checks, investigations and consistency rules.
-
-### A small common model
-
-| Concept | What to represent |
+| Possible reference | Use in the deterministic core |
 | --- | --- |
-| **Subjects, sets and roles** | Legal entities and people, defined groups and sets, activities, sites, assets, instruments, contracts, relationships, events and drivers. A party can hold several roles. Distinguish legal obligors from reporting groups. |
-| **Relationships and obligations** | Identify the relationship, named participants, object, terms, effective period and evidence. Separate ownership, control, consolidation, contractual rights and economic reliance. |
-| **Events and measurements** | Distinguish events, commitments and plans. For values, record subject, definition, unit, precision where known, date or period and reporting boundary. Separate stock/flow from actual, forecast, scenario or target. |
-| **Objectives and exposures** | Whose objective or obligation is at stake; what it relies on; how a driver or event could affect it. Link exposures to identified drivers; define the set where a test concerns several members. |
-| **Claims, checks and results** | Bind reusable definitions to the actual subject, objective, condition and time. Claim and check instances carry the assessment states. Link each dated result and mitigant to the claim or exposure it concerns. |
-| **Definitions and test inputs** | Referenceable definitions, methods, applicable requirements, assumptions and scenarios, with versions where relevant. A result cites the exact inputs used, including the scope of any inventory or search. |
-| **Evidence and assertions** | Retain sources, competing assertions, observations, interpretations and derived results. Record when information held and when it was recorded, review status and access restrictions. |
+| [LEI](https://www.gleif.org/en/organizational-identity/lei-vlei/the-legal-entity-identifier-lei/) and [AnaCredit](https://www.ecb.europa.eu/stats/ecb_statistics/anacredit/html/index.en.html) | Identify legal entities and distinguish borrowers, instruments and protection. |
+| [IFRS Accounting Taxonomy](https://www.ifrs.org/issued-standards/ifrs-taxonomy/) and XBRL | Match a figure to its definition, reporting entity and period. |
+| [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) and [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) | Record currencies and dates consistently across investments. |
+| [ACTUS](https://www.actusfrf.org/methodology) | Derive the payments due under a contract for a given interest rate scenario. |
+| [W3C PROV](https://www.w3.org/TR/prov-o/) and [SHACL](https://www.w3.org/TR/shacl/) | Trace a result to its inputs and check entries against explicit rules. |
 
-**Economic events tell us things that balances alone cannot.** A delivery and the obligation to pay for it connect buyer and seller. The Resource–Event–Agent approach [19] helps represent exchanges and commitments without forcing the parties’ reported values to agree.
+A bank could link the check on machine guards in section 6 to [IFC Performance Standard 2](https://www.ifc.org/en/insights-reports/2012/ifc-performance-standard-2). A complete inspection of the guards would still leave much of the standard unexamined. Each mapping should identify the edition used and any gaps in coverage.
 
-**Some rules are worth stating.** A loan has a debtor and creditor; a guarantee refers to an obligation. Owning a company does not imply access to its cash. An existing input is reusable only if its definition, scope and date fit the test.
+Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/main/bankability/development/reference/risk-families.md) · [Technical reference standards](https://github.com/rrecourt2/AIssociate/blob/main/bankability/development/research/reference-standards.md)
 
-**Non-overlapping, complete categories (MECE) are useful within a defined boundary.** Non-overlapping debt maturity buckets should reconcile to total principal, with any unallocated balance retained. The set and evidence of completeness matter: unrecorded members or links may still exist. Businesses and risk families need not be exclusive classes.
+## Notes and references
 
-**The right boundary depends on the claim.** A consolidated group, a legal obligor and an emissions or connected-client perimeter may differ. Consolidation eliminates internal claims, not their economic consequences. Joint effects and feedback are best investigated at the relevant system level. [10]
+### Knowledge and the investment wiki
 
-**The common model should help development finance institutions (DFIs) use their existing systems.** Mapping client and facility IDs and definitions lets us read approved data and return validated findings. A debt schedule could feed a rating model; signed terms could feed monitoring. Sources, dates and mapping versions are retained. Each institution decides which fields are authoritative and what may be updated. Ratings, approvals and booked exposures remain in its systems; the deal record retains the investigation behind them.
+[1] F. A. Hayek, *The Use of Knowledge in Society* (1945). On the importance of knowledge of the particular circumstances of time and place.
 
-**Define what a relationship means without assuming it exists.**
+[2] Michael Polanyi, *The Tacit Dimension* (1966). On the tacit knowledge people draw on in making judgements.
 
-## Annex A.3 — The grammar of the record
+[3] Andrej Karpathy, *LLM Wiki* (2026). The approach to maintaining a wiki with a language model draws on this [original note](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 
-**The meaning of a concept needs to be stable; the vocabulary need not be fixed.** New types need not change past findings, but a change in meaning can require review. The rules below guide development and do not require a separate ontology service or a new database.
+### Explanations and complex systems
 
-### Identity, relationships and evidence
+[4] Herbert A. Simon, *The Architecture of Complexity* (1962), and Donella H. Meadows, *Thinking in Systems* (2008). On relationships between parts of a system, feedback and the choice of boundaries.
 
-**Identity is not a name.** Each object needs a stable ID with a defined scope. Legal entities can be matched using authoritative identifiers or corroborating evidence; contracts are distinct from their instruments and obligations. Amendments are versions, uncertain matches remain provisional, and merges and splits retain their history. Deal-local IDs can map to approved institutional IDs where useful. Measurements match by subject, definition, boundary and period, not by value. A shared counterparty is not established by a shared name.
+[5] Karl Popper, *Conjectures and Refutations* (1963). The discussion of falsification draws particularly on the idea that we can learn by seeking out errors in our own explanations.
 
-**Relationships need their own identities.** A relationship definition says which types of participant can take part, in which named roles, what the link means, its direction where relevant and what inputs are needed. The record retains the applicable period, terms or quantities where needed, and supporting assertions. A guarantee can link a guarantor, creditor and underlying obligation; the debtor is identified through that obligation. The guarantee need only be recorded once, with links to its legal terms, mitigant and tests, rather than copying its terms into several objects.
+[6] David Deutsch, *The Beginning of Infinity* (2011), chapter 1, *The Reach of Explanations*. On why it matters that the details of an explanation are difficult to vary while retaining its ability to account for what we observe.
 
-**A small vocabulary is enough to start:** ownership and control, accounting consolidation, debt and payment obligations, guarantees, priority, supply, distributions, economic reliance and exposure to a driver. A documented link is different from an inferred dependency. Sharing a driver does not establish reliance between parties; owning shares does not establish control or cash access. Only inferences supported by the definition are valid. Unfamiliar relationships can be described and sourced rather than forced into a category. A partly known link can remain open until the inputs needed to test it are available.
+### Financing and uncertainty
 
-**What is known is different from what exists.** A statement can be disputed or superseded without deleting its subject. A search that finds nothing is meaningful only with its scope, method, date and limits recorded; an unrecorded link remains unknown. Knowing when a fact held and when it was recorded lets us reconstruct earlier decisions. Derived findings and views must respect the restrictions on their sources; broader disclosure needs authorisation.
+[7] Philippe Aghion and Patrick Bolton, *An Incomplete Contracts Approach to Financial Contracting* (1992). On the allocation of control rights when contracts cannot anticipate all future circumstances.
 
-### Test the model before expanding it
+[8] Michael Pettis, *The Volatility Machine* (2001), and Nassim Nicholas Taleb, *Antifragile* (2012). On how financial structures and other arrangements can alter our exposure to uncertainty.
 
-The worked examples and representative cases offer a way to test expected results and prohibited inferences. A common name must not merge entities; missing facilities leave coverage incomplete; group cash does not imply borrower access. Tests should also cover reviewed answers, changed inputs, earlier adverse findings after a remedy and access restrictions. A new capability is warranted when an actual ambiguity or recurring error calls for it.
+### The working draft
 
-**There is value in keeping the program small.** It should protect the record: identities, sources, reviewed answers and explicit consistency rules. Agents can propose matches, track less formal dependencies, interpret evidence and suggest work. A rule is worth automating when it is stable, repeatable and useful to enforce. Until then, its basis and limits should remain visible. Definitions in use need versions, and migrations need testing. LinkML is one possible tool, not a requirement. [27]
+This paper describes the proposed methodology. At the time of writing, the [Bankability framework](https://github.com/rrecourt2/AIssociate/tree/main/bankability) (v6.1.1) contains 643 checks across 72 assessment topics. The current framework assigns one testable statement to each assessment topic. Section 4 proposes greater flexibility in this respect. [AIssociate](https://github.com/rrecourt2/AIssociate) is an early implementation, combining a skill with a record tool (v0.14.1).
 
-**Fix the grammar; let the vocabulary grow through use.**
+The current tool lists outstanding work. The assistant draws on this information to suggest a roadmap. The optional risk index and the mappings to external standards in the annex are proposals.
 
-Additional design references: [21] ECB, AnaCredit Reporting Manual, Parts I–II (2nd ed., 2019; ecb.europa.eu/stats/ecb_statistics/anacredit/). [22] Beneficial Ownership Data Standard v0.4 (standard.openownership.org). [23] EU Delegated Regulation 2024/1728 (eur-lex.europa.eu/eli/reg_del/2024/1728/oj). [24] Valueflows (valueflo.ws/specification/). [25] MDB Harmonized Framework for Additionality (2018; ifc.org). [26] W3C Web Annotation Data Model (w3.org/TR/annotation-model/). [27] LinkML (linkml.io). [28] UCUM (ucum.org).
+The existing definitions are maintained in YAML. Section 10 proposes JSON as the primary format for distributing the DDQ. An Excel export would be optional. The table in section 6 distinguishes five functions. In the present implementation, reassessment is handled through review rules.
 
-## Annex A.4 — Indexes, roadmap and dependencies
+The trials to date have used public information. Whether the approach improves analysis and saves work is something to test on actual investments, in an approved environment. The skills-only approach, monitoring applications, links across investment wikis and their use in portfolio simulations are proposals.
 
-**An index is a way into the record, not another assessment.** Several indexes can point to the same knowledge [3]. The Bankability roadmap recommends useful work, not individual checks or stage targets. It may advise against optional work, with reasons and uncertainty visible. Neither an index nor the roadmap activates or closes checks.
-
-### Proposed indexes and views
-
-| Index or view · reader | What it organises |
-| --- | --- |
-| **Objectives · investment team** | Repayment, recovery, equity return and exit, development outcomes, and obligations to people and the environment. Map claims to whose objective is at stake. |
-| **Subjects · analysts and specialists** | Navigate parties, defined groups and sets, activities, sites, assets, instruments, contracts, relationships, events and drivers through their actual economic and legal links. |
-| **Conditions and drivers · risk analyst** | Observed conditions and external drivers, such as exchange rates or energy costs. Link exposures sharing a driver for joint tests. |
-| **Risk families · all investigators** | Navigate claims through the eight families in chapter 4. A risk may span several families; labels suggest where to look. |
-| **Evidence / data room · company and reviewer** | Build on the ten-folder data-room index in DDQ v4.4.0: business, corporate and governance, financials, financing, assets, contracts, regulatory and E&S, legal/tax/insurance, fund materials and monitoring. |
-| **DFI memo · investment team and reviewer** | Map claims to a DFI memo: transaction, business and market, financials, structure and security, integrity and governance, E&S, impact and additionality, risks and mitigants, decision. Adapt to the institution’s template. |
-| **Bankability roadmap · company, analysts and specialists** | Reasoned actions linked to findings or open questions; grouped by specialist or source. Refresh as knowledge changes; respect access permissions. |
-
-**Indexes and mappings need versions of their own.** External frameworks and templates should be tied to specific versions. Coverage mappings link to claims and tests, not just discovery questions. A mapping does not establish compliance. Gaps and exclusions remain visible, and advice changes as knowledge does.
-
-### Dependencies: constrain only what must be constrained
-
-| Kind | Rule |
-| --- | --- |
-| **Logical · required** | Declare activating features or requirements and minimum inputs, including definitions and versions; link results to them. Record facts in any order, even while applicability is unresolved. Reuse inputs. |
-| **Evidential · soft** | More complete or independent evidence strengthens a finding. Record missing evidence and limits rather than block investigation. |
-| **Priority · advisory** | Flag failed necessary conditions and approaching deadlines. Suggest work by decision relevance, benefit and effort. No fixed weights; people can override. |
-| **Procedural · none in the DDQ** | No check waits merely for another check, a stage or sign-off. Requirements can activate checks; mandatory approvals and legal conditions govern decisions and disbursements. |
-
-**Evidence arrives in unpredictable order; late discoveries can invalidate earlier work.** We can avoid waiting if we keep track of what each finding relies on. Results link to inputs, assumptions, definitions and requirements by ID and version where supported. Reopening triggers cover new sources, links, members or review dates. Affected results are marked for review, by software where supported or by the analyst or agent otherwise. Earlier dated results are retained. Stages set evidence targets, not the order of work.
-
-**Keep the order of investigation flexible; make the dependencies explicit.**
-
-## Annex A.5 — Using the DDQ in AI-assisted analysis
-
-**The ontology should help an LLM ask better questions, not just produce better search results.** Indexes help agents find claims, wiki pages and evidence, and follow relationships to other subjects. The record may be incomplete or wrong. The wiki is a starting point for understanding; when a conclusion matters, it is worth returning to the original evidence.
-
-### How agents could work with the record
-
-| Analytical operation | How the ontology and indexes help |
-| --- | --- |
-| **Find the right subject** | Resolve names and identifiers; distinguish the borrower, consolidated group and repayment source. Keep uncertain matches provisional rather than merge them. |
-| **Retrieve the right context** | Use subject, objective and driver indexes to select claims, links, source passages, adverse findings, coverage and open questions. Search original text; treat automatically extracted graph links as proposals, not established findings. |
-| **Discover and test** | Follow material economic and legal dependencies. Propose new links or checks; identify required inputs. Reuse existing facts where compatible; ask for missing inputs rather than guess. |
-| **Calculate and challenge** | Use existing spreadsheets or approved models; retain inputs, result, margin and model version. Check reproducibility; agents interpret and specialists review. Do not build a new modelling engine by default. |
-| **Update and revisit** | Record evidence and changes once; update views. Follow declared input and definition links and reopening triggers (A.4); retain previous dated results. |
-
-**An LLM can move between the particular and the general.** It can bring knowledge from many fields to bear on a particular business and see connections a specialist might miss. This depends on the context it receives. The wiki retains local observations, unusual features and the reasoning behind findings, rather than just a generic summary. Agents can look beyond the immediate question as needed, within their access permissions.
-
-### Example — a guarantee that may fail when needed
-
-A lender asks whether a parent guarantee would cover a borrower’s cash shortfall. The subject index locates the guarantee, parent and borrower; the evidence index locates the signed terms and both sets of accounts. The agent follows dividend and intercompany funding links. It discovers that the parent depends on the borrower for much of its liquidity.
-
-The guarantee may be legally enforceable, yet a shock to the borrower’s sales could reduce both its own cash and the parent’s dividend income. This calls for a joint cash-flow test, including timing, other creditors and transfer restrictions. The dependency is not proof of joint failure. The roadmap can suggest obtaining a parent cash-flow schedule, consulting counsel or exploring independent support; none needs to wait for the others.
-
-**Formal inference is different from forming a hypothesis.** Software can find recorded obligations due within a period or flag an inconsistent total. It cannot infer willingness to pay from a contract. An LLM can suggest new patterns and investigations, but familiarity is not evidence. Discoveries outside the ontology can be retained with sources. Comparing analyses on the same deals can reveal missed risks, false inferences, review effort and token cost.
-
-**The wiki needs less structure than the record.** Findings should remain independent of the model that produced them. People can choose how much to delegate, intervene directly or redirect agents through ordinary prompts, including preferences for reasoning, writing and collaboration. These preferences need not be built into the software. Evidence and access safeguards still apply; changes to shared rules need separate review. A lesson from one deal need not become a universal rule.
-
-**Use the structure to direct attention, not to decide what is true.**
-
-## Annex B — Reference standards for development
-
-**Existing standards can save us from reinventing useful ideas.** A definition is worth adopting when it resolves a concrete ambiguity or supports a useful test. These are possible references, not required dependencies or claims of compliance. The common model should be developed independently; third-party material may be reused only where rights permit its intended use and distribution, with required attribution. Adopted versions and original reporting bases should be retained.
-
-### Sources for the common model
-
-| Foundation or standard | Potential use |
-| --- | --- |
-| **Accounting: IFRS [6]; XBRL [11]** | Reporting boundaries and comparable measures. Use XBRL’s information model and precision; define separate rules for maturity buckets and roll-forwards. Reconcile house measures to reported subtotals, following the IFRS 18 pattern. |
-| **Economic transactions: REA [19]; Valueflows [24]** | Distinguish planned, promised and realised exchanges, resources and commitments; preserve different parties’ perspectives. |
-| **FIBO [7]; GLEIF [12]; BODS [22]** | Financial and legal concepts, identifiers, consolidation, and ownership and control assertions. Borrow patterns, not entire models. |
-| **AnaCredit [21]; ACTUS [8]; FINOS CDM [13]** | Separate loan contracts, instruments, counterparties and protection. Model contractual cash flows with ACTUS; use CDM for supported capital-market products such as hedges. |
-| **ISO 4217 / 8601 [14]; SDMX [15]; UCUM [28]** | Consistent currency, time and unit codes; identify external data series by provider and series key rather than label alone. |
-| **ISIC and CPC [16]; EU 2024/1728 [23]** | Index activities and products, not exclusive company types. Use connected-client criteria as prompts for dependence, not universal definitions of economic risk. |
-| **IFC PS; HIPSO / JII [17]; GHG Protocol [20]; MDB additionality [25]** | Map tests to requirements and outcome definitions; distinguish impact targets, attribution, additionality and compliance. Preserve inventory boundaries. |
-| **W3C OWL, PROV-O, SKOS, SHACL [9]; Web Annotation [26]** | Definitions, derivation and revision, indexes, data validation and precise source passages. A missing field is a record gap, not evidence of absence. |
-| **Graph-based retrieval [18]** | Use linked evidence and relationships alongside text search. Generated summaries and links help discovery; they do not replace the record. |
-
-**The IFC Performance Standards can serve as a reference index.** Individual claims and tests can be mapped to specific requirements and editions. Example B provides evidence relevant to PS2 (2012) on worker safety, but does not establish compliance with PS2 as a whole. Applicable obligations activate checks even without a recorded exposure; index membership itself does not. Unmapped requirements and gaps should remain visible; specialists assess compliance.
-
-**Actual investigations are the test of adopted definitions.** No particular database is required.
-
-**Standardise the language of discovery, not the shape of the world being discovered.**
-
-Design references: [6] IFRS Foundation, Conceptual Framework; IFRS Accounting Taxonomy 2025, including IFRS 18 (ifrs.org/issued-standards/ifrs-taxonomy/). [7] FIBO (spec.edmcouncil.org/fibo/). [8] ACTUS, Fundamentals (actusfrf.org/methodology). [9] W3C (w3.org/TR/owl2-primer/; /TR/prov-o/; /TR/skos-reference/; /TR/shacl/). [10] H. A. Simon, The Architecture of Complexity (1962). [11] XBRL Open Information Model; Calculations 1.1 (xbrl.org/guidance/adopting-calc1-1/). [12] GLEIF, Level 2 RR-CDF 2.1 (gleif.org). [13] FINOS CDM (cdm.finos.org). [14] ISO 4217 and ISO 8601 (iso.org). [15] SDMX (sdmx.org/standards-2/). [16] UN Statistics Division, ISIC and CPC (unstats.un.org/unsd/classifications/Econ/). [17] IFC, Performance Standards on Environmental and Social Sustainability (2012), ifc.org/en/insights-reports/2012/ifc-performance-standards; HIPSO / Joint Impact Indicators. [18] Microsoft GraphRAG (microsoft.github.io/graphrag/). [19] ISO/IEC 15944-4:2015, Accounting and economic ontology (iso.org/standard/67199.html). [20] GHG Protocol (ghgprotocol.org/standards).
+[Due diligence framework](https://testing.bankability.io/framework) · [Development wiki](https://testing.bankability.io/wiki) · [Feedback on version 76](https://github.com/rrecourt2/AIssociate/blob/main/bankability/development/paper-feedback.md)

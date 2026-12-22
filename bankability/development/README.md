@@ -22,7 +22,7 @@ A folder says what kind of page a file is. The area in which a page is read is d
 
 The wiki has no page for an assessment area and no table of all the topics. The website's framework explorer is the place to browse the areas, the topics and the checks, and the complete index lists the topics by area. The wiki explains the reasoning behind them.
 
-[methodology.md](methodology.md) is the methodology paper itself, version 76, in Markdown and word for word. Its author writes it: it is not edited here unless he asks. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change.
+[methodology.md](methodology.md) is the methodology paper itself, version 77, in Markdown and word for word. Its author writes it: it is not edited here unless he asks. Most pages were written against version 76, and a page that cites the paper without naming a version means that one. The top of the paper's page links to it. A page that is read again against a later version names that version where it cites it. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change.
 
 ## Three sources, each right about one thing
 
@@ -67,7 +67,7 @@ An open point is one idea, small enough to try on a case. On the page of a topic
 - **Cite, do not copy.** A page does not repeat the text of a check. The framework has it, and the summary of the checks shows it.
 - **One subject per page, and each thing said once.** Link to the page that says it. An open question has one home: its own page, or [Open questions](explanations/open-questions.md). Any other page states the point in a sentence and links there.
 - **The words.** Use the words of [the vocabulary page](reference/vocabulary.md). Give the paper's word once where it helps to find the passage.
-- **Links.** A page links to pages of this wiki. Another file of the repository is cited by its path in backticks, with a heading in quotation marks where one is meant. Two links lead outside: the landing page links to the repository, and the page of an open question links to the repository's issues, where a contribution can be raised.
+- **Links.** A page links to pages of this wiki. Another file of the repository is cited by its path in backticks, with a heading in quotation marks where one is meant. Three links lead outside: the landing page links to the repository, the page of the paper links to its version 76 there, and the page of an open question links to the repository's issues, where a contribution can be raised.
 - **An invitation to contribute stands where the question is**: on the page of an open question and on [Open questions](explanations/open-questions.md), and on no other page. It says that confidential material should not be posted.
 - **A proposal is not a decision.** A decision page says who decided. Until then the idea stays among the open points of its page, or on a decision page with the status `proposed`.
 - **A decision keeps the words of its date.** It is not rewritten. A later decision that changes it says what it supersedes, and the earlier page gets one line that points to the later one. A decision is cited by its own title. A research page that records what was done on a date keeps its words too, and says so.

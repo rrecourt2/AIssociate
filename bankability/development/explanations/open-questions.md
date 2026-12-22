@@ -43,7 +43,7 @@ A deal has one loan under review. Comparing it with a loan in another currency, 
 
 ## The licence
 
-The licence of the framework and the tool is under discussion. The MIT licence is proposed, and the paper says that licence and ownership are to be confirmed.
+The licence of the framework and the tool is under discussion. The MIT licence is proposed. The paper gives the aim: to make Bankability open source, so that anyone can adapt it to their own methods and requirements ([paper](../methodology.md), version 77, section 10).
 
 ## Where experience would help
 

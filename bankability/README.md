@@ -50,7 +50,7 @@ The data room is an index. A deal folder keeps every document of the client in o
 
 ## The memo
 
-`indexes/memo.yaml` is an index too: the parts of a credit memo, and the assessment topics that belong in each (paper, Annex A.4). It has a version of its own, 2.0.0. It decides nothing: which topics apply to a deal is for the framework, and the assessment status of a topic is for its tests. AIssociate's tool prints a deal by these parts with `show <deal> memo`, and its guide takes them as the outline of a draft.
+`indexes/memo.yaml` is an index too: the parts of a credit memo, and the assessment topics that belong in each (paper, version 76, Annex A.4). It has a version of its own, 2.0.0. It decides nothing: which topics apply to a deal is for the framework, and the assessment status of a topic is for its tests. AIssociate's tool prints a deal by these parts with `show <deal> memo`, and its guide takes them as the outline of a draft.
 
 | Field | Meaning |
 |---|---|
