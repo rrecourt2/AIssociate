@@ -1,27 +1,27 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 77
+version: 78
 date: 2026-12-22
 ---
 
-> **About this page.** This is the methodology paper, working draft v77 of 22 December 2026, in Markdown and word for word. Its author writes the paper, and it is not edited here unless he asks. What the work on the framework teaches about it goes to [paper-feedback.md](paper-feedback.md). Most pages of this wiki were written against [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md), which numbers its sections differently and has annexes that this version leaves out. A page that cites the paper without naming a version means that one.
+> **About this page.** This is the methodology paper, working draft v78 of 22 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v78.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 78 or later decisions revise them.
 
 # The Bankability Methodology
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v77 · 22 December 2026
+Rik Recourt · Working draft v78 · 22 December 2026
 
 ## Executive summary
 
-AI can draft a convincing investment memorandum without having investigated the risks that matter. Bankability is an open framework for due diligence with AI. It helps lenders and companies investigate a business, test assumptions and build on what they learn.
+AI can draft a convincing investment memorandum without having investigated the risks that matter. Bankability is a public framework for due diligence with AI. It helps lenders and companies investigate a business, test assumptions and build on what they learn.
 
 A good explanation of why a business has performed well should also tell us something about the circumstances under which it might struggle.
 
 The investigation starts with a simple question. *What does the bankability of this company depend on?*
 
-The Bankability Due Diligence Questionnaire (DDQ) is an adaptable standard of questions, tests and evidence requirements. An AI assistant can work through the tests we’ve thought of in advance and suggest others as it learns about the business. What starts as a single question gradually develops into a network of increasingly specific and testable explanations.
+The Bankability Due Diligence Questionnaire (DDQ) brings together the questions, tests and evidence requirements we’ve thought of in advance. An AI assistant can suggest others as it learns about the business. What starts as a single question gradually develops into a network of increasingly specific and testable explanations.
 
 For each investment, the assistant keeps a record of the investigation and a wiki explaining the findings. The Bankability roadmap suggests what to investigate or improve next. A company can share selected pages with several lenders, each making its own assessment.
 
@@ -68,13 +68,15 @@ The observation becomes considerably more useful once we understand how the comp
 
 ### What does the bankability of this company depend on?
 
-For a lender, the investigation generally starts with the sources of repayment. Where a loan is to be repaid from operating cash flow, we need to understand how the business generates cash and how much of it will be available to the borrower when payments fall due.
+The same company may be able to service a loan over five years and struggle to repay it in three. Its bankability depends in part on the terms we propose. We need to establish how the company could meet its obligations on those terms and under what circumstances it might fail to do so. Whether we are prepared to lend is a separate question.
+
+For a lender, the investigation generally starts with the sources of repayment. Where a loan is to be repaid from operating cash flow, how much cash will be available to the borrower when payments fall due?
 
 This may depend on the company’s ability to pass on increases in input costs. If management attributes this ability to quarterly price adjustments in its sales contracts, we can investigate how the adjustments work.
 
 The contracts specify which costs are reflected in the selling price and when the price changes. We can compare the index used in the contracts with the prices the company actually pays, and the adjustment due under the contracts with the amounts invoiced and collected.
 
-The interval between paying suppliers and collecting the higher selling price may explain much of the company’s working capital requirement. A provision we came across while investigating margins can have a bearing on the amount and tenor of the loan.
+The interval between paying suppliers and collecting the higher selling price may explain much of the increase in the company’s working capital requirement when input costs rise. A provision we came across while investigating margins can have a bearing on the amount and tenor of the loan.
 
 Each of these explanations may warrant further investigation. As we learn more about the business, we often find that several of them depend on the same circumstances.
 
@@ -99,9 +101,9 @@ Systems thinking encourages us to investigate these interactions. In doing so, w
 
 Much of the knowledge we acquire about a business is traditionally aggregated into reports, indicators and risk ratings. In the process, we lose much of the detail that helps us understand these relationships. AI changes the economics of keeping that detail.
 
-Modern language models are remarkably good at moving between different levels of abstraction, connecting individual observations to a wider understanding of the business. The investment wiki allows us to put much of what would otherwise be lost to use.
+An AI assistant can help us move between different levels of abstraction, connecting individual observations to a wider understanding of the business. The investment wiki allows us to put much of what would otherwise be lost to use.
 
-This opens up an interesting possibility for investment analysis. We can investigate a business in considerable detail while retaining sight of how it works as a whole.
+This is the sense in which the approach is bottom-up. We can start with the terms of a particular agreement and follow their implications for the business as a whole, and eventually for a portfolio of investments.
 
 **What emerges from these relationships is often what makes a business worth investing in.**
 
@@ -111,7 +113,7 @@ This opens up an interesting possibility for investment analysis. We can investi
 
 Much of what we know about managing these risks comes from practical experience. It is reflected in supply agreements, pricing mechanisms, repayment schedules and other arrangements developed over time.
 
-A common framework allows us to draw on this experience across different types of investment. To understand how risks arise and how they might interact, we start by mapping the investment.
+The Bankability framework includes the DDQ, common definitions of the things we investigate and the relationships between them, and indexes that help us find our way through the material. To understand how risks arise and how they might interact, we start by mapping the investment.
 
 | What to examine | What we need to establish |
 | --- | --- |
@@ -137,13 +139,13 @@ A manufacturer that lends to its customers needs some of the same checks as a ba
 
 We may only come across this activity in a note to the accounts on trade and other receivables. A single observation can have implications for several quite different parts of an investigation. It may also bring additional parties, activities and relationships within its scope.
 
-Rising arrears on these loans would give us reason to look more closely. To test whether delays in collection could leave the company short of cash, we compare expected receipts with payments due, allowing for the liquidity available at each date.
+Rising arrears on these loans would give us reason to look more closely. To test whether delays in collection could leave the company short of cash, we compare the delayed receipts with payments due, allowing for the liquidity available at each date.
 
-Much of what we have learnt about these relationships can be incorporated into the DDQ in advance. Recording a guarantee, for instance, can automatically bring up the checks on the obligations it covers and the circumstances under which it expires. The possibility that the guarantor depends on the borrower for its liquidity may only occur to us in the course of the investigation.
+Much of what we have learnt about these relationships can be incorporated into the DDQ in advance. The DDQ already asks whether a guarantor can meet its obligations without income from the borrower. If we have reason to doubt this, it calls for a joint assessment of their cash flows.
 
 ### What makes a check relevant?
 
-Checks apply for two reasons. We discover something about the investment that warrants investigation, or an applicable requirement calls for it. A lender may, for instance, require an environmental and social assessment before an exposure is known.
+Some questions are asked of every borrower. The answers help us discover which other checks apply. We may also discover something in the course of the investigation that calls for a new check. An applicable requirement can make a check compulsory even before an exposure is known.
 
 An index of familiar risks can help us decide where to look. The same exposure can appear under several headings without being recorded several times. Neither the index nor the Bankability roadmap determines which checks apply.
 
@@ -161,31 +163,31 @@ An incorrect answer to a discovery question may leave an entire part of a busine
 
 A record of each loan’s amount, currency, maturity and lender can support both liquidity and currency tests. It should reconcile to reported debt. We can reuse this information wherever the definition, period and reporting boundary are appropriate.
 
-An assessment topic describes what is examined and why. It brings together questions and tests relevant to the subject. Some topics lend themselves to a single testable statement. Others may give rise to several, depending on what we learn about the business.
+An assessment topic describes what is examined and why. It brings together questions and tests relevant to the subject. One topic may give rise to several testable statements.
 
-A testable statement specifies whose objective is at stake, what it depends on and under which conditions it is expected to hold. We record the result of testing each statement separately.
+When assessing an investment, we specify whose objective or obligation is at stake, what it depends on and under which conditions it is expected to hold. We record the result of testing each statement separately.
 
 | What we rely on | What the distinction means in practice |
 | --- | --- |
-| A necessary condition | Something that must hold for a particular step to be taken. If approval requires a permit to be in force, an expectation that it will be issued is insufficient. |
+| A necessary condition | Something that must be the case, in fact or in law, at a given date. If approval requires a permit to be in force, an expectation that it will be issued is insufficient. |
 | A resilience assumption | An expectation about how the business would cope under specified circumstances. A shortfall in a stress test tells us how the investment might fail under those assumptions. |
 | An outcome target | An intended result, with a baseline, a measure and a date. A reduction in electricity use per tonne can be assessed even if total use has risen. |
 
-A failed necessary condition means that the proposed step cannot be taken on the terms envisaged. A modelled shortfall tells us under which assumptions the investment would run into difficulty.
+A missing permit may prevent us from proceeding. A missing machine guard calls for action even if the loan has already been made. A modelled shortfall tells us under which assumptions the investment would run into difficulty.
 
 How we test a proposed solution also depends on what it changes. We can inspect a repair, repeat a cash flow test with an additional liquidity buffer or investigate the ability of a party taking over a risk to meet its obligations under the same circumstances.
 
-### How the investigation develops its own structure
+### What are we testing?
 
-We can formulate a number of questions about a company’s competitive position in advance. Whether the company has a competitive advantage and what this depends on will generally only become clear in the course of the investigation.
+We may be relying on a company’s ability to pass on increases in costs. We may also have an explanation of how it does so. We can be right about one and wrong about the other. A test of our explanation should have a result of its own.
 
-An assessment topic may contribute to several explanations. A single explanation may draw on findings from many assessment topics. Some of the most useful questions will only occur to us once we know a fair amount about the business.
+Suppose customers continued to accept price increases after the adjustment clauses had expired. We would have to reconsider our explanation. We might well take a more favourable view of the company’s competitive position.
 
 **The DDQ embodies what we have learnt about investigating investments. The investment wiki embodies what we have learnt about a particular investment.**
 
 ## 5. Developing and testing explanations
 
-**Falsification brings rigour to due diligence without relying on predefined categories.** We test specific statements about the business itself.[5] The same checks can apply wherever we find the relevant activity or dependency.
+Bankability draws on the idea that knowledge develops through our attempts to identify and correct errors.[5] Falsification gives us a practical way of going about this. We look for circumstances in which we could establish that our explanation is wrong.
 
 If a company has been able to pass on every increase in input costs for the past ten years, it is tempting to assume that it will be able to do so again. This is an example of induction. Both people and AI can arrive at a perfectly plausible forecast in this way without having understood what enabled the company to raise its prices.
 
@@ -195,13 +197,13 @@ If a company has been able to pass on every increase in input costs for the past
 
 As we develop an explanation of how a business works, we can consider what else we would expect to observe if the explanation were correct. If quarterly price adjustments explain the stability of a company’s margins, we should be able to trace their effect through individual sales.
 
-For deliveries covered by an agreement, we can apply the contractual formula to the index readings for the period specified and calculate the new selling price. We can then compare this with what the customer actually paid, allowing for rebates and credit notes.
+For deliveries covered by an agreement, we can apply the contractual formula to the index readings for the period specified and calculate the new selling price. We can then compare this with what the customer actually paid after rebates and credit notes.
 
-A good explanation is *hard to vary*.[6] If we could substitute any index or move the adjustment date by several months and still account equally well for the prices paid by each customer, we would have reason to doubt that the formula explained very much.
+A good explanation is *hard to vary*.[6] The agreement names a particular index, a date and the customers to whom the adjustment applies. If several quite different indices and dates fit the invoices equally well, we may need to find a period in which the indices moved apart.
 
 ### Distinguishing between explanations
 
-Margins may also have remained stable because the company sold more of its higher-margin products, bought inputs in advance at favourable prices or was able to raise prices as competitors faced similar cost increases. Several of these explanations may hold simultaneously.
+Margins may also have remained stable because the company sold more of its higher-margin products, bought inputs in advance at favourable prices or was able to raise prices in line with the market price of the finished product. Several of these explanations may hold simultaneously.
 
 Where two explanations fit the available information, we can look for circumstances in which they lead us to expect different results.
 
@@ -212,23 +214,49 @@ For instance, the contractual formula may have called for a price reduction in a
 
 ### How much of the result can we explain?
 
-Establishing that customers paid the price specified in their contracts tells us how the agreements were applied. How much this contributed to the stability of margins depends on the share of sales covered and how closely the index followed actual input costs.
+Establishing that customers paid the price specified in their contracts tells us how the agreements were applied. How much this contributed to the stability of margins depends on the share of sales covered, how closely the index followed actual input costs and how soon prices were adjusted.
 
-A company that recovers an increase in input costs euro for euro may earn the same gross profit per unit and see its gross margin as a percentage of sales decline.
+If the cost per unit sold rises in February and the selling price adjusts in April by the same amount, we would expect to earn less per unit in February and March. If we find no such dip, the timing of the purchases or a change in the products sold may be worth investigating.
 
-Using the quantities actually sold, we can recalculate the gross margin without the contractual price adjustments. We can do the same for changes in procurement costs and product mix. A difference that remains unexplained may be concentrated in a particular period, product or customer.
-
-The company may recover the entire increase in costs and still run out of cash before the customer pays.
-
-“The company is able to pass on increases in costs” may be a reasonable assumption in a profitability forecast. It tells us little about the size of the working capital facility the company needs.
+Using the quantities actually sold, we can recalculate the gross margin without the contractual price adjustments. We can do the same for changes in procurement costs and product mix. The effects can overlap. An increase in the price of a product matters more if the company also sells more of it.
 
 ### When observations are difficult to reconcile
 
 A customer paying less than the formula implies may indicate that we have misunderstood the contract, missed a subsequent agreement or overlooked a concession made to retain the customer.
 
-An AI assistant can usually suggest a plausible explanation for an exception. We can also ask it to investigate what else we would expect to find. A concession made to secure a renewal might be reflected in the correspondence with the customer, the terms of the new agreement or the treatment of other customers renewing around the same time.
+An AI assistant can usually suggest a plausible explanation for an exception. A concession made to secure a renewal might be reflected in the correspondence with the customer, the terms of the new agreement or the treatment of other customers renewing around the same time.
+
+If we find no evidence of a concession and have to come up with a different reason for each discrepancy, we may have to give up the idea that the formula explains the prices customers pay.
 
 Unexpectedly good performance deserves similar attention. The way a business has coped with a disruption may reveal an advantage we had little reason to look for.
+
+### How far does the explanation carry?
+
+Suppose the agreements have another two years to run. The proposed loan has a tenor of five years. What have we learnt about the company’s ability to pass on increases in costs in the remaining three?
+
+We would like to know why customers agreed to the adjustments in the first place. What alternatives did they have? What terms have customers with similar alternatives agreed to on renewal?
+
+**An explanation of past performance helps us work out which assumptions about the future are worth testing.** We can now examine whether the loan can be repaid if the largest customers insist on a cap on price increases when their contracts expire.
+
+### When will the company be able to repay?
+
+A company that recovers an increase in input costs euro for euro may earn the same gross profit per unit and see its gross margin as a percentage of sales decline.
+
+Suppose it sells one unit a month for €100. It pays €80 for the inputs when it delivers the unit and collects from its customer two months later. The remaining €20 a month goes towards other expenses. The business has been operating on this basis for some time.
+
+In February the cost rises to €90. The selling price increases to €110 in April. The first invoice at the higher price is paid in June.
+
+| Period | What happens to the company’s cash position? |
+| --- | --- |
+| February and March | Each month the company pays out €110 and collects €100. It has borrowed an additional €20 by the end of March. |
+| April and May | It now invoices €110 but still collects €100. By the end of May the additional borrowing amounts to €40. |
+| June onwards | It collects €110 and pays out €110 each month. The additional €40 remains outstanding. |
+
+Of the €40, half went towards the higher cost of the goods sold in February and March. The other half is tied up in the two months of sales still to be collected. The gross margin has recovered from 10% to 18.2%, against 20% in January. We have left interest and taxes out of the calculation.
+
+**We have explained why the company needs another €40. We have yet to explain how it will repay it.**
+
+“The company is able to pass on increases in costs” may be a reasonable assumption in a profitability forecast. It tells us little about the size or tenor of the working capital facility the company needs.
 
 ### The Bankability roadmap
 
@@ -240,7 +268,7 @@ We can revise priorities as we go. Unmet conditions and deadlines remain visible
 
 There is also considerable value in giving experienced people the freedom to follow their intuition. AI reduces the cost of exploring where it leads.
 
-If a dependency is too uncertain, an investor may change the financing structure to rely less on it.[7] Adjusting the repayment schedule may be more useful than refining the forecast.
+If a dependency is too uncertain, we may change the financing structure to rely less on it or agree in advance who can intervene if things go wrong.[7] Adjusting the repayment schedule may be more useful than refining the forecast.
 
 ## 6. Evidence, uncertainty and judgement
 
@@ -263,7 +291,9 @@ Of twelve machine guards required at a site, ten may be in place, one missing an
 | What did we assume? | For a calculation, retain the inputs, assumptions, method, model version and result. A modelled shortfall is conditional on the assumptions used. |
 | How was it assessed? | Whose judgement it was and on what basis. Who reviewed which finding, when and to what extent. An experienced colleague’s judgement can be retained even where there is no documentary evidence. |
 
-Several tests relying on the same source are not independent confirmations. A concern about the reliability of one figure calls for a review of the findings that rely on it. It may also give us reason to question other information from the same source.
+Several tests relying on the same source are not independent confirmations. A concern about the reliability of one figure calls for a review of the findings that rely on it.
+
+**Passing individual tests does not establish safety.** A company may withstand a rise in input costs or a delay in payment by a customer and run out of cash if both occur in the same quarter.
 
 ### Dealing with uncertainty in practice
 
@@ -271,7 +301,7 @@ We may know little about future commodity prices or the likelihood of a prolonge
 
 The way a business operates and is financed can amplify the effects of unexpected developments, cushion them or even allow it to benefit from them.[8]
 
-**Discovery, risk signals and tests serve different purposes.** A currency mismatch gives us a reason to investigate. Its size may help determine how soon. Whether the company can meet its obligations depends on the amounts and timing of cash flows in each currency.
+**Discovery, risk signals and tests serve different purposes.** A currency mismatch gives us a reason to investigate. Even a small foreign currency loan may account for the entire amount due next month. If the exposure remains untested, the signal and the reason for stopping there should remain visible.
 
 | Type of check | Currency mismatch |
 | --- | --- |
@@ -287,7 +317,7 @@ If a new line of credit is intended to cover the collateral call, we can repeat 
 
 ### Keeping the assessment separate from the decision
 
-Two lenders may agree on how to test the exposure and disagree on the severity of the depreciation to assume. They may also agree on the size of a cash shortfall and take quite different views on whether to provide the additional funding.
+Given the same cash flows and assumptions, two lenders can agree at what depreciation a shortfall first arises. They may disagree on how severe a depreciation the borrower should be able to withstand or whether to provide the additional funding.
 
 **Institutions can share definitions and tests without sharing risk appetites, assumptions or policies.** The finding describes what we have established so far. The decision records what we have chosen to do about it and why. Accepting a risk leaves the underlying finding intact.
 
@@ -304,11 +334,11 @@ A short account of how the business works should give a colleague taking over th
 
 For someone already familiar with the investment, it may be sufficient to see what we have learnt since the last review, how this affects our earlier assessment and which questions warrant further investigation.
 
-### A hierarchy of explanations
+### Explanations at different levels
 
-An explanation of why a company has been able to maintain its competitive position may depend on a number of more specific explanations, each of which can be investigated in its own right. The investment wiki allows us to retain these explanations at different levels of detail and investigate the relationships between them.
+An explanation of why a company has been able to maintain its competitive position may depend on several more specific explanations. Each can be investigated in its own right. A finding about a single customer may have a bearing on several of them.
 
-Where we rely on an explanation, a reviewer should be able to follow the reasoning, see which assumptions have been tested and establish what remains uncertain.
+Where we rely on an explanation, a reviewer should be able to see what it led us to expect, what we found and which alternative explanations remain.
 
 We can start with our understanding of the business as a whole and work our way down to the individual observations on which it rests. A paragraph on margins may lead us to a comparison of realised selling prices, the terms agreed with individual customers and eventually the relevant clauses and invoices.
 
@@ -320,20 +350,20 @@ A credit note may be the first indication that the company has had to make a con
 
 **Occasionally, a finding that appears relatively insignificant in isolation calls into question much of what we thought we understood about an investment.**
 
-> **Illustration placeholder 5 · A hierarchy of explanations**  
+> **Illustration placeholder 5 · Explanations at different levels**  
 > Follow the assessment of the company’s competitive position down to prices realised on individual sales. Trace the discovery of credit notes on renewal back to the assessment it calls into question.
 
 ### The record and the wiki
 
 The record preserves what was investigated, how and with what result. It retains sources, conflicting accounts, test results and outstanding checks. A figure has a definition, a period and a scope. An observation made on a site visit has an author and a date.
 
-The wiki explains the findings and links back to the record. It can retain a hypothesis, the reasons for considering it and the evidence that would help us distinguish it from alternative explanations.
+The wiki explains the findings. The record should show which prices we expected, what customers paid and where the two differed. The wiki explains why we revised our understanding of how prices were set. Whether the company can still pass on higher costs requires a separate test.
 
-**The investment wiki is semi-structured.** The DDQ helps the assistant organise the first few pages. How the wiki develops depends on what we learn. A few sentences on an existing page may be sufficient. A single contract or an entire sourcing area may warrant a page of its own.
+**The investment wiki is semi-structured.** The DDQ helps the assistant organise the first few pages. A few sentences may suffice. A contract or an entire sourcing area may warrant a page of its own.
 
 ### Revisiting earlier findings
 
-**Evidence arrives in unpredictable order.** A result needs revisiting when an input, assumption, definition or applicable requirement it relies on changes.
+**Evidence arrives in unpredictable order.** A result needs revisiting when an input, assumption, explanation, definition or applicable requirement it relies on changes.
 
 An amendment to a pricing agreement may have been signed in September, taken effect in October and reached the lender in February. It changes what we know about the terms that applied in November. The record of what we knew when we approved the loan in December should remain intact.
 
@@ -341,7 +371,7 @@ Changing the date of the adjustment may affect the liquidity forecast while leav
 
 An AI assistant can help identify less obvious dependencies, even where an assessment of working capital makes no mention of the pricing agreement.
 
-Where our understanding changes materially, the wiki should retain the earlier explanation and what led us to revise it. If an AI assistant disputes a reviewed finding, both versions should be retained and the difference flagged for review.
+If an assistant disputes a reviewed finding, we keep both versions. The reviewed finding stands, visibly disputed, until a person resolves the disagreement. We retain the earlier explanation and the reasons for any revision.
 
 ### Working together
 
@@ -355,7 +385,7 @@ Preparing a proposal often brings inconsistencies to light. Comparing a draft te
 
 ## 8. Using the framework throughout an investment
 
-**Decision points tell us what we need to know at a given time.** The order in which we find it out depends on the investment. We can use the DDQ for a single question or throughout the investment. In either case, people interpret the findings and make decisions in accordance with the institution’s requirements.
+**Decision points tell us what we need to know at a given time.** The order in which we find it out depends on the investment. We can use the DDQ for a single question or throughout the investment. People interpret findings and make decisions.
 
 ### Preparing to raise capital
 
@@ -363,7 +393,7 @@ A company can use the DDQ before approaching a lender. Its roadmap might suggest
 
 Companies often spend weeks answering much the same questions for different lenders. The DDQ is public. A company and its advisers can prepare the answers once and decide which pages to share with each lender.
 
-Lenders can start their reviews in parallel, add their own questions and verify the answers independently. Each party’s roadmap draws only on information it is authorised to see.
+Lenders can start their reviews in parallel. Each can see which questions the shared pages leave unanswered, add its own and verify the answers independently. Each roadmap draws only on information its reader is authorised to see.
 
 ### From the first conversation to disbursement
 
@@ -377,9 +407,9 @@ Counsel can compare drafts with approvals and signed agreements. Proposed terms,
 
 **Monitoring gives us an opportunity to test the explanations on which we based the investment.** At approval we can record what we expect to observe, when and under which circumstances.
 
-If selling prices adjust quarterly, we may expect drawings on the working capital line to fall as customers pay the first invoices at the higher price.
+In the example in section 5, we expect drawings to level off in June. Suppose they fall instead. Where did the money come from?
 
-Drawings may indeed fall at the time we expected. If the company was able to reduce its borrowings only by delaying payments to suppliers, we have correctly anticipated the outcome and misunderstood how it came about.
+If the company has simply paid its suppliers a month late, we may have to revise a favourable assessment of its liquidity. The next payment run could tell us considerably more than the balance on the reporting date.
 
 An annual review can examine what has changed in our understanding of the business. A covenant assessment applies the definitions in the signed agreement. An environmental and social report follows up on site conditions, incidents and agreed measures. All three can draw on the same investigation.
 
@@ -387,7 +417,7 @@ An annual review can examine what has changed in our understanding of the busine
 
 **Much of what a risk manager might want to know about a portfolio has already been investigated, one investment at a time.**
 
-A bank could maintain a wiki for every client, drawing on the work done on successive investments. New accounts, meeting transcripts, contracts and monitoring reports could update the same record over time. An incoming analyst could see how the business and its risks have changed, including lessons from earlier investments and restructurings.
+A bank could maintain a wiki for each client, linking the investigations of successive investments. New accounts, meeting transcripts, contracts and monitoring reports could update the same record over time. An incoming analyst could see how the business and its risks have changed, including lessons from earlier investments and restructurings.
 
 An offtaker we have investigated in some detail on one investment may be a borrower on another and a guarantor on a third. If we have reason to doubt its ability to pay, we would like to know which other clients depend on it, for what and under which conditions.
 
@@ -416,17 +446,17 @@ We need not have anticipated either question when we collected the information. 
 
 All the loans in a portfolio may be in local currency. A stronger dollar can still raise the cost of imports for one borrower and the local currency value of export receipts for another.
 
-Consider again the company that adjusts its selling prices quarterly. If it pays its suppliers in dollars, a depreciation of the local currency may leave it in need of additional financing until it collects the first invoices at the higher price.
+A company paying suppliers in dollars and adjusting selling prices quarterly may borrow more each month until it collects the higher prices. The amount drawn by then may remain outstanding for some time.
 
 In assessing the loan, we may have satisfied ourselves that the company can meet its obligations by drawing on a credit line provided by the bank.
 
 **How many other clients would draw on their credit lines at much the same time?**
 
-We can apply the same exchange rate scenario to each business, allowing for differences in payment dates, pricing agreements, hedges and available facilities. For each date we can compare the total amount drawn with and without the depreciation.
+Using amounts and dates from the underlying records, we can apply the same exchange rate scenario to each business. At what depreciation would combined drawings exceed the liquidity the bank could make available? The answer may depend as much on the timing of the depreciation as on its extent.
 
-Once verified, these inputs can feed the bank’s existing stress tests and Monte Carlo simulations. By simulating different paths for the exchange rate, the bank can examine how often the combined demand for liquidity exceeds a given amount under the assumptions used. Estimates of credit losses require further assumptions about default and recovery.
+The same inputs can feed the bank’s stress tests and Monte Carlo simulations. An estimate of how often the limit is exceeded depends on the probabilities assigned to different paths for the exchange rate. Estimates of credit losses require further assumptions about default and recovery.
 
-We should be able to trace the result back to individual investments and their supporting evidence. The clients for whom we have sufficient information may be quite unrepresentative of the portfolio as a whole.
+We should be able to trace the result back to individual investments. Those we have investigated in detail may be quite unrepresentative of the portfolio as a whole.
 
 ### Learning from earlier investments
 
@@ -456,7 +486,7 @@ Wherever practicable, these parts of the framework should be deterministic. Give
 
 Consider a company with €10m in cash, of which €7m is legally blocked. Establishing which restrictions apply, to whom and until when may require considerable investigation. Having established that €3m is available and that €5m is due tomorrow, with no other funds available, we can agree on a shortfall of €2m.
 
-It should be possible to establish whether a difference of opinion concerns the terms of an agreement, the assumptions used in a calculation, the calculation itself or the willingness of a lender to accept the risk.
+We should be able to establish whether a disagreement concerns the facts, our explanation, the assumptions used, the calculation or the willingness of a lender to accept the risk.
 
 ### Working with existing banking systems
 
@@ -472,25 +502,25 @@ The deterministic core should draw on established definitions and calculation ru
 
 ### Using the framework with different AI assistants
 
-The DDQ can be used independently of any particular software. The intention is to publish the questions, tests, evidence requirements and rules for their application in a versioned JSON file. A bank could generate an Excel workbook from the same definitions.
+The DDQ can be used independently of any particular software. The framework is already distributed with AIssociate as a versioned JSON file. A bank could generate an Excel workbook from the same definitions.
 
-A bank may use several AI models over the life of an investment. A skill tells the assistant how to use the framework and maintain the wiki. The wiki can consist of ordinary text files linked to one another and to the sources. An investment team could use the framework without installing additional software or running code.
+A skill tells an AI assistant how to use the framework and maintain the wiki. With ordinary linked text files, a team could use the DDQ without installing software or running code.
 
-To save time and reduce costs, an assistant could use a System 1 model such as [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) to flag which DDQ checks and wiki pages a new document might affect.
+To save time and reduce costs, an assistant could use a System 1 model such as [Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), where approved, to flag pages and checks for attention, leaving the rest open for review.
 
-Describing a rule in JSON makes it available to different systems. An AI assistant following written instructions may still overlook it. Where consistent application matters, a bank can use its own software to apply the rule and check the result.
+A rule written in JSON can still be overlooked by an assistant. Where consistent application matters, a bank can use its own software to enforce it.
 
-A program can reject a factual entry without a source, check a quotation against the available text and keep a record of changes. A quotation can be genuine without the source being correct or complete.
+A program can reject a factual entry without a source and verify a quotation. A quotation can be genuine without the source being correct or complete.
 
 ### Learning by doing
 
 **A question that only occurred to us in the course of one investigation may be worth asking on other investments.** If it proves useful elsewhere, we can incorporate it into the DDQ. A check developed with the help of a particularly capable model can then be used by a much simpler one.
 
-The framework should develop through small experiments. A missed risk may suggest a new check. We may also find that we had the information and missed its significance.
+We can give different assistants the same record and see whether they identify the same applicable checks and reproduce the calculations. Given the original documents, what does each discover? Which findings does it revisit after a subsequent disclosure?
 
-We can give different assistants the same record and see whether they identify the same applicable checks and reproduce the same calculations. In a separate exercise we can give them only the documents available at the time of the assessment and compare what each discovers, which explanations it develops and how it responds to a subsequent disclosure.
+The more interesting comparison gives the same assistant the same material and time, with and without Bankability. We can use cases whose outcome the assistant could not have learnt in training and ask colleagues to review the two assessments without knowing which is which.
 
-Missed risks, unjustified challenges, unnecessary questions and the time it takes to review the work tell us more than the proportion of the DDQ completed.
+If we repeatedly miss the same risks, learn no more about the business and take longer to review the work, we have good reason to reconsider the approach.
 
 The plan is to make Bankability open source so that anyone can adapt it to their own methods and requirements. Having worked on GRESB and CRREM, I would eventually like to establish a similar governance structure around Bankability, giving the institutions that use it a say in how it develops.
 
@@ -515,7 +545,7 @@ The DDQ is organised in nine assessment areas. In reviewing the development wiki
 | Conduct and control | Who decides, and whose interests guide them? |
 | People and environment | Who or what could be harmed, where and under what circumstances? |
 
-The Python plugin could offer a separate index linking these headings, or a bank’s own risk taxonomy, to existing topics and checks. No one would need to classify individual findings. The same checks would apply with or without the index.
+AIssociate, the plugin that maintains the record using a small Python program, could offer a separate index linking these headings or a bank’s own taxonomy to existing checks. The same checks would apply with or without the index.
 
 ### Technical reference standards
 
@@ -547,7 +577,7 @@ Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/
 
 [5] Karl Popper, *Conjectures and Refutations* (1963). The discussion of falsification draws particularly on the idea that we can learn by seeking out errors in our own explanations.
 
-[6] David Deutsch, *The Beginning of Infinity* (2011), chapter 1, *The Reach of Explanations*. On why it matters that the details of an explanation are difficult to vary while retaining its ability to account for what we observe.
+[6] David Deutsch, *The Beginning of Infinity* (2011), chapter 1, *The Reach of Explanations*. On why it matters that the details of an explanation are difficult to vary while retaining its ability to account for what we observe. The reach of an explanation extends to circumstances we have yet to encounter.
 
 ### Financing and uncertainty
 
@@ -557,12 +587,12 @@ Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/
 
 ### The working draft
 
-This paper describes the proposed methodology. At the time of writing, the [Bankability framework](https://github.com/rrecourt2/AIssociate/tree/main/bankability) (v6.1.1) contains 643 checks across 72 assessment topics. The current framework assigns one testable statement to each assessment topic. Section 4 proposes greater flexibility in this respect. [AIssociate](https://github.com/rrecourt2/AIssociate) is an early implementation, combining a skill with a record tool (v0.14.1).
+The [Bankability framework](https://github.com/rrecourt2/AIssociate/tree/main/bankability) (v6.1.1) contains 643 checks across 72 assessment topics. [AIssociate](https://github.com/rrecourt2/AIssociate) (v0.14.1) combines a skill and a record tool. The [licence](https://github.com/rrecourt2/AIssociate/blob/main/LICENSE) is under discussion.
 
-The current tool lists outstanding work. The assistant draws on this information to suggest a roadmap. The optional risk index and the mappings to external standards in the annex are proposals.
+Definitions are maintained in YAML and published in [JSON](https://github.com/rrecourt2/AIssociate/blob/main/aissociate/framework.json). The current DDQ has one testable statement per topic. Reassessment is handled through review rules. The specific currency stress test in the DDQ currently requires a mismatch of more than about a tenth of debt. Section 6 suggests why this threshold warrants review.
 
-The existing definitions are maintained in YAML. Section 10 proposes JSON as the primary format for distributing the DDQ. An Excel export would be optional. The table in section 6 distinguishes five functions. In the present implementation, reassessment is handled through review rules.
+The trials to date have used public information. Separate results for multiple statements and for tests of explanations, the skills-only approach, the optional risk index and the portfolio applications are proposals.
 
-The trials to date have used public information. Whether the approach improves analysis and saves work is something to test on actual investments, in an approved environment. The skills-only approach, monitoring applications, links across investment wikis and their use in portfolio simulations are proposals.
+Annexes A.1 to A.5 of [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the design basis except where revised by this paper or later decisions. The development wiki documents these rules and the reasons for changing them.
 
-[Due diligence framework](https://testing.bankability.io/framework) · [Development wiki](https://testing.bankability.io/wiki) · [Feedback on version 76](https://github.com/rrecourt2/AIssociate/blob/main/bankability/development/paper-feedback.md)
+[Due diligence framework](https://testing.bankability.io/framework) · [Development wiki](https://testing.bankability.io/wiki) · [Feedback on version 77](https://github.com/rrecourt2/AIssociate/blob/claude/epic-keller-i51nga/bankability/development/paper-feedback.md#version-77)

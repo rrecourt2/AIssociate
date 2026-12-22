@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v78 · 22 December 2026
+
+The [paper](development/methodology.md) follows a contractual price adjustment through to repayment. The [feedback](development/paper-feedback.md) retains the review of v77. The wiki distinguishes the questionnaire from the wider framework and records which earlier design rules still apply. The framework and the tool are unchanged.
+
 ## Framework 6.1.1: the wiki by subject, and the specific word in the texts of the checks
 
 The owner asked on 11 December 2026 for the website and the wiki to be made smaller and plainer. He found too much content, too many sections, repetition and a manner of writing that showed an AI assistant had produced it, and he traced much of this to treating the design kit, the editorial guide and the methodology paper as material to publish. The assignment went to the website and to the wiki together. This entry covers what changed in this repository. The decision is on `bankability/development/decisions/the-wiki-by-subject.md`.

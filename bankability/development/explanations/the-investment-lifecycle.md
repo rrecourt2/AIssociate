@@ -20,7 +20,7 @@ Bankability treats capital raising, due diligence, monitoring and reporting as f
 
 [Preparing to raise capital](preparing-to-raise-capital.md) takes the first of these further. [Monitoring an investment](monitoring.md) takes the third, and covers what a lender follows after disbursement besides repayment: the covenants, the conditions and actions agreed at approval, environmental and social performance, and the development outcomes agreed for the loan ([Objectives beyond repayment](beyond-repayment.md)).
 
-Section 8 of [the methodology paper](../methodology.md), version 77, describes what the methodology could support at each point, from a company's own preparation to monitoring and reporting. Much of that is not yet built, and the table says what exists.
+Section 8 of [the methodology paper](../methodology.md), version 78, describes what the methodology could support at each point, from a company's own preparation to monitoring and reporting. Much of that is not yet built, and the table says what exists.
 
 ## One customer, four times
 

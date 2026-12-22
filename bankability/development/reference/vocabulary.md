@@ -13,7 +13,8 @@ The words that the framework, the tool, the guide and this wiki use, each with i
 
 | Word | Meaning | In the files | Earlier word |
 |---|---|---|---|
-| Framework | The Bankability due diligence framework: the assessment topics, their checks, the ontology and the indexes. The base framework is the public one, before any adjustment. | `bankability/framework.yaml`, `aissociate/framework.json` | the list, the standard, the DDQ |
+| Framework | The Bankability due diligence framework: the assessment topics, their checks, the ontology and the indexes. The base framework is the public one, before any adjustment. | `bankability/framework.yaml`, `aissociate/framework.json` | the list, the standard |
+| Due diligence questionnaire (DDQ) | The questions, tests and evidence requirements prepared in advance. The framework also includes the ontology and the indexes. | [Methodology](../methodology.md), section 4 | |
 | Assessment topic | A named subject of inquiry, such as currency risk or the guarantee, with its description, what is tested and the checks under it. "Topic" after the first use. | `assessment_topics` | indicator, claim |
 | Description | What a topic investigates and why, in the language of practice. It takes no side and need not be falsifiable. | `description` | |
 | Testable statement | The technical name for what a topic tests: a sentence worded so that evidence can show it to be false. In prose the specific word is used: a condition, an assumption or a target. | `testable_statement` | claim |
@@ -66,7 +67,7 @@ Discovery, requirement, objective, materiality, applicability and stage keep the
 
 ## Rules
 
-- **In the methodology paper.** Version 76 was written before these words were fixed. It says claim, robustness claim and mitigant, among others. A page of this wiki gives its content in today's words, and names the paper's word once where that helps to find the passage. Version 77 says testable statement, assessment topic, resilience assumption and mitigation check, and keeps DDQ for the framework.
+- **In the methodology paper.** Version 76 was written before these words were fixed. It says claim, robustness claim and mitigant, among others. A page of this wiki gives its content in today's words, and names the paper's word once where that helps to find the passage. Version 78 distinguishes the DDQ from the wider framework.
 - **Since when.** Since framework 6.0.0, tool 0.14.0 and record format 2, the files, keys, states, commands and messages use the words above (`bankability/CHANGES.md`, 6.0.0). Framework 6.1.0 added the description of a topic and the word "threshold". Framework 6.1.1 took the specific word into the texts of the checks.
 - **Identifiers.** An identifier keeps the letters it had: `CAS_` for an assessment topic, `OBS_` for a check, `F-` for an entry.
 - **Words that keep their ordinary meaning.** A legal, insurance or tax claim is still a claim. A standard of others, such as the IFC Performance Standards, is still a standard. An impact indicator or a financial indicator is still an indicator.
@@ -77,7 +78,6 @@ Discovery, requirement, objective, materiality, applicability and stage keep the
 - The specific word is used where it is meant: "the condition", "the assumption" or "the target", by the statement type of the topic, and "testable statement" where all three are meant ([The wiki in three areas, a description for every topic, and the specific word](../decisions/the-wiki-in-three-areas.md), decided by the owner on 10 December 2026). Inside a check the two words are avoided: a check is "asked when", and its answer is "adverse" or not.
 - The field of a check that holds the answer it expects keeps the name `assumption`. Left as it is: renaming it would send every deal folder through `upgrade` again.
 - The texts of the checks use the specific word since framework 6.1.1. One topic keeps "the statement": [Conditions and follow-up](../assessment-topics/CAS_CONDITIONS_001.md), whose subject is the conditions of the facility, so that "the condition" would be read as one of those.
-- Version 77 of the paper was written after these words were fixed, and still calls the framework the DDQ. Whether this wiki should follow is for the owner to say.
 - The actions of an adjustment keep their earlier names in the files: `switch_off` with the strength `not_now` or `not_for_this_deal`, and `switch_on`. The states they lead to are "deferred" and "excluded".
 
 ## Sources

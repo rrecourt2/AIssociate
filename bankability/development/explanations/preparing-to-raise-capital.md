@@ -37,4 +37,4 @@ No way for a company to hand part of its record to a lender is built. If one is 
 
 ## What exists today
 
-The framework and every page of this wiki are public, and reading them is the use described here. The framework's checks are worded for a loan, which is why this page speaks of lenders. AIssociate, the tool in the same repository, is written for a lender's analyst. Nothing in it or in its guide is built for a company preparing its own case, and the trials so far were run from the lender's side. Section 8 of [the methodology paper](../methodology.md), version 77, proposes the company's use.
+The framework and every page of this wiki are public, and reading them is the use described here. The framework's checks are worded for a loan, which is why this page speaks of lenders. AIssociate, the tool in the same repository, is written for a lender's analyst. Nothing in it or in its guide is built for a company preparing its own case, and the trials so far were run from the lender's side. Section 8 of [the methodology paper](../methodology.md), version 78, proposes the company's use.

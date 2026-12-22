@@ -311,10 +311,16 @@ Smaller points, by section:
 - Section 10, "A deterministic core": a difference of opinion may also concern the facts, or the explanation.
 - Words: "discovery indicators" is used in one subsection and nowhere else in the repository. "Development wiki" and "Python plugin", in the annex, are not explained, and "in reviewing the development wiki" may mean in reviewing the DDQ.
 
+## Version 78
+
+The example in sections 5 and 6 follows a price adjustment through to the cash collected. The higher receipts stop borrowing from rising. What will repay the amount already drawn? The two questions call for different evidence.
+
+Section 4 distinguishes the DDQ from the wider framework. The notes retain [Annexes A.1 to A.5 of version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) as the basis for development except where the paper or later decisions revise them.
+
 ## Open points
 
-- Version 77 leaves out Annexes A.1 to A.5 of version 76. The framework was rebuilt by their rules, and 122 pages of this wiki cite them. Whether those rules still hold is for the owner to say.
-- Most pages of this wiki have not been read again against version 77. Until they are, they cite version 76.
+- Most pages still cite version 76. Review them against version 78 as work on each topic resumes.
+- Would the existing checks prompt an analyst to investigate how the additional borrowing is repaid? Try the example with and without the DDQ.
 - The feedback on version 76 comes from reading, from one invented deal, Cedar Foods, and from one trial on a real company that was held against three earlier ones, all from public documents, not from a live deal.
 - The three earlier private trials were brought to the current list and read side by side. No AI assistant worked on them again, so nobody answered the new checks on them.
 - The feedback on version 77 comes from reading, and from one run of the tool on Cedar Foods. The company that adjusts its prices every quarter is invented. Deutsch's use of *reach* was checked against published summaries and not against the book.
@@ -322,7 +328,7 @@ Smaller points, by section:
 
 ## Sources
 
-- The methodology paper, versions 76 and 77.
+- The methodology paper, versions 76, [77](https://github.com/rrecourt2/AIssociate/blob/9dcfb9b732608cc40e2302a2d1221d7b514ac458/bankability/development/methodology.md) and [78](methodology.md).
 - The pages of the claims and the concepts.
 - The decisions of 1 and 2 December 2026.
 - For version 77: framework 6.1.1, tool 0.14.1 and the About page of the website, as they stood on 22 December 2026.
