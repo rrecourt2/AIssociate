@@ -11,6 +11,8 @@ date: 2026-11-29
 
 The wiki of a deal changes only when a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
 
+> **Superseded in part** on 23 December 2026 by [One folder for each client](one-folder-for-each-client.md): a wiki belongs to a client, and its pages stand side by side in one folder. The page below is as it was written.
+
 ## What we know
 
 **Decided by the owner.** Recorded on 29 November 2026.

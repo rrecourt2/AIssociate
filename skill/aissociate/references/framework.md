@@ -61,7 +61,7 @@ A threshold such as "above 20" is the framework's own, with its reason in `why`.
 
 Who or what settles a check depends on the deal, so the framework does not say: where it helps, say on an open check what is missing and who could give it, in a note (see "What is missing" below).
 
-The tool writes the page of checks, `Internal/wiki/checks.md`, on every `pages`. It is listed last on the contents page and in the browser view, as "The due diligence checks". It holds the count of checks in each state and of the open checks by stage; "What matters most", below; "Names in the record", the parties and people that the record names; then, area by area and topic by topic, every check with its state, whom it is asked of (one row where it stands the same for several), its answer, what is missing or what it waits for, and the stage it is ideally answered by; and last the documents that are not in the folder.
+The tool writes the page of checks, `Wiki/checks.md`, on every `pages`. It is listed last on the contents page and in the browser view, as "The due diligence checks". It holds the count of checks in each state and of the open checks by stage; "What matters most", below; "Names in the record", the parties and people that the record names; then, area by area and topic by topic, every check with its state, whom it is asked of (one row where it stands the same for several), its answer, what is missing or what it waits for, and the stage it is ideally answered by; and last the documents that are not in the folder.
 
 In the browser view, buttons choose which states show: to answer, awaiting, answered, not applicable or set aside, all. Never edit this page. Send the analyst there when they ask what is left and whether it matters.
 
@@ -131,8 +131,8 @@ The tool refuses a `change` or a `switch_off` of what the institution has locked
 - Such an answer no longer counts. Look at the new checks of the same topic. Where the entry decides one, add that answer to it. Where none fits, send the entry's `id` with its `answers` without the old one.
 - Read the changed checks that are already answered, which `upgrade` names where what is asked or what an answer means has changed: an answer may no longer fit its question.
 - A check that the deal's or the institution's adjustments added with `settled_by` keeps that field, which nothing reads since framework 4.4.0; to take it out, `adjust` with `{"do": "change", "target": "<the check>", "set": {"settled_by": null}, "reason": "No longer read."}`.
-- Where a folder keeps its record in `Internal/memory/memory.json`, or its framework in `Internal/standard`, every command says so, and `upgrade` moves it to `Internal/record`. Then remove the empty folder yourself.
+- Where an earlier version made the folder, every command says so. `upgrade` moves its files to `Sources`, `Wiki` and `Output` and repoints the links. Then remove the old folders yourself.
 
 ## The institution's adjustments
 
-`Internal/record/institution.json` holds what the institution set for all its deals: its names for the stages, its own checks, what it locked, the parts of its memo, and the fields of its systems. Do not change it. `show <deal> sheet` prints each system with its fields: the value, the entry and the source, or **missing**. To fill a field, add its ID to an entry's `fills`.
+`Wiki/record/institution.json` holds what the institution set for all its deals: its names for the stages, its own checks, what it locked, the parts of its memo, and the fields of its systems. Do not change it. `show <deal> sheet` prints each system with its fields: the value, the entry and the source, or **missing**. To fill a field, add its ID to an entry's `fills`.

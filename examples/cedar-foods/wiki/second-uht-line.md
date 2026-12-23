@@ -17,7 +17,7 @@ The second UHT line is the project that the proposed loan pays for: a second pro
 
 ## What we know
 
-**The plan.** The line is to be installed in the hall that houses the first one, and doubles capacity to 24,000 litres an hour [F-017]. It costs EUR 14m. The loan finances EUR 12m and [Cedar Foods Ltd](../parties/cedar-foods-ltd.md) pays the rest from its own cash [F-018]. Start-up is planned for the third quarter of 2027. The supplier has not been chosen [F-018].
+**The plan.** The line is to be installed in the hall that houses the first one, and doubles capacity to 24,000 litres an hour [F-017]. It costs EUR 14m. The loan finances EUR 12m and [Cedar Foods Ltd](cedar-foods-ltd.md) pays the rest from its own cash [F-018]. Start-up is planned for the third quarter of 2027. The supplier has not been chosen [F-018].
 
 **Why now.** The CFO said that the first line has run close to full capacity since 2024 [F-017].
 

@@ -35,14 +35,13 @@ class Deal(unittest.TestCase):
     def setUpClass(cls):
         cls.deal = tempfile.mkdtemp()
         run("start", cls.deal, "--name", "Cedar Foods", "--institution", os.path.join(ROOT, "examples", "institution.example.json"))
-        shutil.copytree(os.path.join(EXAMPLE, "documents"), os.path.join(cls.deal, "Inbox"))
-        run("file", cls.deal, os.path.join(EXAMPLE, "changes", "0-filing.json"))
+        shutil.copytree(os.path.join(EXAMPLE, "documents"), os.path.join(cls.deal, "Sources"), dirs_exist_ok=True)
         for name in ("1-teaser", "2-annual-report", "3-call"):
             run("add", cls.deal, os.path.join(EXAMPLE, "changes", name + ".json"))
         run("adjust", cls.deal, os.path.join(EXAMPLE, "changes", "4-adjust.json"))
         run("pages", cls.deal)
-        cls.page = os.path.join(cls.deal, "Internal", "wiki", "parties", "cedar-foods-ltd.md")
-        shutil.copytree(os.path.join(EXAMPLE, "wiki"), os.path.join(cls.deal, "Internal", "wiki"), dirs_exist_ok=True)
+        cls.page = os.path.join(cls.deal, "Wiki", "cedar-foods-ltd.md")
+        shutil.copytree(os.path.join(EXAMPLE, "wiki"), os.path.join(cls.deal, "Wiki"), dirs_exist_ok=True)
         run("pages", cls.deal)
 
     @classmethod
@@ -70,78 +69,96 @@ class Deal(unittest.TestCase):
             json.dump(data, f)
         return path
 
-    def test_documents_are_filed_flat_and_indexed(self):
-        manifest = files.read_json(self.deal, files.MANIFEST)
-        self.assertEqual([doc["slot"] for doc in manifest["documents"]], ["01.01.a", "03.01.a"])
-        self.assertEqual(sorted(os.listdir(os.path.join(self.deal, "Client folder"))), [  # no data-room folders on disk
-            "Cedar Foods annual report 2025 extract.md", "Cedar Foods teaser.md", "index.md", "manifest.json"])
-        self.assertIsNotNone(files.fingerprint(self.deal, "Internal/sources/2026-11-12 CFO call.md"))
-        self.assertEqual(sorted(os.listdir(os.path.join(self.deal, "Internal"))), ["outputs", "record", "sources", "wiki"])
-        self.assertEqual(self.memory()["sources"]["S-002"]["fingerprint"], manifest["documents"][1]["fingerprint"])
-        index = files.read(self.deal, "Client folder/index.md")
-        self.assertIn("### 03.01 Historical Financials\n\n- [Annual report 2025](Cedar%20Foods%20annual%20report%202025%20extract.md): "
-                      "Audited financial statements, Cedar Foods Ltd, 2025. Slot 03.01.a", index)
-        self.assertIn("## Always expected and not here yet\n\n- 01.01.b Company / Project Description", index)
+    def test_three_folders(self):
+        self.assertEqual(sorted(set(os.listdir(self.deal)) - {"handed.json"}), ["Output", "Sources", "Wiki"])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.deal, "Wiki"))), [
+            "cedar-foods-ltd.md", "checks.md", "index.md", "overview.md", "record", "second-uht-line.md", "sources.md", "timeline.md", "wiki.html"])
+        self.assertEqual(self.memory()["sources"]["S-002"]["fingerprint"], files.fingerprint(self.deal, "Sources/Cedar Foods annual report 2025 extract.md"))
 
-    def test_a_document_is_never_overwritten_and_an_extract_goes_with_its_original(self):
+    def test_a_new_document_is_listed_until_it_is_a_source(self):
         deal = self.copy()
-        for name in ("Cedar Foods teaser.md", "Scan.pdf", "Scan.txt"):
-            with open(os.path.join(deal, "Inbox", name), "w", encoding="utf-8") as f:
-                f.write("another document")
-        code, said = run("file", deal, self.handed([
-            {"file": "Inbox/Cedar Foods teaser.md", "kind": "executive_summary"},
-            {"file": "Inbox/Scan.pdf", "kind": "business_plan", "extract": "Inbox/Scan.txt"}]))
-        self.assertEqual(code, 1)
-        self.assertIn("Not filed. The tool never overwrites a file", said)
-        self.assertIn('"where": "Client folder/Scan.pdf", "extract": "Internal/sources/extracts/Scan.txt"}', said)  # a source to add
-        self.assertIn("filed and not recorded (2)\n- Client folder/Scan.pdf\n- Internal/sources/extracts/Scan.txt", run("status", deal)[1])
-        self.assertIn("Inbox/Cedar Foods teaser.md: Client folder/Cedar Foods teaser.md already exists", said)
-        filed = files.read_json(deal, files.MANIFEST)["documents"][-1]
-        self.assertEqual((filed["path"], filed["extract"]), ("Client folder/Scan.pdf", "Internal/sources/extracts/Scan.txt"))
-        self.assertIsNotNone(files.fingerprint(deal, "Internal/sources/extracts/Scan.txt"))
-        self.assertIn("[Scan.pdf](Scan.pdf): Business plan. Slot 01.01.b", files.read(deal, "Client folder/index.md"))
-        self.assertEqual(run("add", deal, self.handed({"sources": [  # a source keeps the place of its extract
-            {"title": "Scan", "kind": "business_plan", "where": filed["path"], "extract": filed["extract"]}]}))[0], 0)
-        run("add", deal, self.handed({"sources": [{"id": "S-001", "where": filed["path"]}]}))  # the original came later
-        self.assertEqual(files.read_json(deal, files.MEMORY)["sources"]["S-001"]["fingerprint"], files.fingerprint(deal, filed["path"]))
-        with open(os.path.join(deal, "Inbox", "Rating.md"), "w", encoding="utf-8") as f:
-            f.write("a rating")
-        said = run("file", deal, self.handed([{"file": "Inbox/Rating.md", "kind": "credit_rating_report", "from": "public"}]))[1]
-        self.assertIn('"kind": "credit_rating_report", "where": "Internal/sources/Rating.md"', said)  # not the client's: inside
-        self.assertNotIn("Rating", files.read(deal, "Client folder/index.md"))
-        with open(os.path.join(deal, "Inbox", "Plan.md"), "w", encoding="utf-8") as f:
-            f.write("a plan")
-        said = run("file", deal, self.handed([{"file": "Inbox/Plan.md", "kind": "business_plan", "from": "Client "}]))[1]
-        self.assertIn("Inbox/Plan.md -> Client folder/Plan.md", said)  # "client" whatever its case
+        for path in ("Sources/Data room/Scan.pdf", "Wiki/record/text/Scan.txt", "Sources/.DS_Store"):  # also in a folder of the client's own, and the text of a scan
+            files.write(deal, path, "a document")
+        said = run("status", deal)[1]
+        self.assertIn("New in Sources, not yet recorded (2)\n- Sources/Data room/Scan.pdf\n- Wiki/record/text/Scan.txt", said)
+        scan = {"title": "Scan", "kind": "business_plan", "where": "Sources/Data room/Scan.pdf", "extract": "Wiki/record/text/Scan.txt"}
+        self.assertEqual(run("add", deal, self.handed({"sources": [scan]}))[0], 0)
+        self.assertIn("New in Sources, not yet recorded (0)", run("status", deal)[1])
+        run("add", deal, self.handed({"sources": [{"id": "S-001", "where": scan["where"]}]}))  # the original came later
+        self.assertEqual(files.read_json(deal, files.MEMORY)["sources"]["S-001"]["fingerprint"], files.fingerprint(deal, scan["where"]))
+        files.write(deal, scan["where"], "another document")
+        self.assertIn("S-001: Sources/Data room/Scan.pdf changed since it was recorded", run("check", deal)[1])
 
     def test_an_older_folder_is_moved_by_upgrade(self):
         deal = self.copy()
-        os.makedirs(os.path.join(deal, files.OLD_STANDARD))  # the standard where it was kept before
-        for path in (files.BASE, files.INSTITUTION, files.DEAL_ADJUSTMENTS):
-            os.replace(os.path.join(deal, path), os.path.join(deal, files.OLD_STANDARD, os.path.basename(path)))
-        self.assertIn("keeps its framework where an earlier version of the tool put it. Move it with: upgrade", run("show", deal, "log")[1])
-        shutil.move(os.path.join(deal, files.OLD_STANDARD), deal + "-standard")  # a copy that left that folder behind
-        self.assertIn("kept the framework in Internal/standard, that folder, then run: upgrade", run("doctor", deal)[1])
-        shutil.move(deal + "-standard", os.path.join(deal, files.OLD_STANDARD))
-        os.makedirs(os.path.join(deal, "Internal", "memory"))  # and the record
-        os.replace(os.path.join(deal, files.MEMORY), os.path.join(deal, files.OLD_MEMORY))
-        self.assertIn("Move it with: upgrade", run("status", deal)[1])
-        wiki = os.path.join(deal, "Internal", "wiki")  # and its pages are on the shelves of an earlier version
-        os.makedirs(os.path.join(wiki, "deal"))
-        os.replace(os.path.join(wiki, "assets", "second-uht-line.md"), os.path.join(wiki, "deal", "second-uht-line.md"))
-        os.replace(os.path.join(wiki, "opportunity", "opportunity.md"), os.path.join(wiki, "deal", "deal.md"))
-        with open(os.path.join(wiki, "deal", "deal.md"), "a", encoding="utf-8") as f:
-            f.write("\nSee [the line](second-uht-line.md) [F-008].\n")
-        said = run("upgrade", deal)[1]
-        self.assertIn("Moved the record to Internal/record/record.json", said)
-        self.assertIn("Moved base.json, institution.json, deal.json to Internal/record. They were in Internal/standard, which is empty now.", said)
-        self.assertIn("Moved the pages of the wiki to the shelves this version uses", said)
-        self.assertIn("See [the line](../assets/second-uht-line.md) [F-008].", files.read(deal, "Internal/wiki/opportunity/opportunity.md"))
-        self.assertIn("(opportunity/opportunity.md)", files.read(deal, "Internal/wiki/index.md"))  # the contents page is written again
-        self.assertEqual(run("check", deal)[1].strip(), "No problems found.")
-        shutil.rmtree(os.path.join(deal, files.CLIENT))  # a copy that holds the internal folder only: one line for the client's
-        self.assertEqual(run("check", deal)[1], "- The documents of the client folder are not in this copy of the folder, so they "
-                                                "were not checked, and a quotation only where its text is here.\n")
+        old = {"Wiki/overview.md": "Internal/wiki/deal/deal.md", "Wiki/cedar-foods-ltd.md": "Internal/wiki/parties/cedar-foods-ltd.md",
+               "Wiki/second-uht-line.md": "Internal/wiki/assets/second-uht-line.md", "Wiki/record/record.json": "Internal/memory/memory.json",
+               "Sources/2026-11-12 CFO call.md": "Internal/sources/2026-11-12 CFO call.md",
+               **{f"Wiki/record/{name}.json": f"Internal/standard/{name}.json" for name in ("base", "institution", "deal")},
+               **{f"Sources/Cedar Foods {name}.md": f"Client folder/Cedar Foods {name}.md" for name in ("teaser", "annual report 2025 extract")}}
+        memory = json.loads(files.read(deal, files.MEMORY))
+        for source in memory["sources"].values():
+            source["where"] = old[source["where"]]
+        store.record(memory, "test", "As an earlier version kept it")
+        files.write_json(deal, files.MEMORY, memory)
+        for now, before in old.items():
+            files.move(deal, now, before)
+        shutil.rmtree(os.path.join(deal, "Wiki"))
+        shutil.rmtree(os.path.join(deal, "Sources"))
+        line = files.read(deal, "Internal/wiki/assets/second-uht-line.md")
+        files.write(deal, "Internal/wiki/assets/second-uht-line.md", line.replace("(cedar-foods-ltd.md)", "(../parties/cedar-foods-ltd.md)"))
+        files.write(deal, "Internal/wiki/deal/deal.md", "---\ntitle: Cedar Foods\nabout: DEAL\n---\n\nSee [the line](../assets/second-uht-line.md#the-plan), [the history]"
+                    "(../context/history.md), [the teaser](../../../Client%20folder/Cedar%20Foods%20teaser.md) and [every document](../../../Client%20folder/index.md) [F-008].\n")
+        files.write(deal, "Internal/wiki/context/history.md", "---\ntitle: History\nabout: P-001\n---\n\nSee [the company](../parties/cedar-foods-ltd.md) [F-008].\n")
+        files.write(deal, "Internal/wiki/people/second-uht-line.md", "---\ntitle: The builders\nabout: J-001\n---\n\nSee [the history](../context/history.md) [F-018].\n")
+        files.write(deal, "Internal/wiki/index.md", "written by the tool")
+        files.write(deal, "Internal/sources/Cedar Foods teaser.md", "Our note, under the name of a document of the client's")
+        files.write(deal, "Internal/outputs/sent/FP v1.md", "See [the line](../../wiki/assets/second-uht-line.md).\n")
+        files.write(deal, "Internal/sources/scans/Cedar Foods teaser", "a file without an ending, in a folder of its own")
+        files.write(deal, "Inbox/Cedar Foods teaser.md", "a third of that name, not yet filed")
+        files.write(deal, "Internal/our plan.txt", "a file that the tool does not know")
+        self.assertIn("made by an earlier version of the tool. Run: upgrade", run("status", deal)[1])
+        self.assertIn("already holds a deal", run("start", deal, "--name", "Again")[1])
+        files.move(deal, "Internal/standard/base.json", "elsewhere.json")  # a copy that left the framework behind
+        self.assertIn("holds no base.json beside its record", run("upgrade", deal)[1])
+        self.assertTrue(files.read(deal, "Internal/memory/memory.json"))  # and nothing was moved
+        files.move(deal, "elsewhere.json", "Internal/standard/base.json")
+        self.assertIn("Moved 16 files to Sources, Wiki and Output, and repointed the links and the sources. The tool deletes nothing. These it does "
+                      "not know, and they are where they were: Internal/our plan.txt. Move them, and then remove what is left of", run("upgrade", deal)[1])
+        self.assertIn("See [the line](second-uht-line.md#the-plan), [the history](history.md), [the teaser](../Sources/Cedar%20Foods%20teaser.md) and "
+                      "[every document](sources.md) [F-008].", files.read(deal, "Wiki/overview.md"))
+        self.assertIn("[the line](../../Wiki/second-uht-line.md)", files.read(deal, "Output/sent/FP v1.md"))
+        self.assertIn("See [the history](history.md)", files.read(deal, "Wiki/second-uht-line-people.md"))  # the name was taken
+        self.assertEqual([path for path in files.listing(deal, "Sources") if "teaser" in path], [  # the client's document keeps its name
+            "Sources/Cedar Foods teaser-inbox.md", "Sources/Cedar Foods teaser-sources.md", "Sources/Cedar Foods teaser.md", "Sources/scans/Cedar Foods teaser"])
+        self.assertIn("Our note", files.read(deal, "Sources/Cedar Foods teaser-sources.md"))
+        self.assertEqual(pages.about(files.read(deal, "Wiki/history.md")), [])  # a page on one of the old shelves was nobody's own
+        self.assertEqual(files.read_json(deal, files.MEMORY)["sources"]["S-001"]["where"], "Sources/Cedar Foods teaser.md")
+        self.assertEqual(run("check", deal)[1], "- Wiki/second-uht-line-people.md: no other page links to it\n")
+        self.assertEqual(files.listing(deal, "Internal"), ["Internal/our plan.txt", "Internal/wiki/index.md"])  # the tool deletes nothing, also not what it wrote
+        shutil.rmtree(os.path.join(deal, "Sources"))  # a copy without the documents
+        self.assertIn("- Not in this copy of the folder, so not checked, and a quotation only where its text is here: S-001, S-002, S-003\n", run("check", deal)[1])
+
+    def test_a_detail_stands_under_its_page(self):
+        deal = self.copy()
+        for name, part in (("history", ""), ("the-drought", "history.md"), ("working-notes", ""), ("a-loop", "another-loop"), ("another-loop", "a-loop")):
+            files.write(deal, f"Wiki/{name}.md", f"---\ntitle: {name}\nabout:\npart_of: {part}\n---\n\nA line [F-008].\n")
+        run("pages", deal)
+        listed = [line.split("](")[0] for line in files.read(deal, "Wiki/index.md").splitlines() if line.lstrip().startswith("- [")]
+        self.assertEqual(listed[:8], ["- [Cedar Foods", "- [history", "  - [the-drought", "- [Cedar Foods Ltd", "- [Second UHT line", "- [working-notes",
+                                      "- [a-loop", "- [another-loop"])
+
+    def test_the_overview_is_the_page_of_the_client_too(self):
+        deal = self.copy()
+        for name in ("overview", "cedar-foods-ltd"):
+            os.remove(os.path.join(deal, "Wiki", name + ".md"))
+        self.assertIn("Created 1 page for you to write: Wiki/overview.md", run("pages", deal)[1])
+        self.assertEqual(pages.about(files.read(deal, "Wiki/overview.md")), ["DEAL", "P-001"])
+
+    def test_one_page_for_one_entity(self):
+        deal = self.copy()
+        files.write(deal, "Wiki/another.md", "---\ntitle: Another\nabout: P-001\n---\n\nA line [F-008].\n")
+        self.assertIn("Wiki/another.md and Wiki/cedar-foods-ltd.md both say that they are the page of P-001", run("check", deal)[1])
 
     def test_roles_come_from_links(self):
         held = assess.roles(self.memory(), framework.effective(self.deal))
@@ -207,7 +224,7 @@ class Deal(unittest.TestCase):
         run("add", deal, self.handed({"recorded_information": [{"id": "F-020", "answers": []}]}))
         memory = files.read_json(deal, files.MEMORY)
         self.assertEqual((memory["recorded_information"]["F-020"]["answers"], memory["log"][-1]["changed"]), ([], {"F-020": {"answers": [answer], "rev": 6}}))
-        self.assertIn("Pages that cite a record this set changed, to read again: Internal/wiki/opportunity/opportunity.md",
+        self.assertIn("Pages that cite a record this set changed, to read again: Wiki/cedar-foods-ltd.md, Wiki/overview.md",
                       run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "place": "page 12"}]}))[1])
         change = self.handed({"recorded_information": [{"id": "F-014", "answers": [], "quote": "Bluegate pays within 54 days."}]})
         said = run("add", deal, change, "--try")[1]  # a trial run tests the quotations of the set before anything is written
@@ -215,29 +232,29 @@ class Deal(unittest.TestCase):
         self.assertTrue("-1 answered" in said and "+1 open" in said)  # what the set did to the checks
         run("add", deal, change)
         self.assertIn("- F-014: its quotation is not in the text of S-003", run("check", deal)[1])
-        self.assertEqual(run("check", deal, "Internal/wiki/opportunity/opportunity.md")[1], "No problems found.\n")  # one page only
+        self.assertEqual(run("check", deal, "Wiki/overview.md")[1], "No problems found.\n")  # one page only
         self.assertEqual(plain("| **Revenue** | 4,060 |"), "revenue 4,060")  # compared without marks, bars or capitals
         self.assertEqual(plain("noise <\nRevenue <b>4,060</b> > 3,720"), "noise < revenue 4,060 > 3,720")  # a stray < takes nothing
         self.assertEqual(plain("Te\u0302\u0301t"), plain("T\u1ebft"))  # an accented letter, however the text spells it
         run("add", deal, self.handed({"decisions": [{"decision": "Kept.", "reason": "Small.", "about": "P-003", "rests_on": ["F-014"]}]}))
         run("pages", deal)  # a record that no page cites is in the view all the same, unless it is history
-        self.assertIn('"D-003"', files.read(deal, "Internal/wiki/wiki.html"))
+        self.assertIn('"D-003"', files.read(deal, "Wiki/wiki.html"))
         run("adjust", deal, self.handed({"do": "change", "target": "OBS_MARKET_001", "set": {"matters": "Milk is the market."},
                                          "reason": "The decision turns on it."}))  # what matters for this deal comes first
         run("adjust", deal, self.handed({"do": "change", "target": "OBS_ENV_002", "set": {"matters": "The plant is by a river."},
                                          "reason": "Asked of two."}))
         run("pages", deal)
-        checks = files.read(deal, "Internal/wiki/checks.md")
+        checks = files.read(deal, "Wiki/checks.md")
         self.assertLess(checks.index("## What matters most"), checks.index("`OBS_MARKET_001` *Milk is the market.*"))
         self.assertEqual(checks.split("## What matters most")[1].split("\n## ")[0].count("`OBS_ENV_002`"), 1)  # one row for two
-        self.assertIn("| [Cedar Foods Ltd](parties/cedar-foods-ltd.md): open; [Second UHT line](assets/second-uht-line.md): open |", checks)
+        self.assertIn("| [Cedar Foods Ltd](cedar-foods-ltd.md): open; [Second UHT line](second-uht-line.md): open |", checks)
         self.assertIn("- OBS_ENV_002: The plant is by a river. Open for Cedar Foods Ltd, Second UHT line.\n",
                       run("status", deal)[1].split("### What matters most (2)")[1].split("### Checks to answer")[0])
         self.assertIn("[OBS_MARKET_001:", run("status", deal)[1].split("### Checks to answer or strengthen")[1].splitlines()[1])
         for name, cites in (("a-plain", "S-001"), ("b-matters", "F-007")):  # F-007 answers a check against its claim
-            files.write(deal, f"Internal/wiki/context/{name}.md", f"---\ntitle: {name}\nabout: DEAL\n---\n\n# {name}\n\nA line [{cites}].\n")
-        run("pages", deal)  # on its shelf, the page that cites what matters comes before the one that does not
-        contents = files.read(deal, "Internal/wiki/index.md")
+            files.write(deal, f"Wiki/{name}.md", f"---\ntitle: {name}\nabout:\n---\n\n# {name}\n\nA line [{cites}].\n")
+        run("pages", deal)  # the page that cites what matters comes before the one that does not
+        contents = files.read(deal, "Wiki/index.md")
         self.assertLess(contents.index("b-matters"), contents.index("a-plain"))
         rows = {"defaults": {"recorded_information": {"source": "S-002", "about": "P-001", "information_origin": "document"}},  # the rows of one table
                 "recorded_information": [{"statement": "Row one."}, {"statement": "Row two.", "about": "J-001"}]}
@@ -304,15 +321,15 @@ class Deal(unittest.TestCase):
         self.assertIn("Entries that no page cites: 2. List them with: show <deal> uncited", run("status", self.deal)[1])
         self.assertIn("The deal folder comes right after the command", run("show", "information", self.deal)[1])
         kinds = run("show", self.deal, "kinds")[1]
-        self.assertIn("- call: Call or meeting. Folder: Internal/sources", kinds)
+        self.assertIn("- call: Call or meeting. ", kinds)
         self.assertIn("Gives the role guarantor to its 'from' end. It counts only when it points at a facility.", kinds)
 
     def test_the_text_of_a_source_by_its_pages(self):
         deal = self.copy()
-        files.write(deal, "Internal/sources/extracts/scan.txt", "Cover\n===== page 1 =====\nRevenue 4,060\n"
+        files.write(deal, "Wiki/record/text/scan.txt", "Cover\n===== page 1 =====\nRevenue 4,060\n"
                     "===== PDF page 2 of 3 =====\nBorrowings 1,300\n\fRevenue by region\n")
-        run("add", deal, self.handed({"sources": [{"title": "Scan", "kind": "other", "extract": "Internal/sources/extracts/scan.txt"}]}))
-        self.assertEqual(run("show", deal, "text", "S-004")[1], "The lines on each page of Internal/sources/extracts/scan.txt: "
+        run("add", deal, self.handed({"sources": [{"title": "Scan", "kind": "other", "extract": "Wiki/record/text/scan.txt"}]}))
+        self.assertEqual(run("show", deal, "text", "S-004")[1], "The lines on each page of Wiki/record/text/scan.txt: "
                          "page 1, 3; page 2, 1; page 3, 1.\n")  # a form feed starts the next page too
         self.assertEqual(run("show", deal, "text", "S-004", "2")[1], "Borrowings 1,300\n")
         self.assertEqual(run("show", deal, "text", "S-004", "page", "2")[1], "Borrowings 1,300\n")
@@ -336,7 +353,7 @@ class Deal(unittest.TestCase):
         self.assertIn("## S-002 Annual report 2025\n- page 1: Note 18, borrowings.", every)
         self.assertIn("## S-001 Teaser\nNothing found.\n", every)
         self.assertTrue(run("show", deal, "text", "S-002", "4,060")[1].startswith("- page 1: Note 5, revenue."))  # an original in .md
-        files.write(deal, "Internal/sources/extracts/scan.txt", "===== page 2 =====\n[read from the page]\n| Cash | 512 |\n[end]\n")
+        files.write(deal, "Wiki/record/text/scan.txt", "===== page 2 =====\n[read from the page]\n| Cash | 512 |\n[end]\n")
         run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cash was KES 512m.", "source": "S-004",
                                                  "quote": "Cash 512", "place": "page 2"}]}))
         self.assertIn("### Quotations to compare with the page (1)\n- F-020, from S-004, page 2\n", run("status", deal)[1])
@@ -411,12 +428,12 @@ class Deal(unittest.TestCase):
     def test_a_note_on_what_is_missing_answers_nothing(self):
         row, note = self.rows()["OBS_REV_004", "P-001"], "Missing: The annual report gives revenue for 2025 and 2024 only"
         self.assertEqual((row["state"], "F-008" in row["missing"]), ("open", True))  # the note of the example
-        self.assertIn(note, files.read(self.deal, "Internal/wiki/checks.md"))
+        self.assertIn(note, files.read(self.deal, "Wiki/checks.md"))
         deal = self.copy()
         run("add", deal, self.handed({"recorded_information": [{"id": "F-008", "answers": [{"check": "OBS_REV_001", "value": True},
                                                                           {"check": "OBS_REV_004", "value": 9}]}]}))
         run("pages", deal)
-        self.assertNotIn(note, files.read(deal, "Internal/wiki/checks.md"))  # the answer takes its place
+        self.assertNotIn(note, files.read(deal, "Wiki/checks.md"))  # the answer takes its place
         run("adjust", deal, self.handed({"do": "note", "target": "OBS_REV_004", "for": "P-001", "by": "assistant",
                                          "reason": "The teaser gave a first figure (F-005)."}))  # a note that names a replaced fact
         self.assertNotIn("OBS_REV_004: names F-005", run("check", deal)[1])  # is not reported once its check is answered: it shows nowhere
@@ -648,18 +665,18 @@ class Deal(unittest.TestCase):
     def test_check_reads_paragraph_by_paragraph(self):
         deal = self.copy()
 
-        def found(text, path="Internal/wiki/topics/revenue.md"):
+        def found(text, path="Wiki/revenue.md"):
             os.makedirs(os.path.dirname(os.path.join(deal, path)), exist_ok=True)
             with open(os.path.join(deal, path), "w", encoding="utf-8") as f:
                 f.write("---\ntitle: Revenue\nabout: CAS_REVENUE_001\n---\n\n## What we know\n\n" + text)
-            lone = "Internal/wiki/topics/revenue.md: no other page links to it"  # true of this page in every case below
+            lone = "Wiki/revenue.md: no other page links to it"  # true of this page in every case below
             said = pages.problems(deal, files.read_json(deal, files.MEMORY), framework.effective(deal)["checks"])
             self.assertIn(lone, said)
             return [line for line in said if line != lone]
 
         # A number must be in a record cited in its own paragraph: here the second one cites the fact on borrowings.
         self.assertEqual(found("Revenue was KES 4,060m in 2025 [F-008].\n\n- Borrowings were KES 4,060m [F-011].\n"), [
-            'Internal/wiki/topics/revenue.md: "Borrowings were KES 4,060m [F-011]. ..." has 4060, '
+            'Wiki/revenue.md: "Borrowings were KES 4,060m [F-011]. ..." has 4060, '
             'which no record cited in that paragraph holds. It is in F-008'])  # and the fact that holds it is named
         # A fact that was replaced may be cited after the word that marks it. Without the word it is reported.
         self.assertEqual(found("Revenue was KES 4,060m in 2025 [F-008]. Outdated: the teaser gave about KES 4.1bn [F-005].\n"), [])
@@ -670,9 +687,9 @@ class Deal(unittest.TestCase):
         # The head row of a table names the columns and is not read. A figure cites in its own row.
         self.assertEqual(found("| | 2025 |\n|---|---|\n| Revenue | KES 4,060m [F-008] |\n"), [])
         # A link to a page that is not there is reported. Working notes say how to work, and need not cite.
-        self.assertIn("links to ../assets/plant.md, which is not there", found("See [the plant](../assets/plant.md) [F-008].\n")[0])
+        self.assertIn("links to plant.md, which is not there", found("See [the plant](plant.md) [F-008].\n")[0])
         self.assertEqual(found("Revenue was KES 4,060m in 2025 [F-008].\n"), [])
-        self.assertEqual(found("The analyst asked on 12/11/2026 for 150 words on the plant.\n", "Internal/wiki/work/working-notes.md"), [])
+        self.assertEqual(found("The analyst asked on 12/11/2026 for 150 words on the plant.\n", "Wiki/working-notes.md"), [])
         run("add", deal, self.handed({"deal": {"avoid": ["cheap loan"]}}))  # a wording the analyst asked to keep out
         self.assertIn("holds a wording to avoid: cheap loan", found("The loan is cheap for a company with revenue of KES 4,060m [F-008].\n")[0])
         self.assertEqual(found("The loan is in euros [F-008]. Milk is cheap.\n"), [])  # the words are not in one sentence
@@ -682,11 +699,11 @@ class Deal(unittest.TestCase):
         self.assertEqual(found("Revenue was about KES 4.1 billion [F-008]. Cash was KES 16.42bn [F-020].\n"), [])
         self.assertIn("has 4.2, 16.41, which no record", found("Revenue was KES 4.2bn [F-008]. Cash was KES 16.41bn [F-020].\n")[0])
         self.assertIn("has 4060 with another scale word, which", found("Revenue was KES 4,060bn [F-008].\n")[0])  # the scale word does not match
-        said = run("check", deal, "topics/revenue.md")[1]  # the problems of that page alone
-        self.assertEqual((len(said.splitlines()), said.splitlines()[-1]), (2, "- Internal/wiki/topics/revenue.md: no other page links to it"))
-        for other in ("./topics/revenue.md", os.path.join(deal, "Internal", "wiki", "topics", "revenue.md")):  # the same page
+        said = run("check", deal, "revenue.md")[1]  # the problems of that page alone
+        self.assertEqual((len(said.splitlines()), said.splitlines()[-1]), (2, "- Wiki/revenue.md: no other page links to it"))
+        for other in ("./revenue.md", os.path.join(deal, "Wiki", "revenue.md")):  # the same page
             self.assertEqual(run("check", deal, other)[1], said)
-        self.assertIn("is no page of the wiki and no draft", run("check", deal, "Wiki.html")[1])
+        self.assertIn("is no page of the wiki and no draft", run("check", deal, "wiki.html")[1])
         self.assertTrue(found("The fleet counts 13 trucks [F-019].\n")[0].endswith("paragraph holds"))  # 13 only in an ID it cites
         # A page that a text refers to is no figure, and a fact's page backs none.
         run("add", deal, self.handed({"recorded_information": [{"about": "P-001", "statement": "Cedar owns its trucks.", "source": "S-002", "place": "page 47"}]}))
@@ -702,38 +719,37 @@ class Deal(unittest.TestCase):
         self.assertEqual(found("The table is on page 1,204, and the plan is for pages 3 to 5 [F-008].\n"), [])  # a page with a separator
         self.assertEqual([{n for n, _, _ in pages.numbers(text)} for text in ("page 1,204", "pages 3 to 5 million", "p. 22 and 4,060")],
                          [set(), {5.0}, {4060.0}])  # a figure after a page is still read
-        self.assertEqual(found("The cover was 0.9 times, against 1.2 (OBS_DS_003, CAS_COST_001) [F-022].\n", "Internal/outputs/cip.md"), [
-            "Internal/outputs/cip.md: names CAS_COST_001, OBS_DS_003. Whoever reads a draft does not know a check or an assessment topic by its ID: say what it asks"])
+        self.assertEqual(found("The cover was 0.9 times, against 1.2 (OBS_DS_003, CAS_COST_001) [F-022].\n", "Output/cip.md"), [
+            "Output/cip.md: names CAS_COST_001, OBS_DS_003. Whoever reads a draft does not know a check or an assessment topic by its ID: say what it asks"])
         # In a draft a check is named only as a citation, in square brackets: its threshold then passes while its test is open.
-        self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is still to work out, against 1.2 times [OBS_DS_003].\n", "Internal/outputs/cip.md"), [])
-        os.remove(os.path.join(deal, "Internal", "outputs", "cip.md"))
+        self.assertEqual(found("Revenue was KES 4,060m [F-008]. The cover is still to work out, against 1.2 times [OBS_DS_003].\n", "Output/cip.md"), [])
+        os.remove(os.path.join(deal, "Output", "cip.md"))
         # The drafts are read the same way.
-        self.assertIn("Internal/outputs/fp.md", found("Revenue was KES 5,555m [F-008].\n", "Internal/outputs/fp.md")[0])
-        self.assertEqual(found("Revenue was KES 5,555m [F-008].\n", "Internal/outputs/fp.md"),  # a draft that went out is left alone
-                         found("Revenue was KES 6,666m [F-008].\n", "Internal/outputs/sent/fp-v1.md"))
+        self.assertIn("Output/fp.md", found("Revenue was KES 5,555m [F-008].\n", "Output/fp.md")[0])
+        self.assertEqual(found("Revenue was KES 5,555m [F-008].\n", "Output/fp.md"),  # a draft that went out is left alone
+                         found("Revenue was KES 6,666m [F-008].\n", "Output/sent/fp-v1.md"))
 
     def test_few_pages_and_a_view_for_a_browser(self):
-        wiki = os.path.join(self.deal, "Internal", "wiki")  # a page for the deal, the borrower and the project only
-        self.assertEqual([sorted(os.listdir(os.path.join(wiki, shelf))) for shelf in ("opportunity", "assets", "parties")],
-                         [["opportunity.md"], ["second-uht-line.md"], ["cedar-foods-ltd.md"]])
-        contents = files.read(self.deal, "Internal/wiki/index.md")
-        self.assertIn("- [Cedar Foods Ltd](parties/cedar-foods-ltd.md): Cedar Foods Ltd is a dairy processor in Nakuru, Kenya, "
+        self.assertEqual(sorted(pages.all_pages(self.deal)),  # a page for the deal, the borrower and the project only
+                         ["Wiki/cedar-foods-ltd.md", "Wiki/overview.md", "Wiki/second-uht-line.md"])
+        contents = files.read(self.deal, "Wiki/index.md")
+        self.assertIn("- [Cedar Foods Ltd](cedar-foods-ltd.md): Cedar Foods Ltd is a dairy processor in Nakuru, Kenya, "
                       "and the borrower of the proposed EUR 12m loan.\n", contents)
         self.assertIn("- P-003 Bluegate Supermarkets: party, customer", contents)
         self.assertEqual(pages.lead("# Blue\n\nBlue Co. Ltd sells milk under Decree No. 12 in Thika Town [F-001]. It is small.\n"),
                          "Blue Co. Ltd sells milk under Decree No. 12 in Thika Town.")  # cut at the sentence, not at an abbreviation
-        glance = files.read(self.deal, "Internal/wiki/opportunity/opportunity.md")
-        self.assertIn("- P-001 [Cedar Foods Ltd](../parties/cedar-foods-ltd.md): party, borrower. Borrows EUR 12m senior loan "
+        glance = files.read(self.deal, "Wiki/overview.md")
+        self.assertIn("- P-001 [Cedar Foods Ltd](cedar-foods-ltd.md): party, borrower. Borrows EUR 12m senior loan "
                       "(R-001); sells to Bluegate Supermarkets (R-003).", glance)
-        self.assertIn("**Risk signal:** Currency risk ([Cedar Foods Ltd](../parties/cedar-foods-ltd.md)). The answer goes against: "
+        self.assertIn("**Risk signal:** Currency risk ([Cedar Foods Ltd](cedar-foods-ltd.md)). The answer goes against: "
                       "No more than a small part", glance)
         self.assertIn("(OBS_FX_008). That shows an exposure, not that the assumption fails. To test: The party can service its debt after "
                       "a fall of its earning currency as deep as the worst of the last ten years (OBS_FX_009). Decision: D-002.", glance)
         self.assertIn("**Adverse finding, assumption contradicted:** Profitability (", glance)  # the CFO said the margin fell
         self.assertTrue(contents.rstrip().endswith("what is answered, what is open and what it awaits."))  # the checks come last
-        checks = files.read(self.deal, "Internal/wiki/checks.md")
+        checks = files.read(self.deal, "Wiki/checks.md")
         self.assertIn("| answered | Does the party earn any of its revenue in a foreign currency, or at prices that are set in one? "
-                      "`OBS_FX_001` | [Cedar Foods Ltd](parties/cedar-foods-ltd.md) | no [F-010] | Screening |", checks)
+                      "`OBS_FX_001` | [Cedar Foods Ltd](cedar-foods-ltd.md) | no [F-010] | Screening |", checks)
         self.assertIn("until `OBS_FX_007` is answered: Does the party pay any of its costs in a foreign currency", checks)
         self.assertIn("| answered, limited evidence, client statement only | Over the last twelve months, has the customer paid", checks)  # the CFO's word
         self.assertIn("Open, by the stage each is ideally answered by: Screening ", checks)
@@ -741,60 +757,57 @@ class Deal(unittest.TestCase):
         self.assertIn("Adverse findings: 1. Risk signals, which show an exposure and call for a test: 1.", checks)
         self.assertIn("| awaiting a named entity |", checks)  # the guarantor is not named yet
         self.assertIn("*The party earns its margin from its ordinary business, and that margin has held through good years and bad.* "
-                      "Assessment status: adverse finding, assumption contradicted for [Cedar Foods Ltd](parties/cedar-foods-ltd.md).", checks)
+                      "Assessment status: adverse finding, assumption contradicted for [Cedar Foods Ltd](cedar-foods-ltd.md).", checks)
         self.assertIn("| Mitigation check: Is everything that is paid out owed to a lender", checks)  # a mitigation check says what it is
-        self.assertIn("`OBS_ENV_002` | [Cedar Foods Ltd](parties/cedar-foods-ltd.md); [Second UHT line](assets/second-uht-line.md) |",
+        self.assertIn("`OBS_ENV_002` | [Cedar Foods Ltd](cedar-foods-ltd.md); [Second UHT line](second-uht-line.md) |",
                       checks)  # one row for a check that stands the same for two entities
-        template, view = files.packaged("wiki.html"), files.read(self.deal, "Internal/wiki/wiki.html")
-        self.assertIn('url=Internal/wiki/wiki.html">', files.read(self.deal, "Wiki.html"))  # the way in, at the top of the folder
+        template, view = files.packaged("wiki.html"), files.read(self.deal, "Wiki/wiki.html")
         loads = [mark for mark in ("://", "<link", " src=", "@import", "url(") if mark in template]
         self.assertEqual(loads, [])  # it loads nothing: no script, style, font or picture from elsewhere
         with open(os.path.join(ROOT, "pyproject.toml"), encoding="utf-8") as f:
             self.assertIn('"wiki.html"', f.read())  # an installed copy of the tool needs the template too
         data = json.loads(view.split('<script id="data" type="application/json">')[1].split("</script>")[0])
-        self.assertEqual(sorted(data["pages"]),  # every page, the contents page, the sources and the index of the documents
-                         ["../../Client folder/index.md", "assets/second-uht-line.md", "checks.md", "index.md", "opportunity/opportunity.md",
-                          "parties/cedar-foods-ltd.md", "sources.md", "timeline.md"])
+        self.assertEqual(sorted(data["pages"]),  # every page, and those the tool writes
+                         ["cedar-foods-ltd.md", "checks.md", "index.md", "overview.md", "second-uht-line.md", "sources.md", "timeline.md"])
         self.assertIn("- S-002 Annual report 2025: audited_annual_report, 2026-03-28, read: part, entries: 4. [Original](",
                       data["pages"]["sources.md"])
         self.assertEqual((data["recorded_information"]["F-008"]["value"], data["sources"]["S-002"]["where"]),
-                         (4060, "Client folder/Cedar Foods annual report 2025 extract.md"))
+                         (4060, "Sources/Cedar Foods annual report 2025 extract.md"))
         self.assertNotIn("F-005", data["recorded_information"])  # an entry that was replaced is in the view only where a page cites it
 
     def test_the_timeline_lists_the_log_newest_first(self):
-        timeline = files.read(self.deal, "Internal/wiki/timeline.md")
+        timeline = files.read(self.deal, "Wiki/timeline.md")
         self.assertLess(timeline.index("**Revision 5**"), timeline.index("**Revision 4**, "))
         self.assertIn("Notes of the call with the CFO on 12 November (1 source, 8 entries", timeline)
         deal = self.copy()
-        with open(os.path.join(deal, "Internal", "wiki", "timeline.md"), "a", encoding="utf-8") as f:
+        with open(os.path.join(deal, "Wiki", "timeline.md"), "a", encoding="utf-8") as f:
             f.write("\nRevenue was KES 9,999m in 2025.\n")  # the tool's page: not read by check, nor counted as written
         self.assertEqual(run("check", deal)[1], "No problems found.\n")
         self.assertNotIn("timeline.md", next(line for line in run("pages", deal)[1].splitlines() if line.startswith("Words you wrote")))
-        files.write(deal, "Internal/wiki/timeline.md", "# Our timeline\n")  # a page of the analyst's, from before 0.9.0
-        self.assertEqual(("Wrote no timeline" in run("pages", deal)[1], files.read(deal, "Internal/wiki/timeline.md")), (True, "# Our timeline\n"))
+        files.write(deal, "Wiki/timeline.md", "# Our timeline\n")  # a page of the analyst's, from before 0.9.0
+        self.assertEqual(("Wrote no timeline" in run("pages", deal)[1], files.read(deal, "Wiki/timeline.md")), (True, "# Our timeline\n"))
 
     def test_a_page_can_describe_several_subjects(self):
         deal = self.copy()
-        os.makedirs(os.path.join(deal, "Internal", "wiki", "topics"))
-        with open(os.path.join(deal, "Internal", "wiki", "topics", "customers.md"), "w", encoding="utf-8") as f:
+        with open(os.path.join(deal, "Wiki", "customers.md"), "w", encoding="utf-8") as f:
             f.write("---\ntitle: Customers\nabout: CAS_REVENUE_001, P-003\n---\n\nBluegate buys 31% of revenue [F-009].\n")
         run("pages", deal)
-        self.assertNotIn("- P-003 Bluegate", files.read(deal, "Internal/wiki/index.md"))  # no longer without a page
-        self.assertIn("sells to [Bluegate Supermarkets](../topics/customers.md)",
-                      files.read(deal, "Internal/wiki/parties/cedar-foods-ltd.md"))
-        os.remove(os.path.join(deal, "Internal", "wiki", "parties", "cedar-foods-ltd.md"))
-        with open(os.path.join(deal, "Internal", "wiki", "topics", "history.md"), "w", encoding="utf-8") as f:
-            f.write("---\ntitle: History\nabout: P-001\n---\n\nCedar Foods was founded in Nakuru [F-001].\n")
-        self.assertIn("parties/cedar-foods-ltd.md", run("pages", deal)[1])  # a page about a topic is nobody's own page:
-        self.assertIn("[Cedar Foods Ltd](../parties/cedar-foods-ltd.md)", files.read(deal, "Internal/wiki/opportunity/opportunity.md"))  # made again
-        os.remove(os.path.join(deal, "Internal", "wiki", "parties", "cedar-foods-ltd.md"))
-        line = files.read(deal, "Internal/wiki/assets/second-uht-line.md").replace("about: J-001", "about: J-001, P-001")
-        files.write(deal, "Internal/wiki/assets/second-uht-line.md", line)
+        self.assertNotIn("- P-003 Bluegate", files.read(deal, "Wiki/index.md"))  # no longer without a page
+        self.assertIn("sells to [Bluegate Supermarkets](customers.md)",
+                      files.read(deal, "Wiki/cedar-foods-ltd.md"))
+        os.remove(os.path.join(deal, "Wiki", "cedar-foods-ltd.md"))
+        with open(os.path.join(deal, "Wiki", "history.md"), "w", encoding="utf-8") as f:
+            f.write("---\ntitle: History\nabout:\n---\n\nCedar Foods was founded in Nakuru [F-001].\n")
+        self.assertIn("Created 1 page for you to write: Wiki/cedar-foods-ltd.md", run("pages", deal)[1])  # the history is nobody's own page:
+        self.assertIn("[Cedar Foods Ltd](cedar-foods-ltd.md)", files.read(deal, "Wiki/overview.md"))  # made again
+        os.remove(os.path.join(deal, "Wiki", "cedar-foods-ltd.md"))
+        line = files.read(deal, "Wiki/second-uht-line.md").replace("about: J-001", "about: J-001, P-001")
+        files.write(deal, "Wiki/second-uht-line.md", line)
         self.assertNotIn("Created", run("pages", deal)[1])  # a page about subjects that names it second is its page
-        files.write(deal, "Internal/outputs/FP v1.md", "# FP\n\nSee [the line](../wiki/assets/second-uht-line.md) [F-005].\n")
-        files.write(deal, "Internal/wiki/work/fp.md", "---\ntitle: FP\nabout: DEAL\n---\n\n[The FP](../../outputs/FP%20v1.md).\n")
+        files.write(deal, "Output/FP v1.md", "# FP\n\nSee [the line](../Wiki/second-uht-line.md) [F-005].\n")
+        files.write(deal, "Wiki/fp.md", "---\ntitle: FP\nabout:\n---\n\n[The FP](../Output/FP%20v1.md).\n")
         run("pages", deal)  # a draft is not in the view, and a link to it from a page is a link to the file
-        self.assertEqual(("FP v1.md" in files.read(deal, "Internal/wiki/wiki.html"), "fp.md" in run("check", deal)[1]), (False, False))
+        self.assertEqual(("FP v1.md" in files.read(deal, "Wiki/wiki.html"), "Wiki/fp.md: links" in run("check", deal)[1]), (False, False))
 
     def test_the_entry_sheet_shows_values_and_gaps(self):
         sheet = "\n".join(assess.sheet(self.memory(), framework.effective(self.deal)))
@@ -830,11 +843,11 @@ class Format1(unittest.TestCase):
         os.makedirs(os.path.join(self.deal, "Internal", "record"))
         for name in ("record.json", "deal.json", "institution.json"):
             shutil.copy(os.path.join(self.FIXTURE, name), os.path.join(self.deal, "Internal", "record", name))
-        files.write_json(self.deal, files.BASE, dict(old_names(files.packaged_framework()), version="5.1.0"))
+        files.write_json(self.deal, "Internal/record/base.json", dict(old_names(files.packaged_framework()), version="5.1.0"))
         files.WRITTEN.clear()
 
     def text(self):
-        return files.read(self.deal, files.MEMORY)
+        return files.read(self.deal, files.MEMORY) or files.read(self.deal, "Internal/record/record.json")
 
     def test_the_mapping_goes_both_ways(self):
         fw = files.packaged_framework()
@@ -843,14 +856,14 @@ class Format1(unittest.TestCase):
 
     def test_a_folder_of_format_1_is_refused_until_upgrade(self):
         for command in (("status",), ("show", "log"), ("check",), ("pages",)):
-            self.assertEqual(run(command[0], self.deal, *command[1:])[1], "Refused: This deal folder was made by an earlier version "
+            self.assertEqual(run(command[0], self.deal, *command[1:])[1], "Refused: This folder was made by an earlier version "
                              "of the tool. Run: upgrade <folder>\n")
         self.assertIn("Run: upgrade <folder>", run("doctor", self.deal)[1])
 
     def test_upgrade_takes_the_record_to_format_2(self):
         before = json.loads(self.text())
         said = run("upgrade", self.deal)[1]
-        self.assertIn("The record is now format 2. The record as it was is kept in Internal/record/record.format-1.json.", said)
+        self.assertIn("The record is now format 2. The record as it was is kept in Wiki/record/record.format-1.json.", said)
         memory = files.read_json(self.deal, files.MEMORY)
         self.assertEqual(list(memory), ["format", "deal", "sources", "recorded_information", "entities", "relationships",
                                         "decisions", "questions", "log"])
@@ -869,6 +882,7 @@ class Format1(unittest.TestCase):
         self.assertTrue(entry["note"].endswith(f"Fingerprint of the format 1 record: {before['log'][-1]['state']}."))
         with open(os.path.join(self.FIXTURE, "record.json"), encoding="utf-8") as f:
             self.assertEqual(files.read(self.deal, files.OLD_FORMAT), f.read())  # the record as it was, beside the new one
+        self.assertEqual(memory["sources"]["S-001"]["where"], "Sources/Cedar Foods teaser.md")
         institution = files.read_json(self.deal, files.INSTITUTION)
         self.assertEqual((institution["scope"], institution["adjustments"][-1]["target"], institution["memo"]["parts"][0]["assessment_topic_ids"]),
                          ("institution", "relationship:guarantees", ["CAS_FX_001", "CAS_COST_001"]))
@@ -877,8 +891,8 @@ class Format1(unittest.TestCase):
         self.assertIn(STATUS_AFTER_ADJUST, run("status", self.deal)[1])  # the counts of the folder before the change
         self.assertIn(f"framework {files.packaged_framework()['version']}.", run("doctor", self.deal)[1])  # and doctor reads it
         run("pages", self.deal)  # the fixture holds no documents: check finds nothing else
-        self.assertEqual(run("check", self.deal)[1], "- The documents are not in this copy of the folder, so files were not checked, "
-                                                     "and a quotation only where its text is here.\n")
+        self.assertEqual(run("check", self.deal)[1], "- Not in this copy of the folder, so not checked, and a quotation only where "
+                                                     "its text is here: S-001, S-002, S-003\n")
 
     def test_upgrade_twice_changes_nothing_the_second_time(self):
         run("upgrade", self.deal)
@@ -890,7 +904,7 @@ class Format1(unittest.TestCase):
     def test_a_record_that_cannot_be_mapped_is_refused_and_left_as_it_was(self):
         memory = json.loads(self.text())
         memory["facts"]["F-001"]["spoken_by"] = "client"  # a field that neither format knows
-        files.write_json(self.deal, files.MEMORY, memory)
+        files.write_json(self.deal, "Internal/record/record.json", memory)
         before = self.text()
         said = run("upgrade", self.deal)[1]
         self.assertIn("facts F-001: a field that no format knows: 'spoken_by'", said)

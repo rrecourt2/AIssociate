@@ -3,19 +3,19 @@ import hashlib
 import json
 import os
 
-CLIENT = "Client folder"
-MANIFEST = CLIENT + "/manifest.json"
-MEMORY = "Internal/record/record.json"  # the record of the deal
-OLD_FORMAT = "Internal/record/record.format-1.json"  # the record as it was before `upgrade` took it to format 2
-OLD_MEMORY = "Internal/memory/memory.json"  # where it was kept before; `upgrade` moves it
-WIKI = "Internal/wiki"
-OUTPUTS = "Internal/outputs"
-EXTRACTS = "Internal/sources/extracts"
-BASE = "Internal/record/base.json"  # the base framework of this deal; the adjustments are beside it, as is the record
-INSTITUTION = "Internal/record/institution.json"
-DEAL_ADJUSTMENTS = "Internal/record/deal.json"
-OLD_STANDARD = "Internal/standard"  # where the three were kept before; `upgrade` moves them
-INTERNAL_FOLDERS = ("sources", "record", "wiki", "outputs")
+SOURCES = "Sources"  # every document and note, as it came in. The tool only reads it
+WIKI = "Wiki"  # the pages, side by side, and behind them the record
+OUTPUTS = "Output"  # what is written from the wiki, such as a concept note
+RECORD = WIKI + "/record"
+TEXTS = RECORD + "/text"  # the text of a source that is not a text itself
+MEMORY = RECORD + "/record.json"
+OLD_FORMAT = RECORD + "/record.format-1.json"  # the record as it was before `upgrade` took it to format 2
+BASE = RECORD + "/base.json"  # the base framework this folder uses; the adjustments are beside it
+INSTITUTION = RECORD + "/institution.json"
+DEAL_ADJUSTMENTS = RECORD + "/deal.json"
+EARLIER = (("Client folder", SOURCES), ("Inbox", SOURCES), ("Internal/sources/extracts", TEXTS), ("Internal/sources", SOURCES), ("Internal/outputs", OUTPUTS),
+           ("Internal/standard", RECORD), ("Internal/memory", RECORD), ("Internal/record", RECORD), ("Internal/wiki", WIKI))  # `upgrade` moves them
+MADE = {"index.md", "sources.md", "checks.md", "timeline.md", "wiki.html"}  # the pages the tool writes
 
 WRITTEN = []  # what this run wrote, for a host that has to save files itself
 
@@ -111,6 +111,11 @@ def listing(deal, relative):
 def beside(path, link):
     """Where a relative link in a file leads, as a path from the deal folder."""
     return os.path.normpath(os.path.join(os.path.dirname(path), link)).replace(os.sep, "/")
+
+
+def toward(path, target):
+    """The relative link that leads from one file to another. Both are paths from the deal folder."""
+    return os.path.relpath(target, os.path.dirname(path) or ".").replace(os.sep, "/")
 
 
 def packaged(name):

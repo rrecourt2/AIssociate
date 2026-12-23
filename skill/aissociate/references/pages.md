@@ -4,34 +4,30 @@ The investment wiki gives the work its depth: what the business is, how it works
 
 ## How the wiki is read
 
-- **Every page starts with a lead that can stand alone.** The contents page, `Internal/wiki/index.md`, prints the first sentence of each page, and a reader opens the page only when that line says so.
-- **The tool writes the contents page**, folder by folder, and puts what matters most first in each folder. First comes the page of a party or a project with a main role in the deal. Then come the pages that cite the most entries behind a marked check or behind an answer that goes against a statement, then the pages that cite the most of the record. The menu of the browser view has the same order, and it moves as the record and the marks do. The tool also writes `sources.md`, which lists every source, and `checks.md`: see [framework](framework.md). `timeline.md` lists, newest first, what was recorded, when and by whom, from the log of the record.
+- **Every page starts with a lead that can stand alone.** The contents page, `Wiki/index.md`, prints the first sentence of each page, and a reader opens the page only when that line says so.
+- **The tool writes the contents page.** The overview comes first, then the history, then the page of a party or a project with a main role, then the pages that cite the most entries behind a marked check or behind an answer that goes against a statement. The menu of the browser view has the same order. The tool also writes `sources.md`, which lists every source, and `checks.md`: see [framework](framework.md). `timeline.md` lists, newest first, what was recorded, when and by whom.
 - **Say each thing once**, on the page it belongs to, and link to it from elsewhere.
-- **A draft is not part of the wiki.** The analyst asks for a scan, a CIP or an FP, and you write it from the wiki and the record. It is the analyst's document, saved in `Internal/outputs`: see [drafting](drafting.md). A page may link to it as to any file.
-- **A person reads the same pages in a browser**, in `wiki.html`, which `Wiki.html` at the top of the deal folder opens. A click on a citation shows the record with every field. So write a source's `note`, a relationship's `why` and a decision's `reason` for a reader.
+- **A draft is not part of the wiki.** The analyst asks for a scan, a CIP or an FP, and you write it from the wiki and the record. It is the analyst's document, saved in `Output`: see [drafting](drafting.md). A page may link to it as to any file.
+- **A person reads the same pages in a browser**, in `Wiki/wiki.html`. A click on a citation shows the record with every field. So write a source's `note`, a relationship's `why` and a decision's `reason` for a reader.
 
 ## Which pages
 
-The wiki has eight folders, each with a heading on the contents page.
+The pages stand side by side in `Wiki`, each named after its subject in lower case with hyphens.
 
-- `opportunity/`, "Opportunity": one page, `opportunity/opportunity.md`, with `about: DEAL`. It is the way in.
-- `assets/`, "Assets and projects": plants, lines, projects, contracts, and the loan where it needs a page of its own.
-- `parties/`, "Parties": a company, a group or a person, or several that share a page, such as the lenders.
-- `people/`, "People": a group of people, such as the board and management, the owners, our side.
-- `context/`, "Context": the history, the market and competitors, the products and how they are made, the country and its rules.
-- `topics/`, "Topics": analysis that runs across parties, such as working capital or currency.
-- `deal/`, "Deal": the terms once they are on paper, such as the term sheet, the security and the covenants.
-- `work/`, "Work": the working notes, and a piece of work such as a site visit.
+- `overview.md` is the way in, with `about: DEAL` and the ID of the client.
+- `history.md` comes next: the founding, each plant and line, each change of owner or of capital, each loan, each with its date and its source. Where two sources differ, give both. Another page mentions an event in a few words and links here.
+- Then a page for each subject: a company, a plant, a project, the owners, the customers, the market, the money and debt, the terms.
+- A detail that outgrows its page gets one of its own, with `part_of: history` in its top lines, or the name of another page. The contents page lists it under that page.
+- `working-notes.md` says how to work on this client.
 
-`pages` creates an empty page for the opportunity, a page under `parties/` for each borrower, repayment source, guarantor and sponsor that has a name, and a page under `assets/` for a financed project. Those you write. To make any other page, write a file in the right folder with the form below, then run `pages`. `check` reports a page outside `work/` that no other page links to.
+`pages` creates an empty overview, and an empty page for each borrower, repayment source, guarantor, sponsor and financed project that has a name and no page. Those you write. To make any other page, write a file with the form below, then run `pages`. `check` reports a page that no other page links to.
 
-- **A page for each entity a reader would look up**: a plant, a project, a product, the market, a customer that matters, the family that owns the company. An entity earns a page when two or more sources bear on it, or when other pages keep mentioning it. If a long document changed only the page of the opportunity, it has not been taken in. A wiki ends up with about as many pages as the deal has sources. A page written to raise the count is filler.
+- **A page for each entity a reader would look up**: a plant, a project, a product, the market, a customer that matters, the family that owns the company. An entity earns a page when two or more sources bear on it, or when other pages keep mentioning it. If a long document changed only the overview, it has not been taken in. A wiki ends up with about as many pages as the deal has sources. A page written to raise the count is filler.
 - **Not a page:** a check, a topic or a list of checks; a single figure; a document retold; an entity with nothing to say beyond its line on the contents page; an account of what was done.
-- **The history has a page of its own**, in `context/`: the founding, each plant and line, each change of owner or of capital, each with its date and its source. Where two sources differ, give both. Dated events belong here: a page under `topics/` analyses, and links here for what happened when.
-- **Go beyond the company's own documents** for the market, the competitors, the country and the technology. A page in `context/` says who says so.
+- **Go beyond the company's own documents** for the market, the competitors, the country and the technology. Say who says so.
 - **A project or an asset gets a real page**: what it is, where, how big, at what cost, by when, who pays for which part, how far it has come, and what it adds to the business.
 - **A table across several entities**, such as the plants with their capacity, goes on the page of the company or the group that holds them.
-- **One page for several entities.** Name them all in `about`: `about: P-004, P-005, P-006` for a page on the three banks. On a page under `parties/` or `assets/`, a borrower or a guarantor named second needs no page of its own.
+- **One page for several entities.** Name them all in `about`: `about: P-004, P-005, P-006` for a page on the three banks. A borrower or a guarantor named second needs no page of its own.
 - **To merge, remove or rename a page**, move what is worth keeping, add the entity's ID to the `about` of the page that now describes it, delete the old file, run `pages` and `check`, and repoint the links that `check` reports.
 
 ## The form
@@ -62,7 +58,7 @@ checked:
 <!-- tool:end -->
 ```
 
-- **`about`** names what the page is about: an entity (`P-001`), a relationship (`R-004`), an assessment topic (`CAS_REVENUE_001`), `DEAL`, or several separated by commas. The first one decides whose page it is. A page under `people/`, `context/`, `topics/`, `deal/` or `work/` is nobody's own page: name there what it bears on, such as the company or `DEAL`.
+- **`about`** names whose page it is: an entity (`P-001`), `DEAL`, or several separated by commas. The first one decides, and no other page names it. Leave `about` empty on any other page, such as the history or the market.
 - **Leave the marked parts to the tool**: "At a glance", "Sources" and "Key values", which it adds at the end with the latest value under each `label` of the entries about the entity. "At a glance" lists the open questions and the decisions about an entity. So keep no such list on a page: cite a question, as `[Q-004]`.
 - **`checked`** is for a person. Leave it empty.
 
@@ -75,11 +71,11 @@ checked:
 5. **How the context shows in the figures.** "The gross margin is thin because more than half of revenue is goods bought and sold on [F-031]."
 6. **Assumptions and open points**, only now: each assumption with what it rests on and what would test it, then what is unknown, then what was looked for and not found.
 
-Parts 2 to 5 go under "What we know". On the page of the opportunity, write the request, how the loan is to be repaid, who borrows, where the cash is earned and how it reaches the lender.
+Parts 2 to 5 go under "What we know". On the overview, write the request, how the loan is to be repaid, who borrows, where the cash is earned and how it reaches the lender.
 
 ## The working notes
 
-`work/working-notes.md`, with `about: DEAL`, says how to work on this deal. It has three parts and stays short, about 800 words as `pages` counts them, which leaves out the top lines, the headings, the citations and the parts the tool writes. Take out what is done, also where a colleague wrote it:
+`working-notes.md` says how to work on this client. It has three parts and stays short, about 800 words as `pages` counts them, which leaves out the top lines, the headings, the citations and the parts the tool writes. Take out what is done, also where a colleague wrote it:
 
 1. The analyst's standing instructions, in their words, with dates. An instruction on how to write goes here only, never into the record.
 2. Which page is the place for what.
@@ -144,5 +140,5 @@ Put the ID of the entry or the source in square brackets after the sentence it s
 6. Give every number its unit, its date and the company it belongs to.
 7. Mark what you inferred.
 8. Write "not stated" or "not known" only for what you looked for in the original and did not find. Record that search as an entry with `nothing_found`, and cite it. What nobody has looked for yet is open: say that it is asked, and cite the question.
-9. Link the first mention of another entity to its page: `[Cedar Foods Ltd](../parties/cedar-foods-ltd.md)`. Name a file in lower case with hyphens.
+9. Link the first mention of another entity to its page: `[Cedar Foods Ltd](cedar-foods-ltd.md)`.
 10. On a page about people: no judgments of character.

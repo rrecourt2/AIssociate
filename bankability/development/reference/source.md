@@ -5,13 +5,13 @@ about: reference
 
 # Source
 
-A source is a document, a call, an email or a note that recorded information comes from. Its kind decides where it is filed and how strong its evidence counts for each check. [What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md) explains what a source can and cannot show.
+A source is a document, a call, an email or a note that recorded information comes from. Its kind decides how strong its evidence counts for each check. [What evidence can and cannot establish](../explanations/what-does-the-evidence-establish.md) explains what a source can and cannot show.
 
 ## Rules
 
 - **In the methodology paper.** Citations alone do not make an analysis verifiable: a quotation can be genuine while the source is wrong. The tool rejects an entry without a source and checks quotations against the text of the source (paper, section 2).
 - **The original.** The original is the source, and a text extract of it is a working aid.
-- **Kinds and slots.** A kind of source has a `slot` in the [data room](data-room.md) or, if it is internal, none.
+- **Kinds and slots.** A kind of source has a `slot` in the [data room](data-room.md) or, if it is not a document of the client's, none.
 - **Kinds and evidence.** Each check lists kinds under `best`, `supporting` and `stated`. The tool gives an answer the strongest tier that holds the kind of a source behind it, or `unlisted`. An answer resting only on inferences drops from best to supporting (`answered_row`). [Evidence quality](evidence-quality.md) covers the rest.
 - **One source for an entry.** An entry of the recorded information names one source. A source can name an `extract`, while `where` and the fingerprint stay the original's (`docs/design.md`, section 5.1).
 - **Quotes.** An entry can carry a `quote`. The tool looks for it in the extract, and in an original that is a `.md`, `.txt` or `.html` file, after making both plain: no Markdown marks, HTML tags or table bars, one case, single spaces (`plain`, `quote_problems`).

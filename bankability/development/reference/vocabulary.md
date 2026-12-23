@@ -34,7 +34,7 @@ The words that the framework, the tool, the guide and this wiki use, each with i
 | Mitigation check | A check that is asked once a risk signal or a test has had an adverse answer. | `is_mitigation_check` | mitigant |
 | Mitigation measure | What limits a loss: a hedge, a covenant, a guarantee. | | mitigant |
 | Risk driver | The variable whose shock a resilience assumption is about, such as a currency or an input price. | | driver |
-| Adjustments | What an institution or a deal adds to the base framework, changes in it or excludes from it. | `Internal/record/institution.json`, `deal.json` | layer |
+| Adjustments | What an institution or a deal adds to the base framework, changes in it or excludes from it. | `Wiki/record/institution.json`, `deal.json` | layer |
 | Initial screening | The checks asked of every deal before anything else is known. | | baseline screening |
 
 ### What is recorded
@@ -49,7 +49,7 @@ The words that the framework, the tool, the guide and this wiki use, each with i
 | Primary and secondary source of repayment | What repays the loan, and what the lender falls back on. | | first and second way out |
 | Dependencies | What repayment depends on, followed wherever it points. | | reliance |
 | Repayment scope | The party or group whose cash flow repays the loan. It is one use of the analysis scope. | `repayment_scope` | perimeter |
-| Investment wiki | The pages an AI assistant writes on one deal from the record. | `Internal/wiki/` | wiki of a deal |
+| Investment wiki | The pages an AI assistant writes on one client and its loans, from the record. | `Wiki/` | wiki of a deal |
 
 ### What the tool reports
 

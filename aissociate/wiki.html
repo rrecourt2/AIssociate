@@ -107,15 +107,14 @@ const encoded = path => path.split("/").map(encodeURIComponent).join("/");
 const table = id => Object.keys(TABLES).find(name => data[name][id]);
 const cite = (id, more = "") => table(id) ? `<a class="cite" tabindex="0" data-id="${id}">${id}${more}</a>` : id;
 
-// The pages: for each path from the wiki folder, its title, its text without the top lines, and its shelf.
+// The pages: for each name, its title and its text without the top lines.
 const pages = {};
 for (const [path, raw] of Object.entries(data.pages)) {
   const top = /^---\n([\s\S]*?)\n---\n?/.exec(raw), text = top ? raw.slice(top[0].length) : raw;
   const title = (top && /^title:[ \t]*["']?(.*?\S)["']?[ \t]*$/m.exec(top[1]) || /^#\s+(.+)$/m.exec(text) || [0, path])[1];
-  const shelf = ["index.md", "sources.md", "timeline.md", "checks.md", data.documents].includes(path) ? "" : path.includes("/") ? path.split("/")[0] : "other";
-  pages[path] = {title, text, shelf};
+  pages[path] = {title, text};
 }
-let here = "index.md";  // the page that is open
+let here = data.tree[0][0];  // the page that is open: at first the overview
 
 function resolve(from, href) {  // where a relative link on a page leads, as a path from the wiki folder
   const parts = from.split("/").slice(0, -1);
@@ -205,7 +204,7 @@ function card(id) {  // what the record holds under an ID: an entry with its val
     : typeof v === "number" && Math.abs(v) >= 10000 ? v.toLocaleString("en-GB") : String(v);  // a year stays as it is
   const named = v => esc(plain(v)).replace(ID, i => cite(i, table(i) === "entities" ? " " + esc(data.entities[i].name || "") : ""));
   const page = /\bpp?(?:ages?|\.)\s*(\d+)/i.exec(record.place || "");  // a PDF opens at the page that the place names
-  const file = (path, at = "") => `<a href="../../${encoded(path)}${at}" target="_blank">${esc(path)}</a>`;  // from the wiki folder
+  const file = (path, at = "") => `<a href="../${encoded(path)}${at}" target="_blank">${esc(path)}</a>`;  // from the wiki folder
   const main = ["statement", "title", "name", "decision", "text"].find(key => record[key]);
   for (const [key, value] of Object.entries(record)) {
     if (["rev", "fingerprint", "label", "unit", main].includes(key) || value == null || value === "" || value === "current") continue;
@@ -229,24 +228,18 @@ const bare = text => text.replace(/<!-- tool:begin sources -->[^]*?<!-- tool:end
   .replace(/\s+/g, " ");  // the words of a page without its Markdown, for the search
 const starts = word => new RegExp("(?<![\\p{L}\\p{N}])" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "iu");  // at the start of a word
 
-function menu() {  // the pages by shelf, or the pages that hold the words searched for
+function menu() {  // the pages, a detail under the page it is part of, or the pages that hold the words searched for
   const words = el("search").value.split(/\s+/).filter(Boolean);  // a page must hold each of them, at the start of a word
-  const entry = (path, name) => {
+  const entry = (path, name, depth) => {
     const text = bare(pages[path].text), hit = words.length ? text.search(starts(words[0])) : -1;
     const near = hit < 0 ? "" : " <span>" + esc(text.slice(Math.max(0, hit - 30), hit)) + "<mark>" +
       esc(text.substr(hit, words[0].length)) + "</mark>" + esc(text.substr(hit + words[0].length, 50)) + "</span>";
-    return `<a href="#${encoded(path)}"${path === here ? ' class="here"' : ""}>${esc(name || pages[path].title)}${near}</a>`;
+    return `<a href="#${encoded(path)}"${path === here ? ' class="here"' : ""}${depth ? ` style="padding-left: ${0.5 + depth}rem"` : ""}>${esc(name || pages[path].title)}${near}</a>`;
   };
   const shown = Object.keys(pages).filter(path => words.every(word => starts(word).test(pages[path].title + "\n" + bare(pages[path].text))));
-  const shelf = name => {
-    const paths = shown.filter(path => pages[path].shelf === name);
-    return paths.length ? `<h2>${esc(data.shelves[name] || name)}</h2>` + paths.map(path => entry(path)).join("") : "";
-  };
-  const shelves = [...new Set([...Object.keys(data.shelves), ...shown.map(path => pages[path].shelf)])].filter(Boolean);
   el("menu").innerHTML = words.length ? shown.map(path => entry(path)).join("") || "<p>No page holds these words.</p>"
-    : entry("index.md", "Contents") + entry("sources.md", "Sources") + entry(data.documents, "Documents") +
-      (pages["timeline.md"] ? entry("timeline.md", "Timeline") : "") + shelves.map(shelf).join("") +
-      (pages["checks.md"] ? "<h2>Checks</h2>" + entry("checks.md", "The due diligence checks") : "");
+    : data.tree.map(([path, depth]) => entry(path, "", depth)).join("") + "<h2>From the record</h2>" + entry("index.md", "All pages") +
+      entry("sources.md", "Sources") + (pages["timeline.md"] ? entry("timeline.md", "Timeline") : "") + entry("checks.md", "The due diligence checks");
 }
 
 const GROUPS = {"To answer": ["open", "conflicting evidence"], "Awaiting": ["awaiting an earlier answer", "awaiting a named entity"],
@@ -293,7 +286,7 @@ function filters(rows) {  // on a page of checks: a mark on each state, and butt
 
 function show() {  // open the page that the address names, or the contents page
   const asked = decode(location.hash.slice(1));
-  here = pages[asked] ? asked : "index.md";
+  here = pages[asked] ? asked : data.tree[0][0];
   el("page").innerHTML = render(pages[here].text);
   for (const part of el("page").querySelectorAll(".tool")) {  // an empty part goes, a short one stays open
     if (part.children.length < 2) part.remove();

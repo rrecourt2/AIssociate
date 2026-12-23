@@ -26,7 +26,7 @@ The framework is data: one file for each assessment topic, under `bankability/fr
 
 An institution adapts the framework without changing the public files. It keeps its adjustments in a file of its own, and each deal folder takes a copy when it is created. The adjustments can add a check that the institution's policy requires, lock a check so that nobody sets it aside for one investment, or give the outline of the institution's own credit memorandum. [Adapting the framework to an institution](adapting-the-framework.md) describes this.
 
-An investment wiki belongs to one investment. An AI assistant and an analyst write it from the sources they are authorised to see, and it lives in the deal folder beside the record. The tool works inside that folder and relies on the folder's own access permissions. It makes no network calls, and it sends nothing to this repository or anywhere else.
+An investment wiki belongs to one client, and a new loan to that client adds to it. An AI assistant and an analyst write it from the sources they are authorised to see, and it lives in the client's folder with the record behind it. The tool works inside that folder and relies on the folder's own access permissions. It makes no network calls, and it sends nothing to this repository or anywhere else.
 
 ## What passes between them
 
@@ -34,7 +34,7 @@ The framework passes one way. A deal folder takes a copy of the framework when i
 
 Nothing passes the other way by itself. What a trial on a real investment teaches can become a proposal for the framework only in general form: a check that asked the wrong thing, a risk without a topic, an instruction that an AI assistant misread. The company, its figures and its documents stay where they are. A view from practice on a question of method needs no confidential material, and [Open questions](open-questions.md) says where one would help. The trials that shaped the present framework are described in this way under [research](../research/four-trials-side-by-side.md), and the rule is in the decision that [the trials stay private](../decisions/trials-stay-private.md).
 
-Nothing is learned across clients either. The tool sees one deal folder at a time. The paper describes what connected client records might allow, and the access rules that would need to come first ([paper](../methodology.md), section 8). None of that is built.
+Nothing is learned across clients either. The tool sees one folder at a time. The paper describes what connected client records might allow, and the access rules that would need to come first ([paper](../methodology.md), section 8). None of that is built.
 
 ## What the two kinds of wiki share
 

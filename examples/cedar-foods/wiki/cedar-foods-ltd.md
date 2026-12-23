@@ -23,7 +23,7 @@ Cedar Foods Ltd is a dairy processor in Nakuru, Kenya, and the borrower of the p
 
 **What is particular.**
 
-- *Seasonal milk supply.* Cedar receives about a third less milk during the dry season, January to March [F-016]. The [second UHT line](../assets/second-uht-line.md) would double processing capacity [F-017], but would not itself increase the supply of milk. Whether the cooperatives can deliver enough milk for the larger plant in the dry season is not yet known.
+- *Seasonal milk supply.* Cedar receives about a third less milk during the dry season, January to March [F-016]. The [second UHT line](second-uht-line.md) would double processing capacity [F-017], but would not itself increase the supply of milk. Whether the cooperatives can deliver enough milk for the larger plant in the dry season is not yet known.
 - *Fixed volumes, open price.* The contracts with the cooperatives fix the volume that Cedar takes and leave the price open [F-013], so a rise in milk prices in a dry year feeds straight into its costs. The CFO attributed the fall in the gross margin in 2025 to an 18% rise in milk prices during the drought [F-012]. This is the CFO's explanation, given on one call. No document that shows the margin has been read.
 - *Currency mismatch.* All revenue is in Kenyan shillings [F-010], and so is all existing debt [F-011]. The loan is requested in euros [F-007].
 

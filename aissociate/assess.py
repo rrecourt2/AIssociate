@@ -406,11 +406,10 @@ def called_for(rows, memory, fw):
     return found
 
 
-def next_list(memory, fw, rows, in_folder=(), scope=None):
+def next_list(memory, fw, rows, scope=None):
     """Every candidate for what to do or collect next. The assistant chooses what to show.
 
-    `in_folder` names the data-room slots that hold a document according to the manifest. `scope` holds the IDs
-    to keep to, when only one entity or relationship is looked at. The rows are then already those of the scope.
+    `scope` holds the IDs to keep to, when only one entity or relationship is looked at. The rows are then already those of the scope.
     """
     def kept(table):
         return [(rid, entry) for rid, entry in memory[table].items() if scope is None or rid in scope
@@ -436,7 +435,7 @@ def next_list(memory, fw, rows, in_folder=(), scope=None):
     work.sort(key=lambda row: (not fw["checks"][row["check"]].get("matters"), order[row["due_by"]], near(row["for"]), -row["unlocks"]))
 
     slot_of = {kind["id"]: kind.get("slot") for kind in fw["source_kinds"]}
-    filed = {slot_of.get(source["kind"]) for source in memory["sources"].values() if source["state"] == "current"} | set(in_folder)
+    filed = {slot_of.get(source["kind"]) for source in memory["sources"].values() if source["state"] == "current"}
     wanted = {}
     for row in work:
         for slot in fw["checks"][row["check"]].get("look_in", []):

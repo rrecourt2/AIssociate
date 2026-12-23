@@ -17,11 +17,11 @@ Cedar Foods Ltd, a dairy processor in Nakuru, Kenya, asks for a senior loan of E
 
 ## What we know
 
-**The request.** [Cedar Foods Ltd](../parties/cedar-foods-ltd.md) borrows. The money pays for the [second UHT line](../assets/second-uht-line.md), which costs EUR 14m: EUR 12m from the loan and the rest from Cedar's own cash [F-018]. A group company is asked to guarantee the loan. Which one is not decided [F-006].
+**The request.** [Cedar Foods Ltd](cedar-foods-ltd.md) borrows. The money pays for the [second UHT line](second-uht-line.md), which costs EUR 14m: EUR 12m from the loan and the rest from Cedar's own cash [F-018]. A group company is asked to guarantee the loan. Which one is not decided [F-006].
 
 **How the loan is to be repaid.** The primary source of repayment is the cash that Cedar earns on its sales of milk and yoghurt in Kenya [F-019]. Revenue was KES 4,060m in 2025 [F-008]. A group guarantee is proposed as a secondary source of repayment. The guarantor has not yet been identified [F-006].
 
-**The main concerns so far.** Cedar earns shillings and would owe euros [F-010, F-007]. Its margin fell in 2025, which the CFO attributed to the price of raw milk during the drought [F-012]. Both are described on the page of [Cedar Foods Ltd](../parties/cedar-foods-ltd.md).
+**The main concerns so far.** Cedar earns shillings and would owe euros [F-010, F-007]. Its margin fell in 2025, which the CFO attributed to the price of raw milk during the drought [F-012]. Both are described on the page of [Cedar Foods Ltd](cedar-foods-ltd.md).
 
 ## Assumptions and open points
 

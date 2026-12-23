@@ -1,6 +1,6 @@
 # Drafting the scan, the CIP and the FP
 
-**A draft is written when the analyst asks for one.** You write it from the wiki and the record. It is the analyst's document, saved in `Internal/outputs`, and it is not part of the wiki.
+**A draft is written when the analyst asks for one.** You write it from the wiki and the record. It is the analyst's document, saved in `Output`, and it is not part of the wiki.
 
 **A draft shows whether the folder knows enough.** What you work out while drafting, such as what a finding means for the structure or what would stop the deal, goes onto a page of the wiki first. The view stays in the draft.
 
@@ -11,7 +11,7 @@
 1. Run `status`, `show <deal> assessments` and `check`. Repair what `check` reports until only what you cannot repair is left: in a copy of the folder, the line that files were not checked, and any note on the framework, which you tell the analyst about.
 2. Run `show <deal> memo`. It is your material, not your text.
 3. For each topic the document leans on, read its open tests with `show <deal> <topic>`, and answer those the record already decides. Search every text for what a lender needs, wherever it stands: `show <deal> text all covenant`, then consent, guarantee, pledge and default. Where a table would have an empty cell that a document in the folder can fill, record that entry first.
-4. Read the contents page and the page of the opportunity, then the pages the document covers.
+4. Read the contents page and the overview, then the pages the document covers.
 5. Look up the entries you will lean on: `show <deal> information <ID>`.
 
 ## What each document is
@@ -57,6 +57,6 @@ If the amount, the currency, the tenor, the security or the borrower is not yet 
 - **Do not quote the tool's counts** of topics or checks: they change with the next answer. Name the topics that matter and say where each stands. What an FP calls material and what the page of checks lists under "What matters most" are the same list. Before you finish, read the two side by side: every point the FP calls material has a marked check, and every marked check appears in the FP.
 - **Read the summary against the record last.** Each sentence says what the entry it cites says, and no more: "most" is not "all but one".
 - **Tell the analyst what the saved draft says.** Quote its lines. Do not write them again from what you remember.
-- **Save the draft as Markdown in `Internal/outputs`**, named for the document, the borrower and the version: `FP Cedar Foods v2 draft.md`. Put the title, the date, the version and the revision of the record in top lines between two `---`, as on a page. `check` reads the draft as it reads the pages: the rules under "Citing" and "Writing" in [pages](pages.md) hold for a draft, and it reports a check or a topic that a draft names by its ID outside a citation. A link from it to a page is a path from the draft: `../wiki/parties/cedar-foods-ltd.md`. Make the Word file with your own tools once `check` reports nothing you can repair. Take the citations out only if the analyst asks.
+- **Save the draft as Markdown in `Output`**, named for the document, the borrower and the version: `FP Cedar Foods v2 draft.md`. Put the title, the date, the version and the revision of the record in top lines between two `---`, as on a page. `check` reads the draft as it reads the pages: the rules under "Citing" and "Writing" in [pages](pages.md) hold for a draft, and it reports a check or a topic that a draft names by its ID outside a citation. A link from it to a page is a path from the draft: `../wiki/parties/cedar-foods-ltd.md`. Make the Word file with your own tools once `check` reports nothing you can repair. Take the citations out only if the analyst asks.
 - **Before a draft goes out, run `show <deal> sample`.** It prints ten entries that are not inferences, spread over the record, each whole with its quote. Compare each with the page of the source it names, and correct what differs: the entry first, then the pages and the draft. The sample moves on a little with every revision, so compare the entries not yet compared. Compare in the same way each entry that `status` lists under "Quotations to compare with the page". The sample holds no inference, and most errors sit there: read each inference the draft cites against the entries it names (`show <deal> information inference` lists them).
-- **Move a draft that was sent**, or that a newer version replaced, to a sub-folder such as `Internal/outputs/sent`. `check` reads only the drafts directly in `Internal/outputs`.
+- **Move a draft that was sent**, or that a newer version replaced, to a sub-folder such as `Output/sent`. `check` reads only the drafts directly in `Output`.

@@ -10,22 +10,13 @@ from . import files
 from .assess import AWAITING, MAIN, STATUSES, assess_topics, central, holds_still, next_list, tally, view
 from .store import DEAL, TABLES, live, table_of
 
-SHELVES = {"opportunity": "Opportunity", "assets": "Assets and projects", "parties": "Parties", "people": "People",
-           "context": "Context", "topics": "Topics", "deal": "Deal", "work": "Work"}  # the folders of the wiki, and their headings
-BRIEF = ("people", "context", "topics", "deal", "work")  # a page on one of these gets one line that names what it is about
-START = "opportunity/opportunity.md"  # the page of the opportunity: the way in
+START, HISTORY, NOTES = "overview.md", "history.md", "working-notes.md"  # the way in, the page after it, and how to work on this client
 ORDER = ("conflicting_evidence", "open", "answered", *AWAITING, "deferred", "excluded", "closed_by_decision", "not_applicable")  # to answer first
 WORDS = {"awaiting_applicability": "awaiting an earlier answer", "awaiting_entity": "awaiting a named entity",
          "client_statement": "client statement only", "stated_evidence": "stated evidence only"}  # where not the name itself
 MEANS = {"necessary_condition": "condition not met", "outcome_target": "target not met", ("resilience_assumption", "observed"): "assumption contradicted",
          ("resilience_assumption", "modelled"): "downside test failed under its stated assumptions"}  # an adverse finding, by statement type and basis
 STATEMENT = {"necessary_condition": "condition", "resilience_assumption": "assumption", "outcome_target": "target"}  # by type
-DOOR = """<!DOCTYPE html>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=Internal/wiki/wiki.html">
-<title>Wiki</title>
-<p><a href="Internal/wiki/wiki.html">Open the wiki</a></p>
-"""  # Wiki.html in the deal folder: the way in to the view for a browser
 TIMELINE = "# Timeline\n\nWhat was recorded, when (UTC) and by whom, "  # how the tool's timeline starts
 BEGIN, END = "<!-- tool:begin {} -->", "<!-- tool:end -->"
 PART = BEGIN + "((?!<!-- tool:begin).)*?" + END  # a begin marker, its lines and its own end marker
@@ -294,9 +285,9 @@ def about_line(ids, found, memory, fw, name):
     return [f"- **About:** {'; '.join(named)}."] if named else []
 
 
-def brief(ids, memory, here):
-    """Whether a page gets one line that names what it is about and no more: by its shelf, or because it is not about entities."""
-    return here.split("/")[0] in BRIEF or not all(rid == DEAL or rid in memory["entities"] for rid in ids)
+def brief(ids, memory):
+    """Whether a page gets one line that names what it is about and no more, because that is not the deal or an entity."""
+    return not all(rid == DEAL or rid in memory["entities"] for rid in ids)
 
 
 def glance(ids, memory, fw, rows, held, where, here):
@@ -307,7 +298,7 @@ def glance(ids, memory, fw, rows, held, where, here):
         return linked(rid, memory, where, here)
 
     found, lines = assess_topics(rows, memory, fw), []
-    if brief(ids, memory, here):
+    if brief(ids, memory):
         return about_line(ids, found, memory, fw, name)
     for rid in ids:
         near = [(lid, link) for lid, link in memory["relationships"].items()
@@ -345,10 +336,10 @@ def glance(ids, memory, fw, rows, held, where, here):
     return lines
 
 
-def key_values(ids, memory, here):
+def key_values(ids, memory):
     """The latest value under each label of the entries about the deal or the entities of a page, as a table."""
     rows = []
-    for rid in [] if brief(ids, memory, here) else ids:
+    for rid in [] if brief(ids, memory) else ids:
         latest, whose = {}, f" ({name_of(rid, memory)})" if len(ids) > 1 else ""
         for fid, fact in memory["recorded_information"].items():
             if (fact["about"] == rid and fact["state"] == "current" and fact.get("label")
@@ -371,7 +362,7 @@ def values_by_date(memory):
         f"- **{name_of(rid, memory)}**", *(f"  - {label}: " + "; ".join(text for _, text in sorted(series)) for label, series in labels.items()))]
 
 
-def cited_sources(text, memory, here):
+def cited_sources(text, memory):
     """The sources a page cites, directly or through the entries it cites, each with a link from the page to its document."""
     lines, seen = [], set()
     for rid in ID.findall(own_text(text)):
@@ -379,8 +370,7 @@ def cited_sources(text, memory, here):
         if sid in memory["sources"] and sid not in seen:
             seen.add(sid)
             source = memory["sources"][sid]
-            up = "../" * (here.count("/") + files.WIKI.count("/") + 1)  # from the page to the deal folder
-            where = f", [{source['where']}]({up}{encoded(source['where'])})" if source.get("where") else ""
+            where = f", [{source['where']}](../{encoded(source['where'])})" if source.get("where") else ""
             read = f", read: {source['read']}" if source.get("read") not in (None, "full") else ""  # what was not read in full
             lines.append(f"- {sid} {source['title']}: {source['kind']}, {source.get('date', 'no date')}{read}{where}")
     return lines
@@ -395,7 +385,7 @@ def source_lines(memory):
         facts = sum(fact["source"] == sid for fact in memory["recorded_information"].values())
         notes = [source["kind"], source.get("date", "no date"), source.get("read") and f"read: {source['read']}",
                  source["state"] != "current" and source["state"], f"entries: {facts}"]
-        held = "".join(f" [{name}](../../{encoded(source[key])})" for key, name in (("where", "Original"), ("extract", "Extract"))
+        held = "".join(f" [{name}](../{encoded(source[key])})" for key, name in (("where", "Original"), ("extract", "Extract"))
                        if source.get(key) and source["state"] == "current")  # what was replaced is listed, not linked
         lines.append(f"- {sid} {source['title']}: {', '.join(filter(None, notes))}.{held}")
     return lines + [""]
@@ -505,7 +495,7 @@ def own_timeline(deal):
 
 def all_pages(deal):
     paths = [path for path in files.listing(deal, files.WIKI)
-             if path.endswith(".md") and path[len(files.WIKI) + 1:] not in ("index.md", "sources.md", "checks.md", "timeline.md")]
+             if path.endswith(".md") and path[len(files.WIKI) + 1:] not in files.MADE and not path.startswith(files.RECORD)]
     return {path: files.read(deal, path) for path in paths}
 
 
@@ -520,95 +510,77 @@ def about(text):
     return [rid.strip() for rid in front(text).get("about", "").split(",") if rid.strip()]
 
 
-def documents(name, listed, fw):
-    """The index of the client folder: each document under its folder and sub-folder of the data room, with a link from
-    the client folder, then the slots that are always expected and still empty."""
-    kinds = {kind["id"]: kind["title"] for kind in fw["source_kinds"]}
-    lines = [f"# {name}: documents", "", "Every document the client shared is in this folder. They are listed here by the "
-             "folders of the data room.", ""]
-    missing = []
-    for folder in fw["dataroom"]["folders"]:
-        held = []
-        for sub in folder["sub_folders"]:
-            docs = [f"- [{doc['title'].translate(ROUND)}]({encoded(doc['path'][len(files.CLIENT) + 1:])}): "
-                    + ", ".join(filter(None, [kinds.get(doc["kind"], doc["kind"]), doc.get("party"), doc.get("period")]))
-                    + f". Slot {slot['id']} {slot['title']}."
-                    for slot in sub["slots"] for doc in listed if doc["slot"] == slot["id"]]
-            if docs:
-                held += [f"### {sub['id']} {sub['title']}", "", *docs, ""]
-            missing += [f"- {slot['id']} {slot['title']}" for slot in sub["slots"]
-                        if slot["expected"] == "always" and not any(doc["slot"] == slot["id"] for doc in listed)]
-        if held:
-            lines += [f"## {folder['id']} {folder['title']}", "", *held]
-    return "\n".join([*lines, "## Always expected and not here yet", "", *(missing or ["*nothing*"]), ""])
-
-
 def refresh(deal, memory, fw, rows, held):
     """Create the pages the structure calls for, fill in the tool's parts of every page, and write the contents page and
     the browser view. Returns the pages it created, the other pages it changed and the number it left as they were."""
     pages, cut = all_pages(deal), len(files.WIKI) + 1
-    named = [(path[cut:], about(text)) for path, text in sorted(pages.items())]
-    where = {}  # the page of the deal and of each entity, as a path from the wiki folder. First its own page: a page
-    for path, ids in named:  # belongs to the first ID it names, and a page about people, context or a topic to nobody
-        if ids and path.split("/")[0] not in BRIEF:
-            where.setdefault(ids[0], path)
+    where = {}  # the page of the deal and of each entity, as a path from the wiki folder: first its own page, which names it first
+    for first in (True, False):  # then the first page that names it at all
+        for path, text in sorted(pages.items()):
+            for rid in about(text)[:1] if first else about(text):
+                where.setdefault(rid, path[cut:])
     created, changed = [], []
-    has_page = {rid for path, ids in named if path.split("/")[0] not in BRIEF for rid in ids}  # also one it shares
+    clients = [rid for rid, roles in held.items() if "borrower" in roles and memory["entities"].get(rid, {}).get("name")]
     wanted = [sid for sid, subject in memory["entities"].items() if subject.get("name") and held.get(sid, set()) & MAIN]
     for rid in [DEAL, *wanted]:
-        if rid not in has_page:
-            subject = memory["entities"].get(rid, {"kind": "", "name": memory["deal"]["name"]})  # the opportunity is no entity
-            shelf = "parties" if subject["kind"] in ("party", "group", "person") else "assets"
-            slug = re.sub(r"[^a-z0-9]+", "-", subject["name"].lower()).strip("-") or rid.lower()
-            path = f"{files.WIKI}/" + (START if rid == DEAL else f"{shelf}/{slug}.md")
+        if rid not in where:
+            subject = memory["entities"].get(rid, {"name": memory["deal"]["name"]})  # the deal is no entity
+            path = f"{files.WIKI}/" + (START if rid == DEAL else (re.sub(r"[^a-z0-9]+", "-", subject["name"].lower()).strip("-") or rid.lower()) + ".md")
             if path in pages:  # another entity has the same name
-                path = f"{files.WIKI}/{shelf}/{slug}-{rid.lower()}.md"
-            pages[path], where[rid] = SKELETON.format(title=subject["name"], about=rid), path[cut:]
+                path = f"{path[:-3]}-{rid.lower()}.md"
+            ids = [DEAL, *clients] if rid == DEAL and len(clients) == 1 else [rid]  # the overview is the page of the client too
+            pages[path] = SKELETON.format(title=subject["name"], about=", ".join(ids))
+            where.update({one: path[cut:] for one in ids if one not in where})
             created.append(path)
-    for path, ids in sorted(named, key=lambda page: page[0].split("/")[0] in BRIEF):  # what has no page of its own
-        for rid in ids:  # is found on the first page that names it: a page about entities before one about a topic
-            where.setdefault(rid, path)
     marks = " ".join(str(check.get("matters", "")) for check in fw["checks"].values())  # the reason of a mark names entries too
     heavy = set(ID.findall(marks)) | {fid for row in rows if row.get("against") or fw["checks"][row["check"]].get("matters")
                                       for fid in row.get("information_ids", [])}
 
-    def weight(page):
-        """Where a page stands on its shelf. First the page of a party or a project with a main role. Then the pages that
-        cite the most of what matters: the entries behind a marked check or behind an adverse answer.
-        Then the pages that cite the most of the record, then by name."""
-        cited, own = set(ID.findall(own_text(page[1]))), page[0][cut:].split("/")[0] not in BRIEF
-        main = own and any(rid == DEAL or held.get(rid, set()) & MAIN for rid in about(page[1]))
-        return not main, -len(heavy & cited), -len(cited), page[0]
+    def weight(path):
+        """Where a page stands in the list: the overview, the history, then the page of a party or a project with a main role,
+        then the pages that cite the most of what matters (the entries behind a marked check or an adverse answer), then those
+        that cite the most of the record, then by name. The working notes come last."""
+        cited, main = set(ID.findall(own_text(pages[path]))), any(held.get(rid, set()) & MAIN for rid in about(pages[path]))
+        return {START: 0, HISTORY: 1, NOTES: 3}.get(path[cut:], 2), not main, -len(heavy & cited), -len(cited), path
 
-    contents, ordered = {shelf: [] for shelf in SHELVES}, sorted(pages.items(), key=weight)
-    for path, text in ordered:
-        new = fill(text, "glance", glance(about(text), memory, fw, rows, held, where, path[cut:]))
-        values = key_values(about(text), memory, path[cut:])
+    for path, text in pages.items():
+        new, ids = text, about(text)
+        if ids or BEGIN.format("glance") in new:  # a page that is nobody's own gets no part on whom it is about
+            new = fill(new, "glance", glance(ids, memory, fw, rows, held, where, path[cut:]))
+        values = key_values(ids, memory)
         if values or BEGIN.format("values") in new:  # a page that has no key values gets no part for them
             new = fill(new, "values", values, "## Key values\n\n")
-        new = fill(new, "sources", cited_sources(text, memory, path[cut:]))
+        new = fill(new, "sources", cited_sources(text, memory))
         if new != text or path in created:
             files.write(deal, path, new)
             if path not in created:
                 changed.append(path)
-        pages[path], title = new, front(text).get("title") or path[cut:]
-        contents.setdefault(path[cut:].split("/")[0], []).append(
-            f"- [{title}]({encoded(path[cut:])}): {lead(text)}")
-    index = [f"# {memory['deal']['name']}: contents", "", "[Sources](sources.md) lists every source of the record. "
-             f"[Documents](../../{encoded(files.CLIENT)}/index.md) lists what the client shared."
-             + " [Timeline](timeline.md) lists what was recorded, when and by whom." * own_timeline(deal), ""]
-    for shelf, lines in contents.items():
-        if lines:
-            index += [f"## {SHELVES.get(shelf, shelf.capitalize())}", "", *lines, ""]
+        pages[path] = new
+    ordered, tree = sorted(pages, key=weight), []  # each page, and how far it stands in: a detail stands under the page it is part of
+    parent = {path: f"{files.WIKI}/{front(pages[path]).get('part_of', '').removesuffix('.md')}.md" for path in ordered}
+
+    def place(path, depth):
+        tree.append([path[cut:], depth])
+        for below in ordered:
+            if parent[below] == path and depth < 3:
+                place(below, depth + 1)
+
+    for path in ordered:
+        if parent[path] not in pages or parent[path] == path:
+            place(path, 0)
+    tree += [[path[cut:], 0] for path in ordered if path[cut:] not in [name for name, _ in tree]]  # pages that name each other
+    texts = {name: pages[f"{files.WIKI}/{name}"] for name, _ in tree}
+    index = [f"# {memory['deal']['name']}: contents", "", *(
+        "  " * depth + f"- [{front(texts[name]).get('title') or name}]({encoded(name)}): {lead(texts[name])}" for name, depth in tree), ""]
     others = [f"- {sid} {subject.get('name') or 'not yet named'}: {described(sid, memory, fw, held)}"
               + (f". {subject['note']}" if subject.get("note") else "")
               for sid, subject in live(memory).items() if sid not in where]
     if others:
         index += ["## Entities without a page", "", *others, ""]
-    index += ["## Checks", "", "- [The due diligence checks](checks.md): every check of the framework for this opportunity, with "
-              "what is answered, what is open and what it awaits.", ""]
-    listed = files.read_json(deal, files.MANIFEST, {"documents": []})["documents"]
-    todo = next_list(memory, fw, rows, in_folder={doc["slot"] for doc in listed})
+    index += ["## Written by the tool", "", "- [Sources](sources.md): every source of the record.",
+              *["- [Timeline](timeline.md): what was recorded, when and by whom."] * own_timeline(deal),
+              "- [The due diligence checks](checks.md): what is answered, what is open and what it awaits.", ""]
+    todo = next_list(memory, fw, rows)
     sources, checks, log = "\n".join(source_lines(memory)), check_page(memory, fw, rows, todo, where), {}
     if own_timeline(deal):  # never over a page of the analyst's of that name
         log = {"timeline.md": timeline(memory)}
@@ -616,19 +588,15 @@ def refresh(deal, memory, fw, rows, held):
     files.write(deal, f"{files.WIKI}/index.md", "\n".join(index))
     files.write(deal, f"{files.WIKI}/sources.md", sources)
     files.write(deal, f"{files.WIKI}/checks.md", checks)
-    client = f"../../{files.CLIENT}/index.md"  # the index of the client folder, as a path from the wiki folder
-    texts = {"index.md": "\n".join(index), "sources.md": sources, **{path[cut:]: pages[path] for path, _ in ordered},
-             client: documents(memory["deal"]["name"], listed, fw), **log, "checks.md": checks}
+    texts = {"index.md": "\n".join(index), "sources.md": sources, **texts, **log, "checks.md": checks}
     notes = [row.get("missing", "") for row in rows]  # a note on what is missing cites what it names
     cited = set(ID.findall(" ".join([*(text for path, text in texts.items() if path not in ("sources.md", "checks.md")), *notes])))
     past = {"recorded_information": "outdated", "sources": "replaced", "relationships": "ended"}  # history goes in only where a page cites it
     kept = {table: {rid: record for rid, record in memory[table].items()
                     if rid in cited or record.get("state", "current") != past.get(table)} for table in TABLES}
-    data = {"name": memory["deal"]["name"], "revision": memory["log"][-1]["n"], "shelves": SHELVES, "pages": texts,
-            "documents": client, "where": where, **kept}
+    data = {"name": memory["deal"]["name"], "revision": memory["log"][-1]["n"], "tree": tree, "pages": texts, "where": where, **kept}
     filled = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")  # so that no text can end the script it sits in
     files.write(deal, f"{files.WIKI}/wiki.html", files.packaged("wiki.html").replace("{{DATA}}", filled))
-    files.write(deal, "Wiki.html", DOOR)
     return created, changed, len(pages) - len(created) - len(changed)
 
 
@@ -685,7 +653,7 @@ def problems(deal, memory, checks):
                 holders.setdefault(n, []).append(fid)
     for path, text in sorted({**pages, **drafts(deal)}.items()):
         body = own_text(text)
-        notes = path == f"{files.WIKI}/work/working-notes.md"  # they say how to work, and need not cite the record
+        notes = path == f"{files.WIKI}/{NOTES}"  # they say how to work, and need not cite the record
         cited = list(dict.fromkeys(ID.findall(body)))
         found += [f"{path}: cites {rid}, which does not exist" for rid in cited if not table_of(memory, rid)]
         if len(ID.sub("", body).split()) > 40 and not notes and not any(table_of(memory, rid) for rid in cited):
@@ -729,5 +697,10 @@ def problems(deal, memory, checks):
         found += [f"{path}: cites {rid}, which is {entry['state']}" + (f" (replaced by {entry['replaced_by']})" if entry.get(
             "replaced_by") else "") + f". Cite what took its place, or start the sentence with \"{entry['state'].capitalize()}:\""
             for rid, entry in stale.items()]
+    claims = {}
+    for path in sorted(pages):
+        claims.setdefault(next(iter(about(pages[path])), None), []).append(path)
+    found += [f"{' and '.join(paths)} both say that they are the page of {rid}. Keep it at `about` on one of them" for rid, paths in claims.items()
+              if len(paths) > 1 and (rid == DEAL or rid in memory["entities"])]
     return found + [f"{path}: no other page links to it" for path in sorted(pages)  # the page of the deal is the way in
-                    if path not in reached and path != f"{files.WIKI}/{START}" and not path.startswith(f"{files.WIKI}/work/")]
+                    if path not in reached and path not in (f"{files.WIKI}/{START}", f"{files.WIKI}/{NOTES}")]

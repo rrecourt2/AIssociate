@@ -7,7 +7,7 @@ order: 6
 
 # How the system is built
 
-Bankability is data and a small program: a due diligence framework written as plain YAML files, built into one file that any tool can read, and AIssociate, a command-line tool and a guide that let an AI assistant keep the record and the wiki of one deal. This page is a map for an engineer or a reviewer who wants to know what each part is, where it is specified, and which limits hold it.
+Bankability is data and a small program: a due diligence framework written as plain YAML files, built into one file that any tool can read, and AIssociate, a command-line tool and a guide that let an AI assistant keep the record and the wiki of one client. This page is a map for an engineer or a reviewer who wants to know what each part is, where it is specified, and which limits hold it.
 
 ## The framework and its build
 
@@ -21,9 +21,9 @@ What the fields mean, how to write a topic and its checks, and how to change the
 
 The tool is seven Python files in `aissociate/`, using the standard library only. It has no installer, no service and no configuration file. It is run one command at a time on one deal folder: it reads files there, computes, prints, and in some commands writes files there. It opens no network connection, starts no other program and deletes no file. All access to the disk is in one module, `files.py`, which refuses any path outside the deal folder. The others record changes (`store.py`), apply the framework and its adjustments (`framework.py`), work out the state of every check and the status of every topic (`assess.py`), write the generated pages (`pages.py`), and provide the commands (`__main__.py`).
 
-## The deal folder
+## The folder of a client
 
-Each deal has a folder in two halves. The client folder holds what the client shared, with an index by the data room, and can be passed on. The internal folder holds the record, the copy of the framework the deal uses with the institution's and the deal's adjustments beside it, the sources that are not the client's, the wiki and the drafts ([How knowledge accumulates](how-knowledge-accumulates.md) explains why the record and the wiki are separate). Everything is plain files; there is no database and no server.
+Each client has one folder with three in it. `Sources` holds every document and note as it came in. `Wiki` holds the pages, and behind them the record and the copy of the framework in use, with the institution's and the deal's adjustments beside it ([How knowledge accumulates](how-knowledge-accumulates.md) explains why the record and the wiki are separate). `Output` holds the drafts. The whole folder is internal. Everything is plain files; there is no database and no server.
 
 ## The record's integrity
 
@@ -50,6 +50,6 @@ The guide for the AI assistant is in `skill/aissociate/`: a short main file and 
 
 ## Where each part is specified
 
-`docs/design.md` describes the tool: the deal folder, the record, the wiki, the commands and what is left for later. `docs/audit.md` is written for a security reviewer: what the tool can touch, what it does not do, how the rules are enforced and how to verify a release. Both parts live in one repository because an earlier split into separate packages failed on the work of keeping them in step ([one repository with two parts](../decisions/one-repository-two-parts.md)). The framework keeps its own version and can be read without the tool.
+`docs/design.md` describes the tool: the folder of a client, the record, the wiki, the commands and what is left for later. `docs/audit.md` is written for a security reviewer: what the tool can touch, what it does not do, how the rules are enforced and how to verify a release. Both parts live in one repository because an earlier split into separate packages failed on the work of keeping them in step ([one repository with two parts](../decisions/one-repository-two-parts.md)). The framework keeps its own version and can be read without the tool.
 
 [Open questions](open-questions.md) lists what is designed and not built. The technical reference has entries on the [record and wiki](../reference/record-and-wiki.md), the [context budget](../reference/context-budget.md) and the [test case](../reference/test-case.md).

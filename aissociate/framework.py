@@ -152,8 +152,7 @@ def effective(deal, extra=(), stored=None):
     fw = stored.get(files.BASE) or files.read_json(deal, files.BASE)
     if fw is None:
         raise Refused(f"{deal} is not a deal folder: it holds no {files.BASE}" + (
-            ". Bring in that file too, or, where an earlier version kept the framework in Internal/standard, that folder, "
-            "then run: upgrade <folder>") * (files.read(deal, files.MEMORY) is not None))
+            ". Bring in that file too.") * (files.read(deal, files.MEMORY) is not None))
     notes, fw["systems"] = [], []
     for scope, path in (("institution", files.INSTITUTION), ("deal", files.DEAL_ADJUSTMENTS)):
         given = stored.get(path) or files.read_json(deal, path, {})

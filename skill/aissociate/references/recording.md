@@ -6,7 +6,7 @@ Hand `add` one JSON object: a set of changes. The tool applies all of it or none
 {
  "by": "assistant", "note": "Read the 2025 annual report", "op": "annual-report-2025",
  "sources": [{"ref": "ar", "title": "Audited financial statements 2025", "kind": "audited_annual_report", "date": "2026-03-28",
-              "where": "Client folder/AR 2025.pdf", "extract": "Internal/sources/extracts/AR 2025.txt", "page_offset": 2,
+              "where": "Sources/AR 2025.pdf", "extract": "Wiki/record/text/AR 2025.txt", "page_offset": 2,
               "about": ["P-001"], "read": "part",
               "map": [{"at": "note 5", "topic": "revenue and customers", "gist": "Two customers above 10%."}]}],
  "entities": [{"ref": "bluegate", "kind": "party", "name": "Bluegate Supermarkets"}],
@@ -32,8 +32,8 @@ Where an answer does not count, `add` prints a `Note:` and records it all the sa
 
 One per document, call, email or note. `title` and `kind` are required.
 
-- `kind`: a kind of source, from `show <deal> kinds`. It decides the folder the document is filed in and how strong its evidence counts. See [framework](framework.md).
-- `where`: the path of the original in the deal folder.
+- `kind`: a kind of source, from `show <deal> kinds`. It decides how strong its evidence counts. See [framework](framework.md).
+- `where`: the path of the original, such as `Sources/AR 2025.pdf`.
 - `extract`: the path of a text extract of the original, if there is one.
 - `page_offset`: the page of the PDF less the page number printed on it. See "Quotations and places".
 - `date`, `about`, `sent_by`: the date the document bears or was published, or the date of the call, not the day you saved it and not the day a file was made; the entities it is about; who it came from.
@@ -49,28 +49,22 @@ One per document, call, email or note. `title` and `kind` are required.
               "note": "We might finance the second UHT line."}]}
 ```
 
-## Filing documents
+## New documents
 
-`file` moves documents to their place. It records nothing: it prints a source record for each document, with its `where` and its `extract`, to put into the next `add` with the date, what was read and a note. `status` lists what was filed and is in no source, under "Documents filed and not recorded". It takes a list:
+`status` lists what is in `Sources` and in no source of the record yet. Read it, and record it as a source with its path as `where`.
 
-```json
-[{"file": "Inbox/AR 2025.pdf", "kind": "audited_annual_report", "title": "Audited financial statements 2025",
-  "party": "Cedar Foods Ltd", "period": "2025", "extract": "Inbox/AR 2025.txt"}]
-```
-
-- `file` is the path of the document in the deal folder, and `kind` a kind of source. The rest is optional.
-- The kind decides the folder of a document from the client, and `show <deal> kinds` names it, with what each kind is for. What the company itself published counts as the client's, also when nothing has been shared yet. Where no kind fits, use `other`. A page of the company's website, a news release and a broker's research report are each a `public_source`; a sustainability report is filed as an `annual_report`, the company's report on its governance as `board_composition`, and a notice filed with an exchange or a regulator as a `regulatory_document`. A document that the client neither supplied nor published carries `"from"`, such as `"public"` or `"lender"`. Leave it out, or give `"client"`, for a document the client supplied. Any other value is not the client's: it goes to `Internal/sources/` whatever its kind, and is not listed in the index of the client folder. So a law, a rating agency's report, a study or a screening the lender ordered keeps its true kind, and its kind still decides how its evidence counts. Most kinds from the client go to `Client folder/<file name>`, which the tool lists in `Client folder/index.md`: also an email with the client (`correspondence`). A call, the analyst's note, a press article and a public source go to `Internal/sources/`. What must stay inside the deal team is an `internal_memo`, which goes there too.
-- An `extract` goes to `Internal/sources/extracts/`. Give that path as `extract` on the source.
-- The tool never overwrites. Where a name is taken, it refuses that document: give it a name of its own and file it again. A folder that filing left empty can be removed.
+- `show <deal> kinds` says what each kind is for. Where no kind fits, use `other`. A page of the company's website, a news release and a broker's research report are each a `public_source`; a sustainability report is an `annual_report`, the company's report on its governance `board_composition`, a notice filed with an exchange or a regulator a `regulatory_document`, and an email with the client `correspondence`.
+- Say in `sent_by` who supplied a document, where that was not the client: a law, a rating agency's report, a study or a screening the lender ordered.
+- A document you fetch yourself, such as a press article, goes into `Sources` too, under a name of its own.
 
 ### Originals, extracts and scans
 
 - **The original is the source**, and `where` names it. When you make an extract, keep the page numbers of the original and copy its tables in full.
 - **Where the extract and the original differ, the original is right.** Correct the extract, and say so in the `note` of the source.
-- **A PDF has no text to quote from.** Write its text to `Internal/sources/extracts/<name>.txt`, with a line such as `===== page 14 =====` where each page starts, and name that path as `extract` on the source. A form feed starts a page too.
+- **A PDF has no text to quote from.** Write its text to `Wiki/record/text/<name>.txt`, with a line such as `===== page 14 =====` where each page starts, and name that path as `extract` on the source. A form feed starts a page too.
 - **Read a long text by its pages.** `show <deal> text S-002 14` prints page 14 of the source's text, the page of the file (`printed 12` gives the page printed as 12), and `show <deal> text S-002 revenue 2025` each line that holds all the words, with its page. It saves loading the whole text.
 - **When the original comes later**, point the source at it: send its `id` with the new `where`, and the old text as `extract`.
-- **A scanned PDF cannot be searched.** A text of it read by machine may be filed as its extract. It finds the page, and it has reading errors. Read the page itself, as an image, before you record from it: render the page with what your host offers, and turn a page that is printed sideways. Write down what you read at once, because a host may not keep the image. Where the machine text is wrong on a page you read, correct that line in the extract, so that your quotation is found. Where it has lost a table, write the rows you read under the marker of that page, between a line `[read from the page]` and a line `[end]`. A quotation found only between those lines is compared with what you wrote, not with the document: `status` lists such entries under "Quotations to compare with the page". Say in `read` that the text was read by machine and which pages you read in the original: `"read": "machine text; pages 12 to 19 read in the original"`.
+- **A scanned PDF cannot be searched.** A text of it read by machine may serve as its extract. It finds the page, and it has reading errors. Read the page itself, as an image, before you record from it: render the page with what your host offers, and turn a page that is printed sideways. Write down what you read at once, because a host may not keep the image. Where the machine text is wrong on a page you read, correct that line in the extract, so that your quotation is found. Where it has lost a table, write the rows you read under the marker of that page, between a line `[read from the page]` and a line `[end]`. A quotation found only between those lines is compared with what you wrote, not with the document: `status` lists such entries under "Quotations to compare with the page". Say in `read` that the text was read by machine and which pages you read in the original: `"read": "machine text; pages 12 to 19 read in the original"`.
 
 ## Recorded information
 
@@ -144,7 +138,7 @@ An entity is a party, a person, a facility, a contract, an asset, a project or a
 - **A facility** is a loan that the lender is considering, and nothing else. `borrows`, `guarantees`, `supports` and `secures` count only when they point at one, and `status` says so where a relationship does not count.
 - **A person** is an entity of the kind `person`. Record a person who owns, controls or guarantees. Directors and managers who do none of these stay as entries about their company. A person who was recorded as a party is changed in place: send the `id` with `"kind": "person"`. Any kind is changed this way, and the ID keeps its letter.
 - **An asset** is examined when repayment depends on it: answer `OBS_ASSET_007` for each plant. The checks on its condition are then asked, or fall away.
-- **A part of an asset**, such as a line or a machine inside a plant, is an asset with a `part_of` relationship to the plant. It is asked no checks: it is examined with the whole. It gets a page under `assets/` if it deserves one. Leave the relationship out, and say in the `note` what it belongs to, only where it has to be examined apart: it is security by itself, or it is leased.
+- **A part of an asset**, such as a line or a machine inside a plant, is an asset with a `part_of` relationship to the plant. It is asked no checks: it is examined with the whole. It gets a page if it deserves one. Leave the relationship out, and say in the `note` what it belongs to, only where it has to be examined apart: it is security by itself, or it is leased.
 - **Many small suppliers or customers** that matter only together, such as the farmers of a region, get no relationship. Say so in a decision that `covers` the check which calls for one.
 - **What the loan pays for.** Record a project or an asset that can be named, and link the facility to it: `{"from": "L-001", "type": "finances", "to": "J-001"}`. Record its cost and each source of its funding as entries about it, each with a `label`: its sources and uses. The checks on a project are asked only of a project the loan finances. Another project of the business may be an entity with a page and entries, without that link.
 

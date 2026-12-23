@@ -1,5 +1,38 @@
 # Changes
 
+## Tool 0.15.0: one folder for each client, with sources, wiki and output
+
+On 23 December 2026 the owner decided that a wiki belongs to a client and not to a deal, and asked for the folders to be made much simpler: "just the wiki, sources and output". The decision is on `bankability/development/decisions/one-folder-for-each-client.md`. The framework stays at 6.1.1: no topic, check or answer changed.
+
+**What changed.**
+
+- **Three folders in place of ten.** `Sources` holds what comes in, `Wiki` what is understood, with the record behind it in `Wiki/record`, and `Output` what is written from the wiki.
+- **Nothing is filed.** The analyst puts a document into `Sources`, in any sub-folder, and `status` lists what is new there. The command `file`, the inbox, the manifest and the index of the client's documents are gone. `status` still says which documents to ask for, by the data room of the framework.
+- **The pages of the wiki stand side by side.** The eight folders and their headings are gone. The list of pages starts with `overview.md` and `history.md`, then come the pages that matter most, in the order the tool already worked out. A detail names another page in its top lines, as in `part_of: history`, and is listed under it.
+- **`about` names whose page it is.** Only one page names an entity first, and `check` reports a second. A page that is nobody's own, such as the history, leaves it empty. The overview is the page of the opportunity and of the client.
+- **The browser view** opens on the overview and shows the same list. It is `Wiki/wiki.html`. The file that opened it from the top of the folder is gone.
+- **The guide** describes the three folders, and no longer how to file a document.
+- **The README's picture** is taken again.
+
+**What it costs.** Less than before. The tool has 2,838 lines, from 2,900, with the move of older folders included. The guide has 13,832 words, from 14,388. `status` on the Cedar Foods example has 1,457 words, from 1,456.
+
+**A folder made by an earlier version.** Run `upgrade` once. It moves the documents, the pages, the record and the drafts to the three folders and repoints the links between them and the sources in the record, which notes the move in its log. A file whose name is taken gets the name of its old folder behind it, and the client's document keeps its name. The tool deletes nothing: it says which folders can be removed, and names any file it does not know. This was tried on Cedar Foods, made with 0.14.1, where `check` printed "No problems found." before and after and `status` said the same, and on a copy with pages in all the old places, drafts, sub-folders of the client's own and files of the same name. The owner's private trials have not been moved.
+
+**Given up.** The client's documents were kept in a folder that could be handed on as it was. The whole folder is now internal, and what is shared is chosen each time.
+
+**Not done.**
+
+- A second loan to the same client. The checks on the company carry over and the new loan gets its own, but 72 checks are asked of the opportunity as a whole and are answered once for each folder. On Cedar Foods, the answer that a guarantee is asked for the first loan counted for the second. These checks are to be asked for each loan.
+- The guide and the tool still say "deal" in many places where "client" is now meant.
+- The list of pages has been tried with nine pages, not with the forty or more of a large deal.
+- The sections of a page, and how an explanation and a history are written, are as they were. A proposal is with the owner.
+
+**For the owner to confirm.**
+
+- That the record sits in `Wiki/record`, and the text of a scan beside it.
+- That the client's documents are no longer kept apart.
+- Tool 0.15.0 itself. It is one commit and can be reverted.
+
 ## Methodology v79 · 22 December 2026
 
 The [paper](development/methodology.md) sets out six questions for testing explanations and proposes removing arbitrary materiality thresholds from the base DDQ. The framework and tool are unchanged.

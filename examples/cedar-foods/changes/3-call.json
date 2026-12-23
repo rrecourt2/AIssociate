@@ -5,7 +5,7 @@
  "deal": {"stage": "concept"},
  "sources": [
   {"ref": "call", "title": "Call with the CFO, 12 November 2026", "kind": "call", "date": "2026-11-12",
-   "where": "Internal/sources/2026-11-12 CFO call.md", "about": ["P-001"], "read": "full", "sent_by": "The investment analyst"}
+   "where": "Sources/2026-11-12 CFO call.md", "about": ["P-001"], "read": "full", "sent_by": "The investment analyst"}
  ],
  "entities": [
   {"ref": "line", "kind": "project", "name": "Second UHT line"}

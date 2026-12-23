@@ -56,7 +56,7 @@ The methodology paper, what trials have shown, the questions that are open, and 
 - [What the pages propose](research/proposals-by-theme.md): This page counts by theme the proposals that stood on the pages of the assessment topics and on the reference pages on 1 December 2026.
 - [What a trial on a listed company taught](research/a-trial-on-a-listed-company.md): On 1 December 2026 the guide, the tool and the list were tried on a real listed company, from three public documents and with an invented loan.
 - [What four trials show side by side](research/four-trials-side-by-side.md): On 2 December 2026 the folder of the latest trial was held against the folders of three earlier trials, each on a real company with an invented loan, and against the methodology paper.
-- [How the system is built](explanations/system-design.md): Bankability is data and a small program: a due diligence framework written as plain YAML files, built into one file that any tool can read, and AIssociate, a command-line tool and a guide that let an AI assistant keep the record and the wiki of one deal.
+- [How the system is built](explanations/system-design.md): Bankability is data and a small program: a due diligence framework written as plain YAML files, built into one file that any tool can read, and AIssociate, a command-line tool and a guide that let an AI assistant keep the record and the wiki of one client.
 - [What the rebuild of version 5.0.0 changed](research/rebuild-5-0-0.md): Every change that the rebuild of version 5.0.0 made to the claims and checks of the Bankability DDQ, claim by claim, each with the reason its AI assistant gave.
 
 ## Assessment topics
@@ -177,7 +177,7 @@ Precise definitions and rules, one concept to a page, for those who work on the 
 - [Check](reference/check.md): A check says what needs to be known to examine a testable statement, and what evidence would establish it.
 - [Context budget](reference/context-budget.md): The context budget is how much an AI assistant has to read to work on a deal.
 - [Customising the framework](reference/customising-the-framework.md): The framework is customised at three levels: the base framework for everyone, the institution's adjustments for all its deals, and the deal's adjustments for one deal.
-- [Data room](reference/data-room.md): The data room is an index that says where a document of the client belongs, by folder, sub-folder and slot.
+- [Data room](reference/data-room.md): The data room is an index of the documents that a deal usually needs, by folder, sub-folder and slot.
 - [Dependencies between checks](reference/dependencies-between-checks.md): A dependency between checks says how one check bears on another: whether it decides that the other applies, strengthens its evidence, sets its priority, or makes it wait.
 - [Discovery](reference/discovery.md): A discovery check finds out what is in the deal and which checks apply to it.
 - [Entity](reference/entity.md): An entity is one of the things a deal is made of: a company or public body, a person, a loan under review, a contract, an asset, a project or a group.
@@ -193,7 +193,7 @@ Precise definitions and rules, one concept to a page, for those who work on the 
 - [Mitigation measure](reference/mitigation-measure.md): A mitigation measure is an action or arrangement that limits the damage if a risk comes true.
 - [Objective](reference/objective.md): The objective of a testable statement is the aim or the obligation the statement is about, and whose it is.
 - [Reassessment](reference/reassessment.md): Reassessment is looking at a result again because something it depends on has changed.
-- [Record and wiki](reference/record-and-wiki.md): The record holds what is known about a deal, and the investment wiki explains what is understood and cites the record.
+- [Record and wiki](reference/record-and-wiki.md): The record holds what is known about a client and its loans, and the investment wiki explains what is understood and cites the record.
 - [Reported only](reference/reported-only.md): Reported only is the mark on a favourable answer to a test that rests only on what a party says of itself, or only on evidence the check lists as stated.
 - [Requirement](reference/requirement.md): A requirement is a law, a policy or a standard that the lender must meet, and it is the second reason for a check to apply.
 - [Risk driver](reference/risk-driver.md): A risk driver is a price, a rate, a policy, a hazard or another external condition that several exposures share.
@@ -251,3 +251,4 @@ Each decision on the design, with its date, its reasons and what was rejected. A
 - [Financing alternatives and investigations](decisions/financing-alternatives-and-investigations.md) (proposed, 2026-12-10): A proposal, not built: one investment could hold several financing structures that are under consideration, and an inquiry that runs across parties could have a status of its own.
 - [The wiki in three areas, a description for every topic, and the specific word](decisions/the-wiki-in-three-areas.md) (decided, 2026-12-10): The development wiki is organised for the people who read it, in three areas with a technical reference behind them.
 - [The wiki by subject, with four reading areas and no second catalogue](decisions/the-wiki-by-subject.md) (decided, 2026-12-11): The wiki opens with a short entry point by subject, and its explanations stand in four reading areas.
+- [One folder for each client, with sources, wiki and output](decisions/one-folder-for-each-client.md) (decided, 2026-12-23): Each client has one folder, and a new loan to that client adds to it.

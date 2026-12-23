@@ -33,7 +33,7 @@ Tell the owner where they disagree. A difference between the framework and the p
 - **Third-party text.** Write in your own words and link the source. Copy nothing whose licence does not allow it to be published here.
 - **Change the framework from the page of the assessment topic**, one idea at a time, by the rules in [`bankability/README.md`](bankability/README.md) ("Writing a description" and "Writing a testable statement and its checks"). Version 5.0.0 rebuilt every topic from its page, on the owner's word, version 6.0.0 gave the framework the names it has today, and version 6.1.0 gave every topic a description. No check is removed, and no question changes its meaning: its wording often carries what a trial showed.
 - **Earlier deal folders keep working.** A folder made by an earlier version must still open, through `upgrade` where needed.
-- **The investment wiki stays as it is** unless a trial shows a problem: its pages, their sections, the parts the tool writes, and the guide's rules for writing them.
+- **One folder for each client, and three in it**: `Sources`, `Wiki` and `Output`, as the owner decided on 23 December 2026 ([decision](bankability/development/decisions/one-folder-for-each-client.md)). The tool makes no other. The sections of a page, the parts the tool writes and the guide's rules for writing them stay as they are unless a trial shows a problem or the owner agrees.
 - **The ontology grows from use.** A definition is added when a check, an investigation or a consistency rule needs it.
 - **The wiki is changed at its source.** Its landing page and its explanations are written by hand. The build writes the complete index and the marked parts of other pages, from the framework and from `bankability/development/wiki.json`: change those there, not in the text the build wrote. The wiki's [README](bankability/development/README.md) gives the shape of each kind of page.
 - **A decision keeps the words of its date.** A page under `bankability/development/decisions/` is not rewritten. A later decision supersedes it and links to it.
@@ -47,7 +47,7 @@ Tell the owner where they disagree. A difference between the framework and the p
 
 | What | Limit | Held in |
 |---|---|---|
-| The tool | 2,900 lines of Python today. The owner said on 10 December 2026 that this can go to 3,000. Never more than 3,000 without his word. Seven files. 100 lines in a function. | `tests/test_audit.py` |
+| The tool | 2,900 lines of Python, of which about 2,840 are used today. The owner said on 10 December 2026 that this can go to 3,000. Never more than 3,000 without his word. Seven files. 100 lines in a function. | `tests/test_audit.py` |
 | The framework | 1,200 checks in 100 assessment topics. An institution's own checks and a deal's own do not count. | `tests/test_framework.py` |
 | Checks without a condition | 220, so that the framework grows by conditional checks. Proposed, for the owner to confirm. | `tests/test_framework.py` |
 | What an AI assistant reads | `status` on the Cedar Foods example: 1,600 words. `SKILL.md`: 2,500 words. The whole guide, with its references: 14,400 words. All three proposed, for the owner to confirm. | `tests/test_tool.py`, `tests/test_audit.py` |

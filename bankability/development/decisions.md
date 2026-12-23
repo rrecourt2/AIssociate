@@ -48,6 +48,7 @@ Many of the earlier pages therefore say "claim", "indicator", "pillar" or "the l
 | 2026-12-10 | [Financing alternatives and investigations](decisions/financing-alternatives-and-investigations.md) | Proposed |
 | 2026-12-10 | [The wiki in three areas, a description for every topic, and the specific word](decisions/the-wiki-in-three-areas.md) | Decided |
 | 2026-12-11 | [The wiki by subject, with four reading areas and no second catalogue](decisions/the-wiki-by-subject.md) | Decided |
+| 2026-12-23 | [One folder for each client, with sources, wiki and output](decisions/one-folder-for-each-client.md) | Decided |
 <!-- build:end -->
 
 ## Elsewhere

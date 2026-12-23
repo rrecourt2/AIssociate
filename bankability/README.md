@@ -44,9 +44,9 @@ A few fields in the lists decide who is asked what. AIssociate's tool only appli
 | | `shown_as` | Words the tool adds when it shows such an entity. A facility is shown as the loan under review. |
 | `relationship-types.yaml` | `role_from`, `role_to` | The role the relationship gives to the entity at that end. |
 | | `counts_for` | The kinds of entity the relationship must point at to give its role and to be asked its checks. `borrows`, `guarantees`, `supports` and `secures` count for a facility only, `completion_support` for a facility or a project, and `owns` for a party or a group. |
-| `source-kinds.yaml` | `slot` | The slot of the data room where such a document belongs. A kind without a slot is internal. |
+| `source-kinds.yaml` | `slot` | The slot of the data room where such a document belongs. A kind without a slot is not a document of the client's. |
 
-The data room is an index. A deal folder keeps every document of the client in one folder, and lists them by these folders and slots.
+The data room is an index, not folders on disk. The kind of a document gives its slot, and `status` uses the slots to say which documents are still to ask for.
 
 ## The memo
 

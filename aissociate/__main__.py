@@ -17,15 +17,17 @@ PAGE = re.compile(r"\f|^=+[^=\n]*\bpage\s+(\d+)\b[^=\n]*=+[ \t]*$", re.I | re.M)
 
 
 def older(deal):
-    """A line for a folder that keeps its record or its framework where an earlier version of the tool put it, or keeps
-    them under the names of an earlier version."""
-    for path, old, what in ((files.MEMORY, files.OLD_MEMORY, "record"), (files.BASE, f"{files.OLD_STANDARD}/base.json", "framework")):
-        if files.read(deal, path) is None and files.read(deal, old) is not None:
-            return f"{deal} keeps its {what} where an earlier version of the tool put it. Move it with: upgrade <folder>"
+    """A line for a folder of an earlier version, which kept the record elsewhere or under other names."""
     memory, base = files.read_json(deal, files.MEMORY), files.read_json(deal, files.BASE)
-    if (memory is not None and memory.get("format") != store.FORMAT) or (base is not None and "assessment_topics" not in base):
-        return "This deal folder was made by an earlier version of the tool. Run: upgrade <folder>"
+    if (memory is None and earlier_record(deal)) or (memory is not None and memory.get("format") != store.FORMAT) or (
+            base is not None and "assessment_topics" not in base):
+        return "This folder was made by an earlier version of the tool. Run: upgrade <folder>"
     return None
+
+
+def earlier_record(deal):
+    """Where an earlier version of the tool kept the record of this folder, if it did."""
+    return next((path for path in ("Internal/record/record.json", "Internal/memory/memory.json") if files.read(deal, path) is not None), None)
 
 
 def load(deal):
@@ -44,13 +46,13 @@ def given(path):
 
 
 def start(args):
-    if any(files.read(args.deal, path) is not None for path in (files.MEMORY, files.OLD_MEMORY)):
+    if files.read(args.deal, files.MEMORY) is not None or earlier_record(args.deal):
         raise Refused(f"{args.deal} already holds a deal")
     fw = files.packaged_framework()
     if args.stage not in [stage["id"] for stage in fw["stages"]]:
         raise Refused(f"unknown stage {args.stage!r}")
-    for name in files.INTERNAL_FOLDERS:  # the client folder comes with its manifest. The data room is an index, not folders
-        files.make_folder(args.deal, f"Internal/{name}")
+    for name in (files.SOURCES, files.WIKI, files.OUTPUTS):
+        files.make_folder(args.deal, name)
     files.write_json(args.deal, files.BASE, fw)
     if args.institution:
         given = files.read_input(args.institution)
@@ -58,9 +60,8 @@ def start(args):
         files.write_json(args.deal, files.INSTITUTION, institution)
         if institution != given:
             print("The institution's adjustments used the names of an earlier version, and were taken to the names this version uses.")
-    files.write_json(args.deal, files.MANIFEST, {"documents": []})
     files.write_json(args.deal, files.MEMORY, store.new(args.name, args.stage, fw["version"]))
-    print(f"Started {args.name} at stage {args.stage}, with framework {fw['version']}.")
+    print(f"Started {args.name} at stage {args.stage}, with framework {fw['version']}. Put what comes in into {files.SOURCES}.")
 
 
 def group(title, lines, limit):
@@ -122,8 +123,7 @@ def status(args):
                           f"({', '.join(area['id'] for area in fw['assessment_areas'])}), and {args.about!r} is none of them")
         scope = {args.about} | {lid for lid, link in memory["relationships"].items() if args.about in (link["from"], link["to"])}
         rows = [row for row in rows if row["for"] in scope]
-    listed = files.read_json(args.deal, files.MANIFEST, {"documents": []})["documents"]
-    todo = assess.next_list(memory, fw, rows, in_folder={doc["slot"] for doc in listed}, scope=scope)
+    todo = assess.next_list(memory, fw, rows, scope=scope)
     found = assess.assess_topics(rows, memory, fw)
     if args.json:
         print(json.dumps({"deal": memory["deal"], "revision": store.revision(memory), "checks": rows,
@@ -183,8 +183,8 @@ def status(args):
     if scope is None:
         group("Documents not in the folder", [f"{doc['slot']} {doc['title']}: {doc['why']}" for doc in todo["documents"]], limit)
         named = {source.get(key) for source in memory["sources"].values() for key in ("where", "extract")}
-        group("Documents filed and not recorded", [path for folder in (files.CLIENT, "Internal/sources") for path in files.listing(
-            args.deal, folder) if path not in named | {files.MANIFEST, files.CLIENT + "/index.md"}], limit)
+        group(f"New in {files.SOURCES}, not yet recorded", [path for folder in (files.SOURCES, files.TEXTS) for path in files.listing(
+            args.deal, folder) if path not in named and not path.split("/")[-1].startswith((".", "~$"))], limit)  # not a file of the system
     group("Questions without an answer", [f"{q['id']} to {q['asked_of']}, " + (f"asked {q['asked']}" if q.get("asked") else
                                           "not sent yet") + f": {q['text']}" for q in todo["questions"]], limit)
     group("Entries that rest on a replaced source", todo["replaced"], limit)
@@ -273,17 +273,11 @@ def summary(record):
     return ""
 
 
-def folders(fw):
-    """Where a document of each data-room slot is filed: the client folder, and the slot its index lists it under."""
-    return {slot["id"]: f"{files.CLIENT}, listed under {slot['id']} {slot['title']}" for slot in framework.slots_of(fw)}
-
-
 def show_kinds(fw):
-    """The kinds of source with the folder each is filed in, the kinds of entity, and the types of relationship with their roles."""
-    place = folders(fw)
-    print("## Kinds of source, and the folder each is filed in when the client supplied it\n")
+    """The kinds of source, the kinds of entity, and the types of relationship with their roles."""
+    print("## Kinds of source\n")
     for kind in fw["source_kinds"]:
-        print(f"- {kind['id']}: {kind['title']}. Folder: {place.get(kind.get('slot'), 'Internal/sources')}. {kind['description']}")
+        print(f"- {kind['id']}: {kind['title']}. {kind['description']}")
     print("\n## Kinds of entity, and the letter its IDs start with\n")
     for kind in fw["entity_kinds"]:
         print(f"- {kind['id']} ({kind['prefix']}): {kind['description']}")
@@ -568,35 +562,25 @@ def refresh(args):
              for path, text in pages.all_pages(args.deal).items()}  # without the citations
     print(f"Words you wrote: {sum(words.values()):,} in all; " + ", ".join(f"{path} {n:,}" for path, n in words.items()) + ".")
     print(f"Wrote the contents page, the sources page, {'the timeline, ' * pages.own_timeline(args.deal)}the page of checks and the "
-          f"view for a browser, {files.WIKI}/wiki.html, which Wiki.html in the deal folder opens.")
+          f"view for a browser: open {files.WIKI}/wiki.html.")
     if not pages.own_timeline(args.deal):
         print(f"Wrote no timeline: {files.WIKI}/timeline.md is a page the tool did not write. Rename it, and pages writes the timeline.")
 
 
 def file_problems(deal, memory):
-    """Documents that are missing, changed or not listed. Skipped where the documents are not present."""
-    listed = {doc["path"]: doc for doc in files.read_json(deal, files.MANIFEST, {"documents": []})["documents"]}
-    present = [path for path in files.listing(deal, files.CLIENT) if path not in (files.MANIFEST, files.CLIENT + "/index.md")]
-    wheres = [source["where"] for source in memory["sources"].values() if source.get("where")]
-    if (listed or wheres) and not present and not any(files.fingerprint(deal, where) for where in wheres):
-        return ["The documents are not in this copy of the folder, so files were not checked, "
-                "and a quotation only where its text is here."]
-    away = not present and any(path.startswith(files.CLIENT + "/") for path in [*listed, *wheres])  # a copy without it
-    found = ["The documents of the client folder are not in this copy of the folder, so they were not checked, "
-             "and a quotation only where its text is here."] * away
-    found += [f"{path}: in the client folder but not in the manifest" for path in present if path not in listed]
-    for path, doc in {} if away else listed.items():
-        mark = files.fingerprint(deal, path)
-        if mark != doc["fingerprint"]:
-            found.append(f"{path}: {'missing' if mark is None else 'changed since it was filed'}")
+    """Sources whose document changed, and in one line those that are not here: a copy of the folder may leave documents behind."""
+    found, missing = [], []
     for sid, source in memory["sources"].items():
         mark = files.fingerprint(deal, source["where"]) if source.get("where") else None
-        if source.get("where") and mark is None and not (away and source["where"].startswith(files.CLIENT + "/")):
-            found.append(f"{sid}: {source['where']} was not found in this copy of the folder")
+        if source.get("where") and mark is None:
+            missing.append(sid)
         elif mark and source.get("fingerprint") not in (None, mark):
             found.append(f"{sid}: {source['where']} changed since it was recorded")
         if source.get("extract") and files.fingerprint(deal, source["extract"]) is None:
             found.append(f"{sid}: the extract {source['extract']} was not found in this copy of the folder")
+    if missing:
+        found.append(f"Not in this copy of the folder, so not checked, and a quotation only where its text is here: {', '.join(missing[:9])}"
+                     + f" and {len(missing) - 9} more" * (len(missing) > 9))
     return found
 
 
@@ -710,106 +694,85 @@ def adjust(args):
                   if item["do"] == "note" and (item["target"], item["for"]) not in opened), end="")
 
 
-def file_documents(args):
-    """Move each document to its place: the client folder if the client supplied it and its kind has a slot in the data
-    room, the internal sources if not. A text extract made from it goes to the extracts. Then write the index of the client folder."""
-    memory, fw = load(args.deal)
-    kinds = {kind["id"]: kind for kind in fw["source_kinds"]}
-    items, refused = given(args.filing), []
-    items = items if isinstance(items, list) else [items]
-    for item in items:
-        if (not isinstance(item, dict) or item.get("kind") not in kinds or not isinstance(item.get("file"), str)
-                or not isinstance(item.get("extract", ""), str) or not isinstance(item.get("from", "client"), str)):
-            raise Refused(f"a filing is a list, and each document in it needs a 'file' and a known 'kind', and may name "
-                          f"who it is 'from': {item!r}\nKnown kinds: {', '.join(kinds)}")
-    manifest, made = files.read_json(args.deal, files.MANIFEST, {"documents": []}), []
-    for item in items:
-        name, extract = (item.get(key, "").replace("\\", "/").split("/")[-1] for key in ("file", "extract"))
-        slot = kinds[item["kind"]].get("slot") if item.get("from", "client").strip().casefold() == "client" else None  # not the client's: internal
-        target, moved = f"{files.CLIENT if slot else 'Internal/sources'}/{name}", False
-        try:
-            if name in ("index.md", "manifest.json") and slot:
-                raise Refused(f"{target} is a name the tool keeps for itself")
-            files.move(args.deal, item["file"], target)  # refuses to overwrite another document of that name
-            moved = True
-            if extract:
-                files.move(args.deal, item["extract"], f"{files.EXTRACTS}/{extract}")
-        except Refused as refusal:
-            refused.append(f"{item['extract' if moved else 'file']}: {refusal}")
-            if not moved:
-                continue
-            extract = ""  # the document is filed, without its extract
-        manifest["documents"] = [doc for doc in manifest["documents"] if doc["path"] not in (target, item["file"])]
-        if slot:
-            manifest["documents"].append({"path": target, "slot": slot, "kind": item["kind"], "title": item.get("title", name),
-                                          "party": item.get("party"), "period": item.get("period"),
-                                          "fingerprint": files.fingerprint(args.deal, target),
-                                          **({"extract": f"{files.EXTRACTS}/{extract}"} if extract else {})})
-        files.write_json(args.deal, files.MANIFEST, manifest)  # after each move, so the list never lags the folder
-        print(f"{item['file']} -> {target}" + (f", with its extract {files.EXTRACTS}/{extract}" if extract else ""))
-        made.append({"ref": f"s{len(made) + 1}", "title": item.get("title", name), "kind": item["kind"], "where": target,
-                     **({"extract": f"{files.EXTRACTS}/{extract}"} if extract else {})})
-    files.write(args.deal, f"{files.CLIENT}/index.md", pages.documents(memory["deal"]["name"], manifest["documents"], fw))
-    if made:  # filing records nothing: the documents become sources with the next `add`
-        print("Filed, not yet recorded. As sources for `add`, each with its date, what was read and a note:\n"
-              + ",\n".join(json.dumps(source, ensure_ascii=False) for source in made))
-    if refused:
-        raise Refused("Not filed. The tool never overwrites a file: where a name is taken, give the document a name of its "
-                      "own and file it again.\n" + "\n".join(refused))
+def resettled(path):
+    """Where this version keeps a file of an earlier one. The pages stand side by side, and the list of the client's
+    documents is now the page of sources."""
+    if path == "Client folder/index.md":
+        return f"{files.WIKI}/sources.md"
+    old, new = next((pair for pair in files.EARLIER if path.startswith(pair[0] + "/")), ("", ""))
+    name = path.split("/")[-1]
+    return path if not old else files.MEMORY if name == "memory.json" else f"{new}/{name if new == files.WIKI else path[len(old) + 1:]}"
 
 
-def reshelve(deal):
-    """Take the pages of a folder made before the shelves changed to their places, and repoint the links between them:
-    the page of the deal becomes the page of the opportunity, the other pages of deal/ go to assets/, those of terms/ to deal/."""
-    texts, cut = pages.all_pages(deal), len(files.WIKI) + 1
-    old = f"{files.WIKI}/deal/deal.md" in texts and f"{files.WIKI}/{pages.START}" not in texts
+def settle(deal, memory):
+    """Move the files of an earlier version to the three folders of this one, and repoint what names them: the links on the
+    pages and in the drafts, and the sources of the record. Returns what changed in the record."""
+    made = {"Client folder/index.md", "Client folder/manifest.json", "Internal/record/doctor.txt", *(f"Internal/wiki/{name}" for name in files.MADE)}
+    held = [path for folder in ("Client folder", "Inbox", "Internal") for path in files.listing(deal, folder) if path not in made
+            or path.endswith("/timeline.md") and not files.read(deal, path).startswith(pages.TIMELINE)]  # what the tool wrote stays behind
+    first = next((path for path in ("Internal/wiki/opportunity/opportunity.md", "Internal/wiki/deal/deal.md") if path in held), None)
+    there = {first: f"{files.WIKI}/{pages.START}"} if first else {}
+    for path in held:
+        target, shelf = resettled(path), path.split("/")[-2].lower().replace(" ", "-")
+        stem, dot, kind = target.rpartition(".") if "." in target.split("/")[-1] else (target, "", "")
+        names = [target, *(f"{stem}-{shelf}{n}{dot}{kind}" for n in ("", *range(2, 1000)))]  # where a name is taken, the folder it stood in goes behind it
+        if path not in there and target != path:
+            there[path] = next(name for name in names if name not in there.values() and files.fingerprint(deal, name) is None)
+    for path, target in there.items():
+        files.move(deal, path, target)
+    text = {path: files.read(deal, target) for path, target in there.items()
+            if target.endswith(".md") and not target.startswith((files.SOURCES, files.RECORD))}
+    shelves = tuple(f"Internal/wiki/{shelf}/" for shelf in ("people", "context", "topics", "deal", "work"))
+    nobodys = {path for path in text if path.startswith(shelves) and path != first}
+    owned = {store.DEAL, *(rid for path in text.keys() - nobodys for rid in pages.about(text[path]))}
+    for path, old in text.items():
+        def repoint(link):
+            goes = files.beside(path, pages.decoded(link.group(1)))
+            return f"]({pages.encoded(files.toward(there[path], there.get(goes, resettled(goes))))}{link.group(2) or ''})"
 
-    def place(path):
-        rel = path[cut:]
-        return f"{files.WIKI}/" + (pages.START if rel == "deal/deal.md" else "assets/" + rel[5:] if rel.startswith("deal/")
-                                   else "deal/" + rel[6:] if rel.startswith("terms/") else rel)
-
-    for path, text in texts.items() if old else []:
-        def repoint(found):
-            target = files.beside(path, pages.decoded(found.group(1)))
-            return f"]({'../' * place(path)[cut:].count('/')}{pages.encoded(place(target)[cut:])})" if target in texts else found.group()
-
-        files.move(deal, path, place(path))
-        files.write(deal, place(path), re.sub(r"\]\((?![a-z]+:)([^)#\s]+\.md)\)", repoint, text))
-    if old:
-        print("Moved the pages of the wiki to the shelves this version uses, and repointed the links between them.")
+        new = re.sub(r"\]\((?![a-z]+:|#)([^)#\s]+)(#[^)\s]*)?\)", repoint, old)
+        if path in nobodys:  # `about` now names whose page it is, and such a page was nobody's own
+            still = ", ".join(rid for rid in pages.about(old) if rid not in owned)
+            new = re.sub(r"\A(---\n(?:(?!---).*\n)*?about:).*", lambda head: f"{head.group(1)} {still}".rstrip(), new)
+        if new != old:
+            files.write(deal, there[path], new)
+    before = {}
+    for sid, source in memory["sources"].items():
+        for key in ("where", "extract"):
+            new = there.get(source.get(key), resettled(source.get(key) or ""))
+            if new and new != source[key]:
+                before.setdefault(sid, {})[key], source[key] = source[key], new
+    left = [path for path in held if path not in there]
+    print(f"Moved {len(there)} files to {files.SOURCES}, {files.WIKI} and {files.OUTPUTS}, and repointed the links and the sources. "
+          "The tool deletes nothing. " + (f"These it does not know, and they are where they were: {', '.join(left)}. Move them, and then" if left else "Now")
+          + " remove what is left of the folders Client folder, Inbox and Internal, and the file Wiki.html.")
+    return before
 
 
 def migrate(deal):
-    """Bring a folder of an earlier version to this one: its record, framework and adjustments where this version keeps
-    them, and under the names it uses. A record of format 1 is checked first: what cannot be mapped is refused before
-    anything is written. Returns the record, and the framework the deal used, under the names of this version."""
-    text = files.read(deal, files.MEMORY) or files.read(deal, files.OLD_MEMORY)
+    """Bring a folder of an earlier version to this one: its files to the folders of this version, and its record and
+    adjustments to the names it uses. A record of format 1 is checked first: what cannot be mapped is refused before
+    anything is written. Returns the record, and the framework the folder used, under the names of this version."""
+    kept_at = earlier_record(deal) if files.read(deal, files.MEMORY) is None else files.MEMORY
+    text = files.read(deal, kept_at) if kept_at else None
     memory = json.loads(text) if text else None
     earlier = memory is not None and memory.get("format", 1) != store.FORMAT
+    if memory is not None and not any(files.read(deal, path) for path in (files.BASE, "Internal/record/base.json", "Internal/standard/base.json")):
+        raise Refused(f"{deal} holds no base.json beside its record. Bring it in, then run upgrade again. Nothing was written")
     if earlier:
         memory, note = store.migrated(memory)  # refuses before anything is written
-        kept = files.read(deal, files.OLD_FORMAT)
+        kept = files.read(deal, files.OLD_FORMAT) or files.read(deal, "Internal/record/record.format-1.json")
         if kept not in (None, text):
             raise Refused(f"{files.OLD_FORMAT} is there already and holds another record. Nothing was written: move it aside first")
-        if files.read(deal, files.BASE) is None and files.read(deal, f"{files.OLD_STANDARD}/base.json") is None:
-            raise Refused(f"{deal} holds no {files.BASE}. Bring it in, then run upgrade again. Nothing was written")
-    if files.read(deal, files.MEMORY) is None and files.read(deal, files.OLD_MEMORY) is not None:
-        files.move(deal, files.OLD_MEMORY, files.MEMORY)
-        print(f"Moved the record to {files.MEMORY}. It was in {files.OLD_MEMORY}.")
-    moved = [path for path in (files.BASE, files.INSTITUTION, files.DEAL_ADJUSTMENTS) if files.read(deal, path) is None
-             and files.read(deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}") is not None]
-    for path in moved:  # the framework, beside the record
-        files.move(deal, f"{files.OLD_STANDARD}/{path.split('/')[-1]}", path)
-    if moved:
-        left = files.listing(deal, files.OLD_STANDARD)
-        print(f"Moved {', '.join(path.split('/')[-1] for path in moved)} to Internal/record. They were in {files.OLD_STANDARD}, which "
-              + (f"still holds {', '.join(left)}." if left else "is empty now. The tool deletes nothing: remove that folder yourself."))
-    reshelve(deal)
-    if earlier:
         if kept is None:
-            files.write(deal, files.OLD_FORMAT, text)  # the record as it was, byte for byte
+            files.write(deal, files.OLD_FORMAT, text)  # before anything else, the record as it was, byte for byte
         store.record(memory, "tool", note)
+    if memory is not None and (kept_at != files.MEMORY or any(str(source.get(key)).startswith(("Client folder/", "Internal/"))
+                                                              for source in memory["sources"].values() for key in ("where", "extract"))):
+        moved = settle(deal, memory)
+        store.record(memory, "tool", "Moved to the folders Sources, Wiki and Output", changed=moved)
+        files.write_json(deal, files.MEMORY, memory)
+    if earlier:
         files.write_json(deal, files.MEMORY, memory)
         print(f"The record is now format {store.FORMAT}. The record as it was is kept in {files.OLD_FORMAT}.")
     for path in (files.INSTITUTION, files.DEAL_ADJUSTMENTS):
@@ -896,8 +859,8 @@ def doctor(args):
         print(f"Deal {memory['deal']['name']}: revision {store.revision(memory)}, framework {memory['deal']['framework']}.")
         if memory["deal"]["framework"] != packaged:
             print("Note: the deal uses another version of the framework than this tool carries. `upgrade` brings it in line.")
-        files.write(args.deal, "Internal/record/doctor.txt", f"Checked on {datetime.date.today().isoformat()}\n")
-        print("Writing to the deal folder works.")
+        files.write(args.deal, f"{files.RECORD}/doctor.txt", f"Checked on {datetime.date.today().isoformat()}\n")
+        print("Writing to the folder works.")
 
 
 def main(argv=None):
@@ -928,7 +891,6 @@ def main(argv=None):
     command("pages", refresh, "fill in the tool's parts of the wiki pages, and write the view for a browser")
     command("check", check, "report what looks wrong").add_argument("page", nargs="?", help="only this page or draft")
     command("adjust", adjust, "adjust the framework for this deal").add_argument("adjustment", help="a JSON file, or -")
-    command("file", file_documents, "file documents and index the client folder").add_argument("filing", help="a JSON file, or -")
     command("upgrade", upgrade, "put the framework that comes with the tool into the deal folder")
     command("doctor", doctor, "report where the tool runs", deal="optional")
     args = parser.parse_args(argv)
@@ -943,7 +905,7 @@ def main(argv=None):
         except (Refused, json.JSONDecodeError, UnicodeDecodeError, OSError) as refusal:
             print(f"Refused: {refusal}")
             code = 1
-        if files.WRITTEN:  # also after a refusal: `file` may have moved documents before it was refused
+        if files.WRITTEN:  # also after a refusal, which may have come halfway
             print("Wrote: " + ", ".join(dict.fromkeys(files.WRITTEN)))
         print(end="", flush=True)
     except BrokenPipeError:  # the reader stopped reading, as in `show ... | head`. That is not a refusal.

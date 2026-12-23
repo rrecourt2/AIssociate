@@ -37,8 +37,8 @@ Tool         one small program, Python standard library only
    ↓
 Skill        instructions that tell the AI how to work with the tool and the folder
    ↓
-Deal folder  one per deal, in OneDrive
-               a client folder that can be shared, and an internal folder
+Folder       one per client, in OneDrive
+               sources, wiki and output
 ```
 
 The same tool runs in three places, on the same folder:
@@ -46,7 +46,7 @@ The same tool runs in three places, on the same folder:
 | Where | How | When |
 |---|---|---|
 | Inside Copilot Cowork | Shipped inside the skill, run in the workspace of a task | First, once tested in the tenant |
-| On the laptop | Run from a terminal on the synced OneDrive folder | First. It also does the file work Cowork cannot do. |
+| On the laptop | Run from a terminal on the synced OneDrive folder | First. |
 | Through Copilot Code | A local MCP shell around the same tool | Later, when access is granted |
 
 Cowork cannot call a program on the laptop. Microsoft requires an MCP server to be reachable over the internet, so there is no local server for Cowork.
@@ -59,30 +59,23 @@ What Microsoft documents for Copilot Cowork in November 2026, none of it tested 
 - The model can be chosen. In tenants inside the EU Data Boundary the Claude models are off unless an administrator turns them on, so the skill must not depend on one model.
 - OneDrive and SharePoint show Markdown as formatted text. An HTML file is shown in Cowork's own preview, and in SharePoint it is often downloaded. `wiki.html` is therefore opened from the synced folder on the laptop.
 
-## 4. The deal folder
+## 4. The folder of a client
 
 ```text
-<Deal>/
-├── Wiki.html           opens Internal/wiki/wiki.html in a browser
-├── Client folder/      can be shared with other lenders and consultants
-│   ├── …               every document the client shared, in this one folder
-│   ├── index.md        the documents by the folders of the data room, and the slots still empty
-│   └── manifest.json   one entry per document
-└── Internal/           the analyst and the deal team only
-    ├── sources/        calls, emails, notes, press articles, internal memos, and extracts/
-    ├── record/         record.json: the record and its log, and the base framework this deal uses with its adjustments
-    │                   (base.json, institution.json, deal.json); only the tool writes them
-    ├── wiki/           opportunity, assets, parties, people, context, topics, deal, work, with index.md and wiki.html
-    └── outputs/        drafts of the scan, the CIP and the FP
+<Client>/
+├── Sources/            every document and note, as it came in, in any sub-folder
+├── Wiki/               the pages, side by side, with index.md and wiki.html
+│   └── record/         record.json: the record and its log, and the base framework this folder uses with its adjustments
+│                       (base.json, institution.json, deal.json); only the tool writes them. text/ holds the text of a scan or a PDF
+└── Output/             drafts of the scan, the CIP and the FP
 ```
 
-- **Two systems, kept separate.** The client folder holds what the client shares. The internal folder holds everything else. The test for where something goes: may the client see it?
-- **The internal folder points into the client folder.** The client folder knows nothing about the internal one, so it can be handed to someone else as it is.
-- **The data room is an index, not a tree of folders.** The first version made ten folders with their sub-folders in every new deal, and the owner found that overwhelming. The framework still holds the data room as data: folders, sub-folders and slots. The kind of a document gives its slot. Every document sits in the one client folder, and `index.md` lists them by the folders of the data room and names the slots that are always expected and still empty.
-- **The manifest is the only seam.** It has one entry per document: its path, its slot in the data room, its kind, the party, the period, a fingerprint of the file, and the text extract made from it if there is one.
-- **Filing is done on the laptop.** Cowork cannot move or delete files. The `file` command moves a document that sits anywhere in the deal folder to the client folder, or to the internal sources if its kind has no slot or the client did not supply it. It never overwrites: a document whose name is taken is refused.
-- **Only folders that something writes to.** The entry sheets for the bank's systems are printed by `show sheet`. They have no folder.
-- **One sharing rule.** Share the client folder and nothing else.
+- **One folder for each client.** A new loan to the same client goes into the same folder, so that what is known of the company carries over and its history grows. The checks about the opportunity as a whole are still answered once for each folder: see section 12.
+- **What comes in, what is understood, what goes out.** The analyst puts documents into `Sources`. Nobody changes, renames or moves them there. The assistant writes in `Wiki` and `Output`.
+- **No filing.** `status` lists what is in `Sources` and in no source of the record yet. The record names each document by its path, with its kind, its date, a fingerprint and who sent it.
+- **The whole folder is internal.** What is shared with the client, another lender or a consultant is chosen each time: a document, or a page. Earlier versions kept the client's documents apart, in a folder that could be handed on as it was. That is given up for the simpler folder.
+- **The data room is an index, not a tree of folders.** The framework holds it as data: folders, sub-folders and slots. The kind of a document gives its slot, and `status` uses the slots to say which documents are still to ask for.
+- **A detail stands under its page.** Pages have no folders. A page that belongs with another one, such as a difficult year with the history, names it in its top lines as `part_of`, and the contents page and the menu list it there.
 
 ## 5. The record, the wiki and preferences
 
@@ -90,8 +83,8 @@ Three things have three homes.
 
 | | Holds | Home |
 |---|---|---|
-| **The record** | What is known: exact, sourced, written only by the tool | `Internal/record/record.json` |
-| **The wiki** | What is understood. It cites the record. | `Internal/wiki` |
+| **The record** | What is known: exact, sourced, written only by the tool | `Wiki/record/record.json` |
+| **The wiki** | What is understood. It cites the record. | `Wiki` |
 | **Preferences** | How to work | By what they are about: see 5.5 |
 
 Earlier versions called the record the memory. The word now means what an assistant remembers about its user, so it is no longer used for what the tool keeps. The code still calls the record `memory` in the names of its variables.
@@ -104,13 +97,13 @@ One entry per source: a document, a call, an email or a note. It says what the s
 
 ```json
 "S-003": {"title": "Call with the CFO, 12 November 2026", "kind": "call", "date": "2026-11-12",
-          "where": "Internal/sources/2026-11-12 CFO call.md", "fingerprint": "9f2c…",
+          "where": "Sources/2026-11-12 CFO call.md", "fingerprint": "9f2c…",
           "about": ["P-001"], "read": "full", "sent_by": "The investment analyst",
           "map": [{"at": "min 12–18", "topic": "margins", "gist": "Explains the margin drop by milk prices."}]}
 ```
 
-- **The kind of a source decides two things:** where the document is filed, and how strong its evidence counts in each check.
-- **The original is the source.** A text extract made from it, for example from a scan, is a working aid. It is kept in `Internal/sources/extracts`, the source names it under `extract`, and `where` and the fingerprint stay those of the original. An entry cites the place in the original.
+- **The kind of a source decides** how strong its evidence counts in each check.
+- **The original is the source.** A text extract made from it, for example from a scan, is a working aid. It is kept in `Wiki/record/text`, the source names it under `extract`, and `where` and the fingerprint stay those of the original. An entry cites the place in the original.
 
 ### 5.2 Recorded information: what is known
 
@@ -163,24 +156,19 @@ Decisions and questions to the client are recorded as well. A question is record
 
 The framework gives the work its rigour. The wiki gives it depth: what the business is, how it works, how its parts relate, what is particular about it, and how its context shows in its figures. It is a wiki, not the financial proposal. It describes, objectively and in context. The FP concludes, and is condensed from it. The analyst reads the FP, not the wiki, so there is no review duty. When the analyst corrects something in a draft or in chat, the AI corrects the page and the entry behind it.
 
-Eight shelves, two levels deep, and the page of checks after them:
+The pages stand side by side in one folder, each named after its subject.
 
-| Shelf | One page per |
+| Page | Holds |
 |---|---|
-| Opportunity | the opportunity itself: one page, the way in |
-| Assets and projects | plant, line, project or contract that has a name |
-| Parties | company, group or person that needs one |
-| People | group of people: the client's side, our side, other lenders and advisers |
-| Context | what surrounds the company: its history, its market and competitors, its products and how they are made, the country |
-| Topics | subject of analysis |
-| Deal | term under negotiation, once terms are on paper: the term sheet, the security, the covenants |
-| Work | piece of work, such as a consultant to hire or a site visit, and the working notes |
-
-It is an opportunity until terms are on paper, and a deal from then on. The folder as a whole is called the deal folder throughout.
+| `overview.md` | the client and the loan: the way in |
+| `history.md` | the founding, each plant and line, each change of owner, each loan, each with its date |
+| one for each subject | a company, a plant, a project, the owners, the customers, the market, the money and debt, the terms |
+| a detail | what has outgrown another page. It is listed under that page |
+| `working-notes.md` | how to work on this client |
 
 - **A page for each subject a reader would look up.** The wiki holds the larger context, also where no check asks for it: a plant, a machine, a project, a product, the history of the company, its market, a customer that matters. A subject earns a page when two or more sources bear on it or other pages keep mentioning it. As a guide there are about as many pages as sources, or somewhat more. Not a page: a check, a single figure, a document retold, an account of what was done. The tool creates a page only for the opportunity, for each borrower, repayment source, guarantor and sponsor, and for each financed project.
-- **The contents page is the map.** It gives the first sentence of every page. An assistant reads the contents page and the page of the opportunity first, and opens another page only when the task needs it. A long wiki is then no burden.
-- **What matters most comes first on each shelf**, in the contents page and in the menu of the view. The tool works the order out from the record: the page of a party or a project with a main role, then the pages that cite the most entries behind a marked check or behind an answer that goes against a statement. Nobody keeps the order by hand, and it moves when the record or the marks do.
+- **The contents page is the map.** It gives the first sentence of every page. An assistant reads the contents page and the overview first, and opens another page only when the task needs it. A long wiki is then no burden.
+- **What matters most comes first**, in the contents page and in the menu of the view. After the overview and the history, the tool works the order out from the record: the page of a party or a project with a main role, then the pages that cite the most entries behind a marked check or behind an answer that goes against a statement. Nobody keeps the order by hand, and it moves when the record or the marks do.
 - **The view fits the window.** Where five columns of checks have no room, each check is a block with its cells under one another. In a narrow window the menu folds away above the page, and the record that a citation opens comes up from the foot.
 - **One page lists every source**: what it is, how far it was read, how many entries rest on it, and links to its original and its extract.
 - **One page lists the log**: what was recorded, when and by whom, the newest first.
@@ -192,13 +180,13 @@ It is an opportunity until terms are on paper, and a deal from then on. The fold
 Every page has the same parts:
 
 1. **What it is.** One to three plain sentences. The first can stand alone, and is the page's line on the contents page.
-2. **At a glance.** Filled in by the tool, and kept short. The page of the opportunity: the stage, the loan with the parties and the project at its centre, the assessment topics by assessment area and one line per topic with an adverse finding, conflicting evidence or a risk signal. The page of an entity: its roles, its relationships that have not ended, and its topics with an adverse finding, its topics with a risk signal, its questions and its decisions. Any other page: one line that names what it is about. Names link to their pages.
+2. **At a glance.** Filled in by the tool, and kept short. The overview: the stage, the loan with the parties and the project at its centre, the assessment topics by assessment area and one line per topic with an adverse finding, conflicting evidence or a risk signal. The page of an entity: its roles, its relationships that have not ended, and its topics with an adverse finding, its topics with a risk signal, its questions and its decisions. A page that belongs to no entity, such as the history, has no such part. Names link to their pages.
 3. **What we know.** The description, with the ID of the entry or source each sentence rests on.
 4. **Assumptions and open points.** Each assumption with what it rests on. Then what is unknown, and what was looked for and not found.
 
 The tool lists the sources at the foot and says where one was not read in full. Below them it adds the key values, once the deal or the entity has an entry with a label: the latest value under each label. It also writes the contents page. The AI may move a part the tool fills in. The text comes first.
 
-`check` reads the pages, and the Markdown drafts directly in `Internal/outputs`, paragraph by paragraph. A draft that was sent or replaced is moved to a sub-folder and is then left alone:
+`check` reads the pages, and the Markdown drafts directly in `Output`, paragraph by paragraph. A draft that was sent or replaced is moved to a sub-folder and is then left alone:
 
 - It reports a citation of something that does not exist, a link to a page that is not there, a page that no other page links to, a page with text and no citation, and a number that no record cited in the same paragraph holds. The working notes say how to work and are not asked for citations.
 - It reports a citation of an entry that was replaced or is disputed, unless the sentence starts with a plain word that marks it: "Outdated:" or "Disputed:". New information is merged in. What it replaces stays visible only where that matters.
@@ -211,7 +199,7 @@ Other rules for a page:
 - One subject per page, and each thing said once.
 - Nothing is written when a source adds nothing.
 - Only a person can mark a page as checked. Nobody has to.
-- The People shelf holds what people said, asked for and decided, with sources. The analyst's private reading of people stays out of the deal folder.
+- A page about people holds what they said, asked for and decided, with sources. The analyst's private reading of people stays out of the folder.
 
 Writing rules, taken from Wikipedia's list of signs of AI writing:
 
@@ -222,7 +210,7 @@ Writing rules, taken from Wikipedia's list of signs of AI writing:
 5. Use "is" and "has".
 6. Give every number its unit, its date and the company it belongs to.
 
-**Reading it.** The pages are plain Markdown with ordinary relative links, so the folder opens in any Markdown reader, or as a vault in Obsidian. `pages` also writes `Internal/wiki/wiki.html`, which `Wiki.html` at the top of the deal folder opens: the whole wiki in one file for a browser, with a list of pages by shelf, a search box, links that open in the same view, the sources, the index of the client's documents, and citations that show the entry, its value, its date, its source and the place in the source when clicked, with a link that opens the original at that page. A long part that the tool fills in is folded away, so that the text comes first. It loads nothing from the network and opens by double click from a synced folder. Its template is one file of HTML, CSS and plain JavaScript. Python only fills in the data.
+**Reading it.** The pages are plain Markdown with ordinary relative links, so the folder opens in any Markdown reader, or as a vault in Obsidian. `pages` also writes `Wiki/wiki.html`: the whole wiki in one file for a browser, with the list of pages, a search box, links that open in the same view, the sources, and citations that show the entry, its value, its date, its source and the place in the source when clicked, with a link that opens the original at that page. A long part that the tool fills in is folded away, so that the text comes first. It loads nothing from the network and opens by double click from a synced folder. Its template is one file of HTML, CSS and plain JavaScript. Python only fills in the data.
 
 ### 5.5 Preferences
 
@@ -230,7 +218,7 @@ A preference goes by what it is about.
 
 | About | Example | Home |
 |---|---|---|
-| This deal | "Write more about the projects." "The committee will ask about the owners." | The deal folder: one page of working notes on the Work shelf, in the analyst's words and with the date. The next assistant inherits it. What the analyst says about the deal itself is a source and an entry as well. |
+| This deal | "Write more about the projects." "The committee will ask about the owners." | The page of working notes, in the analyst's words and with the date. The next assistant inherits it. What the analyst says about the deal itself is a source and an entry as well. |
 | The institution | Its template, its house style, its own checks | The institution's adjustments |
 | The analyst | How they like answers | The assistant's own memory, if its host gives it one |
 
@@ -325,15 +313,14 @@ The AI chooses what to show and how.
 
 | Command | What it does |
 |---|---|
-| `start` | Creates the deal folder and its empty record |
+| `start` | Creates the folder with `Sources`, `Wiki` and `Output`, and the empty record |
 | `status` | The structure, what changed, the assessment status, and the candidates for next steps. For the whole deal, or for one entity or relationship. |
 | `add` | Records a set of changes: sources, recorded information, entities, relationships, decisions, questions. All of it or none of it. It prints the ID of each new record, and a note for each answer that does not count where it was put, for a quotation that is on another page than its entry names, and for a test newly answered in favour, with the note of its check. With `--try` it says what it would record and writes nothing. |
 | `show` | Looks things up: a record and what uses it, a check and what it rests on, an assessment topic, every assessment topic by assessment area, the deal by the parts of a credit memo, the recorded information that holds an ID or a word, the text of one source or a search of the text of them all, the kinds of source and entity and the types of relationship, the entry sheets, the log, or a search of the record and of the checks |
 | `pages` | Creates the few pages the graph calls for, fills in the generated parts of every page, and writes the contents page and the view for a browser |
 | `check` | Reports what looks wrong: a broken log, an unsound adjustment, files that are missing or changed, a record that still names a replaced entry, and problems on the pages and in the drafts |
 | `adjust` | Applies a change to the deal's adjustments of the framework |
-| `file` | On the laptop only: moves documents into the client folder, lists them in the manifest and writes the index of the client folder |
-| `upgrade` | Puts the framework that comes with the tool into the deal folder, logs the change of version, names the answers whose check is gone, and lists the checks that are new, gone or changed. It also takes a record of format 1 to format 2 and keeps the earlier file beside it, moves the record and the pages of a folder made by an earlier version to their new places, and writes the pages again. Every other command refuses a record of format 1 and names `upgrade`. |
+| `upgrade` | Puts the framework that comes with the tool into the deal folder, logs the change of version, names the answers whose check is gone, and lists the checks that are new, gone or changed. It also takes a record of format 1 to format 2 and keeps the earlier file beside it, moves the files of a folder made by an earlier version to `Sources`, `Wiki` and `Output`, repoints the links between them, and writes the pages again. Every other command refuses a record of format 1 and names `upgrade`. |
 | `doctor` | Reports the environment it runs in |
 
 Every change adds an entry to a log. Each entry carries a fingerprint of the entry before it and of the record after the change, so that a change made outside the tool shows.
@@ -360,7 +347,7 @@ Two more rules keep the record from poisoning itself. An entry comes from a sour
 ## 10. Systems and documents
 
 - **Systems.** The institution's adjustments list each system, its fields and the gate each field belongs to. An entry names the fields it fills. `show sheet` prints each system with every field: the value, the entry and the source, or "missing". The analyst types the values in through the browser. Fields without a value are in next steps from the start, so that a gate does not come as a surprise.
-- **Documents.** The scan, the CIP and the FP are drafted by the AI from the assessment topics, the wiki and the recorded information. The institution's own template and style come first. The draft is kept as Markdown in `Internal/outputs`, where `check` reads it like a page, and is made into a Word file with the host's tools. A CIP lists the assumptions that still need testing. An FP is driven by conclusions on risk. Where no terms exist, the document gives a preliminary view and a list of what is missing, and makes no recommendation.
+- **Documents.** The scan, the CIP and the FP are drafted by the AI from the assessment topics, the wiki and the recorded information. The institution's own template and style come first. The draft is kept as Markdown in `Output`, where `check` reads it like a page, and is made into a Word file with the host's tools. A CIP lists the assumptions that still need testing. An FP is driven by conclusions on risk. Where no terms exist, the document gives a preliminary view and a list of what is missing, and makes no recommendation.
 
 ## 11. Simple to audit
 
@@ -389,12 +376,14 @@ Designed, and deliberately not built yet:
 7. **In the framework:** a module for funds, and modules for more sectors than banks, power and agribusiness.
 8. **Checking what a sentence says.** `check` matches citations and numbers. It does not judge whether a sentence says what its entry says.
 
+9. **A second loan to the same client.** The checks on a company and on each loan are kept apart, but 72 checks are asked of the opportunity as a whole and are answered once for each folder. With a second loan, the answers given for the first would count for it. They are to be asked for each loan.
+
 One thing comes before first use: a half-hour test in the tenant, with the made-up deal. Upload the zip and see that it is accepted. Ask for the Python version and a listing of the skill's folder. Attach the deal folder and run `status`. Run `pages` and see where the files land, and whether a file can be replaced where it is. Open `wiki.html` from Cowork, from OneDrive and from the synced folder. Start a second task and see that it begins empty. If saving many files proves unreliable, the wiki pages move inside the record file and the Markdown files become views.
 
 ## 13. Not part of AIssociate
 
 - **Spreading.** A separate tool, perhaps later. The bank has its own.
-- **A website with the framework and an MCP for collecting data.** Possible later. The manifest and the rules in section 6.3 keep the way open.
+- **A website with the framework and an MCP for collecting data.** Possible later. The rules in section 6.3 keep the way open.
 - **A server.** Not wanted.
 
 ## 14. Open points
