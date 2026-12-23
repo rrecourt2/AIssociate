@@ -1,17 +1,17 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 79
-date: 2026-12-22
+version: 80
+date: 2026-12-23
 ---
 
-> **About this page.** This is the methodology paper, working draft v79 of 22 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v79.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 79 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v80 of 23 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v80.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 80 or later decisions revise them.
 
 # The Bankability Methodology
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v79 · 22 December 2026
+Rik Recourt · Working draft v80 · 23 December 2026
 
 ## Executive summary
 
@@ -58,11 +58,15 @@ The analyst can work in a conversation. They might share a document, explain a c
 
 ## 2. Developing an understanding of an investment
 
-**Much of investment analysis consists of developing an understanding of how a business works and finding ways to test that understanding.**
+Suppose a company reports a gross margin of 24% for the second year running, although the price of its main input has risen by 18%. Management attributes this to quarterly price adjustments in its sales contracts.
 
-Historical financial statements tell us how a business has performed. Whether we can expect that performance to continue depends in part on our understanding of what brought it about.
+**Is it so?** Have we calculated the margin on the same basis in both years? Has the company changed the way it allocates overheads to cost of sales?
 
-A business may have maintained stable margins over a long period. We may attribute this to pricing power. If the evidence for pricing power is that the company has been able to maintain its margins, we have learnt very little.
+**Is that why?** How much lower would the margin have been without the price adjustments? What else changed during the year?
+
+**Will it hold?** If the contracts expire before the loan is repaid, on what terms are customers likely to renew?
+
+We may be quite sure of the answer to the first question and know very little about the other two.
 
 ### What does the bankability of this company depend on?
 
@@ -70,7 +74,7 @@ The same company may be able to service a loan over five years and struggle to r
 
 For a lender, the investigation generally starts with the sources of repayment. Where a loan is to be repaid from operating cash flow, how much cash will be available to the borrower when payments fall due?
 
-This may depend on the company’s ability to pass on increases in input costs. If management attributes this ability to quarterly price adjustments in its sales contracts, we can investigate how the adjustments work.
+If repayment depends on the company’s ability to pass on increases in input costs, we can investigate how the adjustments work.
 
 The contracts specify which costs are reflected in the selling price and when the price changes. We can compare the index used in the contracts with the prices the company actually pays, and the adjustment due under the contracts with the amounts invoiced and collected.
 
@@ -177,9 +181,9 @@ How we test a proposed solution also depends on what it changes. We can inspect 
 
 ### What are we testing?
 
-We may be relying on a company’s ability to pass on increases in costs. We may also have an explanation of how it does so. We can be right about one and wrong about the other. A test of our explanation should have a result of its own.
+A check on historical margins can establish whether they fell. If margins held, the question of how much of the increase in costs the company passed on remains open. A test of the proposed explanation should have a result of its own.
 
-Suppose customers continued to accept price increases after the adjustment clauses had expired. We would have to reconsider our explanation. We might well take a more favourable view of the company’s competitive position.
+Where repayment depends on the company’s ability to raise prices, we have reason to test what happens if it cannot. A favourable result on the historical check should never, by itself, make the stress test inapplicable.
 
 **The DDQ embodies what we have learnt about investigating investments. The investment wiki embodies what we have learnt about a particular investment.**
 
@@ -193,7 +197,7 @@ If a company has been able to pass on every increase in input costs for the past
 
 ### What an explanation leads us to expect
 
-As we develop an explanation of how a business works, we can consider what else we would expect to observe if the explanation were correct. If quarterly price adjustments explain the stability of a company’s margins, we should be able to trace their effect through individual sales.
+If we attribute stable margins to pricing power and cite the stability of margins as evidence of pricing power, we have learnt very little. What else would we expect to observe?
 
 For deliveries covered by an agreement, we can calculate the new selling price from the contractual formula and the relevant index readings. Where possible, we record the price we expect before looking at the invoice. We can then compare it with what the customer actually paid after rebates and credit notes.
 
@@ -201,7 +205,7 @@ A good explanation is *hard to vary*.[6] The agreement names a particular index,
 
 ### Distinguishing between explanations
 
-Margins may also have remained stable because the company sold more of its higher-margin products, bought inputs in advance at favourable prices or was able to raise prices in line with the market price of the finished product. Several of these explanations may hold simultaneously.
+Customers may have accepted higher prices because their contracts required them to, or because they had few alternatives. The latter may also explain why they accepted the clause in the first place.
 
 Where two explanations fit the available information, we can look for circumstances in which they lead us to expect different results.
 
@@ -210,13 +214,41 @@ For instance, the contractual formula may have called for a price reduction in a
 > **Illustration placeholder 3 · Where explanations lead to different expectations**  
 > Show two explanations consistent with the same price history. At the quarterly reset, one implies a fall in the invoice price and the other a rise. Leave the actual invoice to be checked.
 
-### How much of the result can we explain?
+### What kept the gross margin at 24%?
 
-Establishing that customers paid the price specified in their contracts tells us how the agreements were applied. How much this contributed to the stability of margins depends on the share of sales covered, how closely the index followed actual input costs and how soon prices were adjusted.
+Suppose we establish that customers paid the prices specified in their contracts. We have explained how those prices were set. Have we also explained why the company’s gross margin held?
+
+It helps to consider what each explanation would lead us to expect from the same sales records.
+
+| What we examine | Contractual adjustments | Pricing power beyond the contract | A shift in sales towards higher-margin products |
+| --- | --- | --- | --- |
+| Prices on the adjustment date | Move as the formula specifies, even if the market moves the other way. | No particular date follows from pricing power alone. | No particular change in price is required. |
+| Prices on renewal without the clause | The old clause no longer explains the price. | Customers may still accept increases that they could refuse. | The mix of sales tells us little about renewal terms. |
+| Gross margin at last year’s sales mix | Any benefit from the clause remains on covered sales. | Any benefit from higher prices negotiated outside the clause also remains. | The margin would have been lower had the mix remained unchanged. |
+
+### How much does each explain?
+
+Suppose the company sells two products. We calculate each product’s share of revenue and its gross margin on the same basis in both years.
+
+| Product | Share of revenue last year | Share of revenue this year | Gross margin last year | Gross margin this year |
+| --- | --- | --- | --- | --- |
+| A | 80% | 65% | 20% | 17% |
+| B | 20% | 35% | 40% | 37% |
+| Company | 100% | 100% | 24% | 24% |
+
+At last year’s revenue shares, this year’s gross margin would have been 21% (80% × 17% + 20% × 37%). The shift towards product B accounts for the remaining three percentage points.
+
+The price adjustments may have prevented a much larger fall. To find out, we can recalculate the margin on the quantities sold at the prices that would have applied without the adjustments.
+
+**The margin fell on both products and held for the company as a whole.**
+
+### What remains unexplained?
+
+Suppose we reconcile the change in gross margin to changes in selling prices, procurement costs and the mix of products sold. The effects can overlap. An increase in the price of a product matters more if the company also sells more of it. We should be able to see how the calculation treats the overlap.
 
 If the cost per unit sold rises in February and the selling price adjusts in April by the same amount, we would expect to earn less per unit in February and March. If we find no such dip, the timing of the purchases or a change in the products sold may be worth investigating.
 
-Using the quantities actually sold, we can recalculate the gross margin without the contractual price adjustments. We can do the same for changes in procurement costs and product mix. The effects can overlap. An increase in the price of a product matters more if the company also sells more of it.
+Even a complete reconciliation leaves us with a question. Did customers buy more of product B, or did the company lose orders for product A? The same shift in the sales mix could accompany an expansion or a contraction of the business. Prices alone could also change the revenue shares, leaving quantities sold unchanged.
 
 ### When observations are difficult to reconcile
 
@@ -226,13 +258,13 @@ An AI assistant can usually suggest a plausible explanation for an exception. A 
 
 If we find no evidence of a concession and have to come up with a different reason for each discrepancy, we may have to give up the idea that the formula explains the prices customers pay.
 
-If a customer pays more than the formula requires, we have just as much reason to ask why.
+The most convincing of the explanations we have considered may still be wrong. Which observations have we yet to account for?
 
 ### How far does the explanation carry?
 
 Suppose the agreements have another two years to run. The proposed loan has a tenor of five years. What have we learnt about the company’s ability to pass on increases in costs in the remaining three?
 
-The investment itself may change the circumstances on which our explanation depends. If the loan finances a doubling of capacity, on what terms will the company sell the additional output?
+If the loan finances a doubling of capacity, how much of the additional output can the company sell on comparable terms?
 
 Why did customers agree to the adjustments in the first place? What terms have other suppliers been able to agree in similar circumstances?[8]
 
@@ -242,7 +274,7 @@ Why did customers agree to the adjustments in the first place? What terms have o
 
 A company that recovers an increase in input costs euro for euro may earn the same gross profit per unit and see its gross margin as a percentage of sales decline.
 
-Suppose it sells one unit a month for €100. It pays €80 for the inputs when it delivers the unit and collects from its customer two months later. The remaining €20 a month goes towards other expenses. The business has been operating on this basis for some time.
+Suppose a company sells one unit a month for €100. It pays €80 for the inputs when it delivers the unit and collects from its customer two months later. The remaining €20 a month goes towards other expenses. The business has been operating on this basis for some time.
 
 In February the cost rises to €90. The selling price increases to €110 in April. The first invoice at the higher price is paid in June.
 
@@ -360,9 +392,9 @@ For someone already familiar with the investment, it may be sufficient to see wh
 
 ### Explanations at different levels
 
-Our understanding of a company’s competitive position may rest on several more specific explanations. Each can be investigated in its own right.
+Several explanations may account for the same result. They may compete with one another, work together or explain one another. In the wiki we can follow each link and see what led us to make it.
 
-Where we rely on an explanation, a reviewer should be able to see what it led us to expect, what we found and which alternative explanations remain. The first annex sets out six questions that can help us do this.
+A company may be able to raise prices because customers have few alternatives. We can establish how many alternatives customers have and how much more they paid. To test the link between them, we might examine what happened to renewal terms when a second supplier entered the market.
 
 A paragraph on margins may lead us to a comparison of realised selling prices, the terms agreed with individual customers and eventually the relevant clauses and invoices.
 
@@ -375,13 +407,13 @@ A credit note may be the first indication that the company has had to make a con
 **How much of next year’s revenue forecast assumes that customers will renew on the old terms?**
 
 > **Illustration placeholder 5 · Explanations at different levels**  
-> Follow the assessment of the company’s competitive position down to prices realised on individual sales. Trace the discovery of credit notes on renewal back to the assessment it calls into question.
+> Put observations in the boxes. Label the arrows with the proposed reasons. Show how a change in renewal terms affects both the forecast margin and the borrowing requirement. Link each test to the relationship it examines.
 
 ### The record and the wiki
 
 The record preserves what was investigated, how and with what result. It retains sources, conflicting accounts, test results and outstanding checks. A figure has a definition, a period and a scope. An observation made on a site visit has an author and a date.
 
-The record should show which prices we expected, what customers paid and where the two differed. The wiki explains why we revised our understanding of how prices were set.
+The record shows what we expected to find, what we found and the sources we used. The wiki explains how this changed our understanding, which alternatives remain and why we gave others up.
 
 **The investment wiki is semi-structured.** The DDQ helps the assistant organise the first few pages. A few sentences may suffice. A contract or an entire sourcing area may warrant a page of its own.
 
@@ -504,7 +536,7 @@ A bank can adapt the DDQ to its credit policy and make some checks compulsory. A
 
 ### A deterministic core
 
-**Much of the work involved in investigating an investment lends itself to explicit rules.** Once we have established the relevant facts, there is often little ambiguity about which additional checks apply, whether information is missing or how a particular calculation should be performed.
+A program can calculate the margin at last year’s sales mix, identify missing sales figures and flag a forecast that relies on an agreement due to expire before the loan is repaid. Why customers agreed to the price increases remains a separate question.
 
 Wherever practicable, these parts of the framework should be deterministic. Given the same recorded information, assessment date, assumptions and versions of the applicable rules, different users and systems should be able to reproduce the same results.
 
@@ -538,6 +570,8 @@ A program can reject a factual entry without a source and verify a quotation. A 
 
 **A question that only occurred to us in the course of one investigation may be worth asking on other investments.** If it proves useful elsewhere, we can incorporate it into the DDQ. A check developed with the help of a particularly capable model can then be used by a much simpler one.
 
+The DDQ could retain explanations we have encountered before and the tests that helped us distinguish between them. The next analyst may recognise a change in product mix much sooner. We should still ask what the familiar explanations fail to account for.
+
 We can give different assistants the same record and see whether they identify the same applicable checks and reproduce the calculations. Given the original documents, what does each discover? Which findings does it revisit after a subsequent disclosure?
 
 The more interesting comparison gives the same assistant the same material and time, with and without Bankability. We can use cases whose outcome the assistant could not have learnt in training and ask colleagues to review the two assessments without knowing which is which.
@@ -560,13 +594,13 @@ Most explanations need no more than a sentence on a wiki page. Where we rely on 
 
 2. What depends on the answer?
 
-3. What might explain it?
+3. What might explain it, and how much of it?
 
-4. What else would we expect to observe if that explanation were right?
+4. What would we expect to observe if each explanation were right, and where do those expectations differ?
 
 5. If we were wrong, how likely is it that our investigation would have shown it?
 
-6. What does the explanation rest on, and how far does it carry?
+6. What does each explanation rest on, and how far does it carry?
 
 The second question helps us decide how far to pursue the others. The last often leads us to the next thing to explain. Why did customers agree to bear the cost of higher input prices?
 
@@ -576,15 +610,15 @@ We can establish that a required machine guard is missing without knowing why. F
 
 | In the record | An example from section 5 |
 | --- | --- |
-| What we rely on | The forecast assumes that the company can continue to pass on increases in input costs. |
-| Whose explanation | The company attributes the stability of its margins to quarterly price adjustments. A change in the mix of products sold may also have contributed. |
-| What it rests on | The agreements in force, the index they specify and the share of sales they cover. The agreements expire two years into a five-year loan. |
-| What we expect | In a quarter in which the index falls and market prices rise, prices on the sales covered should fall in line with the formula. |
-| What we find | Suppose the invoices show the expected reduction. Until we check for rebates and credit notes, the effect on the prices realised remains open. |
+| What we rely on | The forecast assumes that customers will absorb future increases in costs. |
+| Whose explanation | Management attributes stable margins to price adjustments. The analyst also examines the change in product mix. |
+| What we expect | If the change in mix helped sustain the margin, this year’s margin at last year’s mix should be lower than 24%. |
+| What we find | At last year’s mix the margin would have been 21%. This calculation leaves open how much repricing contributed. |
+| What it rests on | Comparable product accounts and the sales mix in each year. The pricing agreements expire two years into a five-year loan. |
 
 We keep each test result with its sources and retain earlier expectations when we revise them. A date tells us when we recorded an expectation. We also need to know what we had already seen.
 
-A program can flag circular references and show which findings and forecasts need reviewing when an agreement changes. The reviewer still has to judge how much we have learnt from the test.
+When an explanation fails, we revisit the findings and forecasts that relied on it. A program can identify the links recorded so far. The reviewer judges which alternatives the test could distinguish and which errors it might have missed.
 
 ## Annex · Optional references for development
 
@@ -655,9 +689,9 @@ Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/
 
 The [Bankability framework](https://github.com/rrecourt2/AIssociate/tree/main/bankability) (v6.1.1) contains 643 checks across 72 assessment topics. [AIssociate](https://github.com/rrecourt2/AIssociate) (v0.14.1) combines a skill and a record tool. The [licence](https://github.com/rrecourt2/AIssociate/blob/main/LICENSE) is under discussion.
 
-Definitions are maintained in YAML and published in [JSON](https://github.com/rrecourt2/AIssociate/blob/main/aissociate/framework.json). The current DDQ has one testable statement per topic. Its currency stress test is triggered by a mismatch of more than about a tenth of debt. Section 6 proposes removing such cut-offs from the base framework.
+Definitions are maintained in YAML and published in [JSON](https://github.com/rrecourt2/AIssociate/blob/main/aissociate/framework.json). In v6.1.1, OBS_INPUT_010 can treat a stable margin as evidence of cost pass-through. OBS_INPUT_011 then remains inactive. Sections 4 and 5 propose separating these checks. Section 6 proposes removing arbitrary cut-offs.
 
-The trials to date have used public information. Separate results for multiple statements and for tests of explanations, the skills-only approach, the optional risk index and the portfolio applications are proposals.
+Trials have used public information. Separate results for explanations and multiple statements per topic, the skills-only approach, the optional risk index and portfolio applications remain proposals.
 
 Annexes A.1 to A.5 of [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the design basis except where revised by this paper or later decisions. The development wiki documents these rules and the reasons for changing them.
 
