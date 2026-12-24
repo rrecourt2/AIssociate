@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v84 · 24 December 2026
+
+The [reviewed paper](development/methodology.md) distinguishes what we observed from what it tells us about each explanation. It describes how to revisit earlier findings and use research across investments. The framework and tool are unchanged.
+
 ## Development wiki · 24 December 2026
 
 [Reassessment](development/reference/reassessment.md#investment-wiki-lint) proposes a trial of investment wiki lint, including how to keep one record of a test of competing explanations. The framework and tool are unchanged.
