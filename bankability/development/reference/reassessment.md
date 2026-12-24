@@ -36,6 +36,24 @@ Reassessment is looking at a result again because something it depends on has ch
 - Proposal: list, beside a disputed entry, the other current entries that rest on its source. Try it on one source of Cedar Foods.
 - What stays fixed at approval: see [Record and wiki](record-and-wiki.md).
 
+### Investment wiki lint
+
+**Proposed.** Suppose price adjustment clauses covered all of last year’s sales to the ten customers we knew of. The ledger reveals sales to an eleventh that year. The ten findings stand. What share of last year’s revenue did the clauses cover?
+
+Extend the [checks on the record and wiki](record-and-wiki.md) to cover the population a finding concerns. For sales, record the company, period and how we established the list of customers.
+
+**After a change.** Compare the two revisions. Follow the links from inputs to calculations and conclusions. Include changes in group membership. Compare amounts, units, dates and terms explicitly. A revised figure may leave the answer to a check unchanged and still alter a forecast.
+
+**From time to time.** Ask a colleague or another assistant to look for links we missed. Trace apparently independent accounts to their origins. Check whether a competing explanation would have passed the same tests. Before relying on a proposed mitigant, repeat the calculation with and without it.
+
+**One test, several explanations.** Give the test a stable identifier. Link each dated expectation to the explanation it tests and retain what was already known. For a quarterly price adjustment, show the price implied by the formula and the price implied by the market side by side. Record the net price paid once, with its source. If the two predictions coincide, the result cannot distinguish them.
+
+**What the reviewer sees.** Group the consequences of one change under one question on the [roadmap](roadmap.md). Show what changed, what depends on it and the next useful test. For a material finding, record who reconsidered it, against which revision, what they concluded and why. An edit alone should never clear a material concern. Leave disputes visible.
+
+**Keeping it small.** Read the changed records and what uses them first. A skill can follow these links in JSON. A program can build the reverse index from them. Keep past reviews in the record and show only the latest assessment and unresolved questions by default.
+
+**A trial.** Start each time with the same ten contracts. Add a customer with sales last year, a confirmed alias for an existing customer or a customer whose first sale came after year end. Only the first case should reopen last year’s coverage. When the contract arrives, check the calculation and the forecast. Can we still recover the assessment at approval?
+
 ## Sources
 
 - Paper, sections 3 and 6, Annex A.4

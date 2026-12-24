@@ -1,5 +1,9 @@
 # Changes
 
+## Development wiki · 24 December 2026
+
+[Reassessment](development/reference/reassessment.md#investment-wiki-lint) proposes a trial of investment wiki lint, including how to keep one record of a test of competing explanations. The framework and tool are unchanged.
+
 ## Methodology v79 · 22 December 2026
 
 The [paper](development/methodology.md) sets out six questions for testing explanations and proposes removing arbitrary materiality thresholds from the base DDQ. The framework and tool are unchanged.

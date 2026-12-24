@@ -321,6 +321,10 @@ Section 4 distinguishes the DDQ from the wider framework. The notes retain [Anne
 
 The new annex asks what depends on an explanation and whether the investigation would have revealed an error. Section 6 proposes removing arbitrary cut-offs. The currency test in the current DDQ still uses one.
 
+## Reviewing the investigation
+
+A conclusion about all sales can become doubtful while every contract we examined remains unchanged. The [proposed review of the investment wiki](reference/reassessment.md#investment-wiki-lint) gives one way to test this. It also asks whether a reviewer can see, from a single entry, where two explanations led us to expect different results and what the evidence settled.
+
 ## Open points
 
 - Most pages still cite version 76. Review them against version 79 as work on each topic resumes.
