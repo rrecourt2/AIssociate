@@ -1,17 +1,19 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 84
+version: 87
 date: 2026-12-24
 ---
 
-> **About this page.** This is the methodology paper, working draft v84 of 24 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v84.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 84 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v87 of 24 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v87.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
+
+> The ten checks in the [Bankability pilot](https://github.com/rrecourt2/bankability/blob/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first/skill/framework/ddq.json) cover margins, customers and liquidity. The guarantee checks discussed in sections 4 and 10 come from the earlier DDQ. [What can we learn from a check?](https://github.com/rrecourt2/bankability/blob/main/wiki-first/development/models-and-checks.md) proposes a way to test whether the same reasoning helps elsewhere.
 
 # The Bankability Methodology
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v84 · 24 December 2026
+Rik Recourt · Working draft v87 · 24 December 2026
 
 ## Executive summary
 
@@ -19,7 +21,7 @@ AI can draft a convincing investment memorandum without having investigated the 
 
 A good explanation of why a business has performed well should also tell us something about the circumstances under which it might struggle.
 
-For a lender, the investigation often starts with a simple question. *What does the bankability of this company depend on?*
+We can investigate a business or a market long before we have an investment in mind. For a lender, the investigation often starts with a simple question. *What does the bankability of this company depend on?*
 
 The Bankability Due Diligence Questionnaire (DDQ) brings together the questions, tests and evidence requirements we’ve thought of in advance. An AI assistant can suggest others as it learns about the business. What starts as a single question gradually develops into a network of increasingly specific and testable explanations.
 
@@ -27,7 +29,7 @@ The assistant keeps a record of the investigation and maintains a wiki explainin
 
 By connecting investment wikis, a bank could investigate risks across its portfolio, run simulations and identify new investment opportunities.
 
-This paper describes the proposed methodology. The final page identifies what has been implemented so far.
+The final page indicates what has been implemented so far.
 
 *I hope the detail in this paper does not obscure the simplicity of the underlying idea. You share whatever information you have. The AI organises it, tests hypotheses and helps you figure out what is worth investigating next.*
 
@@ -107,11 +109,15 @@ A risk rating for each subsidiary tells us little about how far they rely on the
 
 ## 4. A common framework for investigation
 
-**Can the holding company make its next repayment?**
+An investigation can be worthwhile in its own right. It helps to distinguish three closely related aspects of the work.
 
-The consolidated accounts may show ample cash. If the holding company relies on dividends, we need to know which subsidiaries hold the cash, how much their lenders allow them to distribute and when the money can reach the holding company.
+**Investigation.** We develop and test explanations for what we observe and build on what we learn. Much of the methodology described in this paper can be applied to questions well beyond investment analysis.
 
-The DDQ asks where the money to service the loan will come from. In this case, answering that question takes us into the loan agreements of companies that may have no obligation to us.
+**Discovery.** We can anticipate a great many of the questions we might want to ask about a business. Which of them are relevant depends on what we discover about it. The discovery indicators in the DDQ help us make this selection as we go.
+
+**Investment assessment.** Much of what we learn about a company may be equally useful in assessing a loan to the company, a guarantee it provides to a subsidiary or an investment in its shares. The conclusions we reach may differ considerably.
+
+Suppose we are considering a loan to a holding company. The consolidated accounts may show ample cash. If the holding company relies on dividends, we need to know which subsidiaries hold the cash, how much their lenders allow them to distribute and when the money can reach the holding company.
 
 Bankability provides common definitions for the parties, activities and relationships we record and indexes to help us find the relevant checks.
 
@@ -123,7 +129,7 @@ Bankability provides common definitions for the parties, activities and relation
 | Relationships and contracts | How parties, activities and assets depend on each other and how cash, obligations and risk move between them. |
 | External drivers | Which prices, rates, policies, hazards or other conditions affect the investment and which exposures share a common cause. |
 
-The holding company may itself have lent the proceeds to a subsidiary. The terms of that loan could determine whether we are repaid on time, even though the loan disappears on consolidation.
+We may find ourselves examining the loan agreements of companies that owe us nothing. The holding company may itself have lent the proceeds to a subsidiary. The terms of that loan could determine whether we are repaid on time, even though the loan disappears on consolidation.
 
 A working capital loan may be exposed to an unrelated construction project if both draw on the same cash flow.
 
@@ -133,11 +139,13 @@ A development finance institution may also need to assess additionality. If the 
 
 ### Discovery indicators
 
-**Some of the most useful questions in a due diligence questionnaire help us establish which other questions are relevant.** In Bankability, these are referred to as discovery indicators.
+**The answers to some questions determine which others we ask.** The DDQ groups a number of these questions under discovery indicators. They help us establish who is involved, what the business does, its stage of development and, where financing is proposed, what is being asked of us.
 
-A manufacturer that lends to its customers needs some of the same checks as a bank. Establishing that it does so may lead us to investigate the quality of its loan portfolio, how the loans are funded and the extent to which its sales depend on its ability to continue providing credit.
+If we establish that the borrower is a holding company, the DDQ calls for the companies it owns to be identified and for checks on their ability to distribute cash. We may need to follow the money in both directions. Has the holding company guaranteed any of its subsidiaries’ debts?
 
-The first indication that the manufacturer finances its customers may be a note to the accounts on trade and other receivables.
+An established company may be asking for working capital. If the projections show that it can only repay us once a new factory is operating, we have a project to investigate as well. What will it cost, when will it be ready and who will pay for an overrun? If the projections include the additional sales, where have we accounted for the cost of building the factory?
+
+A manufacturer that lends to its customers needs some of the same checks as a bank. The first indication that it does so may be a note to the accounts on trade and other receivables.
 
 Rising arrears on these loans would give us reason to look more closely. To test whether delays in collection could leave the company short of cash, we compare the delayed receipts with payments due, allowing for the liquidity available at each date.
 
@@ -145,13 +153,15 @@ The DDQ already asks whether a guarantor can meet its obligations without income
 
 ### What makes a check relevant?
 
-Some questions are asked of every borrower. The answers help us discover which other checks apply. We may also discover something in the course of the investigation that calls for a new check. An applicable requirement can make a check compulsory even before an exposure is known.
+We can ask how a business earns its money long before there is a loan to guarantee.
+
+Some questions are asked of every borrower. Others apply to a particular activity, wherever we encounter it. We may also have reason to devise a new check. An applicable requirement can make a check compulsory even before an exposure is known.
 
 An index of familiar risks can help us decide where to look. The same exposure can appear under several headings without being recorded several times. Neither the index nor the Bankability roadmap determines which checks apply.
 
 Information can be recorded in any order. We may already have the manufacturer’s loan portfolio at our disposal by the time we come to examine the extent of its lending activities.
 
-**Discovery continues throughout the investment.** If we do not yet know whether a check applies, the question stays open. Excluding a check or considering a risk immaterial requires evidence of its own. It should be possible to establish what we examined, which criteria we applied and what would lead us to reconsider.
+**Discovery continues throughout the investigation.** If we do not yet know whether a check applies, the question stays open. Excluding a check or considering a risk immaterial requires evidence of its own. It should be possible to establish what we examined, which criteria we applied and what would lead us to reconsider.
 
 An incorrect answer to a discovery question may leave an entire part of a business unexamined. Answers that rule out a large number of checks deserve particular scrutiny.
 
@@ -197,7 +207,7 @@ If a company has been able to pass on every increase in input costs for the past
 
 [Charlie Munger](https://stripe.press/poor-charlies-almanack/talk-two) advocated developing a familiarity with the principal ideas of several disciplines. An insight from one field may suggest an explanation we would scarcely have considered from another.
 
-An engineer may tell us that customers need a year to qualify a new supplier. Does the company obtain better terms on renewal from customers who have yet to qualify a second supplier? An AI assistant can compare the agreements.
+An engineer may tell us that customers need a year to qualify a new supplier. Does the company obtain better terms on renewal from customers who have yet to qualify a second supplier? How do the terms change once a second supplier qualifies?
 
 **How much we learn from testing explanations depends in part on the ingenuity with which we come up with them.**
 
@@ -274,9 +284,9 @@ Suppose the agreements have another two years to run. The proposed loan has a te
 
 If the loan finances a doubling of capacity, how much of the additional output can the company sell on comparable terms?
 
-Why did customers agree to the adjustments in the first place? What terms have other suppliers been able to agree in similar circumstances?[8]
+What if customers insist on a cap at renewal? Why did they agree to the adjustments in the first place? What terms have other suppliers been able to agree in similar circumstances?[8]
 
-**Could the company still repay the loan if its largest customers insisted on a cap on price increases at renewal?**
+**Even if we are right about the company’s ability to raise prices, what would it take for the company to miss a payment?**
 
 ### When will the company be able to repay?
 
@@ -310,7 +320,9 @@ We can revise priorities as we go. Unmet conditions and deadlines remain visible
 
 There is also considerable value in giving experienced people the freedom to follow their intuition. AI reduces the cost of exploring where it leads.
 
-If a dependency is too uncertain, we may change the financing structure to rely less on it or agree in advance who can intervene if things go wrong.[10] Adjusting the repayment schedule may be more useful than refining the forecast.
+Understanding why an investment may fail can be particularly useful in working out how to make it succeed. In our example, an advance from the customer could reduce the need for working capital. A larger credit line might enable the company to offer its customers longer payment terms. How much would it then need to borrow?
+
+We may also agree in advance who can intervene if things go wrong.[10]
 
 ## 6. Evidence, uncertainty and judgement
 
@@ -379,7 +391,7 @@ A depreciation may raise the cost of servicing a dollar loan and increase the lo
 
 A hedge may cover the instalment at maturity but require the company to post collateral several weeks earlier if the local currency initially appreciates. We may find that the company needs financing precisely when the local currency equivalent of its debt is falling.
 
-If a new line of credit is intended to cover the collateral call, we can repeat the test with the funding actually drawable under those circumstances. An agreement to put a measure in place leaves open whether it has been implemented and how effective it is.
+A mitigant has to work in the circumstances that make it necessary. If a new line of credit is intended to cover the collateral call, how much could the company draw on the day the collateral falls due? We repeat the test with that amount. An agreement to put a measure in place leaves open whether it has been implemented and how effective it is.
 
 ### Keeping the assessment separate from the decision
 
@@ -398,9 +410,11 @@ A short account of how the business works should give a colleague taking over th
 
 For someone already familiar with the investment, it may be sufficient to see what we have learnt since the last review, how this affects our earlier assessment and which questions warrant further investigation.
 
-**An investigation may start with a single question.** In looking into an investment, we may find ourselves investigating several companies, the market in which they operate and the infrastructure they share. An investigation of a market may itself give rise to several investment opportunities.
+**An investigation may start with a single question.** One investment may lead us to investigate several companies. An investigation of a market may itself give rise to several investment opportunities.
 
-The investment wiki is semi-structured. The DDQ provides some of its initial structure. A single page may suffice. As we learn more about a company, a particular technology or an earlier investment, it may become useful to give it a page of its own.
+The wiki is semi-structured. Discovery indicators help us decide which subjects deserve attention. A single page may suffice. As we learn more about a company, a particular technology or an earlier investment, it may become useful to give it a page of its own.
+
+One colleague may start with the proposed loan, another with the borrower’s main supplier. Both should be able to follow a finding back to the same evidence.
 
 ### The history of a business
 
@@ -513,6 +527,8 @@ Lenders can start their reviews in parallel. Each can see which questions the sh
 
 A concept note should help us decide whether to proceed with due diligence and on what terms. A single unresolved question may have more bearing on that decision than the answers to most of the DDQ.
 
+A telephone call may suffice to establish a customer’s intentions. Before approval we may need to know what the customer has committed to in writing.
+
 The financial proposal explains how the amount, currency, tenor and repayment schedule relate to the needs of the business and its ability to service the loan. Findings can be linked to proposed terms, covenants and action plans.
 
 Counsel can compare drafts with approvals and signed agreements. Proposed terms, signed obligations and evidence of compliance are recorded separately. We retain the versions of the sources and findings used at approval.
@@ -600,7 +616,7 @@ We should be able to apply different theories and analytical models to the same 
 
 ### A deterministic core
 
-A program can calculate the margin at last year’s sales mix, identify missing sales figures and flag a forecast that relies on an agreement due to expire before the loan is repaid. Why customers agreed to the price increases remains a separate question.
+A program can identify which checks a recorded answer calls for, calculate the margin at last year’s sales mix, identify missing sales figures and flag a forecast that relies on an agreement due to expire before the loan is repaid. Why customers agreed to the price increases remains a separate question.
 
 Wherever practicable, these parts of the framework should be deterministic. Given the same recorded information, assessment date, assumptions and versions of the applicable rules, different users and systems should be able to reproduce the same results.
 
@@ -620,7 +636,7 @@ The deterministic core should draw on established definitions and calculation ru
 
 ### Using the framework with different AI assistants
 
-The DDQ can be used independently of any particular software. The framework is already distributed with AIssociate as a versioned JSON file. A bank could generate an Excel workbook from the same definitions.
+The DDQ can be used independently of any particular software. The Bankability pilot distributes the questions and checks in a versioned JSON file. A bank could generate an Excel workbook from the same definitions.
 
 A skill tells an AI assistant how to use the framework and maintain the wiki. With ordinary linked text files, a team could use the DDQ without installing software or running code.
 
@@ -632,9 +648,13 @@ A program can reject a factual entry without a source and verify a quotation. A 
 
 ### Learning by doing
 
-**A question that only occurred to us in the course of one investigation may be worth asking on other investments.** If it proves useful elsewhere, we can incorporate it into the DDQ. A check developed with the help of a particularly capable model can then be used by a much simpler one.
+**A question that only occurred to us in the course of one investigation may be worth asking on other investments.** If it proves useful elsewhere, we can incorporate it into the DDQ, along with the circumstances in which we would want to ask it. A check developed with the help of a particularly capable model can then be used by a much simpler one.
 
-A useful addition to the DDQ might be the test of margins at last year’s sales mix. The next analyst can use it even if the explanation for the change in mix is quite different.
+Much of the knowledge embodied in the DDQ lies in how we go about answering quite ordinary questions. Can the guarantor pay? We can pass on the instruction to leave dividends from the borrower out of the calculation. It helps to pass on the reason as well. The event that gives rise to a claim under the guarantee may also deprive the guarantor of the means to pay it.
+
+A colleague may then think to ask whether the borrower and the guarantor depend on the same customer.
+
+If our check would have missed this dependence, in which of our earlier assessments might we have overestimated the value of a guarantee?
 
 We can give different assistants the same record and see whether they identify the same applicable checks and reproduce the calculations. Given the original documents, what does each discover? Which findings does it revisit after a subsequent disclosure?
 
@@ -713,7 +733,7 @@ The DDQ is organised in nine assessment areas. In reviewing the development wiki
 | Conduct and control | Who decides, and whose interests guide them? |
 | People and environment | Who or what could be harmed, where and under what circumstances? |
 
-AIssociate, the plugin that maintains the record using a small Python program, could offer a separate index linking these headings or a bank’s own taxonomy to existing checks. The same checks would apply with or without the index.
+A bank can link its own risk taxonomy to the checks. The development wiki could also index checks by the ideas behind them. A common cause of failure, for instance, may be worth looking for when assessing a guarantee, a second supplier or a standby facility. Neither index determines which checks apply.
 
 ### Technical reference standards
 
@@ -767,7 +787,7 @@ The [Bankability framework](https://github.com/rrecourt2/AIssociate/tree/main/ba
 
 Definitions are maintained in YAML and published in [JSON](https://github.com/rrecourt2/AIssociate/blob/main/aissociate/framework.json). In v6.1.1, OBS_INPUT_010 can treat a stable margin as evidence of cost pass-through. OBS_INPUT_011 then remains inactive. Sections 4 and 5 propose separating these checks. Section 6 distinguishes contractual and policy limits from judgements about materiality.
 
-Trials have used public information. Separate results for explanations and multiple statements per topic, the skills-only approach, the optional risk index and portfolio applications remain proposals.
+The [Bankability pilot](https://github.com/rrecourt2/bankability/tree/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first) uses ten checks and a skill to maintain a wiki and a JSON record without Python. Trials have used public information. Separate results for explanations and multiple statements per topic in AIssociate, the optional risk index and portfolio applications remain proposals.
 
 Annexes A.1 to A.5 of [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the design basis except where revised by this paper or later decisions. The development wiki documents these rules and the reasons for changing them.
 

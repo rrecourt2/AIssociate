@@ -22,7 +22,7 @@ A folder says what kind of page a file is. The area in which a page is read is d
 
 The wiki has no page for an assessment area and no table of all the topics. The website's framework explorer is the place to browse the areas, the topics and the checks, and the complete index lists the topics by area. The wiki explains the reasoning behind them.
 
-[methodology.md](methodology.md) is the methodology paper itself, version 84, in Markdown and word for word. Its author writes it: it is not edited here unless he asks. Most pages were written against version 76, and a page that cites the paper without naming a version means that one. The top of the paper's page links to it. A page that is read again against a later version names that version where it cites it. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change.
+[methodology.md](methodology.md) is the methodology paper itself, version 87, in Markdown and word for word. Its author writes it: it is not edited here unless he asks. Most pages were written against version 76, and a page that cites the paper without naming a version means that one. The top of the paper's page links to it. A page that is read again against a later version names that version where it cites it. [paper-feedback.md](paper-feedback.md) holds the feedback on it, and grows with each change.
 
 ## Three sources, each right about one thing
 
