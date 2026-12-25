@@ -1,11 +1,11 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 88
+version: 89
 date: 2026-12-25
 ---
 
-> **About this page.** This is the methodology paper, working draft v88 of 25 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v88.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v89 of 25 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v89.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
 
 > The ten checks in the [Bankability pilot](https://github.com/rrecourt2/bankability/blob/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first/skill/framework/ddq.json) cover margins, customers and liquidity. The guarantee checks discussed in sections 4 and 10 come from the earlier DDQ. [What can we learn from a check?](https://github.com/rrecourt2/bankability/blob/main/wiki-first/development/models-and-checks.md) proposes a way to test whether the same reasoning helps elsewhere.
 
@@ -13,7 +13,7 @@ date: 2026-12-25
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v88 · 25 December 2026
+Rik Recourt · Working draft v89 · 25 December 2026
 
 ## Executive summary
 
@@ -100,6 +100,8 @@ A parent may also guarantee the debts of several subsidiaries. If they all depen
 Systems thinking helps us recognise when we have counted the same source of repayment several times. It can also help us understand how a business withstands a disruption. Several plants may be able to take over each other’s orders if one has to close. The accounts of each plant tell us little about the value of that arrangement.
 
 The idea that a whole can have qualities that none of its individual parts possess is known as *emergence*. It is central to complexity science. Many of the qualities we look for in a business, such as resilience, adaptability and competitive advantage, emerge from the way its various parts interact.[4]
+
+To judge how well the group could withstand the closure of a plant, we may need to examine the specifications of a single production line. The group may have ample spare capacity elsewhere and only one line that meets its largest customer’s requirements.
 
 The availability of credit can itself influence the value of the assets against which we lend. Rising collateral values may in turn encourage further lending.[7]
 
@@ -410,6 +412,8 @@ A colleague taking over the loan in section 5 may want to know why we agreed to 
 
 Both should be able to find the original calculation, the assumptions that mattered and what we have learnt since.
 
+A good investment proposal allows us to understand the main considerations behind an investment before deciding which of them to examine more closely. Much the same principle applies to the organisation of the wiki.
+
 **An investigation may start with a single question.** One investment may lead us to investigate several companies. An investigation of a market may itself give rise to several investment opportunities.
 
 The wiki is semi-structured. Discovery indicators help us decide which subjects deserve attention. A single page may suffice. As we learn more about a company, a particular technology or an earlier investment, it may become useful to give it a page of its own.
@@ -440,6 +444,8 @@ A program can follow the dependencies we have recorded. An AI assistant can peri
 
 ### Explanations at different levels
 
+It may take only a few paragraphs to explain how a company earns its money. Establishing why we expect it to continue doing so may take us into the particulars of an agreement with a single customer.
+
 Why did a customer agree to pay more? We may find that the price increase followed from the terms of the contract. We have yet to explain why the customer agreed to those terms.
 
 Suppose the customer could buy from only one qualified supplier. If that explains the terms, we might expect the customer to negotiate a better price at the first renewal after qualifying a second supplier.
@@ -452,7 +458,11 @@ Sometimes we first learn of a change in the customer’s bargaining position fro
 
 A credit note may show that the company made a concession to retain the customer. If we find similar concessions on most contracts coming up for renewal, we may have to reconsider our assessment of the company’s competitive position.
 
+The pattern across renewals belongs in our account of the business. A colleague who knows that one of the concessions was exceptional should be able to find the agreements we compared and judge how much difference it makes.
+
 **How much of next year’s revenue forecast assumes that customers will renew on the old terms?**
+
+**As we form a more general understanding of a business, we should remain able to recover the particulars on which that understanding rests.**
 
 > **Illustration placeholder 5 · Explanations at different levels**  
 > Put observations in the boxes. Label the arrows with the proposed reasons. Show how a change in renewal terms affects both the forecast margin and the borrowing requirement. Link each test to the relationship it examines.
@@ -761,7 +771,7 @@ Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/
 
 ### Explanations and complex systems
 
-[4] Herbert A. Simon, *The Architecture of Complexity* (1962), and Donella H. Meadows, *Thinking in Systems* (2008). On relationships between parts of a system, feedback and the choice of boundaries.
+[4] Herbert A. Simon, [The Architecture of Complexity](https://faculty.sites.iastate.edu/tesfatsi/archive/tesfatsi/ArchitectureOfComplexity.HSimon1962.pdf) (1962), pp. 468–469 and 477–478. On what we can learn about a system at different levels. Donella H. Meadows, *Thinking in Systems* (2008). On feedback and the choice of boundaries.
 
 [5] Karl Popper, *Conjectures and Refutations* (1963). Problems, conjectures and the correction of errors. See also David Deutsch, *The Beginning of Infinity* (2011), chapter 9, *Optimism*.
 

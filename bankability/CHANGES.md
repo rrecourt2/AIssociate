@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v89 · 25 December 2026
+
+Sections 3 and 7 of the [paper](development/methodology.md) consider what we learn by moving between an account of the business and the details of individual orders and agreements. The DDQ and the software are unchanged.
+
 ## Methodology v88 · 25 December 2026
 
 The [paper](development/methodology.md) follows the effect of a price adjustment through to the first cash receipt. The examples also examine the value of a guarantee when a parent relies on a credit line and the terms customers obtain when a second supplier qualifies.
