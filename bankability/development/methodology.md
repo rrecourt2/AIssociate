@@ -1,11 +1,11 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 87
-date: 2026-12-24
+version: 88
+date: 2026-12-25
 ---
 
-> **About this page.** This is the methodology paper, working draft v87 of 24 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v87.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v88 of 25 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v88.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
 
 > The ten checks in the [Bankability pilot](https://github.com/rrecourt2/bankability/blob/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first/skill/framework/ddq.json) cover margins, customers and liquidity. The guarantee checks discussed in sections 4 and 10 come from the earlier DDQ. [What can we learn from a check?](https://github.com/rrecourt2/bankability/blob/main/wiki-first/development/models-and-checks.md) proposes a way to test whether the same reasoning helps elsewhere.
 
@@ -13,13 +13,13 @@ date: 2026-12-24
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v87 · 24 December 2026
+Rik Recourt · Working draft v88 · 25 December 2026
 
 ## Executive summary
 
 AI can draft a convincing investment memorandum without having investigated the risks that matter. Bankability is a public framework for due diligence with AI. It helps lenders and companies investigate a business, test assumptions and build on what they learn.
 
-A good explanation of why a business has performed well should also tell us something about the circumstances under which it might struggle.
+A company may have passed on every increase in the cost of its main input and still run out of cash. How long after paying its suppliers does it collect the higher price from its customers?
 
 We can investigate a business or a market long before we have an investment in mind. For a lender, the investigation often starts with a simple question. *What does the bankability of this company depend on?*
 
@@ -39,7 +39,7 @@ The final page indicates what has been implemented so far.
 
 In preparing an investment proposal, we generally learn much more about a business than we end up writing down. Once we’ve satisfied ourselves that a risk is small, there’s usually little point in giving it much space in the proposal. A year later, our reasons for dismissing it may be precisely what a colleague reviewing the investment needs to know.
 
-An investment memorandum often leaves out rejected hypotheses, resolved inconsistencies and alternative structures. Knowing that someone looked for a problem and did not find it is different from not knowing whether anyone looked.
+Suppose we decided that a borrower could readily replace its largest supplier. A year later that supplier closes. What a colleague would like to know now is who else could deliver, how soon and on what terms. The memorandum may say only that supply risk is low.
 
 We lose further detail when we look at a portfolio. A bank can readily establish how much it has lent in US dollars. How much will its clients have to pay their suppliers in dollars over the next three months? Each investment team may know the answer for its own clients.
 
@@ -80,7 +80,7 @@ If repayment depends on the company’s ability to pass on increases in input co
 
 The contracts specify which costs are reflected in the selling price and when the price changes. We can compare the index used in the contracts with the prices the company actually pays, and the adjustment due under the contracts with the amounts invoiced and collected.
 
-The interval between paying suppliers and collecting the higher selling price may explain much of the increase in the company’s working capital requirement when input costs rise. A provision we came across while investigating margins can have a bearing on the amount and tenor of the loan.
+If costs rise in February, the company adjusts its prices in April and customers pay two months later, the first extra cash comes in June. A clause we examined to understand the company’s margins has given us four months of additional borrowing to account for.
 
 **What starts as a single question gradually develops into a network of increasingly specific and testable explanations.**
 
@@ -93,7 +93,7 @@ The interval between paying suppliers and collecting the higher selling price ma
 
 A parent guarantee may appear to provide a second source of repayment. If the parent depends on dividends from the borrower for much of its liquidity, the very circumstances in which we would call on the guarantee may leave the parent short of cash.
 
-We can investigate this by examining the cash flows of the borrower and the parent under the same circumstances, allowing for the timing of their respective obligations and any restrictions on the transfer of funds. The parent may well have other sources of liquidity.
+Suppose the parent plans to draw on a credit line to honour the guarantee. The facility agreement allows its bank to refuse a drawdown if any group company misses a loan payment. The very payment default that allows us to call the guarantee would give the parent’s bank the right to refuse the drawdown.
 
 A parent may also guarantee the debts of several subsidiaries. If they all depend on the same customer, how many of those guarantees might be called at once?
 
@@ -103,7 +103,7 @@ The idea that a whole can have qualities that none of its individual parts posse
 
 The availability of credit can itself influence the value of the assets against which we lend. Rising collateral values may in turn encourage further lending.[7]
 
-A risk rating for each subsidiary tells us little about how far they rely on the same parent for support.
+If we change our view of the parent’s ability to pay, which of the loans we approved on the strength of its guarantee should we review?
 
 **This is the sense in which the approach is bottom-up.** From the terms of a single guarantee we can follow the links in the investment wiki to the loans it covers and establish how much of a portfolio depends on one parent company.
 
@@ -163,7 +163,7 @@ Information can be recorded in any order. We may already have the manufacturer�
 
 **Discovery continues throughout the investigation.** If we do not yet know whether a check applies, the question stays open. Excluding a check or considering a risk immaterial requires evidence of its own. It should be possible to establish what we examined, which criteria we applied and what would lead us to reconsider.
 
-An incorrect answer to a discovery question may leave an entire part of a business unexamined. Answers that rule out a large number of checks deserve particular scrutiny.
+If we record that the manufacturer does no lending, we may never examine the loans to its customers. An answer that rules out a whole line of enquiry is itself worth checking.
 
 **The DDQ guides discovery but should never define its limits.**
 
@@ -199,7 +199,7 @@ Where repayment depends on the company’s ability to raise prices, we have reas
 
 Bankability draws on the idea that knowledge grows as we try to solve problems.[5] A good explanation of why a company runs short of cash may suggest a way of avoiding the shortfall altogether.
 
-Falsification gives us a practical way of testing an explanation. We look for circumstances in which we could establish that it is wrong. We can ask much the same of a proposed mitigant. Under what circumstances would it fail?
+Suppose management says every customer pays the price specified in its contract. One agreed exception would disprove that claim. Looking for a case that would show us to be wrong is a way of putting falsification into practice.
 
 If a company has been able to pass on every increase in input costs for the past ten years, it is tempting to assume that it will be able to do so again. This is an example of induction. Both people and AI can arrive at a perfectly plausible forecast in this way without having understood what enabled the company to raise its prices.
 
@@ -209,23 +209,23 @@ If a company has been able to pass on every increase in input costs for the past
 
 An engineer may tell us that customers need a year to qualify a new supplier. Does the company obtain better terms on renewal from customers who have yet to qualify a second supplier? How do the terms change once a second supplier qualifies?
 
-**How much we learn from testing explanations depends in part on the ingenuity with which we come up with them.**
+The time it takes to qualify a supplier may help us explain how long the company can maintain its prices.
 
 ### What an explanation leads us to expect
 
 If we attribute stable margins to pricing power and cite the stability of margins as evidence of pricing power, we have learnt very little. What else would we expect to observe?
 
-For deliveries covered by an agreement, we can calculate the new selling price from the contractual formula and the relevant index readings. Where possible, we record the price we expect before looking at the invoice. We can then compare it with what the customer actually paid after rebates and credit notes.
+Take the quarterly adjustment in section 2. On 2 April we calculate from the contract that the price of April deliveries should fall by 4%. We record that expectation before looking at the invoice. In June we can check what the customer paid, allowing for rebates and credit notes.
 
-A good explanation is *hard to vary*.[6] The agreement names a particular index, a date and the customers to whom the adjustment applies. If several quite different indices and dates fit the invoices equally well, we may need to find a period in which the indices moved apart.
+A good explanation is *hard to vary*.[6] The agreement specifies which index to use and when to read it. If the calculation fails, we cannot simply choose another index that fits the invoices. Why would both parties have agreed to depart from the contract?
 
 ### Distinguishing between explanations
 
 Customers may have accepted higher prices because their contracts required them to, or because they had few alternatives. The latter may also explain why they accepted the clause in the first place.
 
-Where two explanations fit the available information, we can look for circumstances in which they lead us to expect different results. Did the selling price follow the contractual formula or the market price of the finished product?
+For several quarters the market price and the price under the contract may have risen together. How would we know which one determined what the customer paid?
 
-For instance, the contractual formula may have called for a price reduction in a quarter in which the market price of the finished product continued to rise. A comparison of prices on sales within and outside the agreement during that quarter could tell us more about how prices are set than several years of data in which the two moved together.
+In April, prices on comparable sales outside the agreement rose by 3%. In June we establish that, after rebates, the customer paid 4% less per unit than in the previous quarter. Had the market price also fallen by 4%, the same payment would have told us much less.
 
 > **Illustration placeholder 3 · Where explanations lead to different expectations**  
 > Show two explanations consistent with the same price history. At the quarterly reset, one implies a fall in the invoice price and the other a rise. Leave the actual invoice to be checked.
@@ -284,7 +284,7 @@ Suppose the agreements have another two years to run. The proposed loan has a te
 
 If the loan finances a doubling of capacity, how much of the additional output can the company sell on comparable terms?
 
-What if customers insist on a cap at renewal? Why did they agree to the adjustments in the first place? What terms have other suppliers been able to agree in similar circumstances?[8]
+Why did customers agree to the adjustments in the first place? Have other suppliers had to accept a cap on price increases at renewal?[8]
 
 **Even if we are right about the company’s ability to raise prices, what would it take for the company to miss a payment?**
 
@@ -320,9 +320,9 @@ We can revise priorities as we go. Unmet conditions and deadlines remain visible
 
 There is also considerable value in giving experienced people the freedom to follow their intuition. AI reduces the cost of exploring where it leads.
 
-Understanding why an investment may fail can be particularly useful in working out how to make it succeed. In our example, an advance from the customer could reduce the need for working capital. A larger credit line might enable the company to offer its customers longer payment terms. How much would it then need to borrow?
+Had the customer paid on delivery throughout, the company would have needed only €20. Negotiating shorter payment terms may be as useful as obtaining a larger facility. The facility itself may encourage the company to offer longer terms.
 
-We may also agree in advance who can intervene if things go wrong.[10]
+We can also agree who has the right to intervene if the company runs short of cash.[10]
 
 ## 6. Evidence, uncertainty and judgement
 
@@ -353,9 +353,9 @@ Several tests relying on the same source are not independent confirmations. A fi
 
 **If we were wrong, how likely is it that our investigation would have shown it?**[11]
 
-Every invoice we examine may agree with the contractual formula. We may have learnt a great deal about how the company invoices its customers and very little about the prices they ultimately pay.
+Suppose the company invoices at the contractual price and grants a rebate at the end of the year. We could inspect every invoice it issued and miss every rebate.
 
-If the company selected the invoices, we may have missed the customers for whom it made an exception. We could select transactions from the sales ledger ourselves and follow them through to settlement, including any year-end rebates and credit notes.
+If the company selected the invoices, we may also have missed customers for whom it made an exception. We can select transactions from the sales ledger ourselves and follow them through to settlement, including any subsequent credit notes.
 
 An AI assistant helping a company raise capital may have read all its correspondence with customers before suggesting why a particular price was agreed. How much do we learn if it then finds a letter consistent with its explanation?
 
@@ -406,9 +406,9 @@ Given the same cash flows and assumptions, two lenders can agree at what depreci
 
 The amount of knowledge we can accumulate about an investment may increase considerably with AI. The amount of time we have to familiarise ourselves with it is unlikely to increase accordingly.
 
-A short account of how the business works should give a colleague taking over the investment a fairly good idea of what makes the business unusual, what the investment depends on and where our understanding is weakest.
+A colleague taking over the loan in section 5 may want to know why we agreed to increase the working capital facility. Someone who approved the increase may simply want to know whether drawings levelled off in June.
 
-For someone already familiar with the investment, it may be sufficient to see what we have learnt since the last review, how this affects our earlier assessment and which questions warrant further investigation.
+Both should be able to find the original calculation, the assumptions that mattered and what we have learnt since.
 
 **An investigation may start with a single question.** One investment may lead us to investigate several companies. An investigation of a market may itself give rise to several investment opportunities.
 
@@ -440,17 +440,17 @@ A program can follow the dependencies we have recorded. An AI assistant can peri
 
 ### Explanations at different levels
 
-Several explanations may account for the same result. They may compete with one another, work together or explain one another. In the wiki we can follow each link and see what led us to make it.
+Why did a customer agree to pay more? We may find that the price increase followed from the terms of the contract. We have yet to explain why the customer agreed to those terms.
 
-A company may be able to raise prices because customers have few alternatives. We can establish how many alternatives customers have and how much more they paid. To test the link between them, we might examine what happened to renewal terms when a second supplier entered the market.
+Suppose the customer could buy from only one qualified supplier. If that explains the terms, we might expect the customer to negotiate a better price at the first renewal after qualifying a second supplier.
 
-A paragraph on margins may lead us to a comparison of realised selling prices, the terms agreed with individual customers and eventually the relevant clauses and invoices.
+We can follow the argument from the company’s margin to a particular invoice, from the invoice to the contract and from the contract to the customer’s purchasing records, if we can obtain them.
 
 A delay in repricing may also affect the borrower’s funding needs. We can draw on the same analysis in assessing working capital.
 
-We can also work in the other direction.
+Sometimes we first learn of a change in the customer’s bargaining position from the accounts.
 
-A credit note may be the first indication that the company has had to make a concession to retain a customer. If similar concessions have been made on most contracts coming up for renewal, we may have reason to reconsider our assessment of the company’s competitive position.
+A credit note may show that the company made a concession to retain the customer. If we find similar concessions on most contracts coming up for renewal, we may have to reconsider our assessment of the company’s competitive position.
 
 **How much of next year’s revenue forecast assumes that customers will renew on the old terms?**
 
@@ -513,7 +513,7 @@ We should be free to organise the wiki in different ways. Whatever form it takes
 
 **A lender may be prepared to approve a loan before a permit has been issued and require it to be in force before disbursement.** We can investigate the permit at any time. The approval tells us when we need the answer.
 
-Preparing a proposal often brings inconsistencies to light. Comparing a draft term sheet with the cash flow forecast may lead us to reconsider the repayment schedule.
+Why allow six months before the first repayment? In drafting the proposal we notice that the forecast counts the first sale as a cash receipt. The customer has 90 days to pay.
 
 ### Preparing to raise capital
 
@@ -541,9 +541,9 @@ In the example in section 5, we expect drawings to level off in June. Suppose th
 
 If the company has simply paid its suppliers a month late, we may have to revise a favourable assessment of its liquidity. The next payment run could tell us considerably more than the balance on the reporting date.
 
-An annual review can examine what has changed in our understanding of the business. A covenant assessment applies the definitions in the signed agreement. An environmental and social report follows up on site conditions, incidents and agreed measures. All three can draw on the same investigation.
+The annual review, the covenant assessment and the environmental and social report can draw on the same investigation. Each has its own purpose and requirements.
 
-**Each new document should draw on what we know and expose what we still need to learn.**
+**The payment terms we discovered while drafting the proposal belong in the wiki as well.**
 
 ## 9. Connecting investment wikis
 
@@ -598,7 +598,7 @@ An AI assistant can suggest comparisons from its own knowledge and follow them u
 
 A bank can maintain research wikis of its own, drawing on information accumulated over many years of investigating investments. It may be particularly well placed to investigate questions for which little public information is available.
 
-A register of guarantees called would tell us little about the parents who intervened before a payment was missed. The individual wikis may tell us when they did so and why.
+A bank that studies only the guarantees it called will overlook the parents who transferred cash to their subsidiaries before a payment was missed. The individual wikis may tell us when they did so and why.
 
 What we learn from an individual investment may lead us to reconsider an established view of an industry. The reverse is equally interesting. A new explanation may give us reason to revisit investments we made years ago.
 
@@ -652,9 +652,9 @@ A program can reject a factual entry without a source and verify a quotation. A 
 
 Much of the knowledge embodied in the DDQ lies in how we go about answering quite ordinary questions. Can the guarantor pay? We can pass on the instruction to leave dividends from the borrower out of the calculation. It helps to pass on the reason as well. The event that gives rise to a claim under the guarantee may also deprive the guarantor of the means to pay it.
 
-A colleague may then think to ask whether the borrower and the guarantor depend on the same customer.
+A colleague may then think to ask whether the borrower and the guarantor depend on the same customer. Excluding dividends would have done nothing to reveal that dependence.
 
-If our check would have missed this dependence, in which of our earlier assessments might we have overestimated the value of a guarantee?
+Which earlier assessments of guarantees would be worth revisiting?
 
 We can give different assistants the same record and see whether they identify the same applicable checks and reproduce the calculations. Given the original documents, what does each discover? Which findings does it revisit after a subsequent disclosure?
 
@@ -674,7 +674,7 @@ The plan is to make Bankability open source so that the people and institutions 
 
 ## Annex · Explanations in the record
 
-Most explanations need no more than a sentence on a wiki page. Where we rely on one to reach a conclusion, it helps to keep a separate record of how we tested it.
+A sentence in the wiki may suffice. Where a decision rests on an explanation, keep a record of how we tested it.
 
 ### Six questions
 

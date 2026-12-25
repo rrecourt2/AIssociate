@@ -49,7 +49,7 @@ What evidence can and cannot establish, how far management information and a par
 
 The methodology paper, what trials have shown, the questions that are open, and how the system is built.
 
-- [The Bankability Methodology](methodology.md): This is the methodology paper, working draft v87 of 24 December 2026, in Markdown and word for word.
+- [The Bankability Methodology](methodology.md): This is the methodology paper, working draft v88 of 25 December 2026, in Markdown and word for word.
 - [Feedback on the methodology paper](paper-feedback.md): What the work on the framework and the tool teaches about the methodology paper: what held up in practice, what was unclear or hard to apply, and what the paper could say differently.
 - [Reference standards](research/reference-standards.md): The reference standards are the outside standards that the paper names as possible sources of definitions for the common model.
 - [Open questions](explanations/open-questions.md): Several questions of method are unresolved, and some of them have held back parts of the design that the paper describes.

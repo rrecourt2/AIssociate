@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v88 · 25 December 2026
+
+The [paper](development/methodology.md) follows the effect of a price adjustment through to the first cash receipt. The examples also examine the value of a guarantee when a parent relies on a credit line and the terms customers obtain when a second supplier qualifies.
+
 ## Methodology v87 · 24 December 2026
 
 The [paper](development/methodology.md) explains how discovery indicators guide an investigation and how a check developed for one investment can help us investigate another. The DDQ and the software are unchanged.
