@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v90 · 26 December 2026
+
+Sections 4 and 6 of the [paper](development/methodology.md) consider when to leave a question open, what we rely on in the meantime and what might lead us to reconsider. Section 6 distinguishes the risk we estimate from what we have learnt about it. Section 10 clarifies which results we expect to reproduce. The DDQ and the software are unchanged.
+
 ## Methodology v89 · 25 December 2026
 
 Sections 3 and 7 of the [paper](development/methodology.md) consider what we learn by moving between an account of the business and the details of individual orders and agreements. The DDQ and the software are unchanged.

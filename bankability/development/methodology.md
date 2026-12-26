@@ -1,11 +1,11 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 89
-date: 2026-12-25
+version: 90
+date: 2026-12-26
 ---
 
-> **About this page.** This is the methodology paper, working draft v89 of 25 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v89.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v90 of 26 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v90.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
 
 > The ten checks in the [Bankability pilot](https://github.com/rrecourt2/bankability/blob/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first/skill/framework/ddq.json) cover margins, customers and liquidity. The guarantee checks discussed in sections 4 and 10 come from the earlier DDQ. [What can we learn from a check?](https://github.com/rrecourt2/bankability/blob/main/wiki-first/development/models-and-checks.md) proposes a way to test whether the same reasoning helps elsewhere.
 
@@ -13,7 +13,7 @@ date: 2026-12-25
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v89 · 25 December 2026
+Rik Recourt · Working draft v90 · 26 December 2026
 
 ## Executive summary
 
@@ -163,7 +163,7 @@ An index of familiar risks can help us decide where to look. The same exposure c
 
 Information can be recorded in any order. We may already have the manufacturer’s loan portfolio at our disposal by the time we come to examine the extent of its lending activities.
 
-**Discovery continues throughout the investigation.** If we do not yet know whether a check applies, the question stays open. Excluding a check or considering a risk immaterial requires evidence of its own. It should be possible to establish what we examined, which criteria we applied and what would lead us to reconsider.
+**Discovery continues throughout the investigation.** If we do not yet know whether a check applies, the question stays open. Excluding a check or considering a risk immaterial requires evidence of its own. It should be possible to establish what we examined, which criteria we applied and what would lead us to reconsider. We may also decide to leave a relevant question open and proceed on an explicit assumption.
 
 If we record that the manufacturer does no lending, we may never examine the loans to its customers. An answer that rules out a whole line of enquiry is itself worth checking.
 
@@ -373,9 +373,23 @@ A loan may account for very little of a company’s debt and still be the only o
 
 A loan agreement may specify a minimum cash balance. A bank may require a particular stress test on every loan. We record which terms and policies apply and use them consistently.
 
-Beyond these requirements, how far we pursue a question depends on what rests on the answer. Where possible, we can establish how much would have to change before our assessment would change. Where we take a question no further, we retain the reasons for doing so.
+Where possible, we establish how much would have to change before our assessment would change.
 
 **A check should be as specific as possible about what we are trying to establish and prescribe as little as possible about the significance of what we find.**
+
+### How far should an investigation go?
+
+Every explanation rests on assumptions we can investigate in turn. An assessment of a government guarantee may lead us to examine the government’s finances, its access to capital markets and the institutions on which that access depends.
+
+There is no natural end to this process.
+
+Beyond the checks we are required to make, how far we pursue a question depends on what rests on the answer, the reasons we have to doubt it and what we might learn by investigating it further.
+
+We can often draw on the work of others. A credit rating may help us assess a guarantor’s ability to pay. The analysis behind it may tell us what could impair that ability. Could the same circumstances give rise to a claim under the guarantee?
+
+Where we decide to take a question no further, we record what we have assumed, why we are prepared to rely on it and what would lead us to reconsider.
+
+**We can learn a great deal about an investment without changing our assessment of its risk.**
 
 ### Dealing with uncertainty in practice
 
@@ -398,6 +412,8 @@ A mitigant has to work in the circumstances that make it necessary. If a new lin
 ### Keeping the assessment separate from the decision
 
 Given the same cash flows and assumptions, two lenders can agree at what depreciation a shortfall first arises. They may disagree on how severe a depreciation the borrower should be able to withstand or whether to provide the additional funding.
+
+We may have good reason to consider an event unlikely and know very little about what would happen if it occurred. Where we estimate a probability, we should be able to say which event we mean, over what period and under what conditions, how we arrived at the estimate and what would lead us to revise it.
 
 **Institutions can share definitions and tests without sharing risk appetites, assumptions or policies.** The finding describes what we have established so far. The decision records what we have chosen to do about it and why. Accepting a risk leaves the underlying finding intact.
 
@@ -628,7 +644,7 @@ We should be able to apply different theories and analytical models to the same 
 
 A program can identify which checks a recorded answer calls for, calculate the margin at last year’s sales mix, identify missing sales figures and flag a forecast that relies on an agreement due to expire before the loan is repaid. Why customers agreed to the price increases remains a separate question.
 
-Wherever practicable, these parts of the framework should be deterministic. Given the same recorded information, assessment date, assumptions and versions of the applicable rules, different users and systems should be able to reproduce the same results.
+Wherever practicable, these parts of the framework should be deterministic. Given the same recorded information, assessment date, assumptions and versions of the applicable rules, different users and systems should be able to reproduce the same calculations and determine which requirements apply.
 
 Consider a company with €10m in cash, of which €7m is legally blocked. Establishing which restrictions apply, to whom and until when may require considerable investigation. Having established that €3m is available and that €5m is due tomorrow, with no other funds available, we can agree on a shortfall of €2m.
 
