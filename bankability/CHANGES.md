@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v92 · 29 December 2026
+
+The shorter final annex of the [paper](development/methodology.md#annex--organising-the-work-of-an-ai-assistant) asks what we miss when we examine only the contracts that customers renewed. The DDQ and software are unchanged.
+
 ## Methodology v91 · 29 December 2026
 
 The final annex of the [paper](development/methodology.md#annex--organising-the-work-of-an-ai-assistant) distinguishes updating, exploring, reviewing and drafting. It proposes how to test whether separate instructions for the actions help an AI assistant. The DDQ and software are unchanged.
