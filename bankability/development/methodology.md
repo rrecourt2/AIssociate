@@ -1,11 +1,11 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 92
+version: 93
 date: 2026-12-29
 ---
 
-> **About this page.** This is the methodology paper, working draft v92 of 29 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v92.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v93 of 29 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v93.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
 
 > The ten checks in the [Bankability pilot](https://github.com/rrecourt2/bankability/blob/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first/skill/framework/ddq.json) cover margins, customers and liquidity. The guarantee checks discussed in sections 4 and 10 come from the earlier DDQ. [What can we learn from a check?](https://github.com/rrecourt2/bankability/blob/main/wiki-first/development/models-and-checks.md) proposes a way to test whether the same reasoning helps elsewhere.
 
@@ -13,7 +13,7 @@ date: 2026-12-29
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v92 · 29 December 2026
+Rik Recourt · Working draft v93 · 29 December 2026
 
 ## Executive summary
 
@@ -777,30 +777,57 @@ Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/
 
 ## Annex · Organising the work of an AI assistant
 
-The credit proposal says that all eight customers who renewed their contracts last year accepted the price adjustment clause. An AI assistant checks the eight agreements and confirms the statement.
+*The proposals in this annex are more tentative than the rest of the paper. How we put the methodology into practice will depend in part on how AI develops.*
 
-How many contracts came up for renewal?
+Andrej Karpathy distinguishes three activities in maintaining a wiki. We add information, ask questions and periodically examine the contents.[3] In Bankability we extend the review to the conduct of the investigation itself and distinguish a fourth activity, drafting for a particular reader.
 
-Suppose there were twelve. The four customers who left accounted for half the sales under the twelve contracts. Did they leave because the company insisted on the clause? What terms did they obtain elsewhere?
+| Skill | Modules | Purpose |
+| --- | --- | --- |
+| Update | Extract, Reconcile, Revise | Incorporate new information and establish which earlier findings need revisiting. |
+| Explore | Explain, Test, Assess | Develop and test explanations and assess their implications. |
+| Review | Verify, Challenge, Reassess | Examine the reliability of our findings, the conduct of the investigation and what we have subsequently learnt. |
+| Draft | Structure, Write, Edit | Communicate what we have learnt to a particular audience. |
 
-Andrej Karpathy describes how an AI assistant can add material to a wiki, answer questions and check the contents.[3] In Bankability we extend the review to the investigation itself and distinguish a fourth purpose, drafting for a particular reader.
+### Skills, modules and functions
 
-| Purpose | Actions |
+We can organise the instructions for an AI assistant as a decision tree. The purpose of the request determines which skill to consult. The actions required determine which modules to consult within that skill.
+
+At each level we aim to make the alternatives mutually exclusive and collectively exhaustive (MECE). This helps the assistant identify the relevant instructions without having to read the others. A request may involve several actions, in any order, and the assistant may return to an earlier question as the investigation develops.
+
+A skill describes when to use it, how to approach the assignment and what to retain from the work. A module provides more detailed guidance on a particular action. Short examples illustrate how to carry it out. A function performs a specific operation, such as retrieving the findings that depend on an assumption or recalculating a financial ratio.
+
+Some actions may require only a sentence in the skill. Others may warrant a separate module with several examples. A straightforward question may be answered directly from the wiki.
+
+### The wiki package
+
+The four skills would work with a common wiki package, distributed separately. It would bring together the DDQ, the conventions for maintaining the investigation record and wiki, and the resources for navigating and presenting the work.
+
+| Component | Purpose |
 | --- | --- |
-| Update | Extract observations from sources. Reconcile conflicting accounts. Revise the findings affected. |
-| Explore | Explain what we observe. Test competing explanations. Assess what follows for the investment. |
-| Review | Verify the findings. Challenge the reasoning and the choice of tests. Reassess earlier judgements. |
-| Draft | Structure the argument. Write for the intended reader. Edit the draft against the evidence. |
+| DDQ | Questions, applicability rules, tests and evidence requirements developed in advance. |
+| Investigation record | Sources, observations, calculations, explanations, expectations, test results and revisions. |
+| Investment wiki | Linked pages explaining our current understanding and how it developed. |
+| Indexes | Locate relevant information and follow dependencies between findings. |
+| Roadmap | Identify and prioritise outstanding investigations and improvements. |
+| Views and templates | Present selected parts of the investigation for different purposes and readers. |
 
-We aim to make the purposes mutually exclusive and collectively exhaustive (MECE). Each action has one primary purpose. A request may call for several. We update the record to include the four customers who left. On review, we may decide to change the DDQ. On the next investment we would start with the contracts due to expire.
+We could maintain definitions in YAML, structured records and indexes in JSON, and the written analysis in Markdown. HTML pages could provide progressively more detail as a reader follows an explanation back to its assumptions and evidence. A bank could adapt the DDQ and document templates independently of the skills.
 
-### How much guidance does an assistant need?
+### Progressive disclosure
 
-We propose to try one skill for each purpose. All four would use the same DDQ, investigation record and wiki. A module on testing could illustrate how to choose the population to examine. A function could retrieve all the contracts due to expire in a given year.
+Much as a reader can follow a particular line of enquiry through the wiki, an AI assistant should be able to retrieve the instructions, questions and evidence it needs as it proceeds.
 
-As models improve, we may need fewer instructions. We shall still want to distinguish verifying a statement from challenging the inference drawn from it.
+As the investigation grows, the amount of information available to the assistant may increase considerably while the amount it needs to read to answer a particular question remains much the same. We expect this to reduce token consumption and leave more room in the assistant’s context for the investigation itself.
 
-One way to judge the value of a module is to leave it out. Given the same material and time, how often does the assistant find the four missing customers? Does it question whether the company can retain the clause and still sell the volumes in the forecast?
+How readily an assistant can find what matters depends on the capabilities of the model and how well we organise the material. Both are likely to improve. The distinction between the actions may prove considerably more durable than the instructions for carrying them out.
+
+### A deterministic core
+
+Separating the functions from the instructions for exercising judgement allows us to introduce a deterministic core progressively. An operation initially performed by an AI assistant following written instructions can subsequently be carried out by a program using the same definitions and records.
+
+We can then reproduce calculations, determine which checks apply, verify the consistency of entries and trace the implications of a revision. We can also test these functions independently of the model using them.
+
+The more of this work we can reliably entrust to a program, the less often an AI assistant needs to reconstruct it. We remain interested in what different assistants discover when given the same evidence, even where we expect them to agree on every calculation and applicable check.
 
 Further reading · [OpenAI on adapting skills](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) · [Claude Code on supporting files](https://code.claude.com/docs/en/skills)
 

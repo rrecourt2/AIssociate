@@ -1,5 +1,9 @@
 # Changes
 
+## Methodology v93 · 29 December 2026
+
+The [final annex](development/methodology.md#annex--organising-the-work-of-an-ai-assistant) sets out the proposed skills, modules and wiki package. It explains how progressive disclosure and a deterministic core could support the investigation, and why implementation choices may change as AI develops. The DDQ and software are unchanged.
+
 ## Methodology v92 · 29 December 2026
 
 The shorter final annex of the [paper](development/methodology.md#annex--organising-the-work-of-an-ai-assistant) asks what we miss when we examine only the contracts that customers renewed. The DDQ and software are unchanged.
