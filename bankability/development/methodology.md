@@ -1,11 +1,11 @@
 ---
 title: The Bankability Methodology
 about: paper
-version: 90
-date: 2026-12-26
+version: 91
+date: 2026-12-29
 ---
 
-> **About this page.** This is the methodology paper, working draft v90 of 26 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v90.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
+> **About this page.** This is the methodology paper, working draft v91 of 29 December 2026, in Markdown and word for word. [Word version](Bankability-Methodology-v91.docx) · [Feedback](paper-feedback.md). Earlier wiki pages that cite the paper without a version refer to [version 76](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md). Its [Annexes A.1 to A.5](https://github.com/rrecourt2/AIssociate/blob/9dc1dad5dd292418f0035d2f8b0e611146d8cc7c/bankability/development/methodology.md#L269-L406) remain the basis for development except where version 87 or later decisions revise them.
 
 > The ten checks in the [Bankability pilot](https://github.com/rrecourt2/bankability/blob/1637e995bf73b99e3a812919460e8661aab9fa5d/wiki-first/skill/framework/ddq.json) cover margins, customers and liquidity. The guarantee checks discussed in sections 4 and 10 come from the earlier DDQ. [What can we learn from a check?](https://github.com/rrecourt2/bankability/blob/main/wiki-first/development/models-and-checks.md) proposes a way to test whether the same reasoning helps elsewhere.
 
@@ -13,7 +13,7 @@ date: 2026-12-26
 
 *A bottom-up approach to knowledge development in investment analysis*
 
-Rik Recourt · Working draft v90 · 26 December 2026
+Rik Recourt · Working draft v91 · 29 December 2026
 
 ## Executive summary
 
@@ -774,6 +774,49 @@ A bank can link its own risk taxonomy to the checks. The development wiki could 
 A bank could link the check on machine guards in section 6 to [IFC Performance Standard 2](https://www.ifc.org/en/insights-reports/2012/ifc-performance-standard-2). A complete inspection of the guards would still leave much of the standard unexamined. Each mapping should identify the edition used and any gaps in coverage.
 
 Further reading · [Risk families](https://github.com/rrecourt2/AIssociate/blob/main/bankability/development/reference/risk-families.md) · [Technical reference standards](https://github.com/rrecourt2/AIssociate/blob/main/bankability/development/research/reference-standards.md)
+
+## Annex · Organising the work of an AI assistant
+
+“Please update the figures to reflect these credit notes. Does our explanation for the margin still hold? Please amend the credit proposal.”
+
+An assistant could correct the figures and rewrite the proposal without ever reconsidering why the margin held. How would a colleague know whether the assistant had done all three?
+
+### Four purposes
+
+Andrej Karpathy distinguishes adding material to a wiki, asking questions of it and checking its contents.[3] In Bankability we also want to examine how we conducted the investigation and to draft documents for particular readers. A company preparing information for a lender and a bank preparing a credit proposal may draw on much of the same evidence.
+
+| Purpose | Actions |
+| --- | --- |
+| Update | Extract observations from a source. Reconcile them with what we already know. Revise the findings affected. |
+| Explore | Explain what we observe. Test competing explanations. Assess what follows for the question at hand. |
+| Review | Verify the work against the evidence. Challenge the reasoning and the choice of tests. Reassess an earlier judgement in the light of what we have learnt. |
+| Draft | Structure the argument for the reader. Write it. Edit the draft against the evidence and the terms on which we may share it. |
+
+We aim to make the purposes mutually exclusive and collectively exhaustive (MECE). We distinguish actions by the result we ask for. Reconciling two accounts establishes where they differ. Verifying a reconciliation establishes whether someone else can reproduce it. Together the actions should account for everything we have been asked to do. A single request may involve several purposes. We can return to any action as often as the investigation warrants.
+
+Take the sale in the annex on explanations. Under the pricing formula we expected a 4% fall. If the price followed the market, we expected a 3% rise. Suppose we verify that the invoice shows a 4% fall. Would inspecting every invoice have revealed a year-end rebate? To test what the customer actually paid, we follow the sale through to settlement, including the credit notes.
+
+Suppose another customer paid less than the formula implied. Did the parties change the agreement? Did the company make a concession to secure renewal? If so, we might expect to find similar concessions among other customers approaching renewal. Similar rebates on contracts with several years to run would give us reason to look for another explanation.
+
+### What the assistant needs
+
+We propose to try one skill for each purpose. A skill tells the assistant when to use it, what the user should receive and what to retain for a colleague. A module gives practical guidance on an action, with an example where useful. A function performs a specific operation, such as finding the forecasts that use a particular price.
+
+A short instruction may fit in the skill itself. We would supply a longer example separately, to consult when needed. A question about the invoiced price may take a single lookup. A disagreement about the price may warrant a comparison across customers. How far we pursue it depends in part on what rests on the answer. The DDQ keeps the checks we are required to undertake in view.
+
+The four skills would use the same wiki package. A finding recorded against a DDQ question should be available wherever we rely on it. Revising the finding should show us which answers and assessments to revisit. The record preserves the earlier expectation and the result of the test. The wiki explains why our understanding changed or why we retained it. The roadmap suggests what would be worth investigating next. In our example, we could amend the proposal to distinguish the prices we have checked from those we assume customers will accept at renewal.
+
+A bank could adapt the questions and document templates to its own practice. One option is to maintain definitions in YAML, distribute rules and structured records in JSON and present the wiki in HTML. We should be able to change the presentation without having to reconstruct the investigation.
+
+### What remains to be tried
+
+As models improve, we expect the actions and the reasons for distinguishing them to outlast many of today’s instructions. Whether four separate skills help is an open question. An assistant may learn to carry out several actions with very little guidance. We may still want a colleague to be able to distinguish what it verified from what it tested and what it inferred.
+
+We could give assistants the same case with a short guide, with the same advice in modules available on request and without either. Before revealing the credit notes, ask what each explanation leads them to expect. Afterwards, can another analyst establish which expectation failed, what remains unexplained and whether the revised proposal still relies on the original explanation?
+
+Repeat the comparison with different models and unfamiliar cases. Count missed errors, unnecessary revisions and the time and cost of completing and reviewing the work. A module that assistants select reliably but that makes no discernible difference to the investigation may be worth leaving out.
+
+Further reading · [OpenAI on adapting skills](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) · [Claude Code on supporting files](https://code.claude.com/docs/en/skills)
 
 ## Notes and references
 
